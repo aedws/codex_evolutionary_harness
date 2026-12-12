@@ -3,7 +3,9 @@
 The separately held original history is necessary for a new version comparison.
 This command has no installation, approval or branch-writing capability.
 """
+import argparse
 from copy import deepcopy
+from boundary import evidence
 import json
 from pathlib import Path
 import subprocess
@@ -30,10 +32,10 @@ def assess(actual,controls):
         require(canonical(actual[key])==canonical(controls[key]),"Changed behavior: "+key)
 
 
-def certify():
+def certify(expected=None):
     state=json.loads(run("ops/flow.py","check"))
     proof=json.loads(run("ops/flow.py","proof"))
-    require(state["status"]=="verified" and proof["snapshot"]==state["snapshot"],"Unsealed or different wiki")
+    evidence(state,proof,expected)
     # A stored pass cannot substitute for a new replay.
     core=run("Work/suite.py")
     require(core.strip().endswith("HARNESS_SUITE_OK 236"),"Full regression missing")
@@ -69,9 +71,13 @@ def certify():
     require(json.loads(run("ops/flow.py","check"))==state,"Evidence changed")
     return dict(status="local_replay_verified",snapshot=state["snapshot"],cases=236,
                 allowed=len(set(current["core"]["accepted"])),denied=len(current["core"]["refused"]),
-                negative_controls=len(negatives),human="pending",project_adoption=False)
+                negative_controls=len(negatives),expected_snapshot_checked=expected is not None,
+                origin_authenticated=False,human="pending",project_adoption=False)
 
 
 if __name__=="__main__":
-    try:print(json.dumps(certify(),indent=2))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--expect-snapshot",help="Independent, already trusted snapshot digest")
+    args=parser.parse_args()
+    try:print(json.dumps(certify(args.expect_snapshot),indent=2))
     except (OSError,KeyError,TypeError,ValueError,subprocess.SubprocessError) as exc:sys.exit("BLOCKED "+str(exc))

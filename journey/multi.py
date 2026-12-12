@@ -3,6 +3,7 @@ import json
 from cli import HERE,require,proposal
 from probe import isolated,fixture_review,flow,invoke
 from desk import Session
+from boundary import compare_commands
 
 
 def inspect():
@@ -40,8 +41,14 @@ def inspect():
                 sorted(view["checks"])==scope["preview"]==scope["required"]==["EXTRA","TEST"] and
                 "새 템플릿은 미확인" in draft["unresolved"] and "새 템플릿은 미확인" in inspection["unknown"] and
                 not draft["approved"] and not draft["execution"],"Scope lost between surfaces")
+        require(draft["basis"]["snapshot"]==result["snapshot"] and
+                draft["basis"]["execution"]==result["run_head"]["hash"],"Draft execution missing")
+        previous=[("py -3.12 -B journey/cli.py "+a+" MOD --project ../trial",
+                   invoke(root,[str(HERE/"cli.py"),a,*args])) for a in ["diagnose","impact"]]
+        answer=invoke(root,[str(HERE/"cli.py"),"summary",*args])
+        compare_commands(previous,answer,plan)
         second["limit"]="추가 결합 관계 미확인"
-        require(proposal(plan,["MOD"],"새 조건")["id"]!=draft["id"],"Stale proposal")
+        require(proposal(plan,["MOD"],"새 조건",context=draft["basis"])["id"]!=draft["id"],"Stale proposal")
         return scope
 
 

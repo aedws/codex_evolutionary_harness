@@ -274,15 +274,19 @@ def influence(plan, key):
                 scope="preview_only",verified_by_preview=False)
 
 
+def confirmed_run(root,model,plan):
+    verified=call(root,"check")
+    require(verified["snapshot"]==model["snapshot"] and plan==read_json(root,"Work/project.json")
+            and model["run_head"]==call(root,"head"), "Execution or input changed during lookup")
+
+
 def impact(root,key):
-    result=show(root,key)
+    result=diagnose(root,key)
     if result["delivery"]=="eligible_local":
         try:
             plan=read_json(root,"Work/project.json")
             view=guarded_influence(plan,key)
-            check=call(root,"check")
-            require(check["snapshot"]==result["snapshot"] and plan==read_json(root,"Work/project.json"),
-                    "Impact source changed")
+            confirmed_run(root,result,plan)
             result["impact"]=view
         except (OSError,KeyError,ValueError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:
             return dict(version=VERSION,delivery="blocked",stage="impact",reason=str(exc),human="pending")
@@ -303,7 +307,7 @@ def test_scope(plan,keys):
                 automatic_discovery=False)
 
 
-def proposal(plan, sources, text):
+def proposal(plan, sources, text, *, context=None):
     """Compose a proposal without project write authority or new executable commands."""
     require(isinstance(text,str) and text.strip() and all(c.isprintable() or c in "\r\n\t" for c in text),
             "A readable request is required")
@@ -311,11 +315,11 @@ def proposal(plan, sources, text):
     require(anchors,"Select an existing anchor")
     scope=test_scope(plan,anchors)
     cards=[contract(plan,k) for k in dict.fromkeys(anchors+scope["required"])]
-    material=json.dumps([plan,anchors,text],ensure_ascii=False,sort_keys=True).encode()
+    material=json.dumps([plan,anchors,text,context],ensure_ascii=False,sort_keys=True).encode()
     identifier="DRAFT-"+hashlib.sha256(material).hexdigest()[:16].upper()
     require(identifier not in {n["id"] for n in plan["objects"]},"Draft identifier collision")
     union=lambda field:sorted({item for c in cards for item in c[field]})
-    return dict(id=identifier,coverage=scope,request=text,anchors=anchors,knowledge="UNKNOWN",execution=False,
+    return dict(id=identifier,basis=context,coverage=scope,request=text,anchors=anchors,knowledge="UNKNOWN",execution=False,
                 rules={"MUST":["새 관측과 수락 기준 등록","권한을 유지하고 새 검토 받기"],
                        "MAY":["독립 사본에서 실험","반례 기록"],"MUST NOT":["현재 판정 승계","인증·검토 생략"]},
                 unresolved=union("UNKNOWN")+["새 기능의 수락 조건, 부작용과 반례"],
@@ -343,9 +347,9 @@ def explore(root,key,request=None,include=()):
              verified_for=result["snapshot"],unproven_links=view["fallback"],
              scope="read_only",changes=False)
         if request is not None:
-            result["draft"]=proposal(plan,keys,request)
-        require(result["snapshot"]==call(root,"check")["snapshot"] and plan==read_json(root,"Work/project.json"),
-                "Exploration input changed")
+            context=dict(snapshot=result["snapshot"],execution=result["run_head"]["hash"],installation=PIN)
+            result["draft"]=proposal(plan,keys,request,context=context)
+        confirmed_run(root,result,plan)
         return result
     except (OSError,KeyError,TypeError,ValueError,RuntimeError,subprocess.SubprocessError) as exc:
         return dict(version=VERSION,delivery="blocked",stage="explore",reason=str(exc),human="pending")
@@ -387,8 +391,8 @@ def guarded_influence(plan,key,reads=None):
         reason="no observed coverage"
     elif reads is not None:
         nodes={n["id"] for n in plan["objects"]}
-        if (set(reads)!=tests or any(not isinstance(row,(set,list)) or not row or
-                any(x not in nodes for x in row) for row in reads.values())):
+        if (not isinstance(reads,dict) or set(reads)!=tests or any(not isinstance(row,(set,list)) or not row or
+                any(not isinstance(x,str) or x not in nodes for x in row) for row in reads.values())):
             reason="incomplete observations"
         else:
             for check,inputs in reads.items():
@@ -406,9 +410,33 @@ def guarded_influence(plan,key,reads=None):
     return view
 
 
+def summary(root,key):
+    result=impact(root,key)
+    if result["delivery"]!="eligible_local":
+        advice=result.get("next",{}).get("note",result.get("recovery","현재 근거를 확인하세요."))
+        return 1,"인도 보류 · "+result["reason"]+"\n"+advice
+    view=result["impact"]
+    plan=read_json(root,"Work/project.json")
+    limits=[(k,contract(plan,k)["UNKNOWN"][0]) for k in view["full"]]
+    confirmed_run(root,result,plan)
+    node=result["node"]
+    require(result["next"]["action"]=="check" and result["next"]["command"]==FLOW+"check",
+            "Current verification not available")
+    rows=[
+        f'{key} · {node["name"]} · 인도 {result["delivery"]} · 사람 수락 {result["human"]} · {result["scope"]}',
+        "판 지문 "+result["snapshot"],"제품 실행 "+result["run_head"]["hash"],
+        "다음 명령 "+result["next"]["command"],"보장 "+node["guarantee"],"예외 "+node["UNKNOWN"][0],
+        "추정 검사 "+", ".join(view.get("estimated",view["checks"])),
+        "인도 필수 "+", ".join(view["full"])+" · 선별만으로 인도 불가",
+        "불확실성 "+(", ".join(view["fallback"]) or "그래프 밖의 의존성은 미확인"),
+        *[f"{name} 예외 {limit}" for name,limit in limits],
+    ]
+    return 0,"\n".join(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["show","diagnose","impact","explore","desk","brief","guide"])
+    parser.add_argument("action", choices=["show","diagnose","impact","explore","desk","brief","guide","summary"])
     parser.add_argument("--no-open",action="store_true",help="Print the local wiki address without opening a browser")
     parser.add_argument("node")
     parser.add_argument("--project", type=Path, required=True)
@@ -424,6 +452,12 @@ def main():
         result=explore(args.project.absolute(),args.node,args.propose,args.include)
     elif args.propose is not None or args.include:
         parser.error("Proposals and composition require explore")
+    elif args.action=="summary":
+        try:status,answer=summary(args.project.absolute(),args.node)
+        except (OSError,ValueError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError):
+            status,answer=1,"미확인 · 현재 판과 제품 실행을 다시 확인하세요."
+        print(answer)
+        return status
     elif args.action in ("brief","guide"):
         try:status,answer=brief(args.project.absolute(),args.node,args.action=="guide")
         except (OSError,ValueError,KeyError,TypeError):status,answer=1,"미확인 · 진단과 비교 근거를 확인하세요."

@@ -44,7 +44,7 @@
     "Work/suite.py"
   ],
   "required_jobs": [
-    "READ-FINAL"
+    "READ-EDGE"
   ],
   "command": "py -3.12 -B ops/flow.py",
   "guide": "#start",
@@ -342,6 +342,24 @@
       "aliases": [
         "3.0 · 독립 재현"
       ]
+    },
+    {
+      "id": "BASIS",
+      "type": "Module",
+      "title": "근거와 판 지문",
+      "purpose": "어떤 판의 실행과 검사 결과인지, 원래 검토가 어디까지 유효한지 확인합니다.",
+      "source": "journey/boundary.py",
+      "criteria": "실행·입력·수락 범위가 일치해야 합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/cli.py summary MOD --project ../MyProject",
+      "limit": "관측하지 않은 관계와 외부 승인은 미확인입니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "판 대조"
+      ]
     }
   ],
   "relations": [
@@ -428,6 +446,18 @@
       "연결",
       "REL",
       "confirmed_by_code"
+    ],
+    [
+      "V30",
+      "근거",
+      "BASIS",
+      "confirmed_by_code"
+    ],
+    [
+      "BASIS",
+      "검사",
+      "TEST-FIELD",
+      "confirmed_by_test"
     ]
   ],
   "guides": {
@@ -445,7 +475,8 @@
     "V25": "#flow",
     "V26": "#flow",
     "V26R": "#flow",
-    "V30": "#flow"
+    "V30": "#flow",
+    "BASIS": "#boundary"
   },
   "roles": [
     [

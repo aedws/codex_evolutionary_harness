@@ -55,4 +55,8 @@ with tempfile.TemporaryDirectory() as d:
     (tmp/"Demo/Wiki/trace.json").write_bytes(b"{}")
     p=subprocess.run([sys.executable,"-B","-X","utf8","demo.py"],cwd=tmp,capture_output=True,timeout=30)
     need(p.returncode!=0 and "검증 보류" in p.stderr.decode())
+limits=json.loads(run(["journey/boundary.py"]))
+need(limits["replay"]==22 and limits["history_refusals"]==8 and
+     limits["invalid_observations"]==3 and limits["unbound_versions"]==3 and
+     limits["changed_limit_claims"]==2)
 print("EXAMPLE_OK")
