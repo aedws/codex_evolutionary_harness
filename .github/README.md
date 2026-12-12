@@ -1,16 +1,19 @@
-![등대와 연결된 코드 노드 · Codex Evolutionary Harness 3.1 후보](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/assets/cover.png)
+# AI에게 개발을 맡기세요.
+# 프로젝트의 주도권은 당신이 가지세요.
 
-# AI가 프로젝트를 개발하는 속도를 당신은 따라갈 수 있습니까?
+코드를 전부 이해하지 않아도 프로젝트를 이해할 수 있습니다.
 
-처음에는 AI가 작성한 코드를 하나씩 읽었습니다. 이제는 파일이 수백 개가 되었습니다.
+Codex Evolutionary Harness는 코딩 에이전트의 작업을 관리하고, 개발 과정을 검증하며, 프로젝트 전체를 탐색 가능한 위키로 구성하는 개발 보조 시스템입니다.
 
-무엇이 바뀌었는지, 어디까지 정상적으로 작동하는지, 문제가 생기면 어디로 돌아가야 하는지 파악하기 어려워졌습니다.
+**명령으로 개발하고, 질문으로 이해하고, 노드로 탐색하세요.**
 
-**Codex Evolutionary Harness**는 이 문제를 해결하기 위해 만든 CLI 개발 하네스입니다. 코딩 에이전트가 바꾼 파일을 검사·복구 기록과 연결해, 지금 어떤 결과를 믿어도 되는지 알려 줍니다.
+![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.2 후보](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/2d0470e517723225846bb3d1e486118112d2d7a5/assets/cover.png)
 
-**원하는 것을 명령하세요. 궁금한 것을 질문하세요. 이해하고 싶은 만큼만 펼쳐 보세요.**
+[3.2 후보 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/2d0470e517723225846bb3d1e486118112d2d7a5.zip)　·　[시연 코드](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/journey/names.py)　·　[내 프로젝트에 연결하기](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/ops/README.md)
 
-[3.1 후보 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/dd0e3f2103f36435ec2a77f48ff39bea9d163aac.zip)　·　[첫 실행 코드](https://github.com/aedws/codex_evolutionary_harness/blob/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/journey/now.py)　·　[내 프로젝트 연결](https://github.com/aedws/codex_evolutionary_harness/blob/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/ops/README.md)
+“이름만 고쳐 달라고 했는데 도시까지 바뀌지는 않았을까?” 이런 질문에 답하려고 변경 내역과 검사 기록을 따로 찾을 필요가 줄어듭니다.
+
+에이전트가 코드를 고치고 검사 조건을 적습니다. 하네스는 그 파일에 실제로 실행한 검사와 결과를 연결합니다. 위키에서 기능 하나를 펼치면 **요청한 일, 지킨 조건, 아직 확인하지 못한 부분**을 함께 볼 수 있습니다. 여기서 결과를 받아들일지, 검사를 더 요청할지 직접 정하세요.
 
 <details>
 <summary><strong>어디까지 보장할 수 있나요?</strong></summary>
@@ -29,42 +32,87 @@
 
 </details>
 
-## “검사가 끝난 뒤에 파일을 고쳤어요. 지금 넘겨도 될까요?”
+## “명단을 내보낼 때 이름 양끝의 공백만 지워 주세요.”
 
-> **아직 넘기지 마세요.** 마지막 검사 뒤에 파일이 바뀌었습니다. 하네스에 이 변경 이후의 검사 통과 기록이 없습니다.
-> **다음 할 일**은 바뀐 내용을 검토하고 지금 파일로 다시 검사하는 것입니다.
+이름은 `이 하나`로 정리하고, 성과 이름 사이의 공백은 남깁니다. 도시 칸의 앞뒤 공백도 그대로 둡니다. 기존 코드로는 새 검사가 실패했습니다. 에이전트가 이름을 처리하는 부분을 고친 뒤 같은 검사를 다시 실행했습니다.
 
-![직접 확인할 때는 지난 파일과 현재 파일을 찾아 대조합니다. 하네스는 인도를 보류하고 새 검토와 검사를 안내합니다. 새로 검사한 뒤 수락 여부는 사람이 판단합니다.](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/assets/decision.gif)
+![같은 명단을 고친 전후와 실제 위키 탐색. 두 경로 모두 검사하고, 하네스에서는 명단 노드에 연결된 조건과 미확인 범위를 펼칩니다.](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/2d0470e517723225846bb3d1e486118112d2d7a5/assets/decision.gif)
 
-[정지 화면](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/assets/decision.png)　·　[실제 명령의 출력과 검사 기록](https://github.com/aedws/codex_evolutionary_harness/blob/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/Wiki/change.json)
+[정지 화면](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/2d0470e517723225846bb3d1e486118112d2d7a5/assets/decision.png)　·　[명단을 내보낸 실제 값과 검사 기록](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/Wiki/names.json)　·　[검증 위키](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/Wiki/index.html)
 
-내보내기 기능의 코드 한 줄을 바꿨습니다. 직접 확인할 때는 지난번 검사한 파일과 지금 파일의 지문을 찾아 대조했습니다. 하네스에서는 **지금 넘길 수 있는지 한 번 물으면** 이 비교까지 해 줍니다.
+두 경로 모두 같은 코드와 입력을 검사했습니다. 직접 확인할 때는 코드와 결과 파일을 열어 도시 값이 같은지 대조했습니다. 하네스를 연결하면 **명단 노드에서 어떤 조건으로 검사했는지 찾아보고**, 더 궁금할 때만 입력과 구현까지 내려갈 수 있습니다.
 
-두 곳에서 똑같이 다시 검사했고, **양쪽 모두 정상 작동했습니다.** 여기서 통과 기록은 하네스에 등록한 검사의 실행 기록입니다. 처음에 보류된 이유는 지난 검토가 현재 파일과 맞지 않아서입니다. 코드가 잘못됐다는 뜻은 아닙니다.
-
-Windows에서 후보 ZIP을 풀고 하네스 폴더에서 다음 명령을 실행하면 **기록된 사례**를 읽을 수 있습니다. 내 프로젝트를 검사하려면 아래 첫 노드를 펼치세요.
+Windows에서 후보를 풀고 하네스 폴더에서 실행하세요. Python 3.12로 작은 명단을 임시 폴더에 만들어 변경 전후를 다시 검사합니다. 위키와 복구 정보는 저장된 시연 기록에서 읽습니다.
 
 ```powershell
-py -3.12 -B journey/now.py
+py -3.12 -B journey/names.py
 ```
 
 <details open>
-<summary><strong>지금 넘길 수 있나요?</strong>　·　내 파일을 직접 확인하기</summary>
+<summary><strong>도시 칸도 바뀌었나요?</strong>　·　명단 내보내기</summary>
 
-설치를 마친 프로젝트 경로와 기능 ID를 지정합니다. `MOD`는 이 사례에서 내보내기를 가리키는 이름입니다. 관련 동작과 조건, 근거를 한곳에서 펼쳐 보는 단위를 **노드**라고 부릅니다.
+이름 안의 공백과 도시 칸은 그대로 둡니다. 검사한 행에서 도시 값은 변경 전후 모두 앞뒤에 공백이 있는 `" 부산 "`이었습니다. 중복 열 이름과 다른 문자 인코딩은 확인하지 않았습니다.
+
+<details>
+<summary><strong>실제로 바꾼 코드는 어디인가요?</strong></summary>
+
+에이전트가 `Build/export.py`에 추가한 부분입니다. `name`이 있을 때 양끝의 일반 공백만 지웁니다. 탭이나 줄바꿈까지 지우도록 요청하지 않았습니다.
+
+```python
+for row in rows:
+    if "name" in row:
+        row["name"] = row["name"].strip(" ")
+```
+
+</details>
+
+<details>
+<summary><strong>왜 이 결과를 믿을 수 있나요?</strong>　·　검사와 한계</summary>
+
+명단 검사에 쓴 입력은 9가지입니다. 기존 여섯 가지에 공백이 섞인 행, 공백뿐인 이름, 이름 열이 없는 명단을 더했습니다. 형식이 틀린 행을 거절하는지도 확인했습니다. [입력과 예상 결과](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/journey/names.py)를 확인할 수 있습니다.
+
+이전 구현은 `Unexpected conversion`으로 실패했고, 변경한 구현은 `EXPORT_OK`를 출력했습니다. 하네스는 검사한 코드와 위키에 표시한 근거가 같은 판인지 대조합니다. 이 시연은 검토 절차를 격리 사본에서 모의로 실행했습니다. 실제 사용자의 수락은 아직 확인하지 않았습니다.
+
+<details>
+<summary>직접 위키를 만들고 노드를 펼치려면</summary>
+
+아래 설치 안내에 따라 Lean을 준비하세요. 첫 명령은 아직 없는 폴더에 시연용 사본을 만들고 검사와 위키 생성, 손상된 노드맵 복원을 재현합니다. 다음 명령은 현재 판을 읽습니다.
+
+```powershell
+py -3.12 -B journey/names.py --create ../Example
+py -3.12 -B journey/cli.py summary MOD --project ../Example/Names
+```
+
+`../Example/Names/Wiki/index.html`을 로컬에서 열고 **노드맵 열기 → 모듈 → 명단 내보내기 동작 → 상세 보기**를 누르세요. 검사 근거에서 같은 판의 기록을 볼 수 있습니다. GIF에는 실제 실행을 요약한 자막과 생성된 노드맵을 담았습니다.
+
+</details>
+</details>
+
+<details>
+<summary><strong>무엇을 되돌릴 수 있나요?</strong></summary>
+
+원본이 같고 마지막 검사가 통과했다면 사라진 노드맵을 `repair`로 다시 만듭니다. 시연에서는 복원 전후의 위키 파일이 일치했고 코드는 그대로였습니다. 제품 코드와 사용자 데이터는 별도 백업이나 버전 관리로 되돌려야 합니다.
+
+</details>
+</details>
+
+## 내 프로젝트에서는 어떻게 쓰나요?
+
+코딩 에이전트에 요청을 전달하고 검사할 조건과 접근 범위를 먼저 정합니다. 처음에는 아래 설치 절차가 필요합니다. 하네스는 명령줄(CLI)에서 동작합니다. 에이전트와 대화하는 동안 하네스가 남기는 기록을 위키에서도 따라갈 수 있습니다.
+
+<details>
+<summary><strong>다른 사람이 파일을 고쳤는데 지난 검사 결과를 써도 되나요?</strong></summary>
+
+마지막 검사 뒤 파일이 바뀌면 지난 검토가 만료됩니다. 코드 오류 여부는 다시 검사해야 알 수 있습니다. 내 프로젝트에서는 폴더와 노드 ID를 지정합니다.
 
 ```powershell
 py -3.12 -B journey/cli.py now MOD --project ../MyProject
 ```
 
-이 명령은 상태를 읽습니다. 코드를 고치거나 검사 결과를 새로 만들지 않습니다. 경로와 권한을 확인할 수 없으면 인도를 보류합니다.
-
 <details>
-<summary><strong>어떤 파일이 바뀌었나요?</strong>　·　검사한 버전과 현재 버전</summary>
+<summary>별도 비교 시험의 실제 판정 펼치기</summary>
 
-내보내기 파일 `Build/export.py`의 지문은 `99c76e70d3d0`에서 `651623172d43`으로 바뀌었습니다. 지문은 파일 내용을 구분하는 값입니다. 여기에는 앞 열두 자리만 표시했습니다. 검사기와 입력은 유지했습니다.
-
-이 사례에서 검토 절차는 격리된 사본에서 모의로 실행했습니다. 아래 검토 건수에는 실제 사용자의 응답이 포함되지 않습니다.
+다음은 명단을 정리하기 전의 내보내기 기능으로 실행한 **별도 시험**입니다. 같은 동작을 다른 방식으로 쓰면서 파일 지문이 `99c76e70d3d0`에서 `651623172d43`으로 바뀌었습니다. 모의 검토와 재검사 과정을 [기록](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/Wiki/change.json)에서 읽을 수 있습니다.
 
 <!-- lean:sample-count -->
 내보내기 검사에 쓴 입력은 6가지입니다.
@@ -80,43 +128,26 @@ py -3.12 -B journey/cli.py now MOD --project ../MyProject
 | 새 검토와 검사 후 | `eligible_local` |
 | 사람의 수락 | `pending` |
 
-`blocked`는 인도 보류, `eligible_local`은 이 환경의 인도 조건을 충족했다는 뜻입니다. `pending`은 아직 사람이 수락하지 않았다는 뜻입니다.
 
+`blocked`는 인도 보류, `eligible_local`은 이 환경에서 인도 조건 충족, `pending`은 사람의 수락 대기입니다. 저장된 결과를 다시 읽으려면 다음 명령을 쓰세요.
+
+```powershell
+py -3.12 -B journey/now.py
+```
+
+</details>
 </details>
 
 <details>
-<summary><strong>다음에 무엇을 하나요?</strong>　·　재검토와 복구의 경계</summary>
+<summary><strong>화면은 똑같은데 되돌리기 결과가 다르다면?</strong></summary>
 
-- 파일이 바뀌었다면 변경 내용을 검토하고 새 검토 ID로 초기 설정과 독립 검토를 마칩니다. 계획을 확인한 뒤 다시 검사합니다.
-- 원본이 그대로이고 생성된 위키만 손상됐다면 마지막으로 통과한 실행을 확인한 뒤 위키를 복원할 수 있습니다. 원본 코드가 이전 상태로 돌아가지는 않습니다.
-- 이전 검토 내용과 복구할 수 있는 범위를 자세히 보려면 다음 명령을 씁니다.
+편집기에서 ‘초안 → 완료’와 ‘교정 → 완료’를 각각 실행했습니다. 되돌리기를 한 번 하면 첫 문서는 초안으로, 둘째는 교정으로 돌아옵니다. 이력이 비어 있는 경우와 기록을 관측하지 못한 경우도 구분합니다. [확인한 사건과 한계](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/Wiki/history.json)를 펼치거나 아래 명령을 실행하세요.
 
 ```powershell
-py -3.12 -B journey/cli.py diagnose MOD --project ../MyProject
+py -3.12 -B journey/history_view.py
 ```
 
-<details>
-<summary>직접 같은 시험을 다시 하려면</summary>
-
-[비교 스크립트](https://github.com/aedws/codex_evolutionary_harness/blob/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/journey/benchmark.py)는 같은 파일로 검사 기록을 직접 대조하는 경로와 하네스에 묻는 경로를 실행합니다. 별도로 3.0과 3.1의 상태 조회도 비교합니다. [기준판](https://github.com/aedws/codex_evolutionary_harness/archive/1de1f636e45cedf9d6a3a791fa1576c01c62e87a.zip)을 `../Previous`에 풀고 논리 검증 환경을 준비하세요. `../Comparison`은 아직 없는 폴더여야 합니다.
-
-```powershell
-py -3.12 -B journey/benchmark.py ../Previous ../Comparison
-```
-
-GIF는 실제 결과를 읽기 쉽게 재구성한 것입니다. 이 시험은 격리된 사본에서 검토 절차를 모의로 실행합니다. 사용자 승인과 실제 프로젝트의 접근 권한은 생기지 않습니다.
-
 </details>
-</details>
-</details>
-
-## 에이전트와 함께 쓰기
-
-- **명령하세요.** 만들고 싶은 기능을 평소처럼 설명합니다.
-- **질문하세요.** 무엇이 바뀌었고, 왜 그렇게 작동하는지 물어봅니다.
-- **탐색하세요.** 궁금한 기능을 위키에서 펼쳐 검사 결과와 구현을 직접 확인합니다.
-
-메인 에이전트는 요청에 따라 작업을 나누고 바꿀 파일과 필요한 검사를 정합니다. 하네스는 그 결정과 실제 실행 기록이 서로 맞는지 확인합니다. 프로젝트를 처음 연결할 때는 접근 범위와 검사 방법을 정해야 합니다. 결과를 받아들일지는 사람이 결정합니다.
 
 ## 왜 이름에 Evolutionary가 들어가나요?
 
@@ -127,12 +158,12 @@ AI도 실수하고 AI의 작업을 관리하는 하네스도 실수합니다. �
 - 전에 찾아내던 결함을 계속 찾아냅니다.
 - 정상 작업과 선택 가능한 조합, 복구 경로를 유지합니다.
 - 같은 목표를 이루는 데 필요한 사용자의 수고를 줄입니다.
-- 이전판보다 하네스의 용도와 다음 행동을 이해하기 쉬워졌는지 사용자가 직접 확인합니다.
+- 직전 확정판보다 하네스의 용도와 다음 행동을 이해하기 쉬워졌는지 사용자가 직접 확인합니다.
 
 <details>
 <summary><strong>사용자에게는 언제, 무엇을 묻나요?</strong></summary>
 
-검증을 마친 후보마다 이전판과 새 화면, 대표 명령과 노드를 한 번 함께 보여 드립니다. 사용자가 이해하는 데 든 노력이 줄었다고 답해야 이 조건이 충족됩니다. 답이 없거나 판단하기 어려우면 후보의 승격만 보류합니다. 기존 기능과 개선 작업은 계속 쓸 수 있습니다. [승격 절차](https://github.com/aedws/codex_evolutionary_harness/blob/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/promotion/README.md)에서 확인 범위를 읽을 수 있습니다.
+검증을 마친 후보마다 이전판과 새 화면, 대표 명령과 노드를 한 번 함께 보여 드립니다. 사용자가 이해하는 데 든 노력이 줄었다고 답해야 이 조건이 충족됩니다. 답이 없거나 판단하기 어려우면 후보의 승격만 보류합니다. 기존 기능과 개선 작업은 계속 쓸 수 있습니다. [승격 절차](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/promotion/README.md)에서 확인 범위를 읽을 수 있습니다.
 
 </details>
 
@@ -154,12 +185,12 @@ py -3.12 -B scripts/seed.py check
 py -3.12 -B scripts/seed.py init --target ../MyProject
 ```
 
-설치 계층은 2.0 규약을 유지합니다. 설치용 문서 검사기는 3.0 확정본을 보존하고, 이 페이지의 비교 기록은 배포 저장소에서 별도로 검사합니다. 이 공개판은 공통 스타일과 문서를 익명화해 설치 지문이 다릅니다. [설치 기준](https://github.com/aedws/codex_evolutionary_harness/blob/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/installation.json)을 대조하세요. 하네스의 명령은 이 저장소 루트에서, 점으로 시작하는 `.ops`와 `.delivery` 명령은 프로젝트 루트에서 실행합니다.
+설치 계층은 2.0 규약을 유지합니다. 설치용 문서 검사기는 3.0 확정본을 보존하고, 이 페이지의 비교 기록은 배포 저장소에서 별도로 검사합니다. 이 공개판은 공통 스타일과 문서를 익명화해 설치 지문이 다릅니다. [설치 기준](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/installation.json)을 대조하세요. 하네스의 명령은 이 저장소 루트에서, 점으로 시작하는 `.ops`와 `.delivery` 명령은 프로젝트 루트에서 실행합니다.
 
 <details>
 <summary><strong>처음 설치한 프로젝트에서 검사하고 인도하기</strong></summary>
 
-프로젝트에서 `py -3.12 -B .delivery/delivery.py prepare`를 실행하세요. Build에 제품을, Tools에 검사기를, Wiki에 결과를 준비합니다. [시작 안내](https://github.com/aedws/codex_evolutionary_harness/blob/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/ops/README.md)를 따라 `.ops/start.py`로 노드 계약을 만들고 접근 범위를 기록합니다. 격리 시험은 `bootstrap exercise`로 명시합니다. 실사용자의 결정을 대신할 수 없습니다.
+프로젝트에서 `py -3.12 -B .delivery/delivery.py prepare`를 실행하세요. Build에 제품을, Tools에 검사기를, Wiki에 결과를 준비합니다. [시작 안내](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/ops/README.md)를 따라 `.ops/start.py`로 노드 계약을 만들고 접근 범위를 기록합니다. 격리 시험은 `bootstrap exercise`로 명시합니다. 실사용자의 결정을 대신할 수 없습니다.
 
 다음은 작업 순서입니다. 초안 검토 후 초기 설정을 진행하고, **bootstrap 다음에 독립 독자의 검토를 완료**하세요. plan이 출력한 지문과 근거를 확인한 뒤 `검토한지문`을 실제 값으로 바꿉니다. 처음부터 한꺼번에 붙여 넣지 마세요.
 
@@ -223,26 +254,26 @@ py -3.12 -B journey/transfer.py ../MyProject ../FreshTrial
 
 ## 명령이 위키에 남기까지
 
-![GPT 메인이 조건을 정하고 구현과 독립 검토를 배정한 뒤 결과와 위키를 대조하는 흐름](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/assets/harness.png)
+![GPT 메인이 조건을 정하고 구현과 독립 검토를 배정한 뒤 결과와 위키를 대조하는 흐름](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/2d0470e517723225846bb3d1e486118112d2d7a5/assets/harness.png)
 
 - **View to OOP**에서 요구·작업·결정·모듈·검사·인도 노드를 따라갑니다. 각 노드의 명령과 입력·출력, 보장과 예외, 영향·부작용, 근거와 복구 방법을 읽습니다.
 - **Set up to DOP**에서는 실제 원본과 사건, 검사 결과로 현재 상태를 다시 계산합니다. 코드 내부를 몰라도 사용할 수 있는 범위와 아직 관측하지 못한 영역을 구분합니다.
 - **MUST**는 지켜야 하는 조건, **MAY**는 선택할 수 있는 행동, **MUST NOT**은 금지 행동입니다. **UNKNOWN**은 근거가 부족한 지식 상태입니다. 새 요구는 여러 노드를 연결한 제안으로 만들고, 사본에서 규칙을 수정해 반례를 재현한 다음 독립 검토를 받습니다.
 
-메인이 작업 권한과 파일을 정하고 구현과 교차 검토를 분리합니다. [에이전트 운영 절차](https://github.com/aedws/codex_evolutionary_harness/blob/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/ops/README.md)의 배정·수신·회신·검토 기록이 근거를 연결합니다. 실제 에이전트 호출은 지원하는 호스트에서 이뤄집니다. 첫 비교 명령은 에이전트를 호출하지 않습니다.
+메인이 작업 권한과 파일을 정하고 구현과 교차 검토를 분리합니다. [에이전트 운영 절차](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/ops/README.md)의 배정·수신·회신·검토 기록이 근거를 연결합니다. 실제 에이전트 호출은 지원하는 호스트에서 이뤄집니다. 시연 명령은 에이전트를 호출하지 않습니다.
 
 
 ## 검증 결과를 읽는 방법
 
 Lean은 문서에 적은 조건과 결론이 서로 맞는지 검사하는 증명 도구입니다. 실제 동작은 테스트로, 설명이 사람에게 자연스럽게 읽히는지는 별도 독자와 확인합니다.
 
-공개판은 `py -3.12 -B journey/certify.py`로 봉인한 원본과 위키, 회귀·예제 검사, 정상 경로와 거부·복구를 재대조합니다. 이미 신뢰하는 별도 자료에서 판 지문을 받았다면 같은 명령 뒤에 `--expect-snapshot`과 그 지문을 붙이세요. 다른 판이면 회귀 시험 전에 중단합니다. 과거 원본과의 교차 측정에는 내부 자료가 필요합니다. [검증 위키](https://github.com/aedws/codex_evolutionary_harness/blob/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/Wiki/index.html)와 [공개 규칙](https://github.com/aedws/codex_evolutionary_harness/blob/dd0e3f2103f36435ec2a77f48ff39bea9d163aac/AGENTS.md)을 참고하세요.
+공개판은 `py -3.12 -B journey/certify.py`로 봉인한 원본과 위키, 회귀·예제 검사, 정상 경로와 거부·복구를 재대조합니다. 이미 신뢰하는 별도 자료에서 판 지문을 받았다면 같은 명령 뒤에 `--expect-snapshot`과 그 지문을 붙이세요. 다른 판이면 회귀 시험 전에 중단합니다. 과거 원본과의 교차 측정에는 내부 자료가 필요합니다. [문장별 확인 목록](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/Wiki/claims.json)에서 설명과 근거의 연결을 확인할 수 있습니다. [검증 위키](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/Wiki/index.html)와 [공개 규칙](https://github.com/aedws/codex_evolutionary_harness/blob/2d0470e517723225846bb3d1e486118112d2d7a5/AGENTS.md)을 참고하세요.
 
 <details>
 <summary><strong>Lean과 실제 실행이 확인한 범위</strong></summary>
 
 <!-- lean:edition -->
-이 문서는 로컬 CLI 3.1 기준입니다.
+이 문서는 로컬 CLI 3.2 기준입니다.
 <!-- lean:seed -->
 새 프로젝트의 씨앗 버전은 0.7.0입니다.
 <!-- lean:contract -->
