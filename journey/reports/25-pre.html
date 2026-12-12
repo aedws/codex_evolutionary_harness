@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>하네스 2.5 사전 보고서</title><style>
+ @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#dce5ec;color:#1a3047;font:14.3px/1.64 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-print-color-adjust:exact}
+ section{width:210mm;height:296.7mm;position:relative;margin:0 auto;break-after:page;padding:16mm;background:#fff}section:last-of-type{break-after:auto}
+ header,footer{font:600 12px Arial;letter-spacing:1.25px;border-bottom:2px solid #162a48;color:#46627b;padding-bottom:14px}span{float:right}
+ footer{position:absolute;left:16mm;right:16mm;bottom:12mm;border:0;border-top:1px solid #acbdcd;padding:13px 0 0}
+ h1{font-size:28px;line-height:1.35;letter-spacing:-1.2px}h2{font-size:18.5px;border-left:5px solid #088b7e;padding-left:12px;margin:22px 0 10px}
+ h3{font-size:16px}p{margin:11px 0}blockquote{margin:17px 0;padding:7px 20px;background:#13314c;color:white;border-radius:6px;font-size:17px}
+ li{margin:4px 0}ul{padding-left:20px}a,strong{color:#00665f}code{font:13.3px/1.5 Consolas,monospace;background:#ecf4f7}pre{white-space:pre-wrap;background:#ecf4f7;padding:12px 17px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d2dce4;padding:9px 10px;text-align:left}th{background:#1b3855;color:#fff}td:first-child{width:19%;color:#13645f;font-weight:bold}tr:nth-child(even){background:#f1f6f9}
+ </style><section><header>EVOLUTIONARY HARNESS　 /　 PLAN　2.5<span>2026.12.12</span></header><h1>2.5 사전 보고서　 /　 노드에서 실제 명령 실행</h1>
+<blockquote>
+<p>위키의 노드에서 명령·영향 미리보기·실행·결과 확인·복구까지 가능하게 하라.</p>
+</blockquote>
+<p>사이드 대화에서 전달한 명령이다. 메인은 다음 과제와 시험 기준을 정했다.</p>
+<h2>01 같은 목표와 비용 기준</h2>
+<p>영향을 미리 확인한 뒤 명시적으로 check를 실행하고, 판정과 제품 실행 지문을 함께 확인한다. 2.0은 원본 관계 열람과 check 및 head, 2.4는 impact MOD와 check 및 head다. 후보는 로컬 위키를 열고 검사 버튼을 누른다. 클릭과 필수 문서 열기, 준비 작업도 한 번씩 센다.</p>
+<h2>02 예정한 시험과 명령</h2>
+<p>같은 수문 설치본에서 결과와 근거를 확인한다. 독립 표본의 생성 문서를 손상시켜 미리보기와 명시적 복구, 재검사를 실행한다. 허용하지 않은 명령·오래된 지문·외부 출처·중복 실행을 거부한다. 웹 화면은 로컬 실행을 명시하고, 저장된 위키와 실행 중인 화면을 구분한다.</p>
+<pre><code>py -3.12 -B journey/cli.py desk MOD --project &lt;경로&gt;
+py -3.12 -B journey/regression.py 2.5
+py -3.12 -B journey/gate.py 2.5
+</code></pre>
+<h2>03 독립 검증과 복구</h2>
+<p>메인이 구현하고, 운영 담당은 고정한 2.0과 직전 통과판, 후보에서 같은 목표를 재현한다. 별도 검토자는 빠진 경우와 잘못된 차단을 찾는다. 위키 독자는 전제·수치·예외와 근거를 대조한다.</p>
+<p>기존 필수 검사 236건과 추가 검사를 실행하고, 권한과 근거, 모든 기존 정상 명령과 복구 경로, 위반 거부, Lean 증명을 개별 대조한다. 이 중 하나라도 실패하거나 미확인이면 후보를 격리하고 원인을 바로잡아 다시 시험한다. 기존 게임과 0.7.0은 보존한다.</p>
+<p>비용은 같은 정보와 자유를 보존한 채 사용자 명령·필수 문서 열기 수가 직전보다 최소 1회 줄어야 통과한다. 내부 작업량과 사용자 조작을 구분하며 주관적 이해도는 미측정으로 남긴다.</p>
+<footer>GPT　 /　 LOCAL CLI　 ·　 2.5<span>01 / 01</span></footer></section></html>

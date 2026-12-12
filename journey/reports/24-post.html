@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>하네스 2.4 결과 보고서</title><style>
+ @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#dce5ec;color:#1a3047;font:14.3px/1.64 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-print-color-adjust:exact}
+ section{width:210mm;height:296.7mm;position:relative;margin:0 auto;break-after:page;padding:16mm;background:#fff}section:last-of-type{break-after:auto}
+ header,footer{font:600 12px Arial;letter-spacing:1.25px;border-bottom:2px solid #162a48;color:#46627b;padding-bottom:14px}span{float:right}
+ footer{position:absolute;left:16mm;right:16mm;bottom:12mm;border:0;border-top:1px solid #acbdcd;padding:13px 0 0}
+ h1{font-size:28px;line-height:1.35;letter-spacing:-1.2px}h2{font-size:18.5px;border-left:5px solid #088b7e;padding-left:12px;margin:22px 0 10px}
+ h3{font-size:16px}p{margin:11px 0}blockquote{margin:17px 0;padding:7px 20px;background:#13314c;color:white;border-radius:6px;font-size:17px}
+ li{margin:4px 0}ul{padding-left:20px}a,strong{color:#00665f}code{font:13.3px/1.5 Consolas,monospace;background:#ecf4f7}pre{white-space:pre-wrap;background:#ecf4f7;padding:12px 17px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d2dce4;padding:9px 10px;text-align:left}th{background:#1b3855;color:#fff}td:first-child{width:19%;color:#13645f;font-weight:bold}tr:nth-child(even){background:#f1f6f9}
+ </style><section><header>EVOLUTIONARY HARNESS　 /　 RESULT　2.4<span>2026.12.12</span></header><h1>2.4 결과 보고서　 /　 검사 뒤의 검사를 놓친 경우</h1>
+<blockquote>
+<p>독립 탐색 담당이 기존 가정·빠진 상호작용·미지 영역을 조사하고, 발견한 반례를 재현 가능한 회귀 시험으로 남겨라.</p>
+</blockquote>
+<p><strong>로컬 개발 판정 통과</strong>　모듈의 변경 영향과 검사 노드의 수락 조건·미확인 항목을 함께 조회했다. 2.0과 2.3에서는 각각 두 번, 2.4에서는 한 번 조작했다. 조회 전후 파일 110개의 지문은 같았다. 장문 출력의 읽기 부담은 다음 판정에서 별도로 확인한다.</p>
+<h2>01 재현 명령</h2>
+<pre><code>py -3.12 -B journey/cli.py explore MOD --project &lt;경로&gt;
+py -3.12 -B journey/regression.py 2.4
+py -3.12 -B journey/gate.py 2.4
+</code></pre>
+<p>검증된 수문 예제의 MOD와 TEST를 사용했다. 다른 프로젝트는 해당 노드 ID와 경로로 바꾼다. 수락 조건 문구가 같아도 어느 검사 노드에 귀속되는지 대조했다.</p>
+<h2>02 두 번 발견한 누락</h2>
+<table>
+<thead>
+<tr>
+<th>독립 반례</th>
+<th>수정과 재시험</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>공유 검사</td>
+<td>A와 B가 S를 사용하고 S가 U로 이어진다. 이전 판은 A에서 S만 찾았다. 이제 U까지 찾고 다른 모듈 B를 임의로 포함하지 않는다.</td>
+</tr>
+<tr>
+<td>복합 탐색</td>
+<td>별도 모듈에 A를 포함하면 U가 다시 누락됐다. 각 노드에서 도달하는 검사를 먼저 계산한 뒤 합쳐 L, S, U와 각 한계를 유지했다.</td>
+</tr>
+<tr>
+<td>새 요구</td>
+<td>이미 승인했다는 문장도 UNKNOWN으로 둔다. 기존 근거를 참고할 수 있지만 새 승인이나 실행 권한을 만들지 않는다.</td>
+</tr>
+</tbody></table>
+<p>기존 236건, 승격 반례 34건과 두 복구 경로를 유지했다. 원본에 등록하지 않은 의존 관계와 동작 순서에 따른 예외는 이 결과로 보장할 수 없다. 네 가지 위험은 2.6에서 독립 판정한다.</p>
+<p><a href="https://github.com/aedws/codex_evolutionary_harness/commit/da96f1540e305871506c7800706bce37e2fffb7f">커밋 da96f1540</a>　 ·　 <a href="https://github.com/aedws/codex_evolutionary_harness/tree/da96f1540e305871506c7800706bce37e2fffb7f/journey/evidence/2.4">검증 자료와 위키</a>　 ·　 실제 사용자 이해도 미측정</p>
+<footer>GPT　 /　 LOCAL CLI　 ·　 2.4<span>01 / 01</span></footer></section></html>

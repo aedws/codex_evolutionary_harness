@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "ops"))
 from identity import inventory
 from records import safe, read, exclusive
 
-VERSION = "2.4"
+VERSION = "2.5"
 PIN = "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4"
 FLOW = "py -3.12 -B .ops/flow.py "
 STAGES = ("installation", "bootstrap", "review", "verification")
@@ -341,12 +341,18 @@ def explore(root,key,request=None,include=()):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["show","diagnose","impact","explore"])
+    parser.add_argument("action", choices=["show","diagnose","impact","explore","desk"])
+    parser.add_argument("--no-open",action="store_true",help="Print the local wiki address without opening a browser")
     parser.add_argument("node")
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--propose")
     parser.add_argument("--include",action="append",default=[])
     args = parser.parse_args()
+    if args.no_open and args.action!="desk":parser.error("--no-open requires desk")
+    if args.action=="desk":
+        if args.propose is not None or args.include:parser.error("Use explore for proposals")
+        from desk import serve
+        return serve(args.project.absolute(),args.node,not args.no_open)
     if args.action=="explore":
         result=explore(args.project.absolute(),args.node,args.propose,args.include)
     elif args.propose is not None or args.include:

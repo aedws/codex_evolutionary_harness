@@ -1,0 +1,168 @@
+{
+  "adopted": false,
+  "base": "a02af3ff85ba82229ebaf333750560f96cc9ba51",
+  "base_run": "73ab3405a6a2bcad860ce266fc9f23442bc57ab8e8b69035dea4857ed750bbd2",
+  "counterexamples": 34,
+  "discovery": {
+    "affected": [
+      "A",
+      "S",
+      "U"
+    ],
+    "case": "CROSS-24",
+    "control": "36bbc78815912c87d87c75c171cb5b11f12eda56",
+    "current": [
+      "S",
+      "U"
+    ],
+    "prior": [
+      "S"
+    ]
+  },
+  "edition": "2.0",
+  "field": "74fd926b8842d72de0fc55123222eb77dbc3f5f75d53c67d366f26044b89b692",
+  "human": "unmeasured",
+  "impact": {
+    "cases": [
+      {
+        "disagree": false,
+        "eligible": true,
+        "fault": "none",
+        "full": {
+          "TA": 0,
+          "TB": 0,
+          "TC": 0
+        },
+        "selected": {
+          "TA": 0,
+          "TB": 0
+        }
+      },
+      {
+        "disagree": false,
+        "eligible": false,
+        "fault": "TA",
+        "full": {
+          "TA": 1,
+          "TB": 0,
+          "TC": 0
+        },
+        "selected": {
+          "TA": 1,
+          "TB": 0
+        }
+      },
+      {
+        "disagree": false,
+        "eligible": false,
+        "fault": "TB",
+        "full": {
+          "TA": 0,
+          "TB": 1,
+          "TC": 0
+        },
+        "selected": {
+          "TA": 0,
+          "TB": 1
+        }
+      },
+      {
+        "disagree": true,
+        "eligible": false,
+        "fault": "TC",
+        "full": {
+          "TA": 0,
+          "TB": 0,
+          "TC": 1
+        },
+        "selected": {
+          "TA": 0,
+          "TB": 0
+        }
+      }
+    ],
+    "differences": 1,
+    "disposition": "full_required",
+    "expanded": [
+      "endpoint",
+      "provenance",
+      "direction",
+      "checks",
+      "mapping",
+      "disconnected",
+      "loop",
+      "lost_test",
+      "null"
+    ]
+  },
+  "implementation": {
+    "actions.py": "aac8eaa875ebf8e8d79c9ea6fe3822df724c0a398f40e5e4380a2c72e3f83e46",
+    "archive.py": "3677fbf5816a4d7c6108d0f9759950aace1713059abde0db03b122e9271f7af6",
+    "cli.py": "c7a92c13ae70e376e34e16599cfaa6934ebbb35b04429fa9047a331e0c463dcb",
+    "desk.py": "ae0e7f57a381d484adfdee5825421a17d24cd40ddb6248daa0142d6bdc2c7993",
+    "edition.py": "4c934da70b97f91c1dcb2f3ec628e0122c4790e0536d6d6bc01a9cbf5e3b9f24",
+    "gate.py": "463486226196f212338b55a25e0dfd85b9df5d15dc0f96e8932adc17c8b7ed81",
+    "panel.html": "351236f43e16fa3207ff538a8d3ff5bc332b9643485b97c1365c86a5213d0bb3",
+    "panel_checks.py": "03d263bfab2bf6638724d20b6fe128960bd64e8a86e6eab2126a6a13902e3703",
+    "probe.py": "9f9957524deec403c6a27e1f1e5291889b04eca9ae2afbd7ee18a39302c188c2",
+    "regression.py": "1d93d5202fae3ac8f1adda338037dd16b979eb5d810f1dfd93102006d0969560"
+  },
+  "independent": "da46147270685a524ae8bb582a745f0d4660255d48914a25e7fad131a36196ff",
+  "lean": "becdb2886de9e32a8697ac9187a982459ac68da7d33408c926f7fbc1d2cf6ed9",
+  "new": 2,
+  "old": 3,
+  "pre": "03298e0b17ed55402fc1ea3407194cbf3d8672c4e18dd98f581975159b845445",
+  "previous": "2.4",
+  "proxy": "user commands and required document opens",
+  "scenario": {
+    "accepted": [
+      "inventory",
+      "outline",
+      "draft",
+      "bootstrap",
+      "plan",
+      "seal",
+      "run",
+      "status",
+      "check",
+      "proof",
+      "head",
+      "ready",
+      "ask",
+      "view",
+      "package",
+      "repair",
+      "repair",
+      "archive check",
+      "head",
+      "recover",
+      "run"
+    ],
+    "fixture": "synthetic, isolated",
+    "panel": {
+      "attempts_blocked": 9,
+      "checked": true,
+      "read_only": true,
+      "rechecked": true,
+      "repaired": true
+    },
+    "recovered": true,
+    "refused": {
+      ".ops/node-map.css": "installation",
+      "AGENTS.md": "installation",
+      "Build/port.py": "review",
+      "Wiki/results.json": "review",
+      "Work/access.json": "bootstrap",
+      "interrupted": "verification",
+      "missing projection": "verification",
+      "no access": "bootstrap",
+      "no review": "review",
+      "other snapshot": "verification"
+    }
+  },
+  "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+  "transcript": "'NoContradictions' does not depend on any axioms\n'MatchesEvidence' does not depend on any axioms\n'PremisesFirst' does not depend on any axioms\n'AllCovered' does not depend on any axioms",
+  "transitions": 11,
+  "version": "2.5",
+  "worker": "9fb5156c754e99c086debd35b65669b8a6de137b3e67ca69fdb60d61c0d656b2"
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "temporary fixture, simulated review",
+  "restored": "b66ea9de94cecc8788ab4c9dcf350fbac8fc9731bb3b8c072c2b075580612279",
+  "results": [
+    {
+      "action": "repair",
+      "ok": true,
+      "message": "생성 문서를 복원하고 현재 판을 확인했습니다.",
+      "run_head": {
+        "kind": "finished",
+        "seq": 2,
+        "hash": "45cc9dc341880cbc758d12d4fa357aaea1e12089f0578160453d7230dcf30430",
+        "time": "2026-12-12T05:13:17.258455+00:00"
+      },
+      "snapshot": "aa1bf64d179b5b5b80299a8acaa72519a3ad77556fb4782cc21d260ab4b64a8a",
+      "status": "verified",
+      "results": {
+        "TEST": "verified"
+      }
+    },
+    {
+      "action": "check",
+      "ok": true,
+      "message": "현재 판의 근거와 위키가 일치합니다.",
+      "run_head": {
+        "kind": "finished",
+        "seq": 2,
+        "hash": "45cc9dc341880cbc758d12d4fa357aaea1e12089f0578160453d7230dcf30430",
+        "time": "2026-12-12T05:13:17.258455+00:00"
+      },
+      "snapshot": "aa1bf64d179b5b5b80299a8acaa72519a3ad77556fb4782cc21d260ab4b64a8a",
+      "status": "verified",
+      "results": {
+        "TEST": "verified"
+      }
+    }
+  ]
+}

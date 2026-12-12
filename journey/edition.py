@@ -50,7 +50,7 @@ def build(version,dest):
     (dest/"Tools/check.py").write_bytes(CHECK.encode())
     for name in ("verified.json","Compatibility.lean"):
         shutil.copyfile(src/name,dest/"Wiki"/name)
-    trial=json.loads((HERE/"field"/(code+("c.json" if code in ("22","24") else "b.json"))).read_bytes())
+    trial=json.loads((HERE/"field"/(code+("c.json" if code in ("22","24","25") else "b.json"))).read_bytes())
     title="노드 계약 "+version
     run(dest,".ops/start.py","STEP-"+code,title,"하네스의 작동 경로와 변경 전후를 확인합니다.",
         "Tools/check.py","JOURNEY_OK","Wiki/verified.json","Wiki/Compatibility.lean")
@@ -60,7 +60,8 @@ def build(version,dest):
     previous=rec["previous"]
     goal={"2.2":"현재 인도 상태와 최근 제품 실행 지문을 확인합니다. 진단은 허용 조건을 안내하며 자동으로 복구하지 않습니다.",
           "2.3":"현재 인도 상태와 모듈에 직접·간접으로 연결된 항목과 검사 파일을 찾습니다. 영향 미리보기만으로 인도를 승인할 수 없습니다.",
-          "2.4":"모듈의 영향과 연결된 검사 노드 자체의 수락 조건·근거·미확인 영역을 함께 찾습니다. 새 요구는 확인 전까지 UNKNOWN입니다."}[version]
+          "2.4":"모듈의 영향과 연결된 검사 노드 자체의 수락 조건·근거·미확인 영역을 함께 찾습니다. 새 요구는 확인 전까지 UNKNOWN입니다.",
+          "2.5":"모듈의 영향을 미리 보고 검사 버튼으로 check를 실행한 뒤 판정과 제품 실행 지문을 확인합니다. 이 페이지는 저장된 기록입니다. 아래 명령으로 여는 로컬 위키에서만 조작할 수 있습니다."}[version]
     article=html.escape(trial["new_steps"][0])
     body=["<article><h2>검사한 명령</h2><p>하네스 루트에서 실행합니다. 예제 경로와 노드 ID를 본인의 검증된 프로젝트 루트와 등록된 ID로 바꾸세요.</p>",
           "<p><code>"+article+"</code></p><p>독립 과제에서 명령 실행과 필수 문서 열기 횟수를 셌습니다. 실제 사용자의 이해도와 수락은 미측정입니다.</p>"]
@@ -84,7 +85,7 @@ def build(version,dest):
         if r["version"]>version:continue
         node="V"+r["version"].replace(".","")
         name="명령 "+r["version"]
-        field=json.loads((HERE/"field"/(node[1:]+("c.json" if node in ("V22","V24") else "b.json"))).read_bytes())
+        field=json.loads((HERE/"field"/(node[1:]+("c.json" if node in ("V22","V24","V25") else "b.json"))).read_bytes())
         obj["objects"].append(dict(id=node,type="Module",title=name,purpose=field["new_steps"][0],
              source="Wiki/verified.json",criteria="같은 목표의 정보와 보호 조건을 보존하며 조작 수를 줄입니다.",
              owner="메인 에이전트",next="해당 판의 기준 명령과 결과를 확인하세요.",limit="사용자 체감 미측정",tests=["TEST"],aliases=[name]))

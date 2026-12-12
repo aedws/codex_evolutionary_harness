@@ -213,3 +213,28 @@ def check24(field,root):
         raise ValueError("Invalid request")
     require(sha(plan)==field["base"][1],"Plan edited during exploration")
     return result
+
+
+def check25(field,root):
+    from desk import preview
+    from cli import explore
+    ref="da96f1540e305871506c7800706bce37e2fffb7f"
+    current,control,head,info=consistency(root)
+    plan=root/"Work/project.json"
+    original=flow(root,"check")
+    before=previous(root,ref,"impact","MOD")
+    prior_explore=previous(root,ref,"explore","MOD")
+    require(explore(root,"MOD")["exploration"]==prior_explore["exploration"],"Loss of earlier exploration")
+    require(field["base"]==[sha(plan),original,head] and field["previous"]==[before,original,head],
+            "Wrong status or control")
+    target=" MOD --project ../research/Seed20-Example"
+    tail=[FLOW+"check",FLOW+"head"]
+    require(field["base_steps"]==["Get-Content Work/project.json -Encoding UTF8",*tail]
+            and field["old_steps"]==["py -3.12 -B ../research/Field-arcade/"+ref[:12]+"/journey/cli.py impact"+target,*tail]
+            and field["new_steps"]==["py -3.12 -B journey/cli.py desk"+target,"click #check"],"Wrong operation count")
+    model,actions=preview(root,"MOD")
+    require(actions==["check"] and model["impact"]==before["impact"] and model["run_head"]==head,"Lost preview")
+    result=dict(action="check",ok=True,message="현재 판의 근거와 위키가 일치합니다.",run_head=head,
+                snapshot=original["snapshot"],status=original["status"],results=original["results"])
+    require(field["candidate"]["result"]==dict(model=model,result=result),"Wrong panel observation")
+    return model

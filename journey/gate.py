@@ -10,7 +10,7 @@ import agent
 import wiki_lean
 from probe import exercise, pair, sha, digest
 from regression import BASE, SEED, protected
-from actions import check22, check23, check24, validate_routes, compare_impact, shared_check
+from actions import check22, check23, check24, check25, validate_routes, compare_impact, shared_check
 
 ALLOW = "inventory outline draft bootstrap plan seal run status check proof head ready ask view package repair".split()+["archive check","recover"]
 DENY = {"no access":"bootstrap","no review":"review","AGENTS.md":"installation",
@@ -103,9 +103,11 @@ def measure(field,root):
     before=hashlib.sha256(json.dumps(digest(root),sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
     observed=field["candidate"]
     require(observed["source_sha256"]==sha(HERE/"cli.py") and observed["exit"]==0,"Unreviewed code")
-    result=check24(field,root)
+    require(observed["desk_sha256"]==sha(HERE/"desk.py") and observed["panel_sha256"]==sha(HERE/"panel.html"),
+            "Desk changed since browser measurement")
+    result=check25(field,root)
     require(field["snapshot"]==result["snapshot"] and field["project"]==result["project"],"Wrong project")
-    require(field["before"]==field["after"]==before and result==observed["result"],"Different observation")
+    require(field["before"]==field["after"]==before and result==observed["result"]["model"],"Different observation")
     return len(field["old_steps"]),len(field["new_steps"]),result["snapshot"]
 
 
@@ -118,12 +120,12 @@ def verify(version,project):
     require(suite["version"]==version and suite["pre"]==sha(pre) and suite["baseline"]==BASE and
             suite["seed"]==SEED and suite["tree"]==protected() and suite["log"].endswith("OK\nHARNESS_SUITE_OK 236"),
             "No matching full regression")
-    suffix="C" if version in ("2.2","2.4") else "B"
+    suffix="C" if version in ("2.2","2.4","2.5") else "B"
     fieldfile=HERE/"field"/(code+suffix.lower()+".json")
     field=json.loads(fieldfile.read_bytes())
     writer=approved("FIELD-"+code+suffix,fieldfile.relative_to(ROOT).as_posix())
     reader=approved("CROSS-"+code,"journey/cli.py")
-    require({"journey/cli.py","journey/actions.py","journey/gate.py","journey/probe.py",fieldfile.relative_to(ROOT).as_posix()} <= set(reader["returned"]["evidence"]),"Review scope incomplete")
+    require({"journey/cli.py","journey/actions.py","journey/gate.py","journey/probe.py","journey/desk.py","journey/panel.html","journey/panel_checks.py",fieldfile.relative_to(ROOT).as_posix()} <= set(reader["returned"]["evidence"]),"Review scope incomplete")
     require(writer["order"]["worker"]!=reader["order"]["worker"] and reader["order"]["mode"]=="query",
             "Independent reviewer required")
     require(field["version"]==version,"Stale field trial")
@@ -134,12 +136,12 @@ def verify(version,project):
     decide(result["accepted"],result["refused"],result["recovered"],old,new,True)
     rejects=counterexamples()
     program,transcript=proof(result,old,new)
-    record=dict(version=version,base=BASE,edition="2.0",previous="2.3",impact=impact,discovery=shared_check(),transitions=transitions,field=sha(fieldfile),
+    record=dict(version=version,base=BASE,edition="2.0",previous="2.4",impact=impact,discovery=shared_check(),transitions=transitions,field=sha(fieldfile),
         snapshot=snapshot,pre=sha(pre),base_run=sha(folder/"base.json"),worker=writer["revision"],
         independent=reader["revision"],scenario=result,counterexamples=rejects,old=old,new=new,
         proxy="user commands and required document opens",human="unmeasured",adopted=False,
         lean=hashlib.sha256(program.encode()).hexdigest(),transcript=transcript,
-        implementation={p.name:sha(p) for p in HERE.glob("*.py")})
+        implementation={p.name:sha(p) for p in [*HERE.glob("*.py"),HERE/"panel.html"]})
     for name,data in [("Compatibility.lean",program.encode()),("verified.json",(json.dumps(record,
                        ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode())]:
         path=folder/name

@@ -177,7 +177,9 @@ flow.execute(flow.Path.cwd())
                 deny("other snapshot","verification")
             finally:
                 records.write_bytes(original)
-        return dict(accepted=accepted,refused=refused,recovered=True,fixture="synthetic, isolated")
+        from panel_checks import panel_tests
+        panel=panel_tests(r)
+        return dict(accepted=accepted,refused=refused,recovered=True,panel=panel,fixture="synthetic, isolated")
 
 
 if __name__=="__main__":

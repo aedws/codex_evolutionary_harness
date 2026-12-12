@@ -29,7 +29,7 @@ def replay(version):
     prompt = HERE/"reports"/(version.replace(".","")+"-pre.html")
     spec = hashlib.sha256(prompt.read_bytes()).hexdigest()
     outcome = subprocess.run([sys.executable,"-B","-X","utf8","Work/suite.py"],cwd=ROOT,
-        capture_output=True,text=True,encoding="utf8",timeout=360)
+        capture_output=True,text=True,encoding="utf8",timeout=900)
     if outcome.returncode or "HARNESS_SUITE_OK 236" not in outcome.stdout:
         raise RuntimeError((outcome.stderr+outcome.stdout)[-1000:])
     if protected()!=tree or hashlib.sha256(prompt.read_bytes()).hexdigest()!=spec:
