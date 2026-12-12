@@ -20,6 +20,6 @@ pin=hashlib.sha256(json.dumps(sorted(seen),sort_keys=True).encode()).hexdigest()
 if len(set(seen))!=236 or pin!="687ee52e605469cf81f979f595bdfeb626d1883173120b451542fa8482713c93":
     raise SystemExit("Public suite identity mismatch")
 print("Test ID digest",pin)
-if not out.wasSuccessful() or out.testsRun!=236 or out.skipped:
+if not out.wasSuccessful() or out.testsRun!=236 or out.skipped or out.expectedFailures or out.unexpectedSuccesses:
     raise SystemExit(1)
 print("HARNESS_SUITE_OK",out.testsRun)

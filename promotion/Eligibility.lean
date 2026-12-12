@@ -1,5 +1,5 @@
 /-!
-3.1 후보의 승격 조건. 이 모형이 증명하는 것은 주어진 기록에서 내릴 수 있는 판정이다.
+3.1부터 적용한 승격 조건. 이 모형이 증명하는 것은 주어진 기록에서 내릴 수 있는 판정이다.
 사람이 실제로 느낀 부담, 응답자의 신원, 입력의 진위와 측정의 공정성은 증명하지 않는다.
 지문과 사용자 식별자는 외부에서 검증하고 일대일로 대응시킨 기호다. 0은 미확인을 뜻한다.
 아래 예제는 모두 논리 검사이며 실제 사용자 응답이나 프로젝트 채택 기록이 아니다.
@@ -20,7 +20,7 @@ def noMore (old new : Cost) : Bool :=
           new.setup ≤ old.setup ∧ new.retries ≤ old.retries)
 
 def lower (old new : Cost) : Bool :=
-  noMore old new && decide (new ≠ old)
+  (noMore old new && decide (new ≠ old)) && decide (0 < new.actions)
 
 structure Risks where
   waitTime : Bool
@@ -91,7 +91,7 @@ theorem passRequiresAll (e : Evidence) (o n : Cost) (c : Comparison) (rs : List 
     e.risks.waitTime = true ∧ e.risks.dependencies = true ∧
     e.risks.distortion = true ∧ e.risks.history = true ∧
     e.repeatable = true ∧ e.noRegressions = true ∧
-    noMore o n = true ∧ n ≠ o ∧ confirmed c rs = true := by
+    noMore o n = true ∧ n ≠ o ∧ 0 < n.actions ∧ confirmed c rs = true := by
   have h7 := both h
   have h6 := both h7.1
   have h5 := both h6.1
@@ -102,9 +102,10 @@ theorem passRequiresAll (e : Evidence) (o n : Cost) (c : Comparison) (rs : List 
   have r3 := both h3.2
   have r2 := both r3.1
   have r1 := both r2.1
-  have k := both h6.2
+  have active := both h6.2
+  have k := both active.1
   exact ⟨h1.1, h1.2, h2.2, r1.1, r1.2, r2.2, r3.2, h4.2, h5.2,
-         k.1, of_decide_eq_true k.2, h7.2⟩
+         k.1, of_decide_eq_true k.2, of_decide_eq_true active.2, h7.2⟩
 
 theorem passRequiresDirect (e : Evidence) (o n : Cost) (c : Comparison) (rs : List Response)
     (h : candidate e o n c rs = true) :
@@ -166,6 +167,7 @@ example : check [{input with comparison.task := 9}] = false := by decide
 example : check [{input with comparison.user := 9}] = false := by decide
 example : adopt (check [input]) false = false := by decide
 example : adopt (check []) true = false := by decide
+example : lower before ⟨0,0,0,0,0,0⟩ = false := by decide
 end Examples
 
 #print axioms passRequiresAll

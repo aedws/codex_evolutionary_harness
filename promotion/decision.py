@@ -14,8 +14,8 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 STORE=ROOT/".local"/"qualification"
-BASE="ad001336a6bae56724d1fb2469d196822aa429968e06700307c9fdb6f28d9c43"
-TASK="마지막 검사 뒤 파일이 바뀐 경우 하네스의 용도, 지금 믿을 결과, 다음 행동 확인"
+import measure
+TASK="제품과 검사 파일을 함께 수정한 뒤 바뀐 파일과 인도 여부, 다음 조치 확인"
 QUESTION="이전판보다 하네스의 용도와 다음 행동을 이해하는 데 드는 노력이 어떻게 달라졌나요?"
 ANSWERS=("줄었음","비슷함","늘었음","판단 어려움")
 FILES=("before.png","after.png","commands.png","nodes.png")
@@ -61,72 +61,86 @@ def lower(old,new):
     return 0<new["actions"] and old!=new and all(new[k]<=old[k] for k in DIMS)
 
 
-def performance(timing):
-    need(timing["task"]=="last-check-validity" and timing["rounds"]==len(timing["ns"])==10,
-         "Ten alternate pairs required")
-    stats=[]
-    for key in ("old","new"):
-        durations=[row[key] for row in timing["ns"]]
-        need(all(type(x)==int and x>0 for x in durations),"Invalid elapsed time")
-        stats.append([statistics.median(durations),sorted(durations)[8]])
-    return all(b<=a for a,b in zip(*stats))
-
-
 def inspect_trials(folder):
-    data=read(folder/"data/report.json")
-    edit=read(folder/"editor/report.json")
-    trial=read(folder/"benchmark/timing.json")
-    screens=read(folder/"benchmark/screens.json")
-    story=read(ROOT/"Wiki/change.json")
-    need(story["screen"]==screens["changednew"] and story["last"]==screens["reviewednew"],
-         "Comparison must use the displayed answers")
-    # Digest of the exact changed-file answer in the selected 3.2 Wiki/change.json.
-    need(sha(screens["changedold"].encode())=="bfba700dc77153e03d518d92b703b570934cccffe1ce3e69a59a702a45dddb91"
-         and story["before"][:12] in screens["changedold"] and story["after"][:12] in screens["changedold"],
-         "Wrong baseline task")
-    sys.path.insert(0,str(ROOT/"journey"))
-    from boundary import measure
-    from now import changed
-    need(story["screen"]==changed(story["file"],story["before"],story["after"]),"Partial answer")
-    for k,action in (("old","now"),("new","now")):
-        cmd="py -3.12 -B journey/cli.py "+action+" MOD --project ../Project"
-        metric=dict(**measure([(cmd,screens["changed"+k])]),setup=0,retries=0)
-        need(metric==trial["cost"][k],"Changed effort accounting")
-        d,e=data[k],edit[k]
-        need(d["installation"]==e["install"] and d["installation"]==read(ROOT/"installation.json")["sha256"],
-             "Wrong installation")
-        phases=d["phases"]
-        need([v["phase"] for v in phases]==["initial","changed","reviewed","missing_map","restored"]
-             and [v["ready"]["delivery"] for v in phases]==["eligible_local","blocked","eligible_local",
-                 "blocked","eligible_local"] and all(v["test"]=="EXPORT_OK" for v in phases)
-             and d["recovery"]["wrong_head"]=="blocked" and valid(d["recovery"]["runs"]),
-             "Export or recovery unavailable")
-        need([v["source"] for v in phases]==[story["before"]]+[story["after"]]*4
-             and all(v["checker"]==story["checker"] and v["cases"]==story["cases"] for v in phases),
-             "Different source, test or cases")
-        recovery=e["recovery"]
-        need(recovery["original"]==recovery["restored"] and valid(recovery["original"])
-             and recovery["missing"]=="blocked" and recovery["ready"]=="eligible_local"
-             and e["changed"]["stage"]=="review" and e["changed"]["check"]=="EDITOR_OK"
-             and e["changed"]["ready"]==e["changed"]["diagnose"]=="blocked","Editor or recovery unavailable")
-        for a,b in [(e["before"],e["after"]),(d["initial"],d["final"])]:
-            for field in ("head","snapshot","proof","review"):
-                need(valid(a[field]) and valid(b[field]) and a[field]!=b[field],"Reused execution evidence")
-        answers=[v["result"] for v in e["cases"]]
-        need(answers==[["초안","restored"],["교정","restored"],["완료","unknown"],["완료","empty"],
-                       ["완료","mismatch"],["","restored"]],"History semantics changed")
-    need(edit["old"]["cases"]==edit["new"]["cases"] and edit["old"]["tests"]==edit["new"]["tests"]
-         and all(edit["old"][k]["source"]==edit["new"][k]["source"] for k in ("before","after")),
-         "Editor cases are not comparable")
-    from rounds import verify_external
-    repeated=verify_external(folder)
-    observed=read(ROOT/"Wiki/history.json")
-    need(observed["report"]==edit and sha((folder/"editor/report.json").read_bytes())==observed["report_sha256"]
-         and observed["paths"]==2 and observed["blocked"]==3,"Mismatched history")
-    need(sha((folder/"data/report.json").read_bytes())=="2db835f0fb6d4b126a2aef09dc6b8eb13765aa8d13c47bca55a51ca490a131cc",
-         "Cross-project evidence differs from the reviewed execution")
-    need(performance(trial) and lower(trial["cost"]["old"],trial["cost"]["new"]),"Cost regression")
-    return digest([data,edit,trial,screens,repeated])
+    import measure,receipts
+    cycles=read(folder/"cycles.json")
+    observations,refs=receipts.validate(cycles)
+    need(receipts.controls(cycles)==16,"Missing negative controls")
+    data=read(folder/"timing.json")
+    cost,times=measure.assess(data)
+    need(all(lower(pair["old"],pair["new"]) for pair in cost.values()),"Cost regression")
+    need(measure.performance(times),"Wait time regression")
+    return dict(cycles=digest(cycles),benchmark=digest(data),cost=cost,wait=times,observations=observations,
+                references=refs)
+
+
+def roles():
+    # Job names belong to a round. Required evidence and separation of roles do not.
+    from agent import jobs
+    items,_=jobs(ROOT)
+    names=read(ROOT/"Work/project.json")["required_jobs"]
+    def assigned(files,mode):
+        matches=[name for name in names if items[name]["assigned"]["mode"]==mode and
+                 items[name]["state"]=="reviewed" and files<=set(items[name]["returned"]["evidence"])]
+        need(len(matches)==1,"Missing or ambiguous independent assignment")
+        return matches[0]
+    result=[assigned({"journey/cycle_table.py"},"change"),assigned({"journey/cycle_text.py"},"change"),
+            assigned({"journey/claims.py","journey/visibility.py"},"change"),
+            assigned({"README.md","Wiki/index.html"},"query")]
+    workers=[items[n]["assigned"]["worker"] for n in result]
+    need(len(set(result))==4 and workers[0]!=workers[1] and workers[2]!=workers[3],
+         "Assignments not independent")
+    return {k:items[k]["revision"] for k in result}
+
+
+def describe(previous,folder):
+    old,old_run=identify(previous)
+    new,new_run=identify(ROOT)
+    need(old!=new,"Same input")
+    evidence=inspect_trials(folder)
+    images=[]
+    for name in FILES:
+        raw=(folder/name).read_bytes()
+        need(raw.startswith(b"\x89PNG") and len(raw)>1024,"Missing screen")
+        images.append(sha(raw))
+    need(len(set(images))==len(FILES),"Duplicate comparison screen")
+    return dict(schema="local-round-1",baseline=old,revision=new,old_run=old_run,new_run=new_run,
+                task=TASK,images=images,roles=roles(),**evidence)
+
+
+def comparison(previous,folder,user,pin):
+    raw=read(folder/"round.json")
+    need(valid(pin) and digest(raw)==pin,"Unreviewed round manifest")
+    spec=describe(previous,folder)
+    need(canonical(raw)==canonical(spec),"Input or evidence differs from reviewed round")
+    return bind(spec["baseline"],spec["revision"],spec["old_run"],pin,
+                digest(spec["images"]),digest(TASK),user)
+
+
+def ensure_distinct(spec,previous):
+    for record in previous:
+        if record["revision"]==spec["revision"]:
+            need(record["manifest"]==digest(spec),"Changed round, same revision")
+        else:
+            need(not set(record["references"]).intersection(spec["references"]),"Previous execution reused")
+
+
+def remember(keypath,key,spec):
+    # One host registry shared by successive isolated checkouts.
+    from records import exclusive
+    folder=keypath.parent/"round-history"
+    folder.mkdir(exist_ok=True)
+    with exclusive(folder,"selection"):
+        prior=[]
+        for path in folder.glob("*.json"):
+            item=read(path)
+            need(hmac.compare_digest(item["mac"],signed(key,item["record"])),"Invalid previous round")
+            prior.append(item["record"])
+        ensure_distinct(spec,prior)
+        path=folder/(spec["revision"]+".json")
+        if not path.exists():
+            record=dict(manifest=digest(spec),revision=spec["revision"],references=spec["references"])
+            save(path,dict(record=record,mac=signed(key,record)))
 
 
 def bind(old,new,old_run,new_run,views,task,user):
@@ -179,20 +193,6 @@ def identify(root):
                                      sha((root/"Wiki/objects.html").read_bytes())])
 
 
-def comparison(previous,folder,user):
-    old,old_run=identify(previous)
-    new,new_run=identify(ROOT)
-    need(old==BASE,"Wrong baseline")
-    evidence=inspect_trials(folder)
-    images=[]
-    for name in FILES:
-        raw=(folder/name).read_bytes()
-        need(raw.startswith(b"\x89PNG") and len(raw)>1024,"Missing screen")
-        images.append(sha(raw))
-    need(len(set(images))==len(FILES),"Duplicate comparison screen")
-    return bind(old,new,old_run,digest([new_run,evidence]),digest(images),digest(TASK),user)
-
-
 def certify(pair):
     command=[sys.executable,"-B","journey/certify.py","--expect-snapshot",pair["revision"]]
     p=subprocess.run(command,cwd=ROOT,check=True,capture_output=True,encoding="utf8",timeout=1200)
@@ -204,37 +204,40 @@ def certify(pair):
     return result
 
 
-def run_gate(action,old,folder,user,keyfile):
+def run_gate(action,old,folder,user,keyfile,pin):
     keypath=keyfile.resolve(strict=True)
     need(not keypath.is_relative_to(ROOT) and not keypath.is_relative_to(folder.resolve()),
          "Host credential must stay outside evidence and project")
     key=keypath.read_bytes()
-    pair=comparison(old,folder,user)
+    pair=comparison(old,folder,user,pin)
     lane=STORE / digest([pair["revision"],user])
     ticket=lane/"verified.json"
     issued=lane/"shown.json"
     reply=lane/"reply.json"
     if action=="qualify" and not ticket.exists():
         report=certify(pair)
-        need(pair==comparison(old,folder,user),"Input or screen changed")
+        need(pair==comparison(old,folder,user,pin),"Input or screen changed")
         lane.mkdir(parents=True,exist_ok=True)
-        timing=read(folder/"benchmark/timing.json")
+        timing=read(folder/"timing.json")
         independent=inspect_trials(folder)
         plan=read(ROOT/"Work/project.json")
         proof=flow(ROOT,"proof")
         signals=dict(strength=report["cases"]==236 and report["negative_controls"]==38,
                      freedom=report["allowed"]==18 and report["denied"]==10,
-                     sameTask=timing["task"]=="last-check-validity" and bool(independent),
-                     lowerCost=lower(timing["cost"]["old"],timing["cost"]["new"]),
-                     waitTime=performance(timing),
+                     sameTask=timing["task"]=="two-files" and len(independent["observations"])==8,
+                     lowerCost=all(lower(p["old"],p["new"]) for p in independent["cost"].values()),
+                     waitTime=measure.performance(independent["wait"]),
                      dependencies=report["scope_test"]=="all_required",
                      distortion=report["cost_checks"]=="verified",
                      history=report["history_checks"]=="verified",
                      repeatable=report["snapshot"]==proof["snapshot"]==pair["revision"],
                      noRegressions=report["status"]=="local_replay_verified",
-                     reader={"READ33","TOOLS33","DATA33","EDIT33"}<=set(plan["required_jobs"]))
+                     reader=set(roles())<=set(plan["required_jobs"]))
         need(decide(signals,pair,[])["machine"],"Incomplete machine checks")
         fact=dict(comparison=pair,certification=report,signals=signals)
+        spec=read(folder/"round.json")
+        need(digest(spec)==pin,"Changed receipt")
+        remember(keypath,key,spec)
         save(ticket,dict(fact=fact,mac=signed(key,fact)))
     stamped=read(ticket)
     fact=stamped["fact"]
@@ -301,24 +304,38 @@ def exercise():
     need(lower(m,short) and not lower(m,m),"One-command cost or zero improvement")
     for k in m:
         need(not lower(m,{**short,k:m[k]+1}),"Hidden effort")
+    need(not lower(m,dict.fromkeys(m,0)),"Missing command")
+    for slow in (1,2):
+        try:measure.performance([dict(old=100000000,new=10000000000 if i<slow else 90000000) for i in range(10)])
+        except ValueError:pass
+        else:raise ValueError("Unbounded wait")
+    try:ensure_distinct(dict(references=["repeat"],revision="later"),[dict(references=["repeat"],revision="first")])
+    except ValueError:pass
+    else:raise ValueError("Cross-round reuse")
     return dict(responses_blocked=len(cases),machine_blocked=len(SIGNALS)*4,synthetic=True,adoption=False)
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=["exercise","qualify","present","receive","status","select"])
+    p.add_argument("action",choices=["prepare","exercise","qualify","present","receive","status","select"])
     p.add_argument("--baseline",type=Path)
     p.add_argument("--evidence",type=Path)
     p.add_argument("--user")
+    p.add_argument("--round-pin")
     p.add_argument("--host-key",type=Path)
     args=p.parse_args()
     if args.action=="exercise":return exercise()
+    if args.action=="prepare":
+        need(args.baseline and args.evidence,"Missing folder")
+        spec=describe(args.baseline.resolve(),args.evidence.resolve())
+        save(args.evidence/"round.json",spec)
+        return dict(round_pin=digest(spec),selection=False)
     need(args.baseline and args.evidence and args.host_key and valid(args.user),
          "Provide --baseline, --evidence, --user digest, --host-key")
-    return run_gate(args.action,args.baseline.resolve(),args.evidence.resolve(),args.user,args.host_key)
+    return run_gate(args.action,args.baseline.resolve(),args.evidence.resolve(),args.user,args.host_key,args.round_pin)
 
 
 if __name__=="__main__":
     try:print(json.dumps(main(),ensure_ascii=False))
-    except (OSError,KeyError,TypeError,ValueError,subprocess.SubprocessError) as exc:
+    except (OSError,KeyError,TypeError,ValueError,IndexError,AttributeError,subprocess.SubprocessError) as exc:
         sys.exit("승격 보류 · "+str(exc))

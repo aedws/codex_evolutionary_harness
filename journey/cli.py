@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "ops"))
 from identity import inventory
 from records import safe, read, exclusive
 
-VERSION = "3.3"
+VERSION = "3.4"
 PIN = "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
 FLOW = "py -3.12 -B .ops/flow.py "
 STAGES = ("installation", "bootstrap", "review", "verification")
@@ -442,7 +442,9 @@ def main():
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--propose")
     parser.add_argument("--include",action="append",default=[])
+    parser.add_argument("--details", action="store_true", help="now에서 바뀐 파일별 전체 지문을 표시합니다.")
     args = parser.parse_args()
+    if args.details and args.action!="now":parser.error("--details requires now")
     if args.no_open and args.action!="desk":parser.error("--no-open requires desk")
     if args.action=="desk":
         if args.propose is not None or args.include:parser.error("Use explore for proposals")
@@ -454,7 +456,7 @@ def main():
         parser.error("Proposals and composition require explore")
     elif args.action=="now":
         from now import describe
-        try:status,answer=describe(args.project.absolute(),args.node)
+        try:status,answer=describe(args.project.absolute(),args.node,args.details)
         except (OSError,ValueError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError):
             status,answer=1,"인도 보류 · 현재 판의 상태를 확인하지 못했습니다. diagnose로 다시 확인하세요."
         print(answer)

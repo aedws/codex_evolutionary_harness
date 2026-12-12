@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 from trial_data import ROOT, SOURCE, exercise, need, digest, write
-from now import changed, current
+from now import explain_delta, current
 from boundary import measure
 
 
@@ -48,7 +48,7 @@ def capture(root, baseline, folder, previous=None):
                     need(saved["before"]==prior["file"] and saved["after"]==step["source"]
                          and p.stdout.strip()==saved["screen"],"Missing baseline details")
                 else:
-                    expected=changed(SOURCE,prior["file"],step["source"]) if phase=="changed" else current()
+                    expected=explain_delta(([(SOURCE,prior["file"],step["source"])],True),False) if phase=="changed" else current()
                     need(p.stdout.strip()==expected,"Wrong reason, file or next action: "+p.stdout[:170])
                 sample[key]=ns
                 screens[phase+key]=p.stdout.strip()

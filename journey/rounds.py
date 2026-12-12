@@ -32,6 +32,7 @@ def validate(item):
     from trial_edit import EDITOR,CHANGED
     need(item["trials"]==REPORTS and type(item["count"]) is int and item["count"]==8)
     ids=set()
+    proofs=set()
     for label,before,after in [("data",CODE,EDIT),("editor",EDITOR,CHANGED)]:
         rows=item[label]
         need(len(rows)==4 and [(x["round"],x["side"]) for x in rows]==
@@ -44,8 +45,8 @@ def validate(item):
                 started,closed=x["interrupted_head"],x["cancelled_head"]
                 edited=x["changed_source"]
                 proof=x["final"]
-                need(x["interrupted_exit"]!=0 and x["stale_recovery_rejected"] is True
-                     and x["wiki"]["original"]==x["wiki"]["restored"]
+                need(type(x["interrupted_exit"]) is int and x["interrupted_exit"]!=0 and x["stale_recovery_rejected"] is True
+                     and valid(x["wiki"]["original"]) and x["wiki"]["original"]==x["wiki"]["restored"]
                      and x["head"]==proof["head"] and x["checked_cases"]==6)
             else:
                 original,changed=x["initial"],x["prior"]
@@ -55,6 +56,10 @@ def validate(item):
                 need(x["test"]=="EXPORT_OK")
             need(x["source"]==digest(before.encode()) and edited==digest(after.encode()))
             need(all(valid(row[k]) for k in ("snapshot","proof") for row in (proof,x["retry"])))
+            for row in (proof,x["retry"]):
+                for field in ("proof","snapshot"):
+                    need(row[field] not in proofs)
+                    proofs.add(row[field])
             for h in (original,changed,started,closed,x["retry"]["head"],x["head"]):
                 need(valid(h) and h not in ids)
                 ids.add(h)

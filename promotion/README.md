@@ -4,15 +4,18 @@
 
 기존 검사 강도, 사용자 자유와 복구, 같은 과제의 부담 감소, 하네스를 이해하는 비용 감소를 따로 확인한다. 마지막 항목은 해당 사용자의 명시적인 감소 확인만 인정한다. 미응답과 나머지 선택은 보류한다. 응답은 프로젝트 채택이나 설치 동의가 아니다.
 
-## 운영 절차
+## 3.4부터 사용하는 회차 명세
 
-`promotion/decision.py`가 3.3 후보의 승격 진입점이다. 이전 격리 시험 채널의 영수증은 이 판정에 사용할 수 없다. 기존 판의 사용과 일반적인 개발은 승격 대기 중에도 가능하다.
+과거 실행을 그대로 재현하는 공개 검사는 `journey/certify.py`로 실행한다. 새 회차의 실행과 사용자의 선택은 별도다. 아래 과정은 Windows에서 검토한 두 하네스 사본, Python 3.12, Lean 4.22.0과 Git을 사용한다. 직전판과 이번 판의 소스, 위키, 증거를 보존한다. 담당자와 검토자는 작업 원장에 실제로 배정한다.
 
-1. 별도 폴더에 직전 선택판 3.2과 두 독립 시험을 둔다. `journey/trial_data.py --baseline ../Previous --out ../Evidence/data`, `journey/trial_edit.py ../Previous ../Evidence/editor`, `journey/benchmark.py ../Previous ../Evidence/benchmark`를 Python 3.12로 실행한다. 독립 설치를 두 번 반복해 data2와 editor2에도 근거를 둔다. 각각 중단, 실패로 닫기, 재검사와 원복 후 다시 검사한 결과를 roundtrip-data.json과 roundtrip-editor.json으로 대조한다. 두 판에서 같은 now 명령을 실행한다. 실행 식별자는 매번 새로 생긴다. 재현 시험만으로 이미 검토한 증거를 바꿀 수 없다. 새 후보에서는 두 시험 보고서의 지문을 새로 검토하고 묶어야 한다. 비교 폴더에 before.png, after.png, commands.png, nodes.png를 함께 둔다. 실제 비교 화면으로 채워야 한다.
-2. 담당 호스트는 바깥에 둔 32바이트 인증 키, 응답자의 비식별 지문과 비교 폴더를 지정한다. 각 명령은 `py -3.12 -B promotion/decision.py 단계 --baseline ../Previous --evidence ../Evidence --user 사용자지문 --host-key 키파일` 형식이다. 키와 응답 원문은 공개하지 않는다.
-3. `qualify`로 두 판의 실행, 위키 증명, 독립 시험과 10쌍의 상태 조회 시간을 대조한다. 후보의 전체 인증과 변조 검사를 재실행한다. `present`는 같은 후보와 응답자에게 한 번만 질문을 발행한다. 판이 바뀌면 다시 검증해야 한다.
-4. 실제 대화 호스트가 직접 응답한 사용자 메시지에 한해 비교 정보와 원문 지문을 연결한다. `host-reply.json`의 entry는 comparison, origin, answer, message, reason으로 구성한다. mac은 정규화한 entry에 대한 HMAC-SHA256이다. `receive`는 직접 응답 1건만 받아들이며 대리·모의·변조·재사용을 거절한다. 출처는 대화를 받은 호스트에 의존한다. 키를 가진 운영자까지 독립적으로 인증하는 구조는 아니다.
-5. `status`로 확인하고 모든 요건이 맞을 때만 `select`로 로컬 후보 선택을 기록한다. 설치판 변경과 외부 배포는 별개다. `exercise`는 메모리 안에서만 모의 응답과 거부 사례를 시험한다.
+1. 기존 3.3 회귀 예제는 보존한다. 새 회차에서는 각각 새 폴더를 사용한다. `journey/cycle_table.py --baseline ../Previous --out ../Table`과 `journey/cycle_text.py --baseline ../Previous --out ../Text`를 실행한다. 각 작업은 두 판에 두 번씩 설치하고 실행, 중단, 잘못된 복구 거부, 원복, 새 요청 제안을 실제로 시험한다. 프로젝트 내부 검토는 모의 기록만 쓴다.
+2. 빈 비교 폴더를 준비한다. `promotion/measure.py ../Previous ../Pair ../Evidence/timing.json`으로 바뀐 두 파일과 다음 행동을 확인한다. 같은 설치 사본을 사용하며 두 명령과 한 명령의 출력 전체를 80·100·120열에서 비교한다. 10쌍의 순서를 번갈아 실행한다. 중앙값과 90백분위의 증가, 한 번이라도 5초 초과, 추가 준비와 재시도 누락을 허용하지 않는다. 직전판으로 이미 해결되는 작업에 불필요한 명령을 더하면 실패한다.
+3. `promotion/receipts.py ../Table ../Text ../Evidence/cycles.json`으로 실제 실행 원장과 증명 원문을 대조한다. 같은 증명 문안에서 판 지문만 다른 두 작업에 한정한다. 다른 작업 형식에는 새 계약의 별도 검토가 필요하다. 비교한 화면 before.png, after.png, commands.png, nodes.png를 Evidence에 둔다. 실제 내용은 독립 검토자가 확인한다.
+4. `promotion/decision.py prepare --baseline ../Previous --evidence ../Evidence`는 이전판과 후보판의 지문, 담당자, 실행과 화면을 묶은 round.json을 만든다. 메인이 이 파일을 검토하고 출력된 지문을 따로 보관한다. 이 작업은 후보를 승인하지 않는다.
+5. 이후 `promotion/decision.py 단계 --baseline ../Previous --evidence ../Evidence --round-pin 지문 --user 사용자지문 --host-key 인증키경로`를 사용한다. 호스트는 프로젝트와 자료 폴더 외부에 32바이트 키와 같은 키의 회차 기록을 보관한다. 같은 호스트의 기록을 계속 사용한다. 새 근거를 승인하려고 기존 회차 원장을 지우지 않는다.
+6. qualify가 전체를 재검증한 뒤 present로 한 번만 질문한다. 대화를 받은 호스트가 해당 답변과 비교 지문을 연결한다. host-reply.json의 entry에는 comparison, origin, answer, message, reason이 있고 mac은 정규화한 entry의 HMAC-SHA256이다. receive로 직접 응답 1건을 읽고 status로 모든 조건을 확인한다. select는 해당 후보에 대한 감소가 직접 확인된 경우에만 선택을 기록한다. 다른 프로젝트의 채택은 별도로 결정한다.
+
+판정과 운영 근거의 구분은 검토자가 확인한 명세에서 시작한다. 호스트와 키를 가진 운영자를 독립적으로 인증하지 않는다. 외부에서 삭제한 원장이나 관측하지 못한 사건은 로컬 검사로 증명할 수 없다.
 
 ## 3.0 이하 격리 실험의 범위
 

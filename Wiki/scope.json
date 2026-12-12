@@ -1,0 +1,21 @@
+{
+  "files": [
+    "Build/export.py",
+    "Tools/check.py"
+  ],
+  "status": "blocked",
+  "phases": [
+    "base",
+    "product",
+    "both",
+    "details",
+    "checker",
+    "added",
+    "rename",
+    "delete",
+    "contract",
+    "restored"
+  ],
+  "human": "pending",
+  "answer": "인도 보류 · 등록 범위 2건 변경 · 검토 만료, 오류 여부 미확인\n제품 수정 · Build/export.py  1c29e483d859 → ad5a0dacc27e\n검사 수정 · Tools/check.py  e0666201a4a2 → 54549acbe12f\n다음 · 변경을 확인하고 새 검토 ID로 초기 설정과 독립 검토 후 다시 검사하세요."
+}

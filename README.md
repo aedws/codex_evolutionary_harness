@@ -7,9 +7,9 @@ Codex Evolutionary Harness는 코딩 에이전트의 작업을 관리하고, 개
 
 **명령으로 개발하고, 질문으로 이해하고, 노드로 탐색하세요.**
 
-![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.3 후보](assets/cover.png)
+![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.4 후보](assets/cover.png)
 
-[3.3 후보 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.3.zip)　·　[시연 코드](journey/names.py)　·　[내 프로젝트에 연결하기](ops/README.md)
+[3.4 후보 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.4.zip)　·　[시연 코드](journey/names.py)　·　[내 프로젝트에 연결하기](ops/README.md)
 
 ### AI에게 간단한 수정을 부탁했습니다.
 
@@ -119,6 +119,21 @@ py -3.12 -B journey/cli.py summary MOD --project ../Example/Names
 </details>
 </details>
 
+## 제품과 검사 파일이 함께 바뀌었다면
+
+내보내기 코드와 그 코드를 검사하는 파일을 함께 고쳤다고 해 보세요. 예전 통과 기록은 어디까지 믿을 수 있을까요?
+
+**두 파일을 모두 검토하기 전에는 인도를 보류합니다.** 이제 `now`에서 마지막 검토 이후 달라진 등록 파일과 다음 행동을 함께 봅니다. [실제 변경 기록](Wiki/scope.json)을 열어 보세요.
+
+<details>
+<summary><strong>어떤 파일을 다시 검토해야 하나요?</strong></summary>
+
+명단 시연용 사본을 막 만들었다면 현재 통과 상태만 보입니다. 변경을 재현하려면 시연용 사본에서 다음 두 파일 끝에 빈 줄을 하나씩 추가하고 저장하세요. 제품은 `Build/export.py`, 검사는 `Tools/check.py`입니다. 검토가 만료됐다는 사실만으로 코드 오류 여부를 판단할 수는 없습니다.
+
+하네스 폴더에서 `py -3.12 -B journey/cli.py now MOD --project ../Example/Names --details`를 실행하면 변경 전후의 지문을 확인합니다. 등록하지 않은 파일과 숨은 의존성은 목록 밖입니다. 먼저 두 파일을 검토하고 새 검토 ID로 초기 설정과 독립 검토를 마친 다음 검사하세요.
+
+</details>
+
 ## 내 프로젝트에서는 어떻게 쓰나요?
 
 **처음이라면 아래 설치 절차부터 진행하세요.** 이미 연결한 프로젝트가 있다면 하네스 폴더에서 아래 명령에 프로젝트 위치를 넣습니다. `../MyProject`는 실제 폴더로, `MOD`는 그 프로젝트 위키에 표시된 기능의 ID로 바꿔 주세요. 프로젝트를 바꾸거나 검사를 실행하지 않고, 설치된 도구와 지금 연 하네스에서 쓸 명령을 구분합니다.
@@ -141,7 +156,7 @@ py -3.12 -B journey/cli.py now MOD --project ../MyProject
 ```
 
 <details>
-<summary>별도 비교 시험의 실제 판정 펼치기</summary>
+<summary>이전 비교 시험의 실제 판정 펼치기</summary>
 
 다음은 명단을 정리하기 전의 내보내기 기능으로 실행한 **별도 시험**입니다. 같은 동작을 다른 방식으로 쓰면서 파일 지문이 `99c76e70d3d0`에서 `651623172d43`으로 바뀌었습니다. 모의 검토와 재검사 과정을 [기록](Wiki/change.json)에서 읽을 수 있습니다.
 
@@ -304,7 +319,7 @@ Lean은 문서에 적은 조건과 결론이 서로 맞는지 검사하는 증�
 <summary><strong>Lean과 실제 실행이 확인한 범위</strong></summary>
 
 <!-- lean:edition -->
-이 문서는 로컬 CLI 3.3 기준입니다.
+이 문서는 로컬 CLI 3.4 기준입니다.
 <!-- lean:seed -->
 새 프로젝트의 씨앗 버전은 0.7.0입니다.
 <!-- lean:contract -->

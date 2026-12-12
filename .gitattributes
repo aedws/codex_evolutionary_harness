@@ -8,3 +8,5 @@ Wiki/*.json -text whitespace=cr-at-eol
 Wiki/*.gif binary
 Work/*.jsonl -text
 Work/*.json -text
+# Preserve the exact bytes reviewed in the agent ledger, including the final newline.
+journey/visibility.py -text whitespace=cr-at-eol

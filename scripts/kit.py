@@ -55,6 +55,9 @@ PUBLIC_FILES = (
     'promotion/README.md',
     'promotion/Eligibility.lean',
     'promotion/decision.py',
+    'promotion/receipts.py',
+    'promotion/measure.py',
+    'promotion/compare_cost.py',
     'promotion/channel.py',
     'promotion/probe.py',
     'promotion/variant.py',
@@ -95,7 +98,7 @@ OPTIONAL = (
     "Work/projection.json", "Work/runs.jsonl", "Work/agents.jsonl", "Work/field.py",
     "journey/evidence/2.5/verified.json", "journey/panel.html", "journey/reference.json",
 )
-WIKI_FILES = ("index.html", "objects.html", "common.css", "summary.json", "observations.json", "change.json", "history.json", "names.json", "claims.json", "rounds.json")
+WIKI_FILES = ("index.html", "objects.html", "common.css", "summary.json", "observations.json", "change.json", "history.json", "names.json", "claims.json", "rounds.json", "scope.json")
 PUBLIC_TYPES = {".py", ".md", ".html", ".css", ".json", ".txt", ".js", ".svg",
                 ".webp", ".png", ".jpg", ".jpeg", ".gif", ".ogg", ".wav", ".mp3", ".pdf"}
 
@@ -166,7 +169,7 @@ def package(name, check):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("archive", nargs="?", default="Harness-Local-3.0.zip")
+    cli.add_argument("archive", nargs="?", default="Harness-Local-3.4.zip")
     cli.add_argument("--check", action="store_true")
     cli.add_argument("--ask")
     args = cli.parse_args()

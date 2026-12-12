@@ -1,0 +1,150 @@
+"""Validate the two independent exercises against events and proof material.
+Historical examples stay in Wiki. No run IDs or report pins are compiled here.
+"""
+from pathlib import Path
+import hashlib
+import json
+import subprocess
+import sys
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT/"journey"),str(ROOT/"ops")]
+from records import identity, read as events, safe
+from cli import installed, PIN
+from trial_data import CODE, EDIT, CHECKER, SOURCE
+from trial_edit import EDITOR, CHANGED, CHECK, SRC
+from measure import need
+
+FIXTURES={"table":(SOURCE,CODE,EDIT,CHECKER),"text":(SRC,EDITOR,CHANGED,CHECK)}
+HEX=set("0123456789abcdef")
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def valid(s):
+    return type(s) is str and len(s)==64 and set(s)<=HEX and s!="0"*64
+
+
+def collect(kind,folder):
+    report=json.loads((folder/"report.json").read_bytes())
+    rows=report["rows"]
+    need([(r["side"],r["round"]) for r in rows]==[(s,i) for s in ("old","new") for i in (1,2)],"Unequal trials")
+    proofs=[]
+    for r in rows:
+        i,s=r["round"],r["side"]
+        copy=safe(folder,str(i)+"/"+s if kind=="table" else f"{s}-{i}")
+        installed(copy)
+        before=events(copy,"runs")
+        program=subprocess.check_output([sys.executable,"-B","-X","utf8",".ops/flow.py","proof","source"],
+                                        cwd=copy,timeout=90).decode("utf8")
+        proof=json.loads(safe(copy,"Work/projection.json").read_bytes())
+        need(proof["head"]==before[-1]["hash"] and before==events(copy,"runs"),"Changed copy")
+        proofs.append(dict(log=before,logic=proof["logic"],program=program,
+                           policy=json.loads(safe(copy,"Work/policy.json").read_bytes())))
+    return dict(rows=rows,witnesses=proofs)
+
+
+def verify_step(row):
+    code=row["interrupted_exit"]
+    steps=row["steps"]
+    need(type(code) is int and code!=0 and all(type(x["code"]) is int and
+         type(x["ns"]) is int and x["ns"]>0 and x["cmd"] for x in steps),"Invalid exit or timing")
+    need({x["kind"] for x in steps}=={"setup","lookup","retry","interrupt","other"} and
+         [x["code"] for x in steps if x["kind"]=="interrupt"]==[code] and
+         [x["code"] for x in steps if x["kind"]=="retry"]==[0] and
+         [x["code"] for x in steps if ".ops/flow.py recover " in x["cmd"]]==[1,0],
+         "Incomplete step trace")
+    need(any("--propose" in x["cmd"] for x in steps),"No proposal")
+    return dict(counts={k:sum(x["kind"]==k for x in steps) for k in
+                ("setup","lookup","retry","interrupt","other")},max_ns=max(x["ns"] for x in steps),
+                wall_ns=row.get("wall_ns",row.get("elapsed_ns")))
+
+
+def validate(records):
+    seen=set()
+    summaries=[]
+    need(set(records)==set(FIXTURES),"Missing independent project")
+    for kind,pack in records.items():
+        src,original,edited,checker=FIXTURES[kind]
+        rows=pack["rows"]
+        need(len(rows)==len(pack["witnesses"])==4 and
+             [(r["side"],r["round"]) for r in rows]==[(s,i) for s in ("old","new") for i in (1,2)],"Incomplete pair")
+        for r,w in zip(rows,pack["witnesses"],strict=True):
+            need(type(r["round"]) is int and all(r[k] is True for k in
+                 ("restored","recovered","wrong_rejected","proposed","blocked")) and
+                 r["human"]=="pending" and r["installation"]==PIN,"Missing recovery, proposal or isolation")
+            need([r[k] for k in ("source","edited","checker")]==[sha(x.encode()) for x in
+                 (original,edited,checker)],"Different task")
+            out=r["now"]
+            need(src in out and "인도 보류" in out and
+                 ("Tools/check.py" in out)==r["both_listed"] and
+                 (r["side"]!="new" or r["both_listed"] is True),"Incomplete file list")
+            summary=verify_step(r)
+            need(type(summary["wall_ns"]) is int and summary["wall_ns"]>=summary["max_ns"],"Invalid elapsed time")
+            summaries.append(dict(project=kind,side=r["side"],round=r["round"],**summary))
+            log=w["log"]
+            need(len(log)==10,"Wrong execution count")
+            for i,e in enumerate(log):
+                fields={k:v for k,v in e.items() if k!="hash"}
+                need(e["stream"]=="runs" and e["seq"]==i+1 and e["previous"]==(log[i-1]["hash"] if i else None)
+                     and identity(fields)==e["hash"] and e["kind"]==("finished" if i%2 else "started"),
+                     "Journal chain")
+            for i in range(0,10,2):
+                a,b=log[i]["data"],log[i+1]["data"]
+                need(a["attempt"]==b["attempt"] and a["target"]==b["target"]
+                     and a["inputs"][src]==r["source" if i in (0,8) else "edited"],"Changed execution")
+                if i==4:
+                    need(b["cancelled"] is True and not b["results"],"Missing interrupted trial")
+                else:
+                    need(not b["drift"] and not b["logic_error"] and b["results"] and
+                         all(x["code"]==0 for x in b["results"].values()),"Failed fixture")
+            need(identity(w["policy"])==log[8]["data"]["policy"] and
+                 w["policy"]["verifiers"]["Tools/check.py"]==r["checker"],"Wrong verifier")
+            heads=[r["initial"],r["edited_head"],r["started"],r["closed"],r["retry"]["head"],r["head"]]
+            need(heads==[log[k]["hash"] for k in (1,3,4,5,7,9)],"Crossed events")
+            # Both attempts use the same formal inputs and theorem text except
+            # for the target. Reconstruct each receipt against its own log.
+            program=w["program"]
+            need(w["logic"]["sha256"]==r["proof"] and w["logic"]["snapshot"]==r["snapshot"]
+                 and program.count(r["snapshot"])==1,"Missing proof source")
+            for run,k in ((r,9),(r["retry"],7)):
+                proof=program.replace(r["snapshot"],run["snapshot"])
+                bound=dict(w["logic"],program=proof,snapshot=run["snapshot"],sha256=run["proof"])
+                need(run["snapshot"]==log[k]["data"]["target"] and sha(proof.encode())==run["proof"] and
+                     identity(bound)==log[k]["data"]["logic"],"Unbound proof")
+                heads.extend([run["proof"],run["snapshot"]])
+            for pin in heads:
+                need(valid(pin) and pin not in seen,"Missing or reused execution evidence")
+                seen.add(pin)
+    need(len(seen)==80,"Missing event or proof")
+    return summaries,sorted(seen)
+
+
+def controls(records):
+    import copy
+    validate(records)
+    count=0
+    for label in records:
+        for field in ("head","proof","snapshot","interrupted_exit","new proof","swap","wrong_rejected","step"):
+            bad=copy.deepcopy(records)
+            a,b=bad[label]["rows"][:2]
+            if field in ("head","proof","snapshot"):b["retry"][field]=a["retry"][field]
+            elif field=="new proof":b["retry"]["proof"]=sha(b"unknown")
+            elif field=="swap":a["retry"],b["retry"]=b["retry"],a["retry"]
+            elif field=="step":b["steps"]=[x for x in b["steps"] if x["kind"]!="retry"]
+            else:b[field]=None
+            try:validate(bad)
+            except ValueError:count+=1
+            else:raise ValueError("Accepted "+field)
+    return count
+
+
+if __name__=="__main__":
+    first,second,dest=(Path(x).resolve() for x in sys.argv[1:])
+    need(not dest.is_relative_to(ROOT),"Write outside the product")
+    result={"table":collect("table",first),"text":collect("text",second)}
+    validate(result)
+    need(controls(result)==16,"Missing controls")
+    with dest.open("x",encoding="utf8") as stream:json.dump(result,stream,ensure_ascii=False,indent=2)
+    print(sha(dest.read_bytes()))
