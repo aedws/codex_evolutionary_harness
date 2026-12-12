@@ -53,8 +53,6 @@ Codex Evolutionary Harness는 코딩 에이전트의 작업을 관리하고, 개
 
 ![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.5](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/e9f60d5380333f3e247d9d0995d89f9d77af63a9/assets/cover.png)
 
-**3.5 검증 후보**　·　[3.4 확정판](https://github.com/aedws/codex_evolutionary_harness/tree/release/3.4)
-
 [3.5 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/e9f60d5380333f3e247d9d0995d89f9d77af63a9.zip)　·　[시연 코드](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/journey/names.py)　·　[내 프로젝트에 연결하기](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/ops/README.md)
 
 ### AI에게 간단한 수정을 부탁했습니다.
