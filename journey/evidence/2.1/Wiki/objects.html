@@ -1,0 +1,415 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>노드 계약 2.1 · 프로젝트 탐색</title>
+<link rel="stylesheet" href="vstock.css"><style>
+header div,main{max-width:1150px;margin:auto;padding:0 20px}
+header div{display:flex;gap:14px;align-items:center;height:55px}header a{margin-left:auto}
+main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:35px;padding-bottom:80px}
+aside{position:sticky;top:82px;align-self:start;max-height:calc(100vh - 98px);overflow:auto}
+aside a{display:block;padding:9px 10px;color:var(--foreground);border-radius:10px}
+aside a:hover,.row:hover{background:var(--surface-elevated);text-decoration:none}
+aside small{display:block;margin:15px 10px 4px}
+.mobile{display:none}h1,h2,h3,p,dl,dd{margin:0}h1{font-size:28px;line-height:1.38;letter-spacing:-.8px}
+h2{font-size:19px;margin-bottom:10px}h3{font-size:15px}
+.content{min-width:0}article{margin:14px 0}.hero{padding:28px 0 18px}
+.hero p,dd,.sub{color:#bec7d1;line-height:1.78}.hero p{margin:9px 0 16px;font-size:16px}
+.blue,summary,.status{color:var(--accent-text);font-weight:650}
+.cards,.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.cards a{background:var(--surface-elevated);padding:15px 17px;border-radius:14px;color:var(--foreground)}
+.cards b{display:block;font-size:17px;margin-top:4px}.cards small{color:#abb7c3}
+.row{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 4px;border-top:1px solid var(--border);color:var(--foreground)}
+.row small,.badge{white-space:nowrap;color:var(--accent-text);font-size:13px}
+dt{margin:15px 0 4px;font-weight:650}code{font:13px/1.7 Consolas,monospace;color:#b6caea;word-break:break-all}
+.crumb{margin:24px 0 15px;color:var(--muted)}.crumb a{padding:8px 0}
+.pane{scroll-margin-top:68px}
+@supports selector(:has(*)) {
+body:has(.pane:target,.pane :target) .home{display:none}
+.pane:not(:target):not(:has(:target)){display:none}
+}
+#roles,#home{scroll-margin-top:70px}
+.linkline{display:flex;gap:14px;flex-wrap:wrap}.pill{border-radius:10px;padding:10px 13px;background:var(--surface-elevated)}
+summary{padding:4px 0}.result{border-radius:12px;padding:14px;background:var(--surface-elevated);margin-top:12px}
+footer{margin-top:22px;color:var(--muted);font-size:13px}
+@media(max-width:767px){main{display:block;padding:0 14px 42px}header div{padding:0 14px}header small,aside{display:none}
+.mobile{display:flex}.mobile a{padding:12px 4px;font-size:13px}h1{font-size:23px}
+.cards{gap:7px;grid-template-columns:1fr 1fr}.cards a{padding:13px}.cards b{font-size:15px}
+.columns{grid-template-columns:1fr}.row{gap:7px}.row small{font-size:12px}}
+#node-map{padding:20px;scroll-margin-top:72px}
+#node-map [hidden]{display:none!important}
+.nm-head,.nm-choice,.nm-open,.nm-root,.nm-obj,.nm-edge{display:flex;align-items:center;gap:8px}
+.nm-head,.nm-choice{justify-content:space-between}
+.nm-head h2{margin:0}
+.nm-head p,.nm-col>h3,.nm-col small{color:#afbac8;font-size:13px;font-weight:500}
+.nm-search{width:min(44%,330px)}
+#node-search{background:var(--background);color:var(--foreground);padding:10px 12px;width:100%;border:1px solid #465364;border-radius:8px;font:inherit}
+#node-search:focus{outline:2px solid var(--accent-text)}
+#node-search::placeholder{color:#a8b4c0}
+#node-results{margin-top:6px;max-height:170px;overflow:auto}
+#node-results a,.nm-docs a{display:block;padding:6px 3px}
+#node-route{margin:16px 0;padding:12px 0;border-block:1px solid var(--border);color:#bac7d8;font-size:13px}
+#node-route a,.nm-docs a,.nm-open a{color:#84baff}
+.nm-tree{display:grid;grid-template-columns:.88fr .92fr 1.19fr 1.52fr;gap:20px}
+.nm-col{min-width:0;position:relative}
+.nm-col>h3{margin-bottom:9px}
+.nm-root,.nm-choice,.nm-obj,.nm-edge{position:relative;padding:10px 11px;border:1px solid #39404a;border-radius:8px;color:var(--foreground);background:var(--surface-elevated);line-height:1.48;scroll-margin:144px 0 96px}
+.nm-root{font-weight:650}
+.nm-tree a:hover{border-color:#76acff;text-decoration:none;color:#99c8ff}
+.nm-obj,.nm-edge{flex-direction:column;align-items:stretch;gap:3px}
+.nm-obj span,.nm-edge span{font-size:13px;color:#95c6ff}
+.nm-obj small{font-family:Consolas,monospace}
+.nm-focus p{margin:5px 0;color:#c6ced9}
+.nm-open{flex-wrap:wrap;gap:3px 12px;margin:6px 0 13px;font-size:13px}
+.nm-open a{padding:5px 0;border-bottom:1px solid #3f6389}
+.nm-links,.nm-rail{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);position:relative}
+.nm-choice:before,.nm-obj:before,.nm-edge:before,.nm-focus h3:before{position:absolute;left:-12px;top:19px;width:11px;height:1px;content:"";background:#58769b}
+.nm-choice:after,.nm-obj:after,.nm-edge:after{content:"";position:absolute;left:-12px;top:-11px;bottom:-11px;width:1px;background:#43536a}
+.nm-rail a:first-child:after,.nm-obj.first:after,.nm-links a:first-child:after{top:19px}
+.nm-rail a:last-child:after,.nm-obj.last:after,.nm-links a:last-child:after{bottom:calc(100% - 20px)}
+.nm-focus h3{position:relative}
+.nm-focus h3:before{display:none}
+.nm-col:nth-child(3)>.nm-rail{max-height:clamp(260px,54vh,620px);overflow:auto;padding:6px 6px 6px 13px;margin:-6px -6px -6px -13px}
+.nm-links{max-height:clamp(250px,48vh,540px);overflow:auto;padding:6px 6px 6px 13px;margin:-6px -6px -6px -13px}
+.nm-rail,.nm-links{scrollbar-width:thin;scrollbar-color:#506077 transparent}
+.nm-choice[aria-current]:before{background:#76acff}
+.nm-choice b:after,.nm-obj b:after{content:"";display:var(--nm-arrow,none);position:absolute;right:10px;top:16px;width:6px;height:6px;border-top:2px solid #91c9ff;border-right:2px solid #91c9ff;transform:rotate(45deg)}
+.nm-choice b:after{right:-14px}
+.nm-obj small{padding-right:12px}
+.nm-root:after{content:"";position:absolute;right:-11px;top:19px;width:10px;height:1px;background:#58769b}
+.nm-docs div{columns:2}
+.nm-docs a{break-inside:avoid}
+@media(max-width:1099px){
+.nm-tree{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.nm-tree .nm-col:nth-child(3){padding-left:12px}
+.nm-choice b:after{display:none}
+}
+@media(max-width:620px){
+#node-map{padding:14px}
+.nm-tree{display:block}
+.nm-col+.nm-col{margin-top:15px}
+.nm-tree .nm-col:nth-child(3),.nm-focus .nm-links{padding-left:13px}
+.nm-focus .nm-links{margin-left:0}
+.nm-col:nth-child(2) .nm-rail{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+.nm-choice:before,.nm-choice:after,.nm-root:after{display:none}
+.nm-head{align-items:stretch;flex-direction:column}
+.nm-search{width:100%}
+.nm-docs div{columns:1}
+.nm-obj{scroll-margin-top:90px}
+}
+</style></head><body>
+<header><div><b>노드 계약 2.1</b><small>프로젝트 탐색</small><a href="index.html">사용 안내로  ↗</a></div></header>
+<main><aside><a href="#home">전체 보기</a><a href="#node-map">노드맵</a><a href="#topics">주제별 안내</a><small>객체별 보기</small><a href="#kind-Requirement">요구사항   1</a><a href="#kind-Task">작업   1</a><a href="#kind-Decision">결정   1</a><a href="#kind-Module">모듈   2</a><a href="#kind-Test">검사   1</a><a href="#kind-Release">배포   1</a>
+<small>운영</small><a href="#logic">논리 검증</a><a href="#trace">실행 기록</a><a href="#roles">역할별 시작점</a></aside>
+<div class="content"><div class="home" id="home"><div class="hero">
+<span class="blue">필수 검사 1 / 1  ·  사람 수락 미결</span>
+<h1>노드 계약 2.1</h1><p>하네스의 작동 경로와 변경 전후를 확인합니다.</p>
+<p>초기 설정 bootstrap_ready · 로컬 읽기 전용 · 격리 시험 · 독립 검토 1건</p><details><summary>설치와 검토 지문</summary>설치 <code>79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4</code><br>초기 설정 <code>72eb7f83175d0d436cd98b594a8a6332bce83a59aae52e32702b16b0ccfb602b</code><br>검토 대상 <code>9314d3a8baae7e2458ea9f686be63ffa1ee055ad0fc2b35ddb0548df878dfc2e</code></details><div class="linkline" id="roles"><a class="pill" href="#REQ">시작  ›</a><a class="pill" href="#TASK">개발  ›</a><a class="pill" href="#TEST">검증  ›</a></div></div>
+<article id="node-map" aria-labelledby="node-title" data-contract="object-map-v1">
+<style>@supports selector(:has(*)){
+#node-map .nm-focus,#node-map .nm-obj{display:none}
+#node-map:not(:has(.nm-obj:target)) [data-focus="REQ"]{display:block}
+#node-map:not(:has(.nm-obj:target)) [data-kind="Requirement"]{display:flex}
+#node-map:has(#node-REQ:target) [data-focus="REQ"]{display:block}#node-map:has(#node-TASK:target) [data-focus="TASK"]{display:block}#node-map:has(#node-DEC:target) [data-focus="DEC"]{display:block}#node-map:has(#node-MOD:target) [data-focus="MOD"]{display:block}#node-map:has(#node-TEST:target) [data-focus="TEST"]{display:block}#node-map:has(#node-REL:target) [data-focus="REL"]{display:block}#node-map:has(#node-V21:target) [data-focus="V21"]{display:block}#node-map:has([data-kind="Requirement"]:target) [data-kind="Requirement"]{display:flex}#node-map:has([data-kind="Task"]:target) [data-kind="Task"]{display:flex}#node-map:has([data-kind="Decision"]:target) [data-kind="Decision"]{display:flex}#node-map:has([data-kind="Module"]:target) [data-kind="Module"]{display:flex}#node-map:has([data-kind="Test"]:target) [data-kind="Test"]{display:flex}#node-map:has([data-kind="Release"]:target) [data-kind="Release"]{display:flex}
+#node-map:has([data-kind="Requirement"]:target) [data-type="Requirement"], #node-map:has([data-kind="Task"]:target) [data-type="Task"], #node-map:has([data-kind="Decision"]:target) [data-type="Decision"], #node-map:has([data-kind="Module"]:target) [data-type="Module"], #node-map:has([data-kind="Test"]:target) [data-type="Test"], #node-map:has([data-kind="Release"]:target) [data-type="Release"], #node-map:not(:has(.nm-obj:target)) [data-type="Requirement"], #node-map:not(:has(.nm-obj:target)) #node-REQ, #node-map .nm-obj:target{--nm-arrow:block;background:#172e49;border-color:#589feb;color:#fff}
+}</style>
+<div class="nm-head"><div><h2 id="node-title">프로젝트 노드맵</h2><p>객체 7개 · 관계 6개</p></div>
+<div class="nm-search" hidden><input id="node-search" type="search" placeholder="객체 이름, ID, 별칭 검색" aria-label="전체 객체와 문서 검색" aria-controls="node-results">
+<div id="node-results" role="status" aria-live="polite" hidden></div></div></div>
+<div id="node-route" aria-live="polite">유형을 선택하고 연결된 객체를 따라가세요. → 나가는 관계　← 들어오는 관계</div>
+<div class="nm-tree">
+<div class="nm-col"><h3>프로젝트</h3><a class="nm-root" href="#node-map">노드 계약 2.1</a></div>
+<div class="nm-col"><h3>객체 유형</h3><div class="nm-rail"><a class="nm-choice" data-type="Requirement" href="#node-REQ"><b>요구사항</b><small>1</small></a><a class="nm-choice" data-type="Task" href="#node-TASK"><b>작업</b><small>1</small></a><a class="nm-choice" data-type="Decision" href="#node-DEC"><b>결정</b><small>1</small></a><a class="nm-choice" data-type="Module" href="#node-MOD"><b>모듈</b><small>2</small></a><a class="nm-choice" data-type="Test" href="#node-TEST"><b>검사</b><small>1</small></a><a class="nm-choice" data-type="Release" href="#node-REL"><b>배포</b><small>1</small></a></div></div>
+<div class="nm-col"><h3>객체</h3><div class="nm-rail"><a class="nm-obj first last" id="node-REQ" data-object="REQ" data-kind="Requirement" data-search="REQ 요구사항 노드 계약 2.1 노드 계약 2.1" href="#node-REQ"><small>REQ</small><b>노드 계약 2.1</b><span>검사 통과</span></a><a class="nm-obj first last" id="node-TASK" data-object="TASK" data-kind="Task" data-search="TASK 작업 기능 변경 및 재검증 기능 변경 및 재검증" href="#node-TASK"><small>TASK</small><b>기능 변경 및 재검증</b><span>검사 통과</span></a><a class="nm-obj first last" id="node-DEC" data-object="DEC" data-kind="Decision" data-search="DEC 결정 검증 범위 결정 검증 범위 결정" href="#node-DEC"><small>DEC</small><b>검증 범위 결정</b><span>검사 통과</span></a><a class="nm-obj first" id="node-MOD" data-object="MOD" data-kind="Module" data-search="MOD 모듈 노드 계약 2.1 동작 노드 계약 2.1 동작" href="#node-MOD"><small>MOD</small><b>노드 계약 2.1 동작</b><span>검사 통과</span></a><a class="nm-obj last" id="node-V21" data-object="V21" data-kind="Module" data-search="V21 모듈 명령 2.1 명령 2.1" href="#node-V21"><small>V21</small><b>명령 2.1</b><span>검사 통과</span></a><a class="nm-obj first last" id="node-TEST" data-object="TEST" data-kind="Test" data-search="TEST 검사 필수 검사 필수 검사" href="#node-TEST"><small>TEST</small><b>필수 검사</b><span>검사 통과</span></a><a class="nm-obj first last" id="node-REL" data-object="REL" data-kind="Release" data-search="REL 배포 로컬 묶음 로컬 묶음" href="#node-REL"><small>REL</small><b>로컬 묶음</b><span>검사 통과</span></a></div></div>
+<div class="nm-col"><h3>연결과 근거</h3><div class="nm-focus" data-focus="REQ"><h3>노드 계약 2.1</h3><p>하네스의 작동 경로와 변경 전후를 확인합니다.</p><div class="nm-open"><a href="#REQ">상세 보기</a><a href="#REQ-proof">검사 근거</a><a href="index.html">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="0" data-dir="out" data-basis="inferred_by_static_analysis" href="#node-TASK"><span>→ 구현</span><b>기능 변경 및 재검증</b><small>정적 분석 추론</small></a></div></div><div class="nm-focus" data-focus="TASK"><h3>기능 변경 및 재검증</h3><p>입력과 출력이 바뀌면 영향받는 기능을 다시 검사합니다.</p><div class="nm-open"><a href="#TASK">상세 보기</a><a href="#TASK-proof">검사 근거</a><a href="index.html">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="0" data-dir="in" data-basis="inferred_by_static_analysis" href="#node-REQ"><span>← 구현</span><b>노드 계약 2.1</b><small>정적 분석 추론</small></a><a class="nm-edge" data-edge="1" data-dir="out" data-basis="inferred_by_static_analysis" href="#node-MOD"><span>→ 대상</span><b>노드 계약 2.1 동작</b><small>정적 분석 추론</small></a></div></div><div class="nm-focus" data-focus="DEC"><h3>검증 범위 결정</h3><p>실행 결과와 사람의 수락을 따로 기록합니다.</p><div class="nm-open"><a href="#DEC">상세 보기</a><a href="#DEC-proof">검사 근거</a><a href="index.html">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="2" data-dir="out" data-basis="inferred_by_static_analysis" href="#node-TEST"><span>→ 기준</span><b>필수 검사</b><small>정적 분석 추론</small></a></div></div><div class="nm-focus" data-focus="MOD"><h3>노드 계약 2.1 동작</h3><p>Build에 담은 기능은 명시한 검사기로 확인합니다.</p><div class="nm-open"><a href="#MOD">상세 보기</a><a href="#MOD-proof">검사 근거</a><a href="index.html">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="1" data-dir="in" data-basis="inferred_by_static_analysis" href="#node-TASK"><span>← 대상</span><b>기능 변경 및 재검증</b><small>정적 분석 추론</small></a><a class="nm-edge" data-edge="3" data-dir="out" data-basis="inferred_by_static_analysis" href="#node-TEST"><span>→ 검사</span><b>필수 검사</b><small>정적 분석 추론</small></a></div></div><div class="nm-focus" data-focus="V21"><h3>명령 2.1</h3><p>py -3.12 -B journey/cli.py show TEST --project ../research/Seed20-Example</p><div class="nm-open"><a href="#V21">상세 보기</a><a href="#V21-proof">검사 근거</a><a href="index.html">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="5" data-dir="out" data-basis="inferred_by_static_analysis" href="#node-TEST"><span>→ 검증</span><b>필수 검사</b><small>정적 분석 추론</small></a></div></div><div class="nm-focus" data-focus="TEST"><h3>필수 검사</h3><p>JOURNEY_OK 신호와 종료 코드를 검사합니다.</p><div class="nm-open"><a href="#TEST">상세 보기</a><a href="#TEST-proof">검사 근거</a><a href="index.html">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="2" data-dir="in" data-basis="inferred_by_static_analysis" href="#node-DEC"><span>← 기준</span><b>검증 범위 결정</b><small>정적 분석 추론</small></a><a class="nm-edge" data-edge="3" data-dir="in" data-basis="inferred_by_static_analysis" href="#node-MOD"><span>← 검사</span><b>노드 계약 2.1 동작</b><small>정적 분석 추론</small></a><a class="nm-edge" data-edge="4" data-dir="in" data-basis="inferred_by_static_analysis" href="#node-REL"><span>← 조건</span><b>로컬 묶음</b><small>정적 분석 추론</small></a><a class="nm-edge" data-edge="5" data-dir="in" data-basis="inferred_by_static_analysis" href="#node-V21"><span>← 검증</span><b>명령 2.1</b><small>정적 분석 추론</small></a></div></div><div class="nm-focus" data-focus="REL"><h3>로컬 묶음</h3><p>제품과 위키를 한 버전으로 묶습니다.</p><div class="nm-open"><a href="#REL">상세 보기</a><a href="#REL-proof">검사 근거</a><a href="index.html">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="4" data-dir="out" data-basis="inferred_by_static_analysis" href="#node-TEST"><span>→ 조건</span><b>필수 검사</b><small>정적 분석 추론</small></a></div></div></div></div>
+<details class="nm-docs"><summary>위키 문서 1개</summary><div><a data-doc="index.html" href="index.html">index.html</a></div></details>
+</article><!-- end-object-map -->
+<div class="cards"><a href="#kind-Requirement"><small>1개 항목</small><b>요구사항  ›</b></a><a href="#kind-Task"><small>1개 항목</small><b>작업  ›</b></a><a href="#kind-Decision"><small>1개 항목</small><b>결정  ›</b></a><a href="#kind-Module"><small>2개 항목</small><b>모듈  ›</b></a><a href="#kind-Test"><small>1개 항목</small><b>검사  ›</b></a><a href="#kind-Release"><small>1개 항목</small><b>배포  ›</b></a></div><article id="topics"><h2>무엇을 찾고 있나요?</h2><a class="row" href="#REQ"><b>시작</b><small>안내  ›</small></a><a class="row" href="#MOD"><b>동작</b><small>안내  ›</small></a><a class="row" href="#MOD"><b>데이터</b><small>안내  ›</small></a><a class="row" href="#MOD"><b>구조</b><small>안내  ›</small></a><a class="row" href="#TASK"><b>작업 순서</b><small>안내  ›</small></a><a class="row" href="#TEST"><b>검증과 문제 해결</b><small>안내  ›</small></a><a class="row" href="#DEC"><b>결정</b><small>안내  ›</small></a><a class="row" href="#REL"><b>버전</b><small>안내  ›</small></a><a class="row" href="#TASK"><b>역할</b><small>안내  ›</small></a></article>
+<article id="kind-Requirement"><h2>요구사항</h2><a class="row" href="#REQ"><b>노드 계약 2.1</b><small>검사 통과  ›</small></a></article><article id="kind-Task"><h2>작업</h2><a class="row" href="#TASK"><b>기능 변경 및 재검증</b><small>검사 통과  ›</small></a></article><article id="kind-Decision"><h2>결정</h2><a class="row" href="#DEC"><b>검증 범위 결정</b><small>검사 통과  ›</small></a></article><article id="kind-Module"><h2>모듈</h2><a class="row" href="#MOD"><b>노드 계약 2.1 동작</b><small>검사 통과  ›</small></a><a class="row" href="#V21"><b>명령 2.1</b><small>검사 통과  ›</small></a></article><article id="kind-Test"><h2>검사</h2><a class="row" href="#TEST"><b>필수 검사</b><small>검사 통과  ›</small></a></article><article id="kind-Release"><h2>배포</h2><a class="row" href="#REL"><b>로컬 묶음</b><small>검사 통과  ›</small></a></article><article id="logic"><h2>위키 논리 검증</h2>
+<p>Lean 4.22.0에서 네 정리를 확인했습니다. 객체 7개와 검사 1개의 관계, 아래 8개 문장을 다룹니다.</p>
+<p>같은 조건의 결론이 서로 맞고, 등록한 값과 일치합니다. 필요한 전제가 먼저 나오며 필수 항목이 모두 있습니다. 노드맵에서 유형, 객체, 관계 방향, 근거 링크와 문서 경로를 대조한 항목은 54개입니다.</p>
+<details><summary>위키의 어떤 문장을 검사했나요?</summary><ol><li>사람의 수락 여부는 별도로 확인합니다.<br><small>운영 규칙 · human · 전제 verified</small></li><li>이 검사의 범위는 로컬 인도까지입니다.<br><small>운영 규칙 · distribution · 전제 verified</small></li><li>입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다.<br><small>운영 규칙 · same-input-passed-damaged · 전제 verified</small></li><li>작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다.<br><small>운영 규칙 · abandoned-attempt · 전제 verified</small></li><li>입력이 바뀌었다면 변경 내용을 검토한 뒤 run으로 다시 검사합니다.<br><small>운영 규칙 · changed-input · 전제 verified</small></li><li>2.0에서 같은 목표에 필요한 사용자 조작은 2회입니다.<br><small>Wiki/verified.json → old · 전제 test/TEST</small></li><li>2.1에서 같은 목표에 필요한 사용자 조작은 1회입니다.<br><small>Wiki/verified.json → new · 전제 test/TEST</small></li><li>승격 조건을 어긴 반례 34건을 거부했습니다.<br><small>Wiki/verified.json → counterexamples · 전제 test/TEST</small></li></ol></details>
+<details><summary>증명 코드와 실행 결과</summary>
+<p>대상 <code>3a19e32cd8c1cc18ffdbf00d860efb24203e5f086a05774bff1d9e9071da5339</code></p><p>증명 SHA-256 <code>813b2f6d2e4c8c916b6f4b343f3d2a105df640e5fca1c930b16450511843a96e</code></p>
+<p>관측 수치는 원래 값에 1,000,000을 더해 기호 번호와 구분합니다.</p><p>기호표 <code>1=test/TEST · 2=verified · 3=object/REQ · 4=object/TASK · 5=object/DEC · 6=object/MOD · 7=object/TEST · 8=object/REL · 9=object/V21 · 10=human · 11=pending · 12=distribution · 13=local · 14=same-input-passed-damaged · 15=repair · 16=abandoned-attempt · 17=recover · 18=changed-input · 19=run · 20=old · 21=new · 22=counterexamples · 23=map/[&quot;doc&quot;,&quot;index.html&quot;,&quot;index.html&quot;] · 24=map/[&quot;edge&quot;,&quot;0&quot;,&quot;REQ&quot;,&quot;out&quot;,&quot;inferred_by_static_analysis&quot;,&quot;#node-TASK&quot;] · 25=map/[&quot;edge&quot;,&quot;0&quot;,&quot;TASK&quot;,&quot;in&quot;,&quot;inferred_by_static_analysis&quot;,&quot;#node-REQ&quot;] · 26=map/[&quot;edge&quot;,&quot;1&quot;,&quot;MOD&quot;,&quot;in&quot;,&quot;inferred_by_static_analysis&quot;,&quot;#node-TASK&quot;] · 27=map/[&quot;edge&quot;,&quot;1&quot;,&quot;TASK&quot;,&quot;out&quot;,&quot;inferred_by_static_analysis&quot;,&quot;#node-MOD&quot;] · 28=map/[&quot;edge&quot;,&quot;2&quot;,&quot;DEC&quot;,&quot;out&quot;,&quot;inferred_by_static_analysis&quot;,&quot;#node-TEST&quot;] · 29=map/[&quot;edge&quot;,&quot;2&quot;,&quot;TEST&quot;,&quot;in&quot;,&quot;inferred_by_static_analysis&quot;,&quot;#node-DEC&quot;] · 30=map/[&quot;edge&quot;,&quot;3&quot;,&quot;MOD&quot;,&quot;out&quot;,&quot;inferred_by_static_analysis&quot;,&quot;#node-TEST&quot;] · 31=map/[&quot;edge&quot;,&quot;3&quot;,&quot;TEST&quot;,&quot;in&quot;,&quot;inferred_by_static_analysis&quot;,&quot;#node-MOD&quot;] · 32=map/[&quot;edge&quot;,&quot;4&quot;,&quot;REL&quot;,&quot;out&quot;,&quot;inferred_by_static_analysis&quot;,&quot;#node-TEST&quot;] · 33=map/[&quot;edge&quot;,&quot;4&quot;,&quot;TEST&quot;,&quot;in&quot;,&quot;inferred_by_static_analysis&quot;,&quot;#node-REL&quot;] · 34=map/[&quot;edge&quot;,&quot;5&quot;,&quot;TEST&quot;,&quot;in&quot;,&quot;inferred_by_static_analysis&quot;,&quot;#node-V21&quot;] · 35=map/[&quot;edge&quot;,&quot;5&quot;,&quot;V21&quot;,&quot;out&quot;,&quot;inferred_by_static_analysis&quot;,&quot;#node-TEST&quot;] · 36=map/[&quot;focus&quot;,&quot;DEC&quot;] · 37=map/[&quot;focus&quot;,&quot;MOD&quot;] · 38=map/[&quot;focus&quot;,&quot;REL&quot;] · 39=map/[&quot;focus&quot;,&quot;REQ&quot;] · 40=map/[&quot;focus&quot;,&quot;TASK&quot;] · 41=map/[&quot;focus&quot;,&quot;TEST&quot;] · 42=map/[&quot;focus&quot;,&quot;V21&quot;] · 43=map/[&quot;object&quot;,&quot;DEC&quot;,&quot;node-DEC&quot;,&quot;Decision&quot;,&quot;#node-DEC&quot;] · 44=map/[&quot;object&quot;,&quot;MOD&quot;,&quot;node-MOD&quot;,&quot;Module&quot;,&quot;#node-MOD&quot;] · 45=map/[&quot;object&quot;,&quot;REL&quot;,&quot;node-REL&quot;,&quot;Release&quot;,&quot;#node-REL&quot;] · 46=map/[&quot;object&quot;,&quot;REQ&quot;,&quot;node-REQ&quot;,&quot;Requirement&quot;,&quot;#node-REQ&quot;] · 47=map/[&quot;object&quot;,&quot;TASK&quot;,&quot;node-TASK&quot;,&quot;Task&quot;,&quot;#node-TASK&quot;] · 48=map/[&quot;object&quot;,&quot;TEST&quot;,&quot;node-TEST&quot;,&quot;Test&quot;,&quot;#node-TEST&quot;] · 49=map/[&quot;object&quot;,&quot;V21&quot;,&quot;node-V21&quot;,&quot;Module&quot;,&quot;#node-V21&quot;] · 50=map/[&quot;open&quot;,&quot;DEC&quot;,&quot;#DEC&quot;] · 51=map/[&quot;open&quot;,&quot;DEC&quot;,&quot;#DEC-proof&quot;] · 52=map/[&quot;open&quot;,&quot;DEC&quot;,&quot;index.html&quot;] · 53=map/[&quot;open&quot;,&quot;MOD&quot;,&quot;#MOD&quot;] · 54=map/[&quot;open&quot;,&quot;MOD&quot;,&quot;#MOD-proof&quot;] · 55=map/[&quot;open&quot;,&quot;MOD&quot;,&quot;index.html&quot;] · 56=map/[&quot;open&quot;,&quot;REL&quot;,&quot;#REL&quot;] · 57=map/[&quot;open&quot;,&quot;REL&quot;,&quot;#REL-proof&quot;] · 58=map/[&quot;open&quot;,&quot;REL&quot;,&quot;index.html&quot;] · 59=map/[&quot;open&quot;,&quot;REQ&quot;,&quot;#REQ&quot;] · 60=map/[&quot;open&quot;,&quot;REQ&quot;,&quot;#REQ-proof&quot;] · 61=map/[&quot;open&quot;,&quot;REQ&quot;,&quot;index.html&quot;] · 62=map/[&quot;open&quot;,&quot;TASK&quot;,&quot;#TASK&quot;] · 63=map/[&quot;open&quot;,&quot;TASK&quot;,&quot;#TASK-proof&quot;] · 64=map/[&quot;open&quot;,&quot;TASK&quot;,&quot;index.html&quot;] · 65=map/[&quot;open&quot;,&quot;TEST&quot;,&quot;#TEST&quot;] · 66=map/[&quot;open&quot;,&quot;TEST&quot;,&quot;#TEST-proof&quot;] · 67=map/[&quot;open&quot;,&quot;TEST&quot;,&quot;index.html&quot;] · 68=map/[&quot;open&quot;,&quot;V21&quot;,&quot;#V21&quot;] · 69=map/[&quot;open&quot;,&quot;V21&quot;,&quot;#V21-proof&quot;] · 70=map/[&quot;open&quot;,&quot;V21&quot;,&quot;index.html&quot;] · 71=map/[&quot;type&quot;,&quot;Decision&quot;,&quot;#node-DEC&quot;] · 72=map/[&quot;type&quot;,&quot;Module&quot;,&quot;#node-MOD&quot;] · 73=map/[&quot;type&quot;,&quot;Release&quot;,&quot;#node-REL&quot;] · 74=map/[&quot;type&quot;,&quot;Requirement&quot;,&quot;#node-REQ&quot;] · 75=map/[&quot;type&quot;,&quot;Task&quot;,&quot;#node-TASK&quot;] · 76=map/[&quot;type&quot;,&quot;Test&quot;,&quot;#node-TEST&quot;]</code></p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">&#x27;NoContradictions&#x27; does not depend on any axioms
+&#x27;MatchesEvidence&#x27; does not depend on any axioms
+&#x27;PremisesFirst&#x27; does not depend on any axioms
+&#x27;AllCovered&#x27; does not depend on any axioms</pre>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">/- Finite, closed-world checks for a single wiki snapshot. Indices are assigned
+   by the exporter. The only inserted terms are decimal numerals and lists. -/
+set_option maxRecDepth 8192
+set_option maxHeartbeats 4000000
+
+structure Rule where
+  subject : Nat
+  answer : Nat
+  needs : List Nat
+
+structure Statement where
+  label : Nat
+  subject : Nat
+  answer : Nat
+  cites : List Nat
+
+def agrees (rules : List Rule) (s : Statement) : Bool :=
+  rules.any (fun r =&gt; r.subject == s.subject &amp;&amp; r.answer == s.answer)
+
+def consistent (xs : List Statement) : Bool :=
+  xs.all fun a =&gt; xs.all fun b =&gt; a.subject != b.subject || a.answer == b.answer
+
+def justified (rules : List Rule) (past : List Statement) (s : Statement) : Bool :=
+  !past.any (fun p =&gt; p.label == s.label) &amp;&amp;
+  rules.any (fun r =&gt; r.subject == s.subject &amp;&amp;
+    s.cites.length == r.needs.length &amp;&amp;
+    s.cites.all (fun c =&gt; past.any (fun p =&gt; p.label == c &amp;&amp; r.needs.contains p.subject)) &amp;&amp;
+    r.needs.all (fun k =&gt; past.any (fun p =&gt; p.subject == k &amp;&amp; s.cites.contains p.label)))
+
+def follows (rules : List Rule) (past : List Statement) : List Statement → Bool
+  | [] =&gt; true
+  | s :: rest =&gt; justified rules past s &amp;&amp; follows rules (s :: past) rest
+
+def covered (rules : List Rule) (xs : List Statement) : Bool :=
+  !rules.isEmpty &amp;&amp; rules.all (fun r =&gt; xs.any (fun s =&gt; s.subject == r.subject))
+
+-- The tested finite instance follows. No solver, sorry, axioms or native evaluation.
+
+-- snapshot 3a19e32cd8c1cc18ffdbf00d860efb24203e5f086a05774bff1d9e9071da5339
+def facts : List Rule := [
+  ⟨1, 2, []⟩,
+  ⟨3, 2, [1]⟩,
+  ⟨4, 2, [1]⟩,
+  ⟨5, 2, [1]⟩,
+  ⟨6, 2, [1]⟩,
+  ⟨7, 2, [1]⟩,
+  ⟨8, 2, [1]⟩,
+  ⟨9, 2, [1]⟩,
+  ⟨2, 2, [1]⟩,
+  ⟨10, 11, [2]⟩,
+  ⟨12, 13, [2]⟩,
+  ⟨14, 15, [2]⟩,
+  ⟨16, 17, [2]⟩,
+  ⟨18, 19, [2]⟩,
+  ⟨20, 1000002, [1]⟩,
+  ⟨21, 1000001, [1]⟩,
+  ⟨22, 1000034, [1]⟩
+]
+def page : List Statement := [
+  ⟨1, 1, 2, []⟩,
+  ⟨3, 3, 2, [1]⟩,
+  ⟨4, 4, 2, [1]⟩,
+  ⟨5, 5, 2, [1]⟩,
+  ⟨6, 6, 2, [1]⟩,
+  ⟨7, 7, 2, [1]⟩,
+  ⟨8, 8, 2, [1]⟩,
+  ⟨9, 9, 2, [1]⟩,
+  ⟨2, 2, 2, [1]⟩,
+  ⟨10, 10, 11, [2]⟩,
+  ⟨12, 12, 13, [2]⟩,
+  ⟨14, 14, 15, [2]⟩,
+  ⟨16, 16, 17, [2]⟩,
+  ⟨18, 18, 19, [2]⟩,
+  ⟨20, 20, 1000002, [1]⟩,
+  ⟨21, 21, 1000001, [1]⟩,
+  ⟨22, 22, 1000034, [1]⟩
+]
+def expectedMap : List Nat := [23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76]
+def observedMap : List Nat := [23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76]
+theorem NoContradictions : consistent page = true := by decide
+#print axioms NoContradictions
+theorem MatchesEvidence : page.all (agrees facts) = true := by decide
+#print axioms MatchesEvidence
+theorem PremisesFirst : follows facts [] page = true := by decide
+#print axioms PremisesFirst
+theorem AllCovered : (covered facts page &amp;&amp; decide (observedMap = expectedMap)) = true := by decide
+#print axioms AllCovered
+</pre></details>
+<p>자유롭게 쓴 설명의 의미와 문장 흐름은 독자가 별도로 검토합니다. <code>python -B .ops/flow.py proof</code>로 다시 검사할 수 있습니다.</p></article><article id="trace"><h2>실행 기록</h2><p>사건 2 · 2026-12-12T04:33:49.636315+00:00</p>
+<dl><dt>이번 범위</dt><dd>등록된 제품과 근거만 검사합니다.</dd><dt>남은 확인</dt><dd>미등록 의존성, 사람의 수락과 운영 배포</dd></dl>
+<details><summary>근거와 검색 범위</summary><p>객체 7개 · 주제 9개 · 관계 6개.
+CLI는 이 프로젝트의 이름, 별칭, 목적과 판정 기준을 검색합니다. 파일 본문과 다른 프로젝트는 제외합니다.</p>
+<p>사용자 설명은 Work/project.json에서, 검사 결과는 Work/runs.jsonl에서 읽습니다. 표시는 이 실행 시점에 한정됩니다.</p>
+<code>3a19e32cd8c1cc18ffdbf00d860efb24203e5f086a05774bff1d9e9071da5339</code></details></article></div><div class="pane" id="REQ">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Requirement">요구사항</a>　/　REQ</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>노드 계약 2.1</h1><p>하네스의 작동 경로와 변경 전후를 확인합니다.</p>
+<div class="linkline"><a href="#node-REQ">노드맵</a><a href="#REQ-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#REQ-links">연결된 항목</a> <a href="index.html">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>위키에서 대상 기능과 한계를 확인하세요.</p>
+<dl><dt>담당</dt><dd>사용자</dd><dt>판정 기준</dt><dd>필수 검사 JOURNEY_OK 통과</dd><dt>확인할 수 없는 부분</dt><dd>실제 배포와 사용성은 별도 확인이 필요합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>요청 범위 확인</p><code>python -B .ops/flow.py view REQ</code></details></article>
+<article id="REQ-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST">필수 검사</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="Compatibility.lean">Wiki/Compatibility.lean</a>　<code>0f7a8a84a9c0920e</code></p><p><a href="verified.json">Wiki/verified.json</a>　<code>944e1e2817347afa</code></p><p>반환 코드 0 · JOURNEY_OK</p>
+<code>59f62c159040b3d18e67c341edee3d10127c3ff2a61e6a18543bd5b52089fac4</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T04:33:49.636315+00:00 · project-v6-joint</p>
+대상 <code>3a19e32cd8c1cc18ffdbf00d860efb24203e5f086a05774bff1d9e9071da5339</code><br>정책 <code>3cb83d74acf896d4a2b7320acf0ba15ac836a2aa3ba92f42ef253907b90538c9</code><br>사건 <code>61d3a5a9f9c6740a0a12af8aa1eab4da4b772056a6cb9bf9ce9bc68f08da04a1</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="REQ-links"><h2>연결된 항목</h2><a class="row" href="#TASK"><b>→  기능 변경 및 재검증</b><small>구현  ›</small></a><small>inferred_by_static_analysis</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Requirement">요구사항 목록으로</a></div></div><div class="pane" id="TASK">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Task">작업</a>　/　TASK</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>기능 변경 및 재검증</h1><p>입력과 출력이 바뀌면 영향받는 기능을 다시 검사합니다.</p>
+<div class="linkline"><a href="#node-TASK">노드맵</a><a href="#TASK-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#TASK-links">연결된 항목</a> <a href="index.html">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>작업 범위를 정해 담당자를 배정하세요.</p>
+<dl><dt>담당</dt><dd>메인 에이전트</dd><dt>판정 기준</dt><dd>필수 검사 JOURNEY_OK 통과</dd><dt>확인할 수 없는 부분</dt><dd>실제 배포와 사용성은 별도 확인이 필요합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Work/agents.jsonl</p><code>python -B .ops/flow.py view TASK</code></details></article>
+<article id="TASK-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST">필수 검사</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="Compatibility.lean">Wiki/Compatibility.lean</a>　<code>0f7a8a84a9c0920e</code></p><p><a href="verified.json">Wiki/verified.json</a>　<code>944e1e2817347afa</code></p><p>반환 코드 0 · JOURNEY_OK</p>
+<code>59f62c159040b3d18e67c341edee3d10127c3ff2a61e6a18543bd5b52089fac4</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T04:33:49.636315+00:00 · project-v6-joint</p>
+대상 <code>3a19e32cd8c1cc18ffdbf00d860efb24203e5f086a05774bff1d9e9071da5339</code><br>정책 <code>3cb83d74acf896d4a2b7320acf0ba15ac836a2aa3ba92f42ef253907b90538c9</code><br>사건 <code>61d3a5a9f9c6740a0a12af8aa1eab4da4b772056a6cb9bf9ce9bc68f08da04a1</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="TASK-links"><h2>연결된 항목</h2><a class="row" href="#REQ"><b>←  노드 계약 2.1</b><small>구현  ›</small></a><small>inferred_by_static_analysis</small><a class="row" href="#MOD"><b>→  노드 계약 2.1 동작</b><small>대상  ›</small></a><small>inferred_by_static_analysis</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Task">작업 목록으로</a></div></div><div class="pane" id="DEC">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Decision">결정</a>　/　DEC</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>검증 범위 결정</h1><p>실행 결과와 사람의 수락을 따로 기록합니다.</p>
+<div class="linkline"><a href="#node-DEC">노드맵</a><a href="#DEC-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#DEC-links">연결된 항목</a> <a href="index.html">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>승인된 범위를 넘는 작업은 분리하세요.</p>
+<dl><dt>담당</dt><dd>메인 에이전트</dd><dt>판정 기준</dt><dd>필수 검사 JOURNEY_OK 통과</dd><dt>확인할 수 없는 부분</dt><dd>실제 배포와 사용성은 별도 확인이 필요합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Work/project.json</p><code>python -B .ops/flow.py view DEC</code></details></article>
+<article id="DEC-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST">필수 검사</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="Compatibility.lean">Wiki/Compatibility.lean</a>　<code>0f7a8a84a9c0920e</code></p><p><a href="verified.json">Wiki/verified.json</a>　<code>944e1e2817347afa</code></p><p>반환 코드 0 · JOURNEY_OK</p>
+<code>59f62c159040b3d18e67c341edee3d10127c3ff2a61e6a18543bd5b52089fac4</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T04:33:49.636315+00:00 · project-v6-joint</p>
+대상 <code>3a19e32cd8c1cc18ffdbf00d860efb24203e5f086a05774bff1d9e9071da5339</code><br>정책 <code>3cb83d74acf896d4a2b7320acf0ba15ac836a2aa3ba92f42ef253907b90538c9</code><br>사건 <code>61d3a5a9f9c6740a0a12af8aa1eab4da4b772056a6cb9bf9ce9bc68f08da04a1</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="DEC-links"><h2>연결된 항목</h2><a class="row" href="#TEST"><b>→  필수 검사</b><small>기준  ›</small></a><small>inferred_by_static_analysis</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Decision">결정 목록으로</a></div></div><div class="pane" id="MOD">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　MOD</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>노드 계약 2.1 동작</h1><p>Build에 담은 기능은 명시한 검사기로 확인합니다.</p>
+<div class="linkline"><a href="#node-MOD">노드맵</a><a href="#MOD-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#MOD-links">연결된 항목</a> <a href="index.html">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>원본 코드와 의존성을 inputs에 포함하세요.</p>
+<dl><dt>담당</dt><dd>프로젝트 개발 담당</dd><dt>판정 기준</dt><dd>필수 검사 JOURNEY_OK 통과</dd><dt>확인할 수 없는 부분</dt><dd>실제 배포와 사용성은 별도 확인이 필요합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Build</p><code>python -B .ops/flow.py view MOD</code></details></article>
+<article id="MOD-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST">필수 검사</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="Compatibility.lean">Wiki/Compatibility.lean</a>　<code>0f7a8a84a9c0920e</code></p><p><a href="verified.json">Wiki/verified.json</a>　<code>944e1e2817347afa</code></p><p>반환 코드 0 · JOURNEY_OK</p>
+<code>59f62c159040b3d18e67c341edee3d10127c3ff2a61e6a18543bd5b52089fac4</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T04:33:49.636315+00:00 · project-v6-joint</p>
+대상 <code>3a19e32cd8c1cc18ffdbf00d860efb24203e5f086a05774bff1d9e9071da5339</code><br>정책 <code>3cb83d74acf896d4a2b7320acf0ba15ac836a2aa3ba92f42ef253907b90538c9</code><br>사건 <code>61d3a5a9f9c6740a0a12af8aa1eab4da4b772056a6cb9bf9ce9bc68f08da04a1</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="MOD-links"><h2>연결된 항목</h2><a class="row" href="#TASK"><b>←  기능 변경 및 재검증</b><small>대상  ›</small></a><small>inferred_by_static_analysis</small><a class="row" href="#TEST"><b>→  필수 검사</b><small>검사  ›</small></a><small>inferred_by_static_analysis</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><div class="pane" id="TEST">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Test">검사</a>　/　TEST</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>필수 검사</h1><p>JOURNEY_OK 신호와 종료 코드를 검사합니다.</p>
+<div class="linkline"><a href="#node-TEST">노드맵</a><a href="#TEST-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#TEST-links">연결된 항목</a> <a href="index.html">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>실패 원인을 고친 뒤 run을 실행하세요.</p>
+<dl><dt>담당</dt><dd>검증 담당</dd><dt>판정 기준</dt><dd>필수 검사 JOURNEY_OK 통과</dd><dt>확인할 수 없는 부분</dt><dd>실제 배포와 사용성은 별도 확인이 필요합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Tools/check.py</p><code>python -B .ops/flow.py view TEST</code></details></article>
+<article id="TEST-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST">필수 검사</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="Compatibility.lean">Wiki/Compatibility.lean</a>　<code>0f7a8a84a9c0920e</code></p><p><a href="verified.json">Wiki/verified.json</a>　<code>944e1e2817347afa</code></p><p>반환 코드 0 · JOURNEY_OK</p>
+<code>59f62c159040b3d18e67c341edee3d10127c3ff2a61e6a18543bd5b52089fac4</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T04:33:49.636315+00:00 · project-v6-joint</p>
+대상 <code>3a19e32cd8c1cc18ffdbf00d860efb24203e5f086a05774bff1d9e9071da5339</code><br>정책 <code>3cb83d74acf896d4a2b7320acf0ba15ac836a2aa3ba92f42ef253907b90538c9</code><br>사건 <code>61d3a5a9f9c6740a0a12af8aa1eab4da4b772056a6cb9bf9ce9bc68f08da04a1</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="TEST-links"><h2>연결된 항목</h2><a class="row" href="#DEC"><b>←  검증 범위 결정</b><small>기준  ›</small></a><small>inferred_by_static_analysis</small><a class="row" href="#MOD"><b>←  노드 계약 2.1 동작</b><small>검사  ›</small></a><small>inferred_by_static_analysis</small><a class="row" href="#REL"><b>←  로컬 묶음</b><small>조건  ›</small></a><small>inferred_by_static_analysis</small><a class="row" href="#V21"><b>←  명령 2.1</b><small>검증  ›</small></a><small>inferred_by_static_analysis</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Test">검사 목록으로</a></div></div><div class="pane" id="REL">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Release">배포</a>　/　REL</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>로컬 묶음</h1><p>제품과 위키를 한 버전으로 묶습니다.</p>
+<div class="linkline"><a href="#node-REL">노드맵</a><a href="#REL-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#REL-links">연결된 항목</a> <a href="index.html">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>검사 후 package와 check를 실행하세요.</p>
+<dl><dt>담당</dt><dd>메인 에이전트</dd><dt>판정 기준</dt><dd>필수 검사 JOURNEY_OK 통과</dd><dt>확인할 수 없는 부분</dt><dd>실제 배포와 사용성은 별도 확인이 필요합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>.delivery/delivery.py</p><code>python -B .ops/flow.py view REL</code></details></article>
+<article id="REL-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST">필수 검사</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="Compatibility.lean">Wiki/Compatibility.lean</a>　<code>0f7a8a84a9c0920e</code></p><p><a href="verified.json">Wiki/verified.json</a>　<code>944e1e2817347afa</code></p><p>반환 코드 0 · JOURNEY_OK</p>
+<code>59f62c159040b3d18e67c341edee3d10127c3ff2a61e6a18543bd5b52089fac4</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T04:33:49.636315+00:00 · project-v6-joint</p>
+대상 <code>3a19e32cd8c1cc18ffdbf00d860efb24203e5f086a05774bff1d9e9071da5339</code><br>정책 <code>3cb83d74acf896d4a2b7320acf0ba15ac836a2aa3ba92f42ef253907b90538c9</code><br>사건 <code>61d3a5a9f9c6740a0a12af8aa1eab4da4b772056a6cb9bf9ce9bc68f08da04a1</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="REL-links"><h2>연결된 항목</h2><a class="row" href="#TEST"><b>→  필수 검사</b><small>조건  ›</small></a><small>inferred_by_static_analysis</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Release">배포 목록으로</a></div></div><div class="pane" id="V21">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　V21</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>명령 2.1</h1><p>py -3.12 -B journey/cli.py show TEST --project ../research/Seed20-Example</p>
+<div class="linkline"><a href="#node-V21">노드맵</a><a href="#V21-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#V21-links">연결된 항목</a> <a href="index.html">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>해당 판의 기준 명령과 결과를 확인하세요.</p>
+<dl><dt>담당</dt><dd>메인 에이전트</dd><dt>판정 기준</dt><dd>같은 목표의 정보와 보호 조건을 보존하며 조작 수를 줄입니다.</dd><dt>확인할 수 없는 부분</dt><dd>사용자 체감 미측정</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Wiki/verified.json</p><code>python -B .ops/flow.py view V21</code></details></article>
+<article id="V21-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST">필수 검사</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="Compatibility.lean">Wiki/Compatibility.lean</a>　<code>0f7a8a84a9c0920e</code></p><p><a href="verified.json">Wiki/verified.json</a>　<code>944e1e2817347afa</code></p><p>반환 코드 0 · JOURNEY_OK</p>
+<code>59f62c159040b3d18e67c341edee3d10127c3ff2a61e6a18543bd5b52089fac4</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T04:33:49.636315+00:00 · project-v6-joint</p>
+대상 <code>3a19e32cd8c1cc18ffdbf00d860efb24203e5f086a05774bff1d9e9071da5339</code><br>정책 <code>3cb83d74acf896d4a2b7320acf0ba15ac836a2aa3ba92f42ef253907b90538c9</code><br>사건 <code>61d3a5a9f9c6740a0a12af8aa1eab4da4b772056a6cb9bf9ce9bc68f08da04a1</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="V21-links"><h2>연결된 항목</h2><a class="row" href="#TEST"><b>→  필수 검사</b><small>검증  ›</small></a><small>inferred_by_static_analysis</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><footer>실행 당시의 기록입니다. 최신 상태는 CLI의 check로 확인하세요.</footer></div></main>
+<nav class="mobile"><a href="#home">전체</a><a href="#node-map">노드맵</a><a href="#topics">주제</a><a href="#kind-Module">모듈</a><a href="#kind-Test">검사</a><a href="#trace">기록</a></nav><script id="node-controls">(() => {
+  "use strict";
+  const map = document.getElementById("node-map");
+  const all = (selector, scope = map) => Array.from(scope.querySelectorAll(selector));
+  const objects = all(".nm-obj");
+  const kinds = all(".nm-choice");
+  const panels = all(".nm-focus");
+  const root = map.querySelector(".nm-root");
+  const route = map.querySelector("#node-route");
+  const input = map.querySelector("#node-search");
+  const results = map.querySelector("#node-results");
+  const index = [...objects, ...all("[data-doc]")];
+  const link = (node, title) => {
+    const a = document.createElement("a");
+    a.textContent = title;
+    a.href = node.getAttribute("href");
+    return a;
+  };
+  const selected = () => objects.find(a => "#" + a.id === location.hash) || objects[0];
+  const currentType = a => kinds.find(k => k.dataset.type === a.dataset.kind);
+  function update() {
+    const a = selected(), k = currentType(a);
+    for (const item of [...objects, ...kinds]) {
+      if (item === a || item === k) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+    }
+    route.replaceChildren(link(root, root.textContent), " › ", link(k, k.firstChild.textContent),
+      " › ", a.querySelector("b").textContent, "　·　→ 나가는 관계　← 들어오는 관계");
+  }
+  function search() {
+    const terms = input.value.trim().toLowerCase().split(/\s+/);
+    results.replaceChildren();
+    results.hidden = !terms[0];
+    if (results.hidden) return;
+    for (const item of index) {
+      const text = (item.dataset.search || item.dataset.doc).toLowerCase();
+      if (terms.every(t => text.includes(t))) {
+        results.append(link(item, item.dataset.doc || item.dataset.object + " · " + item.querySelector("b").textContent));
+      }
+    }
+    if (!results.childElementCount) results.textContent = "일치하는 객체나 문서가 없습니다.";
+  }
+  function clear() {
+    input.value = "";
+    search();
+  }
+  input.parentElement.hidden = false;
+  input.addEventListener("input", search);
+  results.addEventListener("click", e => {
+    if (e.target.closest("a")) setTimeout(clear, 0);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+    if (e.key === "/" && e.target !== input && map.getClientRects().length) {
+      e.preventDefault();
+      input.focus();
+      return;
+    }
+    if (input.parentElement.contains(e.target)) {
+      if (e.key === "Escape") {
+        clear();
+        input.focus();
+      } else if (e.key === "Enter" && e.target === input && results.firstElementChild) {
+        results.firstElementChild.click();
+      } else if (["ArrowDown", "ArrowUp"].includes(e.key)) {
+        const list = [input, ...all("a", results)];
+        e.preventDefault();
+        list[(list.indexOf(e.target) + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length].focus();
+      }
+      return;
+    }
+    if (!e.key.startsWith("Arrow") || !e.target.closest(".nm-tree")) return;
+    const a = selected();
+    const columns = [[root], kinds, objects.filter(o => o.dataset.kind === a.dataset.kind),
+      all("a", panels.find(p => p.dataset.focus === a.dataset.object))];
+    const col = columns.findIndex(c => c.includes(e.target));
+    if (col < 0) return;
+    const row = columns[col], pos = row.indexOf(e.target);
+    let next;
+    if (e.key === "ArrowRight" && col < 3) {
+      if (col === 1 || col === 2) e.target.click();
+      next = [currentType(a), document.getElementById(e.target.hash.slice(1)), columns[3][0]][col];
+      if (col === 2) next = panels.find(p => p.dataset.focus === e.target.dataset.object).querySelector("a");
+    } else if (e.key === "ArrowLeft") next = [null, root, currentType(a), a][col];
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp")
+      next = row[(pos + (e.key === "ArrowDown" ? 1 : -1) + row.length) % row.length];
+    if (next) {
+      e.preventDefault();
+      next.focus();
+    }
+  });
+  window.addEventListener("hashchange", update);
+  update();
+})();</script></body></html>

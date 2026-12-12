@@ -1,0 +1,96 @@
+"""Build a new, isolated 2.0 project to certify each CLI extension and its wiki."""
+import argparse
+from pathlib import Path
+import json
+import html
+import shutil
+import subprocess
+import sys
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent
+CHECK='''from pathlib import Path
+import hashlib,json,subprocess,sys
+r=json.loads(Path("Wiki/verified.json").read_bytes())
+for n,h in r["implementation"].items():
+    if hashlib.sha256((Path("Build/journey")/n).read_bytes()).hexdigest()!=h:
+        raise ValueError(n)
+if not 0<r["new"]<r["old"] or r["human"]!="unmeasured" or r["adopted"]:
+    raise ValueError("Unsubstantiated conclusion")
+if hashlib.sha256(Path("Wiki/Compatibility.lean").read_bytes()).hexdigest()!=r["lean"]:
+    raise ValueError("Proof differs")
+if not r["scenario"]["recovered"] or not r["scenario"]["refused"]:
+    raise ValueError("Missing evidence")
+subprocess.run([sys.executable,"-B","Build/journey/cli.py","--help"],capture_output=True,check=True)
+print("JOURNEY_OK")
+'''
+
+
+def run(d,*args):
+    p=subprocess.run([sys.executable,"-B","-X","utf8",*args],cwd=d,encoding="utf8",capture_output=True,timeout=135)
+    if p.returncode:raise ValueError((p.stderr+p.stdout)[-400:])
+    return p.stdout
+
+
+def build(version,dest):
+    if dest.exists():raise ValueError("Use a new folder")
+    code=version.replace(".","")
+    src=HERE/"evidence"/version
+    rec=json.loads((src/"verified.json").read_bytes())
+    if rec["version"]!=version:raise ValueError("Version mismatch")
+    run(ROOT,"scripts/seed.py","init","--target",str(dest))
+    flow=".ops/flow.py"
+    run(dest,".delivery/delivery.py","prepare")
+    for sub in ["Build/journey","Build/ops","Tools"]:
+        (dest/sub).mkdir(parents=True)
+    for name in rec["implementation"]:
+        shutil.copyfile(HERE/name,dest/"Build/journey"/name)
+    for name in ("identity.py","records.py"):
+        shutil.copyfile(ROOT/"ops"/name,dest/"Build/ops"/name)
+    (dest/"Tools/check.py").write_bytes(CHECK.encode())
+    for name in ("verified.json","Compatibility.lean"):
+        shutil.copyfile(src/name,dest/"Wiki"/name)
+    trial=json.loads((HERE/"field"/(code+"b.json")).read_bytes())
+    title="노드 계약 "+version
+    run(dest,".ops/start.py","STEP-"+code,title,"하네스의 작동 경로와 변경 전후를 확인합니다.",
+        "Tools/check.py","JOURNEY_OK","Wiki/verified.json","Wiki/Compatibility.lean")
+    spec=dest/"Work/project.json"
+    obj=json.loads(spec.read_bytes())
+    index=dest/"Wiki/index.html"
+    previous=rec["previous"]
+    article=html.escape(trial["new_steps"][0])
+    body=["<article><h2>검사한 명령</h2><p>하네스 루트에서 실행합니다. 아래 예제 경로를 본인의 검증된 프로젝트 루트로 바꾸세요.</p>",
+          "<p><code>"+article+"</code></p><p>독립 과제에서 명령 실행과 필수 문서 열기 횟수를 셌습니다. 실제 사용자의 이해도와 수락은 미측정입니다.</p>"]
+    obj["required_jobs"]=["DOC-"+code]
+    for key,label in [("old",previous+"에서 같은 목표에 필요한 사용자 조작은 {value}회입니다."),
+                      ("new",version+"에서 같은 목표에 필요한 사용자 조작은 {value}회입니다."),
+                      ("counterexamples","승격 조건을 어긴 반례 {value}건을 거부했습니다.")]:
+        obj["logic"]["sources"].append(dict(id=key,test="TEST",file="Wiki/verified.json",path=[key],label=label))
+        obj["logic"]["steps"].append(dict(id=key,subject=key,value=rec[key],after=["test/TEST"],inline=True))
+        body.append('<p data-claim="'+key+'">'+label.format(value=rec[key])+'</p>')
+    for row in sorted(HERE.glob("evidence/*/verified.json")):
+        r=json.loads(row.read_bytes())
+        if r["version"]>version:continue
+        node="V"+r["version"].replace(".","")
+        name="명령 "+r["version"]
+        field=json.loads((HERE/"field"/(node[1:]+"b.json")).read_bytes())
+        obj["objects"].append(dict(id=node,type="Module",title=name,purpose=field["new_steps"][0],
+             source="Wiki/verified.json",criteria="같은 목표의 정보와 보호 조건을 보존하며 조작 수를 줄입니다.",
+             owner="메인 에이전트",next="해당 판의 기준 명령과 결과를 확인하세요.",limit="사용자 체감 미측정",tests=["TEST"],aliases=[name]))
+        obj["relations"].append([node,"검증","TEST","inferred_by_static_analysis"])
+    body.append('<p><a href="verified.json">판정과 반례</a> · <a href="Compatibility.lean">호환성 증명 원문</a></p></article>')
+    index.write_bytes(index.read_text("utf8").replace("REPLACE_BEFORE_DELIVERY",
+        "단일 역할의 로컬 프로젝트에서 인도 상태와 검사 근거를 확인합니다. 명령 기록은 노드맵의 모듈에서 판별로 읽으세요.").replace(
+        "<h1>사용법</h1>","<h1>"+title+"</h1>").replace("</main>","".join(body)+"</main>").encode())
+    spec.write_bytes((json.dumps(obj,ensure_ascii=False,indent=2)+"\n").encode())
+    for args in [("outline",),("draft",),("bootstrap","exercise")]:
+        run(dest,flow,*args)
+    print(dest.name,"draft and bootstrap ready")
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("version")
+    p.add_argument("target",type=Path)
+    a=p.parse_args()
+    build(a.version,a.target.resolve())

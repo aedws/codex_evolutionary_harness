@@ -1,0 +1,281 @@
+{
+  "version": "2.1",
+  "project": "PORT",
+  "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+  "old_steps": [
+    "py -3.12 -B .ops/flow.py ready",
+    "Get-Content .ops/README.md -Encoding UTF8"
+  ],
+  "new_steps": [
+    "py -3.12 -B journey/cli.py show TEST --project ../research/Seed20-Example"
+  ],
+  "answer": {
+    "delivery": "eligible_local",
+    "scope": "exercise",
+    "human": "pending",
+    "reason": [
+      "bootstrap_ready",
+      "reviewed",
+      "verified"
+    ],
+    "cwd": "Seed20-Example",
+    "check": "py -3.12 -B .ops/flow.py check",
+    "proof": "py -3.12 -B .ops/flow.py proof",
+    "test": "TEST",
+    "state": "verified",
+    "evidence": "Wiki/results.json",
+    "source": "Tools/check.py",
+    "marker": "PORT_OK",
+    "seq": 2
+  },
+  "before": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+  "after": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+  "measurement": {
+    "id": "FIELD-21B",
+    "worker": "arcade",
+    "date": "2026-12-12",
+    "baseline": "2.0",
+    "candidate": "2.1",
+    "old_cwd": "Seed20-Example",
+    "new_cwd": "codex_evolutionary_harness",
+    "target": "../research/Seed20-Example",
+    "environment": "Python 3.12, PYTHONUTF8=1, HARNESS_LEAN 설정, Lean 4.22.0",
+    "unit": "상태와 재검사 명령을 알아내기 위한 사용자 명령 또는 문서 열기 1회. 각 시작 위치에서 실행하며 환경 준비, 별도 검증과 지문 대조는 제외한다.",
+    "scope": "고정 수문 정상 설치본과 미등록 ID 조회를 확인했다. 사람 수락, 사용자 이해도와 시간, SQLite 손상 대응은 이 시험의 판단 범위 밖이다."
+  },
+  "baseline": {
+    "ready": {
+      "exit": 0,
+      "result": {
+        "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+        "bootstrap": "bootstrap_ready",
+        "review": "reviewed",
+        "verification": "verified",
+        "delivery": "eligible_local",
+        "human": "pending",
+        "scope": "exercise",
+        "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df"
+      }
+    },
+    "readme": {
+      "exit": 0,
+      "lines": [
+        3,
+        19,
+        72
+      ],
+      "sha256": "9055317fd2058e51f8562132cae7bdd55bb3866e880aa9c66b4a7e6007397c5a",
+      "finding": "설치 프로젝트 루트에서 .ops/flow.py 뒤에 check와 proof를 붙여 각각 실행 근거와 위키 증명을 대조한다."
+    },
+    "extra_steps": [
+      {
+        "command": "py -3.12 -B .ops/flow.py check",
+        "exit": 0,
+        "result": {
+          "status": "verified",
+          "seq": 2,
+          "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+          "results": {
+            "TEST": "verified"
+          },
+          "agents": {
+            "READ-1": "f3625f34f21566358070fe020599326b8fa8bcee9ba22025f81531bb3fb660dd"
+          },
+          "joint": {
+            "bootstrap": {
+              "state": "bootstrap_ready",
+              "scope": "exercise",
+              "head": "f0a0858b7f6ae6740bb8e427a114145d44a6c3175e4ef010b3b5036b87dd73f7",
+              "binding": "f2661db4ecd6b31206a701d96d26b679e0683eb426006d23c5aea204f9ec8c3f",
+              "objects": 6,
+              "documents": 11
+            },
+            "edition": "2.0",
+            "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+            "review": "ad6848a27cf8e617a193154b2dd71c5be41f51d06acf93ee840ffa0b88fdafd2",
+            "human": "pending"
+          }
+        }
+      },
+      {
+        "command": "py -3.12 -B .ops/flow.py proof",
+        "exit": 0,
+        "result": {
+          "version": "4.22.0",
+          "sha256": "c42705f883c4c40be2aba5c37679537531ac0fddd608fbace393151a27729e3a",
+          "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+          "theorems": [
+            "NoContradictions",
+            "MatchesEvidence",
+            "PremisesFirst",
+            "AllCovered"
+          ],
+          "transcript": "'NoContradictions' does not depend on any axioms\n'MatchesEvidence' does not depend on any axioms\n'PremisesFirst' does not depend on any axioms\n'AllCovered' does not depend on any axioms"
+        }
+      },
+      {
+        "command": "py -3.12 -B .ops/flow.py ask 검사",
+        "exit": 0,
+        "result": "검사 · 필수 검사  TEST\nPORT_OK 신호와 종료 코드를 검사합니다.\n현재  검사 통과 · 해당 버전의 필수 검사가 모두 통과했습니다.\n판정 기준  필수 검사 PORT_OK 통과\n담당  검증 담당\n출처  Tools/check.py\n남은 확인  실제 배포와 사용성은 별도 확인이 필요합니다.\n다음 행동  실패 원인을 고친 뒤 run을 실행하세요.\n  ← 기준 · 검증 범위 결정 (DEC, inferred_by_static_analysis)\n  ← 검사 · 방파제 동작 (MOD, inferred_by_static_analysis)\n  ← 조건 · 로컬 묶음 (REL, inferred_by_static_analysis)\n검사  TEST · Wiki/results.json\n실행 순번 2 · f4e095ddf6c6 · 사람 수락 미결\nWiki/objects.html#node-TEST\nWiki/objects.html#TEST"
+      }
+    ],
+    "detail": "TEST의 구체적인 파일명까지 확인하려면 ask 검사를 더할 수 있다. 이 응답에는 check와 proof를 다시 실행할 명령이 없다. 실제 비교 검증을 위해 check, proof, ask 검사를 별도로 실행했다."
+  },
+  "fingerprints": {
+    "method": "프로젝트 루트 아래 모든 일반 파일을 상대 경로(/ 구분)와 원본 바이트 SHA-256의 사전으로 만들고, Python json.dumps(sort_keys=True, ensure_ascii=False, separators=(',', ':'))의 UTF-8 바이트를 SHA-256으로 계산. 원장에는 .jsonl 파일만 포함.",
+    "initial": {
+      "files": 110,
+      "sha256": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+      "ledgers": 3,
+      "ledgers_sha256": "b0db63523a869c4ae3f171a26dd3e65965ae9ecbf3f5c1245d2ee031fb7ede36",
+      "selected": {
+        ".harness-release.json": "7d9b82674a70951d2332d1767898004deb60d944315469958b4092212804e8a6",
+        ".harness-seed.json": "f007b18f4976ba0a10c109ad3cd43ade3bdf7f245b4c8d4164104b602ec37772",
+        ".ops/flow.py": "10646ca5bbb429e9768315c3423861e5547859030d931e9145be11229f0a73bb",
+        ".ops/README.md": "9055317fd2058e51f8562132cae7bdd55bb3866e880aa9c66b4a7e6007397c5a",
+        "Gate-20.zip": "018df058d730e7acc9901e13d73c365869e9fcedc5eb5f9f782bca8bbe5dcd01",
+        "Wiki/index.html": "81dccfb0bf02af3d189111e3b6b37fe9cd74b36d74a7b8c138d71e600229d6fd",
+        "Work/agents.jsonl": "ee7a519fc944a66102810ebb257e28e0a67d13e315ad6451f08c0c2a7680acbe",
+        "Work/project.json": "dbc8f88e3b35b6446cc795e9df2da4f67fdc7f95dc08fd8b282863eaef7841b9",
+        "Work/review.json": "ad6848a27cf8e617a193154b2dd71c5be41f51d06acf93ee840ffa0b88fdafd2"
+      }
+    },
+    "after_baseline": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+    "ledgers_after_baseline": "b0db63523a869c4ae3f171a26dd3e65965ae9ecbf3f5c1245d2ee031fb7ede36",
+    "before_candidate": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+    "ledgers_before_candidate": "b0db63523a869c4ae3f171a26dd3e65965ae9ecbf3f5c1245d2ee031fb7ede36",
+    "ledgers_after_candidate": "b0db63523a869c4ae3f171a26dd3e65965ae9ecbf3f5c1245d2ee031fb7ede36"
+  },
+  "candidate": {
+    "exit": 0,
+    "source_sha256": "88eec0a0b05e8784ae6ee55b6437edde8b873bd7d7636bda381bfffa817372fb",
+    "internal_calls": [
+      "ready",
+      "check"
+    ],
+    "result": {
+      "version": "2.1",
+      "project": "PORT",
+      "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+      "bootstrap": "bootstrap_ready",
+      "review": "reviewed",
+      "verification": "verified",
+      "delivery": "eligible_local",
+      "human": "pending",
+      "scope": "exercise",
+      "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+      "node": {
+        "id": "TEST",
+        "name": "필수 검사",
+        "role": "Test",
+        "intent": "PORT_OK 신호와 종료 코드를 검사합니다.",
+        "inputs": [
+          "Tools/check.py"
+        ],
+        "outputs": [
+          "delivery",
+          "reason",
+          "snapshot",
+          "evidence"
+        ],
+        "checks": {
+          "TEST": {
+            "file": "Tools/check.py",
+            "marker": "PORT_OK",
+            "timeout": 60,
+            "evidence": [
+              "Wiki/results.json"
+            ]
+          }
+        },
+        "guarantee": "필수 검사 PORT_OK 통과",
+        "impact": [
+          [
+            "DEC",
+            "기준",
+            "TEST",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "MOD",
+            "검사",
+            "TEST",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "REL",
+            "조건",
+            "TEST",
+            "inferred_by_static_analysis"
+          ]
+        ],
+        "effects": "조회만 수행합니다. 검토·실행·배포 기록은 변경하지 않습니다.",
+        "exceptions": "대상 미등록, 지문 변경, 필수 검토 또는 근거 누락 시 인도를 차단합니다.",
+        "rules": {
+          "MUST": [
+            "보존된 설치 지문 대조",
+            "초기 설정과 독립 검토",
+            "같은 버전의 검사와 증명"
+          ],
+          "MAY": [
+            "py -3.12 -B .ops/flow.py ready",
+            "py -3.12 -B .ops/flow.py check",
+            "py -3.12 -B .ops/flow.py proof",
+            "py -3.12 -B .ops/flow.py view TEST"
+          ],
+          "MUST NOT": [
+            "검토 우회",
+            "사람 수락 자동 확정",
+            "이전 판정 재사용"
+          ]
+        },
+        "UNKNOWN": [
+          "실제 배포와 사용성은 별도 확인이 필요합니다.",
+          "실제 사용자의 수락과 운영 권한"
+        ],
+        "evidence": [
+          "Wiki/results.json"
+        ],
+        "recovery": {
+          "installation": "보존한 설치와 지문을 대조하고 별도 경로에 재설치하세요.",
+          "bootstrap": "원본과 접근 결정을 확인하고 초기 설정을 다시 실행하세요.",
+          "review": "새 검토 ID로 초기 설정과 독립 검토를 반복하세요.",
+          "verification": "입력이 같으면 head로 기록을 확인하고 생성 문서 손상은 repair로 복구하세요. 입력 변경은 새 검토가 필요합니다."
+        }
+      },
+      "check_cwd": "--project로 지정한 프로젝트 루트",
+      "check": "py -3.12 -B .ops/flow.py check",
+      "reason": "설치, 초기 설정, 독립 검토와 현재 판의 제품 검사 및 위키 증명이 일치합니다.",
+      "head": "f0a0858b7f6ae6740bb8e427a114145d44a6c3175e4ef010b3b5036b87dd73f7",
+      "results": {
+        "TEST": "verified"
+      }
+    }
+  },
+  "comparison": {
+    "old_cost": 2,
+    "new_cost": 1,
+    "saved": 1,
+    "answers_matched": 2,
+    "answers_required": 2,
+    "first_finding": "FIELD-21B의 첫 TEST 조회에서 설치 상태, 실행 결과, 검사 위치와 명령이 모두 일치했다. 같은 판에서 재시도하지 않았다.",
+    "final_finding": "기준판과 수정된 후보의 두 답이 모두 일치했다. 별도 확인으로 show UNKNOWN을 실행해 종료 1, 단계 lookup, 프로젝트 인도 가능 상태 유지와 등록된 ID 6개 안내를 확인했다. 별도 확인은 사용자 조작 수에서 제외했다.",
+    "retries_in_final_run": 0,
+    "candidate_revisions_observed": 1
+  },
+  "first_candidate": {
+    "source_sha256": "88eec0a0b05e8784ae6ee55b6437edde8b873bd7d7636bda381bfffa817372fb",
+    "exit": 0,
+    "inputs": [
+      "Tools/check.py"
+    ],
+    "check_cwd": "--project로 지정한 프로젝트 루트",
+    "check": "py -3.12 -B .ops/flow.py check",
+    "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+    "delivery": "eligible_local",
+    "before": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+    "after": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+    "ledgers_before": "b0db63523a869c4ae3f171a26dd3e65965ae9ecbf3f5c1245d2ee031fb7ede36",
+    "ledgers_after": "b0db63523a869c4ae3f171a26dd3e65965ae9ecbf3f5c1245d2ee031fb7ede36"
+  }
+}
