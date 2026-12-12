@@ -254,6 +254,33 @@ def validate_features(plan):
         require(isinstance(text,str) and text.isprintable(),"Invalid contract text")
         return "".join(c for c in unicodedata.normalize("NFKC",text).casefold() if c.isalnum())
     empty={"","todo","tbd","fixme","placeholder","na","미작성","작성예정","추후작성","입력하세요","예시","복사"}
+    def measurements(key):
+        return [(v[1],v[2],v[3]) for clause in key for v in clause[0]]
+    def condition_rows(obj,values):
+        # Only an explicit heading matching this node is metadata. Keep actual
+        # targets and retain the unmodified card for feature_index verification.
+        names=[unicodedata.normalize("NFKC",v).strip() for v in (obj["title"],obj["id"])]
+        rows,parsed,groups=[],[],{}
+        repeated="Repeated entry "+obj["id"]+" · conditions"
+        for value in values:
+            row=unicodedata.normalize("NFKC",value)
+            if ":" in row:
+                heading=r"^\s*(?:"+"|".join(map(re.escape,names))+r")\s*:\s*"
+                row=re.sub(heading,"",row,flags=re.I)
+            label=norm(row)
+            require(label not in empty,"Empty feature "+obj["id"]+" · conditions")
+            rows.append(row)
+            key=condition_key([row])
+            if key:parsed.append(key[0])
+            # Keep the punctuation guard unless both rows have distinct bounds.
+            group=groups.setdefault(label,set())
+            bounds=tuple(measurements(key)) if key else None
+            require(not group or (bounds and None not in group and bounds not in group),repeated)
+            group.add(bounds)
+        require(len(set(parsed))==len(parsed),repeated)
+        # A prose row leaves the whole-card comparison undecided, but cannot
+        # conceal equivalent numeric rows elsewhere on the same card.
+        return rows,tuple(sorted(parsed,key=repr)) if len(parsed)==len(rows) else None
     seen=set()
     raw=set()
     parsed_shapes={}
@@ -267,7 +294,11 @@ def validate_features(plan):
             values=card[key_name]
             require(isinstance(values,list) and values and all(norm(t) not in empty for t in values),
                     "Empty feature "+k+" · "+key_name)
-            require(len({norm(t) for t in values})==len(values),"Repeated entry "+k+" · "+key_name)
+            if key_name=="conditions":
+                conditions,threshold=condition_rows(obj,values)
+                values=conditions
+            else:
+                require(len({norm(t) for t in values})==len(values),"Repeated entry "+k+" · "+key_name)
             text.append(" ".join(values))
         # Node labels, punctuation and serial numbers alone cannot justify distinct contracts.
         def shape(row):
@@ -275,10 +306,9 @@ def validate_features(plan):
             for name in labels:
                 value=re.sub(r"(?<![a-z0-9_])"+re.escape(name.casefold())+r"(?![a-z0-9_])","",value)
             return re.sub(r"[\W\d_]+","",value)
-        threshold=condition_key(card["conditions"])
         family=tuple(shape(row) for field,row in zip(FIELDS,text) if field!="conditions")
         for previous,other in families.get(family,[]):
-            if previous==card["conditions"]:continue
+            if previous==conditions:continue
             def prose(lines):
                 plain=" ".join(lines)
                 plain=re.sub(r"((?:규칙|조항|항목|정책)\s+)\d+번(?=[은는이가]\s)",r"\1번",plain)
@@ -294,26 +324,24 @@ def validate_features(plan):
                     terms=re.split(r"\s+&\s+",prefix)
                     return sorted(re.sub(r"(?:한|하고|하|은|는)$","",t.strip()) for t in terms),tail
                 return plain
-            if prose(previous)==prose(card["conditions"]):
+            if prose(previous)==prose(conditions):
                 raise ValueError("Copied contract "+k)
-            if re.search(r"지정한|설정한|설정된|해당 지역|현지 |지난달|평균 |기본값|정해진|정한\s|미정|미확인|별도\s*기준|기준표|추후", " ".join(previous+card["conditions"])):
+            if re.search(r"지정한|설정한|설정된|해당 지역|현지 |지난달|평균 |기본값|정해진|정한\s|미정|미확인|별도\s*기준|기준표|추후", " ".join(previous+conditions)):
                 raise PendingContract("미결 · "+k+" · 참조하는 기준의 원본과 적용 범위를 확인하세요.")
-            if bool(other)!=bool(threshold) or (not threshold and re.search(r"\d"," ".join(previous+card["conditions"]))):
+            if bool(other)!=bool(threshold) or (not threshold and re.search(r"\d"," ".join(previous+conditions))):
                 raise PendingContract("미결 · "+k+" · 수치와 참조 기준을 기존 계약·실행과 대조하세요.")
-            if not threshold and not opposed_conditions(previous,card["conditions"]):
+            if not threshold and not opposed_conditions(previous,conditions):
                 raise PendingContract("미결 · "+k+" · 구별 가능한 적용 조건과 반례를 확인하세요.")
             if threshold:
                 def dimensions(key):
                     return sorted(v[3] for clause in key for v in clause[0])
-                def measurements(key):
-                    return [(v[1],v[2],v[3]) for clause in key for v in clause[0]]
                 if other!=threshold and measurements(other)==measurements(threshold) and len(measurements(other))==1:
                     # A shared threshold alone does not establish that the target changed.
-                    if any(re.match(r"^\S+\s+\S+[은는]\s+",t) for t in previous+card["conditions"]):
+                    if any(re.match(r"^\S+\s+\S+[은는]\s+",t) for t in previous+conditions):
                         raise PendingContract("미결 · "+k+" · 이름 외에 달라진 적용 대상을 확인하세요.")
                 if set(dimensions(threshold))!=set(dimensions(other)):
                     raise PendingContract("미결 · "+k+" · 단위와 적용 범위를 확인하세요.")
-        families.setdefault(family,[]).append((card["conditions"],threshold))
+        families.setdefault(family,[]).append((conditions,threshold))
         def signature(normalize):
             return tuple(threshold if field=="conditions" and threshold else normalize(row)
                          for field,row in zip(FIELDS,text))

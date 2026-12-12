@@ -44,12 +44,12 @@
     "Work/suite.py"
   ],
   "required_jobs": [
-    "CLOSED-RANGE",
-    "FIX-E",
-    "FINAL-PAIR",
+    "MULTI-BOUND",
+    "CORE-REG",
+    "COST-MATCH",
     "LAST-SAMPLE",
-    "CLOSE-CODE",
-    "RECOVERY-READ"
+    "FINAL-CODE",
+    "FINAL-DOC"
   ],
   "command": "py -3.12 -B ops/flow.py",
   "guide": "#start",
@@ -129,7 +129,11 @@
         "tests/test_pair40.py",
         "journey/cycle_table.py",
         "journey/cycle_text.py",
-        "promotion/decision.py"
+        "promotion/decision.py",
+        "Wiki/studies35.json",
+        "promotion/studies35.json",
+        "journey/host.py",
+        "tests/test_session40.py"
       ]
     }
   },
@@ -1101,7 +1105,7 @@
           "questions"
         ],
         "label": "신호 구간 과제에서 계약으로 판단한 질문은 {value}개입니다.",
-        "file": "Wiki/studies.json",
+        "file": "Wiki/studies35.json",
         "test": "TEST-FIELD"
       },
       {
@@ -1112,7 +1116,7 @@
           "unresolved"
         ],
         "label": "신호 구간 과제에서 조건을 빼자 미결로 남은 답은 {value}개입니다.",
-        "file": "Wiki/studies.json",
+        "file": "Wiki/studies35.json",
         "test": "TEST-FIELD"
       },
       {
@@ -1123,7 +1127,7 @@
           "observations"
         ],
         "label": "신호 구간 과제에서 기본판과 교체판, 확장판에서 기록한 실행은 {value}건입니다.",
-        "file": "Wiki/studies.json",
+        "file": "Wiki/studies35.json",
         "test": "TEST-FIELD"
       },
       {
@@ -1134,7 +1138,7 @@
           "questions"
         ],
         "label": "책의 이동 이력 과제에서 계약으로 판단한 질문은 {value}개입니다.",
-        "file": "Wiki/studies.json",
+        "file": "Wiki/studies35.json",
         "test": "TEST-FIELD"
       },
       {
@@ -1145,7 +1149,7 @@
           "unresolved"
         ],
         "label": "책의 이동 이력 과제에서 조건을 빼자 미결로 남은 답은 {value}개입니다.",
-        "file": "Wiki/studies.json",
+        "file": "Wiki/studies35.json",
         "test": "TEST-FIELD"
       },
       {
@@ -1156,7 +1160,7 @@
           "observations"
         ],
         "label": "책의 이동 이력 과제에서 기본판과 교체판, 확장판에서 기록한 실행은 {value}건입니다.",
-        "file": "Wiki/studies.json",
+        "file": "Wiki/studies35.json",
         "test": "TEST-FIELD"
       },
       {
@@ -1231,9 +1235,172 @@
           "stock"
         ],
         "label": "발주 예제의 전체 재고 입력은 {value}행입니다."
+      },
+      {
+        "id": "core0questions",
+        "test": "TEST-FIELD",
+        "file": "Wiki/studies.json",
+        "path": [
+          "observed",
+          0,
+          "questions"
+        ],
+        "label": "문서 색인 찾기 · 전체 계약으로 예측해 확장판 결과와 일치한 문항 · {value}건"
+      },
+      {
+        "id": "core1questions",
+        "test": "TEST-FIELD",
+        "file": "Wiki/studies.json",
+        "path": [
+          "observed",
+          1,
+          "questions"
+        ],
+        "label": "안내문 교정 · 전체 계약으로 예측해 확장판 결과와 일치한 문항 · {value}건"
+      },
+      {
+        "id": "core2questions",
+        "test": "TEST-FIELD",
+        "file": "Wiki/studies.json",
+        "path": [
+          "observed",
+          2,
+          "questions"
+        ],
+        "label": "회의 시간 찾기 · 전체 계약으로 예측해 확장판 결과와 일치한 문항 · {value}건"
+      },
+      {
+        "id": "core3questions",
+        "test": "TEST-FIELD",
+        "file": "Wiki/studies.json",
+        "path": [
+          "observed",
+          3,
+          "questions"
+        ],
+        "label": "당번 배정 · 전체 계약으로 예측해 확장판 결과와 일치한 문항 · {value}건"
+      },
+      {
+        "id": "core0unresolved",
+        "test": "TEST-FIELD",
+        "file": "Wiki/studies.json",
+        "path": [
+          "observed",
+          0,
+          "unresolved"
+        ],
+        "label": "문서 색인 찾기 · 핵심 규칙을 뺀 설명에서 미결로 남은 문항 · {value}건"
+      },
+      {
+        "id": "core1unresolved",
+        "test": "TEST-FIELD",
+        "file": "Wiki/studies.json",
+        "path": [
+          "observed",
+          1,
+          "unresolved"
+        ],
+        "label": "안내문 교정 · 핵심 규칙을 뺀 설명에서 미결로 남은 문항 · {value}건"
+      },
+      {
+        "id": "core2unresolved",
+        "test": "TEST-FIELD",
+        "file": "Wiki/studies.json",
+        "path": [
+          "observed",
+          2,
+          "unresolved"
+        ],
+        "label": "회의 시간 찾기 · 핵심 규칙을 뺀 설명에서 미결로 남은 문항 · {value}건"
+      },
+      {
+        "id": "core3unresolved",
+        "test": "TEST-FIELD",
+        "file": "Wiki/studies.json",
+        "path": [
+          "observed",
+          3,
+          "unresolved"
+        ],
+        "label": "당번 배정 · 핵심 규칙을 뺀 설명에서 미결로 남은 문항 · {value}건"
+      },
+      {
+        "id": "core0observations",
+        "test": "TEST-FIELD",
+        "file": "Wiki/studies.json",
+        "path": [
+          "observed",
+          0,
+          "observations"
+        ],
+        "label": "문서 색인 찾기 · 세 구현을 명령행에서 직접 실행한 횟수 · {value}건"
+      },
+      {
+        "id": "core1observations",
+        "test": "TEST-FIELD",
+        "file": "Wiki/studies.json",
+        "path": [
+          "observed",
+          1,
+          "observations"
+        ],
+        "label": "안내문 교정 · 세 구현을 명령행에서 직접 실행한 횟수 · {value}건"
+      },
+      {
+        "id": "core2observations",
+        "test": "TEST-FIELD",
+        "file": "Wiki/studies.json",
+        "path": [
+          "observed",
+          2,
+          "observations"
+        ],
+        "label": "회의 시간 찾기 · 세 구현을 명령행에서 직접 실행한 횟수 · {value}건"
+      },
+      {
+        "id": "core3observations",
+        "test": "TEST-FIELD",
+        "file": "Wiki/studies.json",
+        "path": [
+          "observed",
+          3,
+          "observations"
+        ],
+        "label": "당번 배정 · 세 구현을 명령행에서 직접 실행한 횟수 · {value}건"
       }
     ],
-    "sums": [],
+    "sums": [
+      {
+        "id": "allquestions",
+        "terms": [
+          "core0questions",
+          "core1questions",
+          "core2questions",
+          "core3questions"
+        ],
+        "label": "전체 계약으로 예측해 확장판 결과와 일치한 문항 합계 · {value}건"
+      },
+      {
+        "id": "allunresolved",
+        "terms": [
+          "core0unresolved",
+          "core1unresolved",
+          "core2unresolved",
+          "core3unresolved"
+        ],
+        "label": "핵심 규칙을 뺀 설명에서 미결로 남은 문항 합계 · {value}건"
+      },
+      {
+        "id": "allobservations",
+        "terms": [
+          "core0observations",
+          "core1observations",
+          "core2observations",
+          "core3observations"
+        ],
+        "label": "세 구현을 명령행에서 직접 실행한 횟수 합계 · {value}건"
+      }
+    ],
     "steps": [
       {
         "id": "stops",
@@ -1602,6 +1769,150 @@
         "inline": true,
         "after": [
           "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "core0questions",
+        "subject": "core0questions",
+        "value": 12,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "core1questions",
+        "subject": "core1questions",
+        "value": 12,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "core2questions",
+        "subject": "core2questions",
+        "value": 12,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "core3questions",
+        "subject": "core3questions",
+        "value": 12,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "allquestions",
+        "subject": "allquestions",
+        "value": 48,
+        "inline": true,
+        "after": [
+          "core0questions",
+          "core1questions",
+          "core2questions",
+          "core3questions"
+        ]
+      },
+      {
+        "id": "core0unresolved",
+        "subject": "core0unresolved",
+        "value": 12,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "core1unresolved",
+        "subject": "core1unresolved",
+        "value": 12,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "core2unresolved",
+        "subject": "core2unresolved",
+        "value": 12,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "core3unresolved",
+        "subject": "core3unresolved",
+        "value": 12,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "allunresolved",
+        "subject": "allunresolved",
+        "value": 48,
+        "inline": true,
+        "after": [
+          "core0unresolved",
+          "core1unresolved",
+          "core2unresolved",
+          "core3unresolved"
+        ]
+      },
+      {
+        "id": "core0observations",
+        "subject": "core0observations",
+        "value": 36,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "core1observations",
+        "subject": "core1observations",
+        "value": 36,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "core2observations",
+        "subject": "core2observations",
+        "value": 36,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "core3observations",
+        "subject": "core3observations",
+        "value": 36,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "allobservations",
+        "subject": "allobservations",
+        "value": 144,
+        "inline": true,
+        "after": [
+          "core0observations",
+          "core1observations",
+          "core2observations",
+          "core3observations"
         ]
       }
     ]

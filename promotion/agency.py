@@ -9,6 +9,8 @@ import json
 ROOT=Path(__file__).resolve().parents[1]
 NAMES=("cognitiveIndependence","expressionFreedom")
 FIELDS=("inputs","outputs","effects","conditions","exceptions","recovery","unknown")
+PHASES=("stale","failed","expanded")
+ARCHIVE35="1d0a9186b1f840a2e5556606262b403df19f3b7c41aedaf72cba2a81b66151ae"
 
 
 def need(ok):
@@ -97,17 +99,22 @@ def scope(data,authority):
     return {"questions":len(spec),"observations":len(results),"unresolved":unresolved}
 
 
-def installed(data,policy,study,assignment,current):
+def installed(data,policy,study,assignment,current,project=None):
     need(hashes(data)==policy["hashes"])
+    need({p for p in data if p.endswith("/Work/runs.jsonl")} ==
+         {phase+"/Work/runs.jsonl" for phase in PHASES})
     read=lambda name:decode(data[name])
     request=decode(study["proposal.json"])
     cards=decode(study["contract.json"])
     programs=assignment["programs"]
     active=request["name"]
     views={}
-    for phase in ("stale","failed","expanded"):
+    attempts,events=set(),set()
+    for phase in PHASES:
         prefix=phase+"/"
         plan=read(prefix+"Work/project.json")
+        if project is not None:
+            need(identifier(plan["id"])==identifier(project))
         rows=[decode(row) for row in data[prefix+"Work/runs.jsonl"].splitlines()]
         need([r["kind"] for r in rows]==["started","finished"])
         previous=None
@@ -117,6 +124,9 @@ def installed(data,policy,study,assignment,current):
             need(previous==identity(r))
         a,b=(r["data"] for r in rows)
         need(a["attempt"]==b["attempt"] and a["target"]==b["target"] and b["drift"] is False)
+        need(type(a["attempt"]) is str and a["attempt"].strip() and pin(a["target"]))
+        attempts.add(a["attempt"])
+        events.add(previous)
         need(a["review"]["installation"]==current and a["review"]["bootstrap"]["scope"]=="exercise")
         for path in ("Work/project.json",policy["checker"]):
             need(a["review"]["sources"][path]==policy["hashes"][prefix+path])
@@ -128,6 +138,7 @@ def installed(data,policy,study,assignment,current):
         checks=set(plan["checks"])
         results=b["results"]
         need(checks and set(results)==checks)
+        need(all(type(result["code"]) is int for result in results.values()))
         need({n["id"] for n in plan["objects"]}==set(plan["features"])==set(plan["feature_index"]))
         for name in request["anchors"]+([active] if phase=="expanded" else []):
             need(plan["features"][name]==cards[name] and plan["feature_index"][name]["card"]==identity(cards[name]))
@@ -161,6 +172,8 @@ def installed(data,policy,study,assignment,current):
         need(d["delivery"]=="unverified" and d["knowledge"]=="UNKNOWN" and set(d["coverage"]["required"])==checks)
         views[phase]=d
     need(views["stale"]["basis"]!=views["failed"]["basis"])
+    need(len(attempts)==len(events)==len(PHASES))
+    return attempts,events
 
 
 def executions():
@@ -222,7 +235,7 @@ def population(registry, studies):
         need(type(registry[field]) is str and registry[field].strip())
     domains = Counter()
     seen = {field: set() for field in ("project", "source", "ancestry", "fixture")}
-    authors, evaluators, holdouts = set(), set(), set()
+    assignments, cohorts = {}, set()
     for name, row in rows.items():
         need(row["eligible"] is True and row["available"] is True)
         need(row["passed"] is True and row["shared"] is False)
@@ -233,16 +246,20 @@ def population(registry, studies):
             value = identifier(row[field])
             need(value not in values)
             values.add(value)
-        authors.update(identifier(row[k]) for k in ("proposer", "implementer"))
-        evaluators.add(identifier(row["evaluator"]))
+        # A proposer may cover the ordinary and withheld work of one domain.
+        # The other three roles are independent for every project.
+        for role in ("proposer", "implementer", "reader", "evaluator"):
+            person = identifier(row.get(role))
+            assignment = (role, domain if role == "proposer" else name)
+            need(assignments.setdefault(person, assignment) == assignment)
         need(type(row["holdout"]) is bool)
-        if row["holdout"]:
-            holdouts.add(domain)
-    need(authors.isdisjoint(evaluators) and holdouts == set(domains))
+        cohorts.add((domain, row["holdout"]))
+    need(all((domain, True) in cohorts for domain in domains))
     if level == "domain":
         need(len(domains) == 1)
     if level == "core":
         need(len(domains) >= 2)
+        need(all((domain, False) in cohorts for domain in domains))
     if level != "project":
         need(min(domains.values()) >= 2)
 
@@ -251,26 +268,40 @@ def trials_for_registry(data,policy):
     """Check the contents of a supplied archive, without asserting currency."""
     current=policy["installation"]
     studies=policy["studies"]
+    need(pin(current) and type(studies) is dict and type(data["studies"]) is dict)
     need(set(studies)==set(data["studies"]) and len(studies)>=2)
+    need(set(policy["integrated"])==set(data["integrated"])<=set(studies) and data["integrated"])
+    projects={}
     if "population" in policy:
         population(policy["population"], studies)
+        if policy["population"]["level"]=="core":
+            projects=policy["population"]["projects"]
+            need(set(policy["integrated"])==set(studies))
     trials={name:scope(data["studies"][name],task) for name,task in studies.items()}
+    need(same(data["observed"],list(trials.values())))
     independent_inputs(data, studies)
     need(len({task["hashes"]["frozen.json"] for task in studies.values()})==len(studies))
-    need(set(policy["integrated"])==set(data["integrated"])<=set(studies) and data["integrated"])
+    attempts,events=set(),set()
     for name,assignment in policy["integrated"].items():
-        installed(data["integrated"][name],assignment,data["studies"][name],studies[name],current)
-    need(data["observed"]==[v for v in trials.values()])
+        project=projects[name]["project"] if projects else None
+        ids,refs=installed(data["integrated"][name],assignment,data["studies"][name],
+                           studies[name],current,project)
+        need(attempts.isdisjoint(ids) and events.isdisjoint(refs))
+        attempts.update(ids)
+        events.update(refs)
     return trials
+
+
+def archive35():
+    policy = (ROOT/"promotion/studies35.json").read_bytes()
+    data = (ROOT/"Wiki/studies35.json").read_bytes()
+    need(identity([digest(policy), digest(data)]) == ARCHIVE35)
+    return decode(data), decode(policy)
 
 
 def historical():
     """The shipped 3.5 archive can be inspected but cannot qualify this candidate."""
-    policy = (ROOT/"promotion/studies.json").read_bytes()
-    data = (ROOT/"Wiki/studies.json").read_bytes()
-    need(identity([digest(policy), digest(data)]) ==
-         "1d0a9186b1f840a2e5556606262b403df19f3b7c41aedaf72cba2a81b66151ae")
-    return trials_for_registry(decode(data), decode(policy))
+    return trials_for_registry(*archive35())
 
 
 def evaluate(data,policy):
@@ -282,10 +313,9 @@ def evaluate(data,policy):
 
 
 def replay():
-    """Select the immutable historical archive or require current E03 evidence."""
+    """Replay only a complete current core study. Historical controls are separate."""
     policy = decode((ROOT/"promotion/studies.json").read_bytes())
-    if "population" not in policy:
-        return historical()
+    need("population" in policy and policy["population"]["level"]=="core")
     return evaluate(decode((ROOT/"Wiki/studies.json").read_bytes()), policy)
 
 

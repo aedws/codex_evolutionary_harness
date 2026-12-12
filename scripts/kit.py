@@ -74,6 +74,8 @@ PUBLIC_FILES = (
     'promotion/independence.py',
     'promotion/regress.py',
     'promotion/studies.json',
+    'promotion/studies35.json',
+    'tests/test_session40.py',
     'promotion/receipts.py',
     'promotion/measure.py',
     'promotion/compare_cost.py',
@@ -117,7 +119,7 @@ OPTIONAL = (
     "Work/projection.json", "Work/runs.jsonl", "Work/agents.jsonl", "Work/field.py",
     "journey/evidence/2.5/verified.json", "journey/panel.html", "journey/reference.json",
 )
-WIKI_FILES = ("trial40.json", "index.html", "objects.html", "common.css", "summary.json", "observations.json", "change.json", "history.json", "names.json", "claims.json", "rounds.json", "scope.json", "agency.json", "studies.json")
+WIKI_FILES = ("trial40.json", "index.html", "objects.html", "common.css", "summary.json", "observations.json", "change.json", "history.json", "names.json", "claims.json", "rounds.json", "scope.json", "agency.json", "studies35.json", "studies.json")
 PUBLIC_TYPES = {".py", ".md", ".html", ".css", ".json", ".txt", ".js", ".svg",
                 ".webp", ".png", ".jpg", ".jpeg", ".gif", ".ogg", ".wav", ".mp3", ".pdf"}
 

@@ -52,8 +52,20 @@ def performance(samples):
 
 OLD="056a070ca429629c71ba9929eba404cef2c709745c34d117ef6e13e2a2c346ac"
 NEW=json.loads((ROOT/"installation.json").read_bytes())["sha256"]
-COMMAND="py -3.12 -B journey/cli.py now MOD --project $Project"
+# The literal PowerShell input is also the source of the executed argv.
+# Both sessions already have one $Project variable. Neither uses an alias.
+COMMANDS={"old":"py -3.12 -B journey/cli.py now MOD --project $Project",
+          "new":"py -3.12 -B journey/now.py MOD $Project"}
 BOOT="py -3.12 -B .ops/flow.py bootstrap exercise"
+# For this Names task, bootstrap.evaluate hashes the same atlas on both
+# releases. Only the event heads and review snapshots identify distinct runs.
+NAMES_BINDING="631d58f62363d815e03681889f2b66743a742b996fb49350de3d86741976dbe6"
+PREPARATION="""격리 시연 · 명단을 내보낼 때 이름 양끝의 공백만 지워 주세요.
+Unexpected conversion {"name": "  이 하나  ", "city": " 부산 "}
+EXPORT_OK {"name": "이 하나", "city": " 부산 "}
+도시 칸도 바뀌었나요? 이름 안의 공백과 도시 칸은 그대로 둡니다.
+미확인 · 중복 열 이름과 다른 문자 인코딩은 확인하지 않았습니다.
+복원한 파일 · Wiki/objects.html"""
 
 
 def expected_hashes():
@@ -70,31 +82,57 @@ def check_step(step,cmd,code):
          and type(step["out"]) is str and step["out"].strip(),"Invalid command, result or timing")
 
 
+def changed_view(changes,action,details=False):
+    """Independent oracle for the two edited files, in display order."""
+    lines=["인도 보류 · 등록 범위 2건 변경 · 검토 만료, 오류 여부 미확인"]
+    for label,(name,(before,after)) in zip(("제품","검사"),changes.items(),strict=True):
+        lines.append(f"{label} 수정 · {name}  {before[:12]} → {after[:12]}")
+        if details:
+            lines.extend(("  이전 "+before,"  현재 "+after))
+    lines.append("다음 · "+action)
+    if details:
+        lines.extend(("등록된 제품·위키·검사와 검토 자료를 비교했습니다. 미등록 파일은 범위 밖입니다.",
+                      "경로가 바뀌면 삭제와 추가를 구분합니다. 자동으로 원복하지 않습니다."))
+    return "\n".join(lines)
+
+
+def distinct(pairs):
+    need(len(pairs)==len(dict(pairs)),"Duplicate field in bootstrap receipt")
+    return dict(pairs)
+
+
 def assess(data):
-    need(data["widths"]==list(WIDTHS) and data["ceiling_ns"]==CAP_NS and
+    need(set(data)=={"task","widths","ceiling_ns","setup","hashes","project","pairs"} and
+         data["widths"]==list(WIDTHS) and all(type(w) is int for w in data["widths"]) and
+         type(data["ceiling_ns"]) is int and data["ceiling_ns"]==CAP_NS and
          data["task"]=="review-window" and len(data["pairs"])==10,"Changed task")
     path=data["project"]
     need(re.fullmatch(r"[A-Za-z0-9_-]+",path),"Invalid project alias")
     setup=data["setup"]
     need(set(setup)=={"old","new"} and OLD!=NEW,"Missing pair")
+    seen={NAMES_BINDING,OLD,NEW}
     for side,pin in (("old",OLD),("new",NEW)):
         prep=setup[side]
         need(len(prep)==2,"Preparation differs")
         check_step(prep[0],"py -3.12 -B journey/names.py --create ../"+path+side,0)
         check_step(prep[1],BOOT,0)
-        info=json.loads(prep[1]["out"])
+        info=json.loads(prep[1]["out"],object_pairs_hook=distinct)
         release=info["release"]
         canonical=json.dumps({k:v for k,v in release.items() if k!="sha256"},
                              sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()
+        boot=info["bootstrap"]
         need(release["sha256"]==pin==hashlib.sha256(canonical).hexdigest()
-             and info["bootstrap"]["state"]=="bootstrap_ready" and info["bootstrap"]["scope"]=="exercise"
-             and "EXPORT_OK " in prep[0]["out"] and "Unexpected conversion " in prep[0]["out"]
-             and "복원한 파일 · Wiki/objects.html" in prep[0]["out"]
-             and prep[0]["out"]==setup["old"][0]["out"],"Preparation differs")
-    hashes=data["hashes"]
-    need(hashes==expected_hashes(),"Incorrect inputs")
+             and boot["state"]=="bootstrap_ready" and boot["scope"]=="exercise"
+             and prep[0]["out"]==PREPARATION,"Preparation differs")
+        need(boot.get("binding")==NAMES_BINDING,"Wrong Names task binding")
+        for ref in (boot.get("head"),info.get("review")):
+            need(type(ref) is str and re.fullmatch("[0-9a-f]{64}",ref)
+                 and ref!="0"*64 and ref not in seen,"Missing or reused preparation")
+            seen.add(ref)
+    hashes=expected_hashes()
+    need(data["hashes"]==hashes,"Incorrect inputs")
+    expected=changed_view(hashes,"새 ID로 초기 설정과 독립 검토 후 봉인하고 다시 검사하세요.")
     timings=[]
-    screens={}
     for i,pair in enumerate(data["pairs"]):
         order=["old","new"] if i%2==0 else ["new","old"]
         need(set(pair)=={"order","old","new"} and pair["order"]==order,"Order changed")
@@ -103,14 +141,9 @@ def assess(data):
             steps=pair[side]
             need(len(steps)==1,"Expected one query")
             step=steps[0]
-            check_step(step,COMMAND,1)
-            now=step["out"]
-            lines=now.splitlines()
-            need(lines[0]=="인도 보류 · 등록 범위 2건 변경 · 검토 만료, 오류 여부 미확인"
-                 and lines[-1].startswith("다음 · ") and "다시 검사" in lines[-1] and "독립 검토" in lines[-1]
-                 and all(now.count(k)==1 and f"{label} 수정 · {k}  {hashes[k][0][:12]} → {hashes[k][1][:12]}"
-                         in lines for k,label in zip(FILES,("제품","검사"),strict=True)),"Incomplete evidence")
-            need(screens.setdefault(side,now)==now,"Unstable output")
+            check_step(step,COMMANDS[side],1)
+            need(step["ns"]<=CAP_NS,"Slow query")
+            need(step["out"]==expected,"Wrong review status, file revisions or next action")
             elapsed[side]=step["ns"]
         timings.append(elapsed)
     return {str(w):{s:metrics(setup[s],data["pairs"][0][s],w) for s in ("old","new")} for w in WIDTHS},timings
@@ -133,7 +166,8 @@ def collect(baseline,work,output):
                             env=dict(os.environ,PYTHONIOENCODING="utf-8"))
         ns=time.perf_counter_ns()-start
         need(proc.returncode==expected,cmd+" failed "+proc.stderr[-200:])
-        return dict(cmd=cmd,out=proc.stdout.strip(),err=proc.stderr,ns=ns,code=proc.returncode,retry=False)
+        # Keep blank lines, padding and control characters visible to assess().
+        return dict(cmd=cmd,out=proc.stdout.removesuffix("\n"),err=proc.stderr,ns=ns,code=proc.returncode,retry=False)
     sha=lambda b:hashlib.sha256(b).hexdigest()
     hashes={}
     for side,folder in projects.items():
@@ -148,7 +182,7 @@ def collect(baseline,work,output):
     for i in range(10):
         pair=dict(order=["old","new"] if i%2==0 else ["new","old"])
         for side in pair["order"]:
-            pair[side]=[launch(side,tools[side],COMMAND,1)]
+            pair[side]=[launch(side,tools[side],COMMANDS[side],1)]
         pairs.append(pair)
     need(all(sha((p/k).read_bytes())==hashes[k][1] for k in FILES for p in projects.values()),"Concurrent edit")
     data=dict(task="review-window",widths=list(WIDTHS),ceiling_ns=CAP_NS,setup=setup,hashes=hashes,

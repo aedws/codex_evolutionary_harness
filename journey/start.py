@@ -11,10 +11,10 @@ sys.path.insert(0, str(ROOT/"ops"))
 from records import safe, key
 from identity import inventory
 
-PIN = "1b56edc3dd9768a0a8967b7c5b39a0c978f7312815c10634f18a5f99509e97b3"
+PIN = "3319bf23c178534faf36b16f77a279d83237a1a11fc0c6c15d97f8e66e112121"
 LOCAL = {
-    "journey/cli.py":"20a603c6a50870e64dac1b10b00664eb325553ee9dfd81cc687a161e7847c943",
-    "journey/now.py":"e113a2f54921ee21962712c98a7863f3b2e12a9e62e318a897fdaeea106e87b6",
+    "journey/cli.py":"8bdca95f04231a485ea38e294c004ead795eb70e605fc8cfb093c820e4dd75b7",
+    "journey/now.py":"079310bc6c10f928e078d6fa31702f42c250fc24d0d71bc74ebc73d24f751e47",
     "journey/desk.py":"006a49c239ebf5718c0f58e2c2949530ec117dd64f93bf2ec3a2e09ded42f560",
     "journey/panel.html":"2301cb0dcd5965c6102414e03d786dd139e32b7a21119af212b564f216582f22",
 }
@@ -63,7 +63,7 @@ def inspect(root,tool=ROOT,bundle="Tools/portcli/cli.py"):
         if inventory(root)["sha256"]!=PIN:
             return info
         data=entry(root,".ops/flow.py")
-        if sha256(data).hexdigest()!="7ff922f5285d1fc538743079f04469758c44f4a61e61e5c3b5b24c17eaf3830e":
+        if sha256(data).hexdigest()!="a5049e810c0cb8389240a05e7333de7e6ff13b83a9d5427902443f1691e79cc8":
             return info
         verbs=choices(data,"cmd")
         if "ready" not in verbs:
@@ -89,7 +89,7 @@ def inspect(root,tool=ROOT,bundle="Tools/portcli/cli.py"):
                      ("type" not in obj and obj["id"]=="MOD")]
             info["modules"]=modules
             for name in modules:
-                info["commands"].append(f"하네스 폴더 · py -3.12 -B journey/cli.py now {name} --project <프로젝트경로>")
+                info["commands"].append(f"하네스 폴더 · py -3.12 -B journey/now.py {name} <프로젝트경로>")
         else:
             info["setup"]="프로젝트 설정 전 · py -3.12 -B .delivery/delivery.py prepare 후 py -3.12 -B .ops/start.py --help"
     except ERRORS:

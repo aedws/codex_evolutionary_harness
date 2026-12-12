@@ -1,7 +1,76 @@
 """Registration only. Range declarations never stand in for an actual run."""
 import unittest
 
-from test_numeric40 import flow, pair
+from test_numeric40 import flow, pair, start
+
+
+def single_card(*conditions):
+    plan=pair(conditions[0])
+    plan["features"]["SIG0"]["conditions"]=list(conditions)
+    plan["feature_index"]=start.feature_index(plan,plan["features"])
+    return plan
+
+
+class ConditionRows(unittest.TestCase):
+    def test_distinct_bounds(self):
+        for rows in [("온도 > -5","온도 < 5"),
+                     ("온도 >= 1.5","온도 < 15"),
+                     ("출력 < 5 mV","출력 > -5 mV","측정 가능할 때"),
+                     ("속력 >= 10","속력 <= 10"),
+                     ("거리 < 1 m","거리 < 1 mm"),
+                     ("전압 >= 5 mV","전압 <= 5 MV")]:
+            with self.subTest(rows=rows):
+                flow.validate_features(single_card(*rows))
+
+    def test_repeated_rows(self):
+        for rows in [("온도 > -5","온도 > −5.0"),
+                     ("전압 >= 5 mV","전압이 0.005 V 이상"),
+                     ("거리 > 0.5 m","거리 > 50 cm","측정 가능할 때"),
+                     ("길이는 3 cm부터 5 cm까지다","길이는 30 mm부터 50 mm까지다"),
+                     ("수량 5개 초과","수량 6개 이상"),
+                     ("잠금이 있으면 중지","잠금이 있으면 중지!"),
+                     ("전압 >= 5 mV","전압 >= 5 mV!"),
+                     ("신호 선택 0: 온도 > 5","온도 > 5")]:
+            with self.subTest(rows=rows), self.assertRaisesRegex(ValueError,"Repeated entry"):
+                flow.validate_features(single_card(*rows))
+
+    def test_only_own_heading_is_metadata(self):
+        def titled(left,right):
+            plan=pair(left,right)
+            for obj,title in zip(plan["objects"],["규칙 A","규칙 B"]):
+                obj["title"]=title
+            return plan
+        for left,right in [("규칙 A: 전압이 5 mV 이상","규칙 B: 전압이 5 mV 이상"),
+                           ("규칙 A：전압이 5 mV 이상","규칙 B : 전압 ≥ 0.005 V"),
+                           ("SIG0: 전압이 5 mV 이상","SIG1: 전압이 5 mV 이상")]:
+            with self.subTest(left=left,right=right), self.assertRaisesRegex(ValueError,"Copied|Repeated"):
+                flow.validate_features(titled(left,right))
+        for left,right in [("규칙 A: 전압이 5 mV 이상","규칙 B: 전압이 10 mV 이상"),
+                           ("규칙 A: 전압이 5 mV 이상","규칙 B: 출력이 5 mV 이상"),
+                           ("입력 A: 전압이 5 mV 이상","입력 B: 전압이 5 mV 이상"),
+                           ("규칙 A의 전압이 5 mV 이상","규칙 B의 전압이 5 mV 이상")]:
+            with self.subTest(left=left,right=right):
+                flow.validate_features(titled(left,right))
+
+    def test_heading_never_replaces_content_or_binding(self):
+        with self.assertRaisesRegex(ValueError,"Empty feature"):
+            flow.validate_features(single_card("신호 선택 0: "))
+        plan=single_card("신호 선택 0: 온도 > -5","온도 < 5")
+        flow.validate_features(plan)
+        plan["features"]["SIG0"]["conditions"][0]="온도 > -5"
+        with self.assertRaisesRegex(ValueError,"Feature binding differs"):
+            flow.validate_features(plan)
+
+    def test_equivalent_bounds_across_cards(self):
+        plan=pair("전압 > -5 mV","전압 < 0.005 V")
+        plan["features"]["SIG0"]["conditions"].append("전압 < 5 mV")
+        plan["features"]["SIG1"]["conditions"].append("전압 > -0.005 V")
+        plan["feature_index"]=start.feature_index(plan,plan["features"])
+        with self.assertRaisesRegex(ValueError,"Copied|Repeated"):
+            flow.validate_features(plan)
+        plan["features"]["SIG1"]["conditions"][1]="전압 >= -0.005 V"
+        plan["feature_index"]=start.feature_index(plan,plan["features"])
+        flow.validate_features(plan)
 
 
 class Intervals(unittest.TestCase):

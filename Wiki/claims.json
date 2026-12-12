@@ -126,6 +126,30 @@
     },
     {
       "document": "README.md",
+      "review": "지금 무엇을 확인할까요?"
+    },
+    {
+      "document": "README.md",
+      "review": "검사를 마친 뒤 바뀐 파일과 다음 행동을 먼저 확인하세요."
+    },
+    {
+      "document": "README.md",
+      "review": "인도가 보류되면 어떤 근거가 만료됐는지 읽고 다시 검토할 범위를 정하세요."
+    },
+    {
+      "document": "README.md",
+      "review": "하네스 폴더에서 PowerShell의 $Project에 설치한 프로젝트 경로를 지정하고 MOD 자리에 확인할 노드 ID를 넣으세요."
+    },
+    {
+      "document": "README.md",
+      "review": "powershell"
+    },
+    {
+      "document": "README.md",
+      "review": "py -3.12 -B journey/now.py MOD $Project"
+    },
+    {
+      "document": "README.md",
       "review": "View to OOP, Set up to DOP."
     },
     {
@@ -374,11 +398,75 @@
     },
     {
       "document": "README.md",
-      "review": "호스트가 질문 분기를 호출해야 기존 결정을 대조할 수 있습니다."
+      "review": "[독립 실행 기록](Wiki/studies.json)에서 문서 처리와 일정 운영의 계약, 코드 미열람 예측과 실행 결과를 대조할 수 있습니다."
     },
     {
       "document": "README.md",
-      "review": "실제 승격과 프로젝트 채택은 보류 중입니다."
+      "review": "독자의 정답률과 사용자가 느끼는 수고는 따로 확인합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "승격과 프로젝트 채택도 별도 결정입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "이미 답한 질문은 언제 다시 묻나요?"
+    },
+    {
+      "document": "README.md",
+      "review": "[로컬 터미널](journey/host.py)은 조회할 때 표시 방식을 묻습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "같은 사용자·프로젝트·검토판·노드에서는 답을 기억합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "하네스와 프로젝트 바깥의 본인 전용 폴더를 $Vault로 지정하세요."
+    },
+    {
+      "document": "README.md",
+      "review": "powershell"
+    },
+    {
+      "document": "README.md",
+      "review": "py -3.12 -B journey/host.py MOD --project $Project --vault $Vault"
+    },
+    {
+      "document": "README.md",
+      "review": "다시 선택하려면 --forget을 붙이세요."
+    },
+    {
+      "document": "README.md",
+      "review": "하루가 지나거나 범위가 바뀌면 다시 묻습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "보관 파일은 로컬 계정이 관리합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "파일과 키를 함께 바꿀 수 있는 사람은 기록을 위조할 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "이 선택은 실행 허가나 승격 수락에 쓰지 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "Codex에서는 호스트가 [질문 인터페이스](journey/host40.js)를 작업에 연결해야 합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "그 안에서 같은 범위의 유효한 직접 답변을 대조합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "새 외부 작업과 별도 수락은 재사용하지 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "호스트 밖의 대화와 도구를 가로채지는 않습니다."
     },
     {
       "document": "README.md",
@@ -846,7 +934,7 @@
     },
     {
       "document": "README.md",
-      "review": "py -3.12 -B journey/cli.py now MOD --project ../MyProject"
+      "review": "py -3.12 -B journey/now.py MOD ../MyProject"
     },
     {
       "document": "README.md",
@@ -2370,15 +2458,127 @@
     },
     {
       "document": "Wiki/index.html",
-      "review": "독립 과제와 도메인 근거가 부족하여 코어 승격은 보류합니다."
-    },
-    {
-      "document": "Wiki/index.html",
-      "review": "직접 체감과 호스트 전체의 질문 누락률은 미확인입니다."
+      "review": "이 분류 시험에서 실제 사용자의 체감과 호스트 전체의 질문 누락률은 측정하지 않았습니다."
     },
     {
       "document": "Wiki/index.html",
       "review": "판정 원자료"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "4.0에서 계약만 보고 새 조합을 설명할 수 있나요?"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "문서 처리에서는 색인과 문안 교정을, 일정 운영에서는 빈 시간과 당번 배정을 시험했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "각 분야에서 뒤의 과제는 구현자가 평가 입력과 답을 보지 못하도록 분리했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "축약 설명 뒤에 전체 계약을 읽은 GPT 독자들의 예측을 같은 입력으로 실행한 원본·대체·확장 프로그램에 대조했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "기존 프로그램은 신규 요청에 미지원을 반환하고 확장 프로그램은 요청한 결과를 내야 합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "문서 색인 찾기 · 전체 계약으로 예측해 확장판 결과와 일치한 문항 · 12건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "안내문 교정 · 전체 계약으로 예측해 확장판 결과와 일치한 문항 · 12건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "회의 시간 찾기 · 전체 계약으로 예측해 확장판 결과와 일치한 문항 · 12건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "당번 배정 · 전체 계약으로 예측해 확장판 결과와 일치한 문항 · 12건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "전체 계약으로 예측해 확장판 결과와 일치한 문항 합계 · 48건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "문서 색인 찾기 · 핵심 규칙을 뺀 설명에서 미결로 남은 문항 · 12건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "안내문 교정 · 핵심 규칙을 뺀 설명에서 미결로 남은 문항 · 12건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "회의 시간 찾기 · 핵심 규칙을 뺀 설명에서 미결로 남은 문항 · 12건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "당번 배정 · 핵심 규칙을 뺀 설명에서 미결로 남은 문항 · 12건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "핵심 규칙을 뺀 설명에서 미결로 남은 문항 합계 · 48건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "문서 색인 찾기 · 세 구현을 명령행에서 직접 실행한 횟수 · 36건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "안내문 교정 · 세 구현을 명령행에서 직접 실행한 횟수 · 36건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "회의 시간 찾기 · 세 구현을 명령행에서 직접 실행한 횟수 · 36건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "당번 배정 · 세 구현을 명령행에서 직접 실행한 횟수 · 36건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "세 구현을 명령행에서 직접 실행한 횟수 합계 · 144건"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이 합계에는 별도 설치의 검사 실행은 포함하지 않았습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "미등록 기능을 제안할 때 영향 범위를 좁힐 근거가 없으면 검사를 모두 유지합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "구상의 empty selection은 선별 검사를 확정하지 못했다는 뜻입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "연결한 기능과 제안 내용은 남습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "설치본에서는 검토가 만료된 경우와 출력이 잘못된 경우 모두 과거 검사를 재사용하지 못했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "구상을 보존하고 두 기능을 연결해 새 판에서 다시 검사했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이 시험은 로컬 프로젝트에 한정됩니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "실제 사용자의 체감과 프로젝트 채택은 별도로 확인합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "4.0 계약과 예측, 실행 및 설치 기록"
     }
   ]
 }

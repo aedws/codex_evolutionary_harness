@@ -16,7 +16,7 @@ OLD="056a070ca429629c71ba9929eba404cef2c709745c34d117ef6e13e2a2c346ac"
 PINS=dict(old=OLD,new=PIN)
 from trial_data import CODE, EDIT, CHECKER, SOURCE
 from trial_edit import EDITOR, CHANGED, CHECK, SRC
-from measure import need
+from measure import changed_view, need
 
 FIXTURES={"table":(SOURCE,CODE,EDIT,CHECKER),"text":(SRC,EDITOR,CHANGED,CHECK)}
 HEX=set("0123456789abcdef")
@@ -49,6 +49,31 @@ def collect(kind,folder):
     return dict(rows=rows,witnesses=proofs)
 
 
+def verify_views(row,kind):
+    # These round trips deliberately exercise the long CLI on *both* releases.
+    # Only the separate review-window task measures the compact input.
+    query={"table":"python -B -X utf8 journey/cli.py now MOD --project <copy>",
+           "text":"py -3.12 -B journey/cli.py now MOD --project <project>"}[kind]
+    expected=[(query,1),(query+" --details",1)]
+    if kind=="table":
+        expected.append((query,0))
+        need(row["restored_now"]=="로컬 인도 가능 · 현재 파일의 검사와 검토가 일치합니다.\n"
+             "이유 · 등록된 전체 검사와 위키 증명이 같은 판을 가리킵니다.\n"
+             "다음 · 결과와 예외를 확인하고 사람이 수락할지 결정하세요.","Wrong restored status")
+    views=[s for s in row["steps"] if "journey/cli.py now " in s["cmd"] or "journey/now.py" in s["cmd"]]
+    need([(s["cmd"],s["code"]) for s in views]==expected and
+         all(s["kind"]=="lookup" for s in views),"Missing or unexpected long query")
+    changes={}
+    for name,x,y in ((FIXTURES[kind][0],"source","edited"),("Tools/check.py","checker","changed_checker")):
+        changes[name]=(row[x],row[y]) if kind=="table" else (row[y],row[x])
+    action="변경을 확인하고 새 검토 ID로 초기 설정과 독립 검토 후 다시 검사하세요."
+    for i,key in enumerate(("now","now_details")):
+        need(row[key]==changed_view(changes,action,details=bool(i)),"Incomplete change view")
+        if kind=="text":
+            need(views[i]["phase"]=="both-changed" and views[i]["errors"]==sha(b"")
+                 and views[i]["output"]==sha((row[key]+"\n").encode()),"Unbound editor output")
+
+
 def verify_step(row,kind):
     code=row["interrupted_exit"]
     steps=row["steps"]
@@ -62,9 +87,8 @@ def verify_step(row,kind):
     need([x["code"] for x in steps if "--propose" in x["cmd"]]==[0],"No proposal")
     need([x["code"] for x in steps if x["cmd"].endswith(".ops/flow.py run")]==[0,0,code,0,0]
          and [x["code"] for x in steps if ".ops/flow.py bootstrap exercise" in x["cmd"]]
-             == [0]*(3 if kind=="table" else 4)
-         and [x["code"] for x in steps if "journey/cli.py now MOD " in x["cmd"]]
-             == ([1,1,0] if kind=="table" else [1,1]),"Missing preparation or changed-file query")
+             == [0]*(3 if kind=="table" else 4),"Missing preparation")
+    verify_views(row,kind)
     recovery=[x["kind"] if x["kind"] in ("interrupt","retry") else x["code"] for x in steps
               if x["kind"] in ("interrupt","retry") or ".ops/flow.py recover " in x["cmd"]]
     need(recovery==["interrupt",1,0,"retry"],"Recovery order changed")
@@ -89,14 +113,8 @@ def validate(records):
                  r["human"]=="pending" and r["installation"]==PINS[r["side"]]==w["policy"]["release"]["sha256"],"Missing recovery, proposal or isolation")
             need([r[k] for k in ("source","edited","checker")]==[sha(x.encode()) for x in
                  (original,edited,checker)],"Different task")
-            out=r["now"]
             changed=CHECK+PAUSE if kind=="text" else CHECKER.replace("if len(cases) != 6:","if not len(cases) == 6:")
             need(r["changed_checker"]==sha(changed.encode()) and r["both_listed"] is True,"Wrong checker")
-            for name,x,y in ((src,"source","edited"),("Tools/check.py","checker","changed_checker")):
-                a,b=(r[x],r[y]) if kind=="table" else (r[y],r[x])
-                line=f"{name}  {a[:12]} → {b[:12]}"
-                need(line in out and "인도 보류" in out and line+"\n  이전 "+a+"\n  현재 "+b in r["now_details"],
-                     "Incomplete change view")
             summary=verify_step(r,kind)
             need(type(summary["wall_ns"]) is int and summary["wall_ns"]>=sum(s["ns"] for s in r["steps"]),"Invalid elapsed time")
             summaries.append(dict(project=kind,side=r["side"],round=r["round"],**summary))

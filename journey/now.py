@@ -186,8 +186,16 @@ def replay():
 
 if __name__=="__main__":
     try:
-        if len(sys.argv)!=1:
-            raise ValueError("Use journey/cli.py now MOD --project <folder> for live data")
-        replay()
+        if len(sys.argv)==1:
+            replay()
+        else:
+            import argparse
+            from cli import main
+            parser=argparse.ArgumentParser(description="등록한 노드의 변경과 인도 여부를 확인합니다.")
+            parser.add_argument("node")
+            parser.add_argument("project")
+            parser.add_argument("--details",action="store_true")
+            args=parser.parse_args()
+            sys.exit(main(["now",args.node,"--project",args.project]+(["--details"] if args.details else [])))
     except (KeyError,TypeError,ValueError,OSError) as err:
         sys.exit("기록 확인 불가 · "+str(err))

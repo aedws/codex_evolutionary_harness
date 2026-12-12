@@ -13,7 +13,7 @@ from identity import inventory
 from records import safe, read, exclusive, identity, key as valid_key
 
 VERSION = "4.0"
-PIN = "1b56edc3dd9768a0a8967b7c5b39a0c978f7312815c10634f18a5f99509e97b3"
+PIN = "3319bf23c178534faf36b16f77a279d83237a1a11fc0c6c15d97f8e66e112121"
 FLOW = "py -3.12 -B .ops/flow.py "
 STAGES = ("installation", "bootstrap", "review", "verification")
 REPAIR = {
@@ -557,7 +557,7 @@ def wire_card(value):
     return value
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["show","diagnose","impact","explore","desk","brief","guide","summary","now"])
     parser.add_argument("--no-open",action="store_true",help="Print the local wiki address without opening a browser")
@@ -569,7 +569,7 @@ def main():
     parser.add_argument("--unknown")
     parser.add_argument("--include",action="append",default=[])
     parser.add_argument("--details", action="store_true", help="now에서 바뀐 파일별 전체 지문을 표시합니다.")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     # Resolve lexical parent components before passing the path to child commands.
     # Never normalize a parent crossing an alias into a different project.
     import os
