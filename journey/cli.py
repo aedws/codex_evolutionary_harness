@@ -1,5 +1,6 @@
 """Inspect a real 2.0 installation from a separate, read-only command surface."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -11,7 +12,7 @@ sys.path.insert(0, str(ROOT / "ops"))
 from identity import inventory
 from records import safe, read, exclusive
 
-VERSION = "2.3"
+VERSION = "2.4"
 PIN = "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4"
 FLOW = "py -3.12 -B .ops/flow.py "
 STAGES = ("installation", "bootstrap", "review", "verification")
@@ -257,6 +258,9 @@ def influence(plan, key):
         tests=item.get("tests")
         linked=set(tests) if isinstance(tests,list) and all(isinstance(t,str) for t in tests) else set()
         if not linked or linked-checks:reasons.add("incomplete test mapping")
+        # A declared check is a dependency even without a duplicate visual edge.
+        # Do not infer that every source sharing this check affects every other.
+        downstream[item["id"]].update((linked & set(nodes))-{item["id"]})
         known.update(linked)
     if checks-known:reasons.add("unmapped test")
     affected=reach(downstream)
@@ -285,13 +289,69 @@ def impact(root,key):
     return result
 
 
+def related_tests(plan,keys):
+    return sorted({t for k in keys for t in influence(plan,k)["checks"]})
+
+
+def proposal(plan, sources, text):
+    """Compose a proposal without project write authority or new executable commands."""
+    require(isinstance(text,str) and text.strip() and all(c.isprintable() or c in "\r\n\t" for c in text),
+            "A readable request is required")
+    anchors=list(dict.fromkeys(sources))
+    require(anchors,"Select an existing anchor")
+    cards=[contract(plan,k) for k in dict.fromkeys(anchors+related_tests(plan,anchors))]
+    material=json.dumps([plan["id"],anchors,text],ensure_ascii=False).encode()
+    identifier="DRAFT-"+hashlib.sha256(material).hexdigest()[:16].upper()
+    require(identifier not in {n["id"] for n in plan["objects"]},"Draft identifier collision")
+    union=lambda field:sorted({item for c in cards for item in c[field]})
+    return dict(id=identifier,request=text,anchors=anchors,knowledge="UNKNOWN",execution=False,
+                rules={"MUST":["새 관측과 수락 기준 등록","권한을 유지하고 새 검토 받기"],
+                       "MAY":["독립 사본에서 실험","반례 기록"],"MUST NOT":["현재 판정 승계","인증·검토 생략"]},
+                unresolved=union("UNKNOWN")+["새 기능의 수락 조건, 부작용과 반례"],
+                inherited_evidence=union("evidence"),references=[c["id"] for c in cards],
+                evidence=[],approved=False,
+                inputs=union("inputs"),outputs=[],delivery="unverified",
+                amendment=["격리 사본에서 새 노드, 관계와 검사를 등록합니다.",
+                           "위키에 조건과 미확인 영역을 적고 outline과 draft를 실행합니다.",
+                           "권한 범위를 확인하고 초기 설정, 독립 검토와 새 실행을 거칩니다."])
+
+
+def explore(root,key,request=None,include=()):
+    result=impact(root,key)
+    if result["delivery"]!="eligible_local":return result
+    try:
+        plan=read_json(root,"Work/project.json")
+        view=result["impact"]
+        keys=list(dict.fromkeys([key,*include]))
+        parts=[contract(plan,i) for i in keys]
+        tests=related_tests(plan,keys)
+        cards=[contract(plan,k) for k in tests]
+        result["exploration"]=dict(parts=parts,tests=cards,
+             unknown=sorted({u for c in parts+cards for u in c["UNKNOWN"]}),
+             verified_for=result["snapshot"],unproven_links=view["fallback"],
+             scope="read_only",changes=False)
+        if request is not None:
+            result["draft"]=proposal(plan,keys,request)
+        require(result["snapshot"]==call(root,"check")["snapshot"] and plan==read_json(root,"Work/project.json"),
+                "Exploration input changed")
+        return result
+    except (OSError,KeyError,TypeError,ValueError,RuntimeError,subprocess.SubprocessError) as exc:
+        return dict(version=VERSION,delivery="blocked",stage="explore",reason=str(exc),human="pending")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["show","diagnose","impact"])
+    parser.add_argument("action", choices=["show","diagnose","impact","explore"])
     parser.add_argument("node")
     parser.add_argument("--project", type=Path, required=True)
+    parser.add_argument("--propose")
+    parser.add_argument("--include",action="append",default=[])
     args = parser.parse_args()
-    result = {"show":show,"diagnose":diagnose,"impact":impact}[args.action](args.project.absolute(), args.node)
+    if args.action=="explore":
+        result=explore(args.project.absolute(),args.node,args.propose,args.include)
+    elif args.propose is not None or args.include:
+        parser.error("Proposals and composition require explore")
+    else:result = {"show":show,"diagnose":diagnose,"impact":impact}[args.action](args.project.absolute(), args.node)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(result["delivery"] != "eligible_local")
 

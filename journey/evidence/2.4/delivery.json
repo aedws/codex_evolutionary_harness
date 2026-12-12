@@ -1,0 +1,23 @@
+{
+  "bundle": {
+    "archive": "Capsule-24.zip",
+    "files": 16,
+    "sha256": "35a3e49df10c7df0fe335bc3462f9f38291c6320c24dfe400ce205f5c7bf2c7d",
+    "wiki": "Wiki/index.html",
+    "human": "pending"
+  },
+  "proof": "48787cccbfb4999159d2808c96772810433b9b2e3d0542dac4bddf4d5df7aabd",
+  "ready": {
+    "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+    "bootstrap": "bootstrap_ready",
+    "review": "reviewed",
+    "verification": "verified",
+    "delivery": "eligible_local",
+    "human": "pending",
+    "scope": "exercise",
+    "snapshot": "9e6038352f0fc8f3287c02815891719f4ffa5ba2f5888366fd69353751a4663f"
+  },
+  "human": "pending",
+  "input_review": "eccced6d55c337ce1119ce7ab202cb759be43d20a6b63555e212f565759cf9fa",
+  "handoffs": "573436b205c2c02202db7a734209b91633649ff0c0cd136c89a5f2f79867c29f"
+}

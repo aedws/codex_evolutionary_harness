@@ -150,3 +150,66 @@ def check23(field,root):
             and links["fallback"] and not links["verified_by_preview"] and links["release"]=="full_required",
             "Bad impact graph")
     return obs
+
+
+def shared_check():
+    """Independent CROSS-24 case, with and without a redundant A -> S edge."""
+    from cli import influence
+    runtime="confirmed_by_runtime"
+    p=dict(objects=[dict(id=k,type="Module" if k in "AB" else "Test",tests=[c])
+                    for k,c in zip("ABSU","SSSU")],
+           checks={k:dict(file=k+".py") for k in "SU"},
+           relations=[[a,"feeds",b,runtime] for a,b in ["BA","BS","SU"]])
+    # Run the previous implementation rather than assuming the historical failure.
+    rev="36bbc78815912c87d87c75c171cb5b11f12eda56"
+    with tempfile.TemporaryDirectory() as d:
+        file=Path(d)/"control.py"
+        file.write_bytes(git("show",rev+":journey/cli.py"))
+        prompt="import json,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];from control import influence;print(json.dumps(influence(json.loads(sys.stdin.read()),'A')))"
+        prior=json.loads(subprocess.check_output([sys.executable,"-B","-c",prompt,d,str(ROOT/"ops")],
+                         input=json.dumps(p).encode(),timeout=20))
+    require(set(prior["checks"])=={"S"},"Different counterexample")
+    now=influence(p,"A")
+    require(set(now["checks"])=={"S","U"} and now["affected"]==["A","S","U"] and not now["fallback"],
+            "A check dependency was omitted or an unrelated source was added")
+    p["relations"].append(["A","feeds","S",runtime])
+    require(influence(p,"A")["checks"]==now["checks"],"Redundant edge changed selection")
+    from cli import related_tests
+    p["relations"].pop()
+    p["objects"].extend([dict(id="X",type="Module",tests=["L"]),dict(id="L",type="Test",tests=["L"])])
+    p["checks"]["L"]=dict(file="L.py")
+    p["relations"].extend([["B","feeds","X",runtime],["X","feeds","L",runtime]])
+    require(related_tests(p,["X","A"])==["L","S","U"] and related_tests(p,["X"])==["L"],
+            "Composed node omitted a dependency or inferred a spurious one")
+    return dict(case="CROSS-24",prior=sorted(prior["checks"]),current=sorted(now["checks"]),
+                affected=now["affected"],control=rev)
+
+
+def check24(field,root):
+    from cli import explore,proposal
+    ref="36bbc78815912c87d87c75c171cb5b11f12eda56"
+    current,control,head,info=consistency(root)
+    base={k:current[k] for k in ("installation","bootstrap","review","verification","delivery","human","scope","snapshot")}
+    plan=root/"Work/project.json"
+    source=json.loads(plan.read_bytes())
+    graph=previous(root,ref,"impact","MOD")
+    check=previous(root,ref,"show","TEST")
+    require(field["base"]==[base,sha(plan)] and field["previous"]==[graph,check],"Changed controls")
+    prefix="py -3.12 -B ../research/Field-arcade/"+ref[:12]+"/journey/cli.py "
+    target=" --project ../research/Seed20-Example"
+    require(field["base_steps"]==[FLOW+"ready","Get-Content Work/project.json -Encoding UTF8"] and
+            field["old_steps"]==[prefix+x+target for x in ("impact MOD","show TEST")] and
+            field["new_steps"]==["py -3.12 -B journey/cli.py explore MOD"+target],"Invalid exploration trace")
+    result=explore(root,"MOD")
+    require(result["impact"]==graph["impact"] and result["exploration"]["tests"]==[check["node"]],
+            "Wrong node or hidden constraint")
+    proposal1=proposal(source,["MOD","TEST","MOD"],"additional observation")
+    require(proposal1["knowledge"]=="UNKNOWN" and not proposal1["execution"] and not proposal1["approved"]
+            and proposal1["delivery"]=="unverified" and proposal1["anchors"]==["MOD","TEST"]
+            and not proposal1["evidence"],"Exploration conferred authority")
+    for anchors,request in [([],"a"),(["NOT-REGISTERED"],"a"),(["TEST"],"  ")]:
+        try:proposal(source,anchors,request)
+        except ValueError:continue
+        raise ValueError("Invalid request")
+    require(sha(plan)==field["base"][1],"Plan edited during exploration")
+    return result

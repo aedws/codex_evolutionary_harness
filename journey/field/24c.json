@@ -1,0 +1,730 @@
+{
+  "version": "2.4",
+  "project": "PORT",
+  "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+  "before": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+  "after": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+  "old_steps": [
+    "py -3.12 -B ../research/Field-arcade/36bbc7881591/journey/cli.py impact MOD --project ../research/Seed20-Example",
+    "py -3.12 -B ../research/Field-arcade/36bbc7881591/journey/cli.py show TEST --project ../research/Seed20-Example"
+  ],
+  "new_steps": [
+    "py -3.12 -B journey/cli.py explore MOD --project ../research/Seed20-Example"
+  ],
+  "base_steps": [
+    "py -3.12 -B .ops/flow.py ready",
+    "Get-Content Work/project.json -Encoding UTF8"
+  ],
+  "base": [
+    {
+      "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+      "bootstrap": "bootstrap_ready",
+      "review": "reviewed",
+      "verification": "verified",
+      "delivery": "eligible_local",
+      "human": "pending",
+      "scope": "exercise",
+      "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df"
+    },
+    "dbc8f88e3b35b6446cc795e9df2da4f67fdc7f95dc08fd8b282863eaef7841b9"
+  ],
+  "previous": [
+    {
+      "version": "2.3",
+      "project": "PORT",
+      "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+      "bootstrap": "bootstrap_ready",
+      "review": "reviewed",
+      "verification": "verified",
+      "delivery": "eligible_local",
+      "human": "pending",
+      "scope": "exercise",
+      "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+      "node": {
+        "id": "MOD",
+        "name": "방파제 동작",
+        "role": "Module",
+        "intent": "Build에 담은 기능은 명시한 검사기로 확인합니다.",
+        "inputs": [
+          "Build",
+          "Tools/check.py"
+        ],
+        "outputs": [
+          "delivery",
+          "reason",
+          "snapshot",
+          "evidence"
+        ],
+        "checks": {
+          "TEST": {
+            "file": "Tools/check.py",
+            "marker": "PORT_OK",
+            "timeout": 60,
+            "evidence": [
+              "Wiki/results.json"
+            ]
+          }
+        },
+        "guarantee": "필수 검사 PORT_OK 통과",
+        "impact": [
+          [
+            "TASK",
+            "대상",
+            "MOD",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "MOD",
+            "검사",
+            "TEST",
+            "inferred_by_static_analysis"
+          ]
+        ],
+        "effects": "조회만 수행합니다. 검토·실행·배포 기록은 변경하지 않습니다.",
+        "exceptions": "대상 미등록, 지문 변경, 필수 검토 또는 근거 누락 시 인도를 차단합니다.",
+        "rules": {
+          "MUST": [
+            "보존된 설치 지문 대조",
+            "초기 설정과 독립 검토",
+            "같은 버전의 검사와 증명"
+          ],
+          "MAY": [
+            "py -3.12 -B .ops/flow.py ready",
+            "py -3.12 -B .ops/flow.py check",
+            "py -3.12 -B .ops/flow.py proof",
+            "py -3.12 -B .ops/flow.py view MOD"
+          ],
+          "MUST NOT": [
+            "검토 우회",
+            "사람 수락 자동 확정",
+            "이전 판정 재사용"
+          ]
+        },
+        "UNKNOWN": [
+          "실제 배포와 사용성은 별도 확인이 필요합니다.",
+          "실제 사용자의 수락과 운영 권한"
+        ],
+        "evidence": [
+          "Wiki/results.json"
+        ],
+        "recovery": {
+          "installation": "보존한 설치와 지문을 대조하고 별도 경로에 재설치하세요.",
+          "bootstrap": "원본과 접근 결정을 확인하고 초기 설정을 다시 실행하세요.",
+          "review": "새 검토 ID로 초기 설정과 독립 검토를 반복하세요.",
+          "verification": "입력이 같으면 head로 기록을 확인하고 생성 문서 손상은 repair로 복구하세요. 입력 변경은 새 검토가 필요합니다."
+        }
+      },
+      "check_cwd": "--project로 지정한 프로젝트 루트",
+      "check": "py -3.12 -B .ops/flow.py check",
+      "reason": "설치, 초기 설정, 독립 검토와 현재 판의 제품 검사 및 위키 증명이 일치합니다.",
+      "head": "f0a0858b7f6ae6740bb8e427a114145d44a6c3175e4ef010b3b5036b87dd73f7",
+      "results": {
+        "TEST": "verified"
+      },
+      "impact": {
+        "direct": [
+          "TASK",
+          "TEST"
+        ],
+        "indirect": [
+          "DEC",
+          "REL",
+          "REQ"
+        ],
+        "paths": [
+          [
+            "REQ",
+            "구현",
+            "TASK",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "TASK",
+            "대상",
+            "MOD",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "DEC",
+            "기준",
+            "TEST",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "MOD",
+            "검사",
+            "TEST",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "REL",
+            "조건",
+            "TEST",
+            "inferred_by_static_analysis"
+          ]
+        ],
+        "affected": [
+          "DEC",
+          "MOD",
+          "REL",
+          "REQ",
+          "TASK",
+          "TEST"
+        ],
+        "checks": {
+          "TEST": "Tools/check.py"
+        },
+        "fallback": [
+          "empty selection",
+          "unconfirmed dependency",
+          "unspecified impact direction"
+        ],
+        "full": [
+          "TEST"
+        ],
+        "release": "full_required",
+        "scope": "preview_only",
+        "verified_by_preview": false
+      }
+    },
+    {
+      "version": "2.3",
+      "project": "PORT",
+      "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+      "bootstrap": "bootstrap_ready",
+      "review": "reviewed",
+      "verification": "verified",
+      "delivery": "eligible_local",
+      "human": "pending",
+      "scope": "exercise",
+      "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+      "node": {
+        "id": "TEST",
+        "name": "필수 검사",
+        "role": "Test",
+        "intent": "PORT_OK 신호와 종료 코드를 검사합니다.",
+        "inputs": [
+          "Tools/check.py"
+        ],
+        "outputs": [
+          "delivery",
+          "reason",
+          "snapshot",
+          "evidence"
+        ],
+        "checks": {
+          "TEST": {
+            "file": "Tools/check.py",
+            "marker": "PORT_OK",
+            "timeout": 60,
+            "evidence": [
+              "Wiki/results.json"
+            ]
+          }
+        },
+        "guarantee": "필수 검사 PORT_OK 통과",
+        "impact": [
+          [
+            "DEC",
+            "기준",
+            "TEST",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "MOD",
+            "검사",
+            "TEST",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "REL",
+            "조건",
+            "TEST",
+            "inferred_by_static_analysis"
+          ]
+        ],
+        "effects": "조회만 수행합니다. 검토·실행·배포 기록은 변경하지 않습니다.",
+        "exceptions": "대상 미등록, 지문 변경, 필수 검토 또는 근거 누락 시 인도를 차단합니다.",
+        "rules": {
+          "MUST": [
+            "보존된 설치 지문 대조",
+            "초기 설정과 독립 검토",
+            "같은 버전의 검사와 증명"
+          ],
+          "MAY": [
+            "py -3.12 -B .ops/flow.py ready",
+            "py -3.12 -B .ops/flow.py check",
+            "py -3.12 -B .ops/flow.py proof",
+            "py -3.12 -B .ops/flow.py view TEST"
+          ],
+          "MUST NOT": [
+            "검토 우회",
+            "사람 수락 자동 확정",
+            "이전 판정 재사용"
+          ]
+        },
+        "UNKNOWN": [
+          "실제 배포와 사용성은 별도 확인이 필요합니다.",
+          "실제 사용자의 수락과 운영 권한"
+        ],
+        "evidence": [
+          "Wiki/results.json"
+        ],
+        "recovery": {
+          "installation": "보존한 설치와 지문을 대조하고 별도 경로에 재설치하세요.",
+          "bootstrap": "원본과 접근 결정을 확인하고 초기 설정을 다시 실행하세요.",
+          "review": "새 검토 ID로 초기 설정과 독립 검토를 반복하세요.",
+          "verification": "입력이 같으면 head로 기록을 확인하고 생성 문서 손상은 repair로 복구하세요. 입력 변경은 새 검토가 필요합니다."
+        }
+      },
+      "check_cwd": "--project로 지정한 프로젝트 루트",
+      "check": "py -3.12 -B .ops/flow.py check",
+      "reason": "설치, 초기 설정, 독립 검토와 현재 판의 제품 검사 및 위키 증명이 일치합니다.",
+      "head": "f0a0858b7f6ae6740bb8e427a114145d44a6c3175e4ef010b3b5036b87dd73f7",
+      "results": {
+        "TEST": "verified"
+      }
+    }
+  ],
+  "candidate": {
+    "source_sha256": "60814df06c42cd1f27a242563a3a89317c28c957b679b518cc511c0445d94d55",
+    "exit": 0,
+    "result": {
+      "version": "2.4",
+      "project": "PORT",
+      "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+      "bootstrap": "bootstrap_ready",
+      "review": "reviewed",
+      "verification": "verified",
+      "delivery": "eligible_local",
+      "human": "pending",
+      "scope": "exercise",
+      "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+      "node": {
+        "id": "MOD",
+        "name": "방파제 동작",
+        "role": "Module",
+        "intent": "Build에 담은 기능은 명시한 검사기로 확인합니다.",
+        "inputs": [
+          "Build",
+          "Tools/check.py"
+        ],
+        "outputs": [
+          "delivery",
+          "reason",
+          "snapshot",
+          "evidence"
+        ],
+        "checks": {
+          "TEST": {
+            "file": "Tools/check.py",
+            "marker": "PORT_OK",
+            "timeout": 60,
+            "evidence": [
+              "Wiki/results.json"
+            ]
+          }
+        },
+        "guarantee": "필수 검사 PORT_OK 통과",
+        "impact": [
+          [
+            "TASK",
+            "대상",
+            "MOD",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "MOD",
+            "검사",
+            "TEST",
+            "inferred_by_static_analysis"
+          ]
+        ],
+        "effects": "조회만 수행합니다. 검토·실행·배포 기록은 변경하지 않습니다.",
+        "exceptions": "대상 미등록, 지문 변경, 필수 검토 또는 근거 누락 시 인도를 차단합니다.",
+        "rules": {
+          "MUST": [
+            "보존된 설치 지문 대조",
+            "초기 설정과 독립 검토",
+            "같은 버전의 검사와 증명"
+          ],
+          "MAY": [
+            "py -3.12 -B .ops/flow.py ready",
+            "py -3.12 -B .ops/flow.py check",
+            "py -3.12 -B .ops/flow.py proof",
+            "py -3.12 -B .ops/flow.py view MOD"
+          ],
+          "MUST NOT": [
+            "검토 우회",
+            "사람 수락 자동 확정",
+            "이전 판정 재사용"
+          ]
+        },
+        "UNKNOWN": [
+          "실제 배포와 사용성은 별도 확인이 필요합니다.",
+          "실제 사용자의 수락과 운영 권한"
+        ],
+        "evidence": [
+          "Wiki/results.json"
+        ],
+        "recovery": {
+          "installation": "보존한 설치와 지문을 대조하고 별도 경로에 재설치하세요.",
+          "bootstrap": "원본과 접근 결정을 확인하고 초기 설정을 다시 실행하세요.",
+          "review": "새 검토 ID로 초기 설정과 독립 검토를 반복하세요.",
+          "verification": "입력이 같으면 head로 기록을 확인하고 생성 문서 손상은 repair로 복구하세요. 입력 변경은 새 검토가 필요합니다."
+        }
+      },
+      "check_cwd": "--project로 지정한 프로젝트 루트",
+      "check": "py -3.12 -B .ops/flow.py check",
+      "reason": "설치, 초기 설정, 독립 검토와 현재 판의 제품 검사 및 위키 증명이 일치합니다.",
+      "head": "f0a0858b7f6ae6740bb8e427a114145d44a6c3175e4ef010b3b5036b87dd73f7",
+      "results": {
+        "TEST": "verified"
+      },
+      "impact": {
+        "direct": [
+          "TASK",
+          "TEST"
+        ],
+        "indirect": [
+          "DEC",
+          "REL",
+          "REQ"
+        ],
+        "paths": [
+          [
+            "REQ",
+            "구현",
+            "TASK",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "TASK",
+            "대상",
+            "MOD",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "DEC",
+            "기준",
+            "TEST",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "MOD",
+            "검사",
+            "TEST",
+            "inferred_by_static_analysis"
+          ],
+          [
+            "REL",
+            "조건",
+            "TEST",
+            "inferred_by_static_analysis"
+          ]
+        ],
+        "affected": [
+          "DEC",
+          "MOD",
+          "REL",
+          "REQ",
+          "TASK",
+          "TEST"
+        ],
+        "checks": {
+          "TEST": "Tools/check.py"
+        },
+        "fallback": [
+          "empty selection",
+          "unconfirmed dependency",
+          "unspecified impact direction"
+        ],
+        "full": [
+          "TEST"
+        ],
+        "release": "full_required",
+        "scope": "preview_only",
+        "verified_by_preview": false
+      },
+      "exploration": {
+        "parts": [
+          {
+            "id": "MOD",
+            "name": "방파제 동작",
+            "role": "Module",
+            "intent": "Build에 담은 기능은 명시한 검사기로 확인합니다.",
+            "inputs": [
+              "Build",
+              "Tools/check.py"
+            ],
+            "outputs": [
+              "delivery",
+              "reason",
+              "snapshot",
+              "evidence"
+            ],
+            "checks": {
+              "TEST": {
+                "file": "Tools/check.py",
+                "marker": "PORT_OK",
+                "timeout": 60,
+                "evidence": [
+                  "Wiki/results.json"
+                ]
+              }
+            },
+            "guarantee": "필수 검사 PORT_OK 통과",
+            "impact": [
+              [
+                "TASK",
+                "대상",
+                "MOD",
+                "inferred_by_static_analysis"
+              ],
+              [
+                "MOD",
+                "검사",
+                "TEST",
+                "inferred_by_static_analysis"
+              ]
+            ],
+            "effects": "조회만 수행합니다. 검토·실행·배포 기록은 변경하지 않습니다.",
+            "exceptions": "대상 미등록, 지문 변경, 필수 검토 또는 근거 누락 시 인도를 차단합니다.",
+            "rules": {
+              "MUST": [
+                "보존된 설치 지문 대조",
+                "초기 설정과 독립 검토",
+                "같은 버전의 검사와 증명"
+              ],
+              "MAY": [
+                "py -3.12 -B .ops/flow.py ready",
+                "py -3.12 -B .ops/flow.py check",
+                "py -3.12 -B .ops/flow.py proof",
+                "py -3.12 -B .ops/flow.py view MOD"
+              ],
+              "MUST NOT": [
+                "검토 우회",
+                "사람 수락 자동 확정",
+                "이전 판정 재사용"
+              ]
+            },
+            "UNKNOWN": [
+              "실제 배포와 사용성은 별도 확인이 필요합니다.",
+              "실제 사용자의 수락과 운영 권한"
+            ],
+            "evidence": [
+              "Wiki/results.json"
+            ],
+            "recovery": {
+              "installation": "보존한 설치와 지문을 대조하고 별도 경로에 재설치하세요.",
+              "bootstrap": "원본과 접근 결정을 확인하고 초기 설정을 다시 실행하세요.",
+              "review": "새 검토 ID로 초기 설정과 독립 검토를 반복하세요.",
+              "verification": "입력이 같으면 head로 기록을 확인하고 생성 문서 손상은 repair로 복구하세요. 입력 변경은 새 검토가 필요합니다."
+            }
+          }
+        ],
+        "tests": [
+          {
+            "id": "TEST",
+            "name": "필수 검사",
+            "role": "Test",
+            "intent": "PORT_OK 신호와 종료 코드를 검사합니다.",
+            "inputs": [
+              "Tools/check.py"
+            ],
+            "outputs": [
+              "delivery",
+              "reason",
+              "snapshot",
+              "evidence"
+            ],
+            "checks": {
+              "TEST": {
+                "file": "Tools/check.py",
+                "marker": "PORT_OK",
+                "timeout": 60,
+                "evidence": [
+                  "Wiki/results.json"
+                ]
+              }
+            },
+            "guarantee": "필수 검사 PORT_OK 통과",
+            "impact": [
+              [
+                "DEC",
+                "기준",
+                "TEST",
+                "inferred_by_static_analysis"
+              ],
+              [
+                "MOD",
+                "검사",
+                "TEST",
+                "inferred_by_static_analysis"
+              ],
+              [
+                "REL",
+                "조건",
+                "TEST",
+                "inferred_by_static_analysis"
+              ]
+            ],
+            "effects": "조회만 수행합니다. 검토·실행·배포 기록은 변경하지 않습니다.",
+            "exceptions": "대상 미등록, 지문 변경, 필수 검토 또는 근거 누락 시 인도를 차단합니다.",
+            "rules": {
+              "MUST": [
+                "보존된 설치 지문 대조",
+                "초기 설정과 독립 검토",
+                "같은 버전의 검사와 증명"
+              ],
+              "MAY": [
+                "py -3.12 -B .ops/flow.py ready",
+                "py -3.12 -B .ops/flow.py check",
+                "py -3.12 -B .ops/flow.py proof",
+                "py -3.12 -B .ops/flow.py view TEST"
+              ],
+              "MUST NOT": [
+                "검토 우회",
+                "사람 수락 자동 확정",
+                "이전 판정 재사용"
+              ]
+            },
+            "UNKNOWN": [
+              "실제 배포와 사용성은 별도 확인이 필요합니다.",
+              "실제 사용자의 수락과 운영 권한"
+            ],
+            "evidence": [
+              "Wiki/results.json"
+            ],
+            "recovery": {
+              "installation": "보존한 설치와 지문을 대조하고 별도 경로에 재설치하세요.",
+              "bootstrap": "원본과 접근 결정을 확인하고 초기 설정을 다시 실행하세요.",
+              "review": "새 검토 ID로 초기 설정과 독립 검토를 반복하세요.",
+              "verification": "입력이 같으면 head로 기록을 확인하고 생성 문서 손상은 repair로 복구하세요. 입력 변경은 새 검토가 필요합니다."
+            }
+          }
+        ],
+        "unknown": [
+          "실제 배포와 사용성은 별도 확인이 필요합니다.",
+          "실제 사용자의 수락과 운영 권한"
+        ],
+        "verified_for": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+        "unproven_links": [
+          "empty selection",
+          "unconfirmed dependency",
+          "unspecified impact direction"
+        ],
+        "scope": "read_only",
+        "changes": false
+      }
+    }
+  },
+  "measurement": {
+    "id": "FIELD-24C",
+    "worker": "arcade",
+    "date": "2026-12-12",
+    "project": "../research/Seed20-Example",
+    "environment": "Python 3.12, PYTHONUTF8=1, HARNESS_LEAN 설정",
+    "unit": "현재 인도 상태, MOD 변경 영향과 TEST 계약의 수락 기준·근거·미확인 항목을 찾기 위한 명령과 필수 문서 열기 횟수의 합. 미리 지정한 각 시작 위치에서 실행했다. 설치, 이전판 추출, 사후 대조와 내부 호출은 제외했다.",
+    "base": {
+      "version": "2.0",
+      "cwd": [
+        "Seed20-Example",
+        "Seed20-Example"
+      ],
+      "exit": [
+        0,
+        0
+      ],
+      "source_sha256": "10646ca5bbb429e9768315c3423861e5547859030d931e9145be11229f0a73bb"
+    },
+    "previous": {
+      "version": "2.3",
+      "cwd": [
+        "codex_evolutionary_harness",
+        "codex_evolutionary_harness"
+      ],
+      "exit": [
+        0,
+        0
+      ],
+      "source": {
+        "commit": "36bbc78815912c87d87c75c171cb5b11f12eda56",
+        "sha256": {
+          "journey/cli.py": "564dbc68fefa670ba862ed4ff8593e58d7b03072e4c0fd25e92a4fed3881510b",
+          "ops/identity.py": "84a30694f1c4c77b77fe82df8c868d00d94902cc6acc2f2dfe73cabb6d212cf2",
+          "ops/records.py": "fb754db2955be867ec588261a195ffe4cdd0469bf9e8f824084d10248a88ee1a"
+        }
+      }
+    },
+    "candidate": {
+      "version": "2.4",
+      "cwd": "codex_evolutionary_harness"
+    },
+    "scope": "고정 수문 설치본을 읽었다. 새 요구 제안과 반례 주입, 운영 권한, 사람의 수락과 이해도, 시간은 이 조회에서 검증하지 않았다. 추가 모듈을 포함하는 --include 옵션은 이 비교에서 사용하지 않았다."
+  },
+  "fingerprints": {
+    "method": "프로젝트 루트 아래 일반 파일 전체를 상대 경로(/ 구분)와 바이트 SHA-256의 사전으로 만들고 Python json.dumps(sort_keys=True, ensure_ascii=False, separators=(',', ':'))의 UTF-8 바이트에 SHA-256을 적용했다. 원장은 확장자 .jsonl만 사용했다.",
+    "initial": {
+      "files": 110,
+      "sha256": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+      "ledgers": 3,
+      "ledgers_sha256": "b0db63523a869c4ae3f171a26dd3e65965ae9ecbf3f5c1245d2ee031fb7ede36",
+      "selected": {
+        ".harness-release.json": "7d9b82674a70951d2332d1767898004deb60d944315469958b4092212804e8a6",
+        ".harness-seed.json": "f007b18f4976ba0a10c109ad3cd43ade3bdf7f245b4c8d4164104b602ec37772",
+        ".ops/flow.py": "10646ca5bbb429e9768315c3423861e5547859030d931e9145be11229f0a73bb",
+        ".ops/README.md": "9055317fd2058e51f8562132cae7bdd55bb3866e880aa9c66b4a7e6007397c5a",
+        "Gate-20.zip": "018df058d730e7acc9901e13d73c365869e9fcedc5eb5f9f782bca8bbe5dcd01",
+        "Wiki/index.html": "81dccfb0bf02af3d189111e3b6b37fe9cd74b36d74a7b8c138d71e600229d6fd",
+        "Work/agents.jsonl": "ee7a519fc944a66102810ebb257e28e0a67d13e315ad6451f08c0c2a7680acbe",
+        "Work/project.json": "dbc8f88e3b35b6446cc795e9df2da4f67fdc7f95dc08fd8b282863eaef7841b9",
+        "Work/review.json": "ad6848a27cf8e617a193154b2dd71c5be41f51d06acf93ee840ffa0b88fdafd2"
+      }
+    },
+    "after_base": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+    "ledgers_after_base": "b0db63523a869c4ae3f171a26dd3e65965ae9ecbf3f5c1245d2ee031fb7ede36",
+    "before_previous": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+    "ledgers_before_previous": "b0db63523a869c4ae3f171a26dd3e65965ae9ecbf3f5c1245d2ee031fb7ede36",
+    "after_previous": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+    "ledgers_after_previous": "b0db63523a869c4ae3f171a26dd3e65965ae9ecbf3f5c1245d2ee031fb7ede36",
+    "before_candidate": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+    "ledgers_before_candidate": "b0db63523a869c4ae3f171a26dd3e65965ae9ecbf3f5c1245d2ee031fb7ede36",
+    "ledgers_after_candidate": "b0db63523a869c4ae3f171a26dd3e65965ae9ecbf3f5c1245d2ee031fb7ede36"
+  },
+  "comparison": {
+    "base_cost": 2,
+    "old_cost": 2,
+    "new_cost": 1,
+    "saved": 1,
+    "retries": 0,
+    "delivery": "eligible_local",
+    "reason": "설치, 초기 설정, 독립 검토와 현재 판의 제품 검사 및 위키 증명이 일치합니다.",
+    "direct": [
+      "TASK",
+      "TEST"
+    ],
+    "indirect": [
+      "DEC",
+      "REL",
+      "REQ"
+    ],
+    "checks": {
+      "TEST": "Tools/check.py"
+    },
+    "match": "직전판의 impact MOD 결과와 후보의 영향 목록이 일치했다. MOD의 기준과 한계 문구가 이 예제에서는 TEST와 같다. 해당 문장이 TEST 계약에도 속하는지 확인하기 위해 직전판에서는 show TEST를 별도로 실행했다. 후보는 같은 조회에 TEST 계약 전체를 포함했다.",
+    "fallback": "정적 추론 관계의 영향 방향이 불확실하며 변경 후에는 전체 검사가 필요하다. 현재의 로컬 인도 자격은 기존 입력에만 해당한다.",
+    "test": {
+      "id": "TEST",
+      "guarantee": "필수 검사 PORT_OK 통과",
+      "evidence": [
+        "Wiki/results.json"
+      ],
+      "unknown": [
+        "실제 배포와 사용성은 별도 확인이 필요합니다.",
+        "실제 사용자의 수락과 운영 권한"
+      ],
+      "scope": "read_only"
+    }
+  }
+}

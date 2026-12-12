@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>하네스 2.3 결과 보고서</title><style>
+ @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#dce5ec;color:#1a3047;font:14.3px/1.64 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-print-color-adjust:exact}
+ section{width:210mm;height:296.7mm;position:relative;margin:0 auto;break-after:page;padding:16mm;background:#fff}section:last-of-type{break-after:auto}
+ header,footer{font:600 12px Arial;letter-spacing:1.25px;border-bottom:2px solid #162a48;color:#46627b;padding-bottom:14px}span{float:right}
+ footer{position:absolute;left:16mm;right:16mm;bottom:12mm;border:0;border-top:1px solid #acbdcd;padding:13px 0 0}
+ h1{font-size:28px;line-height:1.35;letter-spacing:-1.2px}h2{font-size:18.5px;border-left:5px solid #088b7e;padding-left:12px;margin:22px 0 10px}
+ h3{font-size:16px}p{margin:11px 0}blockquote{margin:17px 0;padding:7px 20px;background:#13314c;color:white;border-radius:6px;font-size:17px}
+ li{margin:4px 0}ul{padding-left:20px}a,strong{color:#00665f}code{font:13.3px/1.5 Consolas,monospace;background:#ecf4f7}pre{white-space:pre-wrap;background:#ecf4f7;padding:12px 17px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d2dce4;padding:9px 10px;text-align:left}th{background:#1b3855;color:#fff}td:first-child{width:19%;color:#13645f;font-weight:bold}tr:nth-child(even){background:#f1f6f9}
+ </style><section><header>EVOLUTIONARY HARNESS　 /　 RESULT　2.3<span>2026.12.12</span></header><h1>2.3 결과 보고서　 /　 선별 검사가 놓친 실패</h1>
+<blockquote>
+<p>노드·계약의 의존 관계로 변경 영향을 계산하고, 선별 검사와 전체 검사의 판정 차이를 검증하라.</p>
+</blockquote>
+<p><strong>로컬 개발 판정 통과</strong>　검증된 프로젝트에서 MOD의 변경 영향을 미리 확인한다. 인도 상태와 직접·간접 연결, 관련 검사 파일을 찾는 데 2.0과 직전판은 각각 2회, 후보는 1회가 필요했다.</p>
+<h2>01 실행 기록</h2>
+<pre><code>py -3.12 -B journey/cli.py impact MOD --project &lt;경로&gt;
+py -3.12 -B journey/regression.py 2.3
+py -3.12 -B journey/gate.py 2.3
+</code></pre>
+<p>다른 프로젝트에서는 MOD를 해당 모듈 ID로 바꾼다. 독립 수문 예제에서 직접 연결 2개와 간접 연결 3개를 확인했다. 검사 파일은 하나이고 연결 방향의 근거가 부족해 전체 검사를 선택했다. 실행 시간 절감은 이 표본으로 추정할 수 없다.</p>
+<h2>02 검사 세 개를 둔 별도 표본</h2>
+<table>
+<thead>
+<tr>
+<th>넣은 실패</th>
+<th>선별 TA·TB와 전체 TA·TB·TC를 실제 실행한 결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>없음</td>
+<td>양쪽 모두 통과했다.</td>
+</tr>
+<tr>
+<td>TA 또는 TB</td>
+<td>각각 시험했다. 두 경우 모두 선별과 전체에서 실패했다.</td>
+</tr>
+<tr>
+<td>TC</td>
+<td>선별에서 통과했다. 전체 검사가 실패를 찾아 인도를 막았다.</td>
+</tr>
+</tbody></table>
+<p>초기 검사기 생성 시 줄바꿈 오류를 바로잡고 전부 다시 실행했다. 검사 객체 유실, 자기 연결, 단절, 잘못된 방향 등 9종에서는 전체로 확대했다. 선별과 전체의 판정 차이는 4건 중 1건이다. 이 비율을 실제 프로젝트의 결함률로 환산하지 않는다.</p>
+<p>기존 회귀 236건과 정상 행동 18종, 차단 10종, 진단 전이 11건 및 승격 반례 34건을 재검증했다. 영향 미리보기는 검증된 입력에서 사용할 수 있다. 현재 입력이 검증을 통과하지 못하면 차단 사유를 표시한다.</p>
+<p><a href="https://github.com/aedws/codex_evolutionary_harness/commit/36bbc78815912c87d87c75c171cb5b11f12eda56">커밋 36bbc7881</a>　 ·　 <a href="https://github.com/aedws/codex_evolutionary_harness/tree/36bbc78815912c87d87c75c171cb5b11f12eda56/journey/evidence/2.3">검증 자료와 위키</a>　 ·　 실제 사용자 이해도 미측정</p>
+<footer>GPT　 /　 LOCAL CLI　 ·　 2.3<span>01 / 01</span></footer></section></html>

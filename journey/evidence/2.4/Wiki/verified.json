@@ -1,0 +1,158 @@
+{
+  "adopted": false,
+  "base": "a02af3ff85ba82229ebaf333750560f96cc9ba51",
+  "base_run": "3a94fe9f3fe6b38922c719b248ef650910c7b494eaace3d0c8edfb8ad6eaf6b1",
+  "counterexamples": 34,
+  "discovery": {
+    "affected": [
+      "A",
+      "S",
+      "U"
+    ],
+    "case": "CROSS-24",
+    "control": "36bbc78815912c87d87c75c171cb5b11f12eda56",
+    "current": [
+      "S",
+      "U"
+    ],
+    "prior": [
+      "S"
+    ]
+  },
+  "edition": "2.0",
+  "field": "db5ae7d63819098afc52e3d2ff9da52b5fa392b9d8f17de3ee2175f45caa4927",
+  "human": "unmeasured",
+  "impact": {
+    "cases": [
+      {
+        "disagree": false,
+        "eligible": true,
+        "fault": "none",
+        "full": {
+          "TA": 0,
+          "TB": 0,
+          "TC": 0
+        },
+        "selected": {
+          "TA": 0,
+          "TB": 0
+        }
+      },
+      {
+        "disagree": false,
+        "eligible": false,
+        "fault": "TA",
+        "full": {
+          "TA": 1,
+          "TB": 0,
+          "TC": 0
+        },
+        "selected": {
+          "TA": 1,
+          "TB": 0
+        }
+      },
+      {
+        "disagree": false,
+        "eligible": false,
+        "fault": "TB",
+        "full": {
+          "TA": 0,
+          "TB": 1,
+          "TC": 0
+        },
+        "selected": {
+          "TA": 0,
+          "TB": 1
+        }
+      },
+      {
+        "disagree": true,
+        "eligible": false,
+        "fault": "TC",
+        "full": {
+          "TA": 0,
+          "TB": 0,
+          "TC": 1
+        },
+        "selected": {
+          "TA": 0,
+          "TB": 0
+        }
+      }
+    ],
+    "differences": 1,
+    "disposition": "full_required",
+    "expanded": [
+      "endpoint",
+      "provenance",
+      "direction",
+      "checks",
+      "mapping",
+      "disconnected",
+      "loop",
+      "lost_test",
+      "null"
+    ]
+  },
+  "implementation": {
+    "actions.py": "c5ae1a5874229c0a9a57619170cc00fd3c5f185f4be0e52481e39974de020ab3",
+    "archive.py": "3677fbf5816a4d7c6108d0f9759950aace1713059abde0db03b122e9271f7af6",
+    "cli.py": "60814df06c42cd1f27a242563a3a89317c28c957b679b518cc511c0445d94d55",
+    "edition.py": "2ed8538441c69a0d857d01073d5dbc018db87b79f659acfb97ae5e14696fabaa",
+    "gate.py": "a8e706ed8bfe4ef13466ac59ba94b25480a569b8674b374a32674f2523701af5",
+    "probe.py": "388d1af12455b807c015f515cdcc256c4a7b9be510aa63814cc0197c0c5fa71b",
+    "regression.py": "ed44c3dd00ababa314c658217c642fa1c4246fadd5d979a2e49535e0dd4b4aa6"
+  },
+  "independent": "328dffd5f0687241a8b9a1f714390c4da47256e9f61b20c3ae6d8ec582bd92ff",
+  "lean": "5d0c8a83c611631cb88d6125ffff8062735d969b0266cf45bd777f763b2d82cb",
+  "new": 1,
+  "old": 2,
+  "pre": "0e206b66c7bee383cb3813766a72e6e1a5b9887627a1466011c928dd9d53ff7c",
+  "previous": "2.3",
+  "proxy": "user commands and required document opens",
+  "scenario": {
+    "accepted": [
+      "inventory",
+      "outline",
+      "draft",
+      "bootstrap",
+      "plan",
+      "seal",
+      "run",
+      "status",
+      "check",
+      "proof",
+      "head",
+      "ready",
+      "ask",
+      "view",
+      "package",
+      "repair",
+      "repair",
+      "archive check",
+      "head",
+      "recover",
+      "run"
+    ],
+    "fixture": "synthetic, isolated",
+    "recovered": true,
+    "refused": {
+      ".ops/node-map.css": "installation",
+      "AGENTS.md": "installation",
+      "Build/port.py": "review",
+      "Wiki/results.json": "review",
+      "Work/access.json": "bootstrap",
+      "interrupted": "verification",
+      "missing projection": "verification",
+      "no access": "bootstrap",
+      "no review": "review",
+      "other snapshot": "verification"
+    }
+  },
+  "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+  "transcript": "'NoContradictions' does not depend on any axioms\n'MatchesEvidence' does not depend on any axioms\n'PremisesFirst' does not depend on any axioms\n'AllCovered' does not depend on any axioms",
+  "transitions": 11,
+  "version": "2.4",
+  "worker": "39d146669e6a7cd96fcfa1db35017eab54fb68a37d5d39ed7270bdd33e4fadec"
+}
