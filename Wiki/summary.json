@@ -1,0 +1,279 @@
+{
+  "edition": "3.0",
+  "project": "개인 개발 프로젝트",
+  "requirements": [
+    "cost",
+    "dependencies",
+    "interactions",
+    "metrics"
+  ],
+  "adoption": "never automatic",
+  "adopted": false,
+  "product_run": "a1a83968cb343ffa76c0ad6c1c2b923fd8f97fa79353cd6707ece83c504b5c15",
+  "human": "pending",
+  "snapshot": "02119ed8971b07df1eb9d3819e8f413fe84939e370a9e44636523ef3db662066",
+  "markers": 236,
+  "installed_layer": "2.0",
+  "installation": "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c",
+  "original": "0.7.0",
+  "cases": 22,
+  "events": 102,
+  "prior_failures": 6,
+  "resolved": {
+    "DADAZ": {
+      "step": 5,
+      "reason": "state",
+      "expected": [
+        1,
+        "sail",
+        [
+          4,
+          6
+        ],
+        [
+          [
+            0,
+            3
+          ]
+        ],
+        1
+      ],
+      "actual": [
+        1,
+        "empty",
+        [
+          4,
+          0
+        ],
+        [
+          [
+            0,
+            3
+          ]
+        ],
+        0
+      ]
+    },
+    "WSWDZ": {
+      "step": 5,
+      "reason": "state",
+      "expected": [
+        1,
+        "sail",
+        [
+          0,
+          0
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        1
+      ],
+      "actual": [
+        1,
+        "empty",
+        [
+          0,
+          6
+        ],
+        [
+          [
+            4,
+            2
+          ]
+        ],
+        0
+      ]
+    },
+    "WDADZ": {
+      "step": 5,
+      "reason": "state",
+      "expected": [
+        1,
+        "sail",
+        [
+          0,
+          0
+        ],
+        [
+          [
+            4,
+            2
+          ]
+        ],
+        1
+      ],
+      "actual": [
+        1,
+        "empty",
+        [
+          0,
+          6
+        ],
+        [
+          [
+            4,
+            2
+          ]
+        ],
+        0
+      ]
+    },
+    "DADAD?Z?Z?Z?WA": {
+      "step": 7,
+      "reason": "state",
+      "expected": [
+        1,
+        "sail",
+        [
+          4,
+          6
+        ],
+        [
+          [
+            0,
+            3
+          ]
+        ],
+        1
+      ],
+      "actual": [
+        1,
+        "empty",
+        [
+          4,
+          0
+        ],
+        [
+          [
+            0,
+            3
+          ]
+        ],
+        0
+      ]
+    },
+    "DADAZZ": {
+      "step": 5,
+      "reason": "state",
+      "expected": [
+        1,
+        "sail",
+        [
+          4,
+          6
+        ],
+        [
+          [
+            0,
+            3
+          ]
+        ],
+        1
+      ],
+      "actual": [
+        1,
+        "empty",
+        [
+          4,
+          0
+        ],
+        [
+          [
+            0,
+            3
+          ]
+        ],
+        0
+      ]
+    },
+    "DWSAZZ": {
+      "step": 5,
+      "reason": "state",
+      "expected": [
+        1,
+        "sail",
+        [
+          4,
+          6
+        ],
+        [
+          [
+            0,
+            3
+          ]
+        ],
+        1
+      ],
+      "actual": [
+        1,
+        "empty",
+        [
+          4,
+          0
+        ],
+        [
+          [
+            0,
+            3
+          ]
+        ],
+        0
+      ]
+    }
+  },
+  "recovery": {
+    "blocked": "blocked",
+    "changed_input": "blocked",
+    "restored": "73d5e7dc79a6e559f782de0282aa1a9ee3ddd13219e2ea8bece886867a2724a6",
+    "stable_log": "402fcc895bd07c3c4a1192c229c1e94742da7a8d4a0c83cf10b829287b43b72b"
+  },
+  "restored": "73d5e7dc79a6e559f782de0282aa1a9ee3ddd13219e2ea8bece886867a2724a6",
+  "earlier_stage": {
+    "stage": "integration_allowed",
+    "version": "2.6r",
+    "evidence": "9988de35e1837aa23603d2fb94f616a51dd413a779045430b76b35dbd3218a69",
+    "delivery": "503857b8a9ef5d8f2ed5dcfdeacf6eb111a63b6090cbe39f0408d0d4d3da096e",
+    "individual_removals_blocked": 4,
+    "adoption": false
+  },
+  "cost": {
+    "before": 2,
+    "after": 1,
+    "unit": "user operations"
+  },
+  "field": {
+    "baseline": {
+      "actions": 4,
+      "read": 553,
+      "input": 90,
+      "page_moves": 17,
+      "output": 791
+    },
+    "previous": {
+      "actions": 2,
+      "read": 80,
+      "input": 150,
+      "page_moves": 2,
+      "output": 363
+    },
+    "candidate": {
+      "actions": 1,
+      "read": 7,
+      "input": 19,
+      "page_moves": 0,
+      "output": 9
+    }
+  },
+  "conditions": "Same installed sample with product checks. Public copy replays observations without local authority.",
+  "human_understanding": "unmeasured",
+  "range": "local exercise only",
+  "comparison_scope": "2.0 / 2.6R / 3.0, same original installation"
+}

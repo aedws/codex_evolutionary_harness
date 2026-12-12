@@ -1,0 +1,27 @@
+{
+  "id": "common-1",
+  "baseline": "Common",
+  "revision": "b6623678b1c4448f49251a51c661c44836f2ab3ba17d06429b0775e5e17b1164",
+  "sources": {
+    "common.css": "b6623678b1c4448f49251a51c661c44836f2ab3ba17d06429b0775e5e17b1164"
+  },
+  "layout": {
+    "header": 56,
+    "mobileNav": 64,
+    "mobileBelow": 768,
+    "body": 14,
+    "radius": [
+      12,
+      16
+    ]
+  },
+  "required": [
+    "summary-first",
+    "one-primary-action",
+    "details-on-demand",
+    "visible-focus",
+    "text-and-color",
+    "wiki-with-product"
+  ],
+  "acceptance": "human_pending"
+}

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.zip binary
+seed/** -text
+seed-manifest.json -text
+docs/harness/evidence/** -text whitespace=cr-at-eol
+# These are byte-addressed inputs, including the retained Windows receipts.
+Wiki/*.json -text whitespace=cr-at-eol
+Wiki/*.gif binary
+Work/*.jsonl -text
+Work/*.json -text

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로컬 위키 · 노드 실행</title>
+<style>
+:root {
+  color-scheme:only dark;
+  --background:#101214; --surface:#17171c; --raised:#1e1e24; --border:#303039;
+  --ink:#f2f4f6; --muted:#abb4c0; --accent:#3182f6; --blue:#8cbdff;
+  --good:#65e0ba; --warn:#ffca7d; --danger:#ff959d;
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--background); color:var(--ink); font:15px/1.58 Pretendard,system-ui,"Malgun Gothic",sans-serif; word-break:keep-all; overflow-wrap:anywhere}
+h1,h2,h3,p,ul,dl,dd {margin:0}
+h1 {font-size:clamp(26px,3vw,36px); letter-spacing:-.055em; line-height:1.28}
+h2 {font-size:19px; letter-spacing:-.035em}
+h3 {font-size:16px}
+button,a,summary {color:inherit; cursor:pointer; font:inherit; text-decoration:none; touch-action:manipulation}
+:is(button,summary,a):focus-visible {outline:3px solid var(--blue); outline-offset:4px}
+button {display:inline-flex; align-items:center; gap:8px; justify-content:center; background:#25272e; border:1px solid #41454f; border-radius:11px; padding:11px 14px; color:var(--ink); font-weight:700; line-height:1.4; min-height:44px}
+button:not(:disabled):hover {filter:brightness(1.19)}
+button:not(:disabled):active {transform:translateY(1px)}
+button:disabled {background:#1a1b21; color:#87909c; border-color:var(--border); cursor:not-allowed}
+svg {display:block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none}
+button svg,.row svg {width:19px; height:19px}
+code,.mono {font:14px/1.5 Consolas,"Courier New",monospace; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+small,.hint,dt,nav {font-size:14px; color:var(--muted)}
+.wrap {width:min(1192px,92%); margin:auto}
+header {border-bottom:1px solid var(--border)}
+header .wrap,.row,.brand,nav,.actions,.stats {display:flex; align-items:center; gap:12px}
+header .wrap {min-height:72px}
+.brand {font-weight:780; font-size:18px; letter-spacing:-.04em; gap:9px}
+#logo {width:30px; height:30px; color:var(--blue)}
+nav {margin-left:22px; gap:22px; font-weight:600}
+a:hover,summary:hover {color:var(--blue)}
+#refresh {margin-left:auto; background:transparent; font-size:14px}
+main {padding:32px 0 40px}
+.intro {margin-bottom:25px}
+#identity {font-size:14px; color:var(--blue); font-weight:650; margin-bottom:7px}
+#intent {margin-top:7px; color:var(--muted)}
+.grid {display:grid; gap:20px; grid-template-columns:minmax(0,1.36fr) minmax(0,1fr); align-items:start}
+section {border:1px solid var(--border); border-radius:17px; background:var(--surface); padding:24px; min-width:0; scroll-margin-top:18px}
+#impact {grid-area:1 / 1}
+#desk {grid-area:1 / 2}
+.row {justify-content:space-between; flex-wrap:wrap; gap:8px}
+.badge {color:var(--blue); font-size:13px; font-weight:650; border-radius:7px; padding:4px 9px; background:#1c2b41}
+#delivery {display:flex; align-items:center; gap:10px; font-size:24px; font-weight:750; margin:15px 0 4px; letter-spacing:-.04em; color:var(--warn)}
+#delivery::before,.key::before {content:""; width:9px; height:9px; border-radius:50%; background:currentColor; box-shadow:0 0 0 5px #ffca7d18; margin:0 5px}
+#desk[data-ready=true] #delivery {color:var(--good)}
+#desk[data-ready=true] #delivery::before {box-shadow:0 0 0 5px #65e0ba18}
+#reason {color:#dce2e9}
+#quickImpact {display:none}
+.actions {align-items:stretch; margin:19px 0 10px; gap:8px}
+.actions button {flex:1; padding:12px 5px}
+#check:enabled {background:#1f6fe0; border-color:var(--accent)}
+#repair:enabled {background:var(--warn); border-color:var(--warn); color:#19191a}
+#result {margin-top:18px; padding:15px; background:#121419; border-radius:11px; border:1px solid var(--border)}
+#result h3 {margin-bottom:5px}
+#result[data-tone=ok] h3 {color:var(--good)}
+#result[data-tone=error] h3 {color:var(--danger)}
+#result[data-tone=busy] h3 {color:var(--blue)}
+#result code,.hash {display:block; font-size:13px; color:#cdd7e7; word-break:break-all; user-select:all}
+#result small {display:block; margin:9px 0 2px}
+dl {margin-top:14px}
+dt {margin-top:12px}
+dd {margin-top:3px}
+.stats {gap:16px; margin:8px 0 14px; flex-wrap:wrap; color:var(--muted); font-size:14px}
+.stats b {color:var(--ink); margin-left:4px}
+#map {position:relative; isolation:isolate; padding:24px 12px; display:flex; justify-content:space-evenly; align-items:stretch; gap:2%; min-height:205px; background:radial-gradient(ellipse at center,#17366366,transparent 70%),radial-gradient(circle,#42465288 1px,transparent 1px) 0 0 / 17px 17px,#111317; border-radius:12px; border:1px solid #2a3240}
+#edges {position:absolute; width:100%; height:100%; inset:0; z-index:-1}
+.lane {display:flex; flex:1; align-items:center; justify-content:center; flex-direction:column; gap:20px; min-width:0}
+.point {background:#20242e; border:1px solid #4c5564; padding:9px 4px; min-height:42px; border-radius:9px; color:#d6deea; width:min(80%,96px); font:bold 14px/1.35 Consolas,monospace; overflow-wrap:anywhere}
+.point.direct {background:#192e4a; color:#cde4ff; border-color:#4979b5}
+.point.anchor {background:#1f6fe0; border-color:#68a9ff; color:white; box-shadow:0 0 24px #3182f64d}
+.point[aria-pressed=true] {outline:2px solid #a8cfff; outline-offset:3px}
+#relation {margin-top:12px}
+#relation p {font-size:14px; padding:4px 0}
+#relation small {display:block}
+#relation code {color:#bad9ff; font-weight:700}
+#impactNote {margin-top:12px}
+#checks {list-style:none; padding:0}
+#checks li {display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; padding:7px 0 0; color:var(--blue)}
+#checks code:last-child {color:#d4dce7}
+#mapEmpty {align-self:center}
+details {border-top:1px solid var(--border); margin-top:17px; padding-top:12px}
+summary {font-size:15px; color:var(--blue); font-weight:650; padding:4px 0}
+details ul {padding:6px 0 0 18px}
+details li {padding:3px 0; font-size:14px}
+details p {margin-top:8px}
+#command {display:block; white-space:pre-wrap; background:#101216; padding:12px; border-radius:9px; margin-top:10px; user-select:all}
+#unknown {color:#d8dfe8}
+footer {border-top:1px solid var(--border); margin-top:20px; padding:17px 0; color:var(--muted); font-size:14px}
+[hidden] {display:none!important}
+@media(max-width:1040px) {
+  .wrap {width:95%}
+  .grid {gap:14px}
+  section {padding:18px}
+  #map {padding-inline:4px}
+  .point {font-size:13px}
+}
+@media(max-width:850px) {
+  .wrap {width:min(94%,660px)}
+  .grid {display:flex; flex-direction:column; align-items:stretch}
+  nav {margin-left:8px; gap:12px}
+  main {padding-top:20px}
+  .intro {margin-bottom:16px}
+  #quickImpact {display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 10px; color:var(--blue); font-size:14px; margin-top:13px}
+  #quickImpact span {color:var(--ink)}
+  #quickImpact+.actions {margin-top:10px}
+}
+@media(max-width:600px) {
+  .wrap {width:calc(100% - 28px)}
+  header .wrap {min-height:60px}
+  .brand {font-size:17px}
+  nav {display:none}
+  #refresh {padding:8px 11px}
+  section {padding:16px}
+  .actions button {font-size:14px; gap:5px}
+  #delivery {margin-top:8px; font-size:22px}
+  #map {flex-direction:column; gap:25px; padding:15px 8px}
+  .lane {flex-direction:row; flex-wrap:wrap; gap:13px}
+  .point {width:min(25%,93px); min-height:44px}
+  #desk dl {display:grid; gap:1px; margin-top:7px}
+  .stats {gap:10px}
+  #map .lane:empty {display:none}
+}
+@media(max-width:355px) {.actions {flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">
+    <svg id="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 10 16 5 25 10 25 22 16 27 7 22Z M7 10 16 16 25 10 M16 16V27"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>
+    로컬 위키
+  </div>
+  <nav aria-label="화면 탐색"><a href="#impact">영향 미리보기</a><a href="#desk">검사와 복구</a><a href="#result">실행 결과</a></nav>
+  <button id="refresh" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg>다시 확인</button>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <p id="identity">로컬 실행 화면</p>
+    <h1 id="title">노드 진단</h1>
+    <p id="intent"></p>
+  </div>
+  <noscript>이 화면에서 상태를 확인하려면 자바스크립트를 허용하세요.</noscript>
+  <div class="grid">
+    <section id="desk" aria-labelledby="deskTitle">
+      <div class="row"><h2 id="deskTitle">검사와 복구</h2><span class="badge" id="state"></span></div>
+      <p id="delivery"></p>
+      <p id="reason"></p>
+      <a href="#impact" id="quickImpact"></a>
+      <div class="actions">
+        <button id="check" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 19 12 6 20Z" fill="currentColor"/></svg>검사 실행</button>
+        <button id="repair" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M12 8v5l3 2"/></svg>생성 문서 복원</button>
+      </div>
+      <p class="hint" id="next"></p>
+      <div id="result" role="status" aria-live="polite" aria-atomic="true">
+        <div id="outcome"></div>
+        <dl>
+          <dt>현재 제품 실행 지문</dt><dd><code id="runHash" class="hash"></code></dd>
+          <dt>현재 검사 대상 지문</dt><dd><code id="snapshotHash" class="hash"></code></dd>
+        </dl>
+      </div>
+      <details id="commands"><summary>명령 원문과 실행 조건</summary>
+        <p id="condition"></p><code id="command"></code>
+        <p class="hint">명령은 프로젝트 루트 기준입니다. 다시 확인은 진단을 갱신합니다.</p>
+      </details>
+      <details><summary>생성 문서 지문</summary><dl id="derived"></dl></details>
+    </section>
+    <section id="impact" aria-labelledby="impactTitle">
+      <div class="row"><h2 id="impactTitle">영향 미리보기</h2><span class="badge" id="scope"></span></div>
+      <div class="stats" id="stats"></div>
+      <div id="map" role="group" aria-label="연결 노드 선택">
+        <svg id="edges" aria-hidden="true">
+          <defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#82abe2" stroke="none"/></marker></defs>
+          <g id="lines"></g>
+        </svg>
+        <p id="mapEmpty" class="hint">현재 진단으로는 연결을 확인할 수 없습니다.</p>
+      </div>
+      <div id="relation" aria-live="polite"></div>
+      <p id="impactNote" class="hint"></p>
+      <ul id="checks" aria-label="예상 검사 파일"></ul>
+      <details><summary>전체 연결과 영향 범위</summary><p id="affected"></p><ul id="paths"></ul><p id="fallback" class="hint"></p></details>
+      <details><summary>수락 조건과 근거</summary><p id="guarantee"></p><ul id="evidence"></ul></details>
+      <details><summary>미확인 영역</summary><ul id="unknown"></ul></details>
+    </section>
+  </div>
+  <footer>이 화면은 로컬 서버의 진단을 표시합니다. 저장된 위키와 상태가 다를 수 있습니다. 실제 배포와 사람의 수락은 별도로 확인하세요.</footer>
+</main>
+<script id="snapshot" type="application/json">__SNAPSHOT__</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const write = (id, text) => { byId(id).textContent = text || '미확인'; };
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text != null) el.textContent = text;
+  if (cls) el.className = cls;
+  parent.append(el);
+  return el;
+}
+function list(id, rows) {
+  const box = byId(id);
+  box.replaceChildren();
+  for (const text of rows?.length ? rows : ['확인 가능한 항목이 없습니다.']) add(box,'li',text);
+}
+const labels = {
+  valid:'검사 가능', damaged:'문서 손상', interrupted:'중단 확인 필요', waiting:'실행 중',
+  changed:'입력 변경', invalid:'원본 확인 필요', lookup:'대상 확인 필요', retry:'재실행 필요', unknown:'미확인',
+  Module:'모듈', Test:'검사', Requirement:'요구사항', Task:'작업', Decision:'결정', Release:'배포',
+  inferred_by_static_analysis:'정적 분석 추정', inferred_by_llm:'모델 추정', confirmed_by_user:'사용자 확인',
+  confirmed_by_runtime:'실행 확인', confirmed_by_code:'코드 확인', confirmed_by_test:'검사 확인'
+};
+const label = key => Object.hasOwn(labels,key) ? labels[key] : key;
+const mapBox = byId('map');
+const points = new Map();
+let paths = [];
+function draw() {
+  const lines = byId('lines');
+  lines.replaceChildren();
+  const vertical = getComputedStyle(mapBox).flexDirection === 'column';
+  for (const [from,,to,kind] of paths) {
+    const a = points.get(from), b = points.get(to);
+    if (!a || !b) continue;
+    const center = e => [e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight/2];
+    let [x,y] = center(a), [u,v] = center(b);
+    const across = vertical ? y === v : x !== u;
+    if (across) {
+      const dir = Math.sign(u-x);
+      x += dir*(a.offsetWidth/2+3);
+      u -= dir*(b.offsetWidth/2+5);
+    } else {
+      const dir = Math.sign(v-y);
+      y += dir*(a.offsetHeight/2+3);
+      v -= dir*(b.offsetHeight/2+5);
+    }
+    const line = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const cx=(x+u)/2, cy=(y+v)/2;
+    line.setAttribute('d','M'+x+' '+y+' C'+(across ? [cx,y,cx,v] : [x,cy,u,cy]).join(' ')+' '+u+' '+v);
+    line.setAttribute('stroke','#82abe2');
+    line.setAttribute('marker-end','url(#arrow)');
+    if (kind !== 'confirmed_by_runtime') line.setAttribute('stroke-dasharray','4 4');
+    lines.append(line);
+  }
+}
+function inspect(id) {
+  for (const [key,button] of points) button.setAttribute('aria-pressed',String(id === key));
+  const box=byId('relation');
+  box.replaceChildren();
+  const adjacent = paths.filter(([a,,b]) => a === id || b === id);
+  for (const [a,verb,b,kind] of adjacent.slice(0,3)) {
+    const row=add(box,'p');
+    add(row,'code',a+' → '+b);
+    add(row,'span','　'+verb+' · '+label(kind),'hint');
+  }
+  if (!adjacent.length) add(box,'p','표시할 연결이 없습니다.');
+  add(box,'small','노드를 누르면 연결을 볼 수 있습니다. 점선은 실행으로 확인되지 않은 관계입니다.');
+}
+function graph(node,impact) {
+  mapBox.querySelectorAll('.lane').forEach(el => el.remove());
+  points.clear();
+  byId('relation').replaceChildren();
+  byId('checks').replaceChildren();
+  byId('stats').replaceChildren();
+  paths = impact?.paths || [];
+  byId('mapEmpty').hidden = !!(node && impact);
+  list('paths',paths.map(([a,v,b,k]) => a+' → '+b+' · '+v+' · '+label(k)));
+  write('affected',impact ? '영향 대상　'+impact.affected.join(', ') : '');
+  write('fallback',impact?.fallback?.join(' · ') || '추가 사유가 없습니다.');
+  write('scope',impact ? '미리보기' : '조회 보류');
+  const quick=byId('quickImpact');
+  quick.replaceChildren();
+  if (node && impact) {
+    add(quick,'span','직접 '+impact.direct.length+' · 간접 '+impact.indirect.length+' · 검사 '+Object.keys(impact.checks).length);
+    add(quick,'b',impact.fallback.length ? '전체 검사로 확대 ↓' : '선별 유지 ↓');
+  } else {
+    add(quick,'b','영향 범위 미확인 ↓');
+  }
+  write('impactNote',impact ? (impact.fallback.length ? '등록 정보만으로 판정할 수 없어 전체 검사를 포함합니다. '+(impact.estimated ? '그래프 추정 '+impact.estimated.join(', ')+' · ' : '')+'인도 필수 '+impact.full.join(', ')+' · '+impact.fallback.join(', ') :
+    '인도 판정에는 전체 검사가 필요합니다.') : '진단 사유를 확인한 뒤 다시 확인을 눌러 주세요.');
+  if (!node || !impact) { draw(); return; }
+  for (const [name,count] of [['직접 연결',impact.direct.length],['간접 연결',impact.indirect.length],['검사',Object.keys(impact.checks).length]]) {
+    add(add(byId('stats'),'span',name),'b',String(count));
+  }
+  for (const [key,file] of Object.entries(impact.checks)) {
+    const li=add(byId('checks'),'li');
+    add(li,'code',key); add(li,'code',file);
+  }
+  const lanes = [[],[],[node.id],[],[]];
+  for (const id of impact.direct) {
+    const incoming=paths.some(([a,,b]) => a===id && b===node.id);
+    lanes[incoming ? 1 : 3].push(id);
+  }
+  for (const id of impact.indirect) {
+    const left=paths.some(([a,,b]) => (a===id && lanes[1].includes(b)) || (b===id && lanes[1].includes(a)));
+    lanes[left ? 0 : 4].push(id);
+  }
+  for (const [index,keys] of lanes.entries()) {
+    if (!keys.length) continue;
+    const lane=add(mapBox,'div',null,'lane');
+    for (const id of keys.slice(0,3)) {
+      const el=add(lane,'button',id,'point '+(index===2 ? 'anchor' : index%2 ? 'direct' : ''));
+      el.addEventListener('click',() => inspect(id));
+      points.set(id,el);
+    }
+    if (keys.length>3) add(lane,'small','외 '+(keys.length-3)+'개');
+  }
+  inspect(node.id);
+  draw();
+}
+new ResizeObserver(draw).observe(mapBox);
+
+let state = JSON.parse(document.getElementById('snapshot').textContent);
+let busy=false, failed=false;
+function controls() {
+  for (const id of ['check','repair','refresh']) {
+    byId(id).disabled = busy || failed || (id!=='refresh' && !state.actions.includes(id));
+  }
+}
+function result(title,message,tone,record) {
+  const box=byId('outcome');
+  box.replaceChildren();
+  byId('result').dataset.tone=tone;
+  add(box,'h3',title);
+  add(box,'p',message,'hint');
+  if (record) {
+    add(box,'small','판정　'+(record.status || '미확인'));
+    const current=state.model;
+    for (const [label,previous,latest] of [
+      ['제품 실행 지문',record.run_head?.hash,current.run_head?.hash],
+      ['검사 대상 지문',record.snapshot,current.snapshot]
+    ]) {
+      if (previous === latest) continue;
+      add(box,'small','결과 시점의 '+label);
+      add(box,'code',previous || '미확인');
+    }
+  }
+}
+function render() {
+  const {model:m,result:r}=state;
+  const node=m.node, next=m.next || {};
+  const ready=m.delivery==='eligible_local';
+  byId('desk').dataset.ready=String(ready);
+  write('identity','로컬 실행 화면　/　'+(node ? label(node.role)+'　'+node.id : '진단'));
+  write('title',node?.name || '실행 조건 확인');
+  write('intent',node?.intent || '인도 조건이 충족되면 노드와 영향 범위를 표시합니다.');
+  write('delivery',ready ? '로컬 인도 가능' : m.delivery==='blocked' ? '인도 보류' : '판정 미확인');
+  write('state',label(next.state));
+  write('reason',m.reason);
+  write('next',next.note || m.recovery);
+  write('runHash',m.run_head?.hash);
+  write('snapshotHash',m.snapshot);
+  write('condition',next.action==='repair' ?
+    '실행 지문이 같을 때 생성 문서만 복원하고 근거를 재검사합니다.' :
+    next.action==='check' ? '현재 근거를 대조합니다. 제품 시험을 새로 실행하지 않습니다.' :
+    '화면에서 실행할 수 있는 명령이 없습니다. 진단 안내를 먼저 확인하세요.');
+  write('command',next.command || '현재 제안된 명령이 없습니다.');
+  const derived=byId('derived');
+  derived.replaceChildren();
+  for (const [path,hash] of Object.entries(m.derived || {})) {
+    add(derived,'dt',path); add(add(derived,'dd'),'code',hash || '파일 없음','hash');
+  }
+  if (!derived.children.length) add(derived,'dt','확인 가능한 지문이 없습니다.');
+  write('guarantee',node?.guarantee);
+  list('evidence',node?.evidence);
+  const limits=[...(node?.UNKNOWN || ['노드 정보와 사람의 수락 여부를 확인할 수 없습니다.'])];
+  for (const [test,conditions] of Object.entries(m.limits || {})) {
+    for (const condition of conditions) {
+      if (!limits.includes(condition)) limits.push(test+' · '+condition);
+    }
+  }
+  list('unknown',limits);
+  graph(node,m.impact);
+  if (r) {
+    const action=r.action==='repair' ? '문서 복원' : '검사';
+    result(action+(r.ok ? ' 완료' : ' 실패'),r.message,r.ok ? 'ok' : 'error',r);
+  } else {
+    result('실행 결과',state.actions.length ? '버튼을 누르면 여기에 결과가 표시됩니다.' :
+      '현재 상태에서 실행 가능한 작업이 없습니다.','idle');
+  }
+  controls();
+}
+async function submit(action) {
+  if (busy || failed || byId(action).disabled) return;
+  busy=true;
+  controls();
+  result('요청 처리 중',byId(action).textContent+' 요청을 보냈습니다. 잠시 기다려 주세요.','busy');
+  try {
+    const token=state.token;
+    const response=await fetch(location.pathname,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action,token}),mode:'same-origin',redirect:'error'
+    });
+    const data=await response.json();
+    if (!response.ok || data.error || !data.model || !data.token || !Array.isArray(data.actions)) {
+      throw new Error(data.error || '응답을 확인할 수 없습니다.');
+    }
+    state=data;
+    render();
+  } catch (error) {
+    failed=true;
+    write('delivery','현재 상태 미확인');
+    byId('desk').dataset.ready='false';
+    write('state','새로고침 필요');
+    write('reason','이 화면의 정보가 오래되었을 수 있습니다.');
+    write('next','브라우저를 새로고침한 뒤 실행 기록을 확인하세요.');
+    result('요청 결과 미확인',error.message+' 브라우저 새로고침 후 상태를 확인하세요.','error');
+  } finally {
+    busy=false;
+    controls();
+  }
+}
+for (const id of ['check','repair','refresh']) byId(id).addEventListener('click',() => submit(id));
+render();
+</script>
+</body>
+</html>

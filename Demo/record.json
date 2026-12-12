@@ -1,0 +1,33 @@
+{
+  "automatic_adoption": false,
+  "cases": 22,
+  "delivery": "eligible_local",
+  "files": {
+    "Build/game.py": "d334fa11f29d08d780d168751c5f3c62caefa0c196688a2ea914126be050f91e",
+    "Build/rescue.py": "fa67e3339bb893903b3893be4b9bef7e896935da32c1a71a1dec097e74d55963",
+    "Build/routes.json": "26545de4f14d5fdbb034d541bc88b55838e19ce0bc135e33f4b637b6f845a514",
+    "Tools/check.py": "42d0340e06d1eb1b738961ca4c8ca045fae5d46ff6a5074575b5538c95c8a6f5",
+    "Wiki/common.css": "b6623678b1c4448f49251a51c661c44836f2ab3ba17d06429b0775e5e17b1164",
+    "Wiki/index.html": "b65c48ef4bbb226e4c3ff314b3184c7977acef38291318f66b251c2df18b000d",
+    "Wiki/objects.html": "73d5e7dc79a6e559f782de0282aa1a9ee3ddd13219e2ea8bece886867a2724a6",
+    "Wiki/trace.json": "96b2fe1240f4a888c5de4a1a313df29bf28aee2b1ba024aa3db1d8d5b160b353"
+  },
+  "head": {
+    "hash": "a1a83968cb343ffa76c0ad6c1c2b923fd8f97fa79353cd6707ece83c504b5c15",
+    "kind": "finished",
+    "seq": 2,
+    "time": "2026-12-12T05:48:23.482937+00:00"
+  },
+  "human": "pending",
+  "marker": "DEMO_OK",
+  "product": "d334fa11f29d08d780d168751c5f3c62caefa0c196688a2ea914126be050f91e",
+  "proof": "7ffb6f57c8111470dc1b8bb2eb2ae099b53232d033d87aee36a0a2a827a85966",
+  "recovery": {
+    "blocked": "blocked",
+    "changed_input": "blocked",
+    "restored": "73d5e7dc79a6e559f782de0282aa1a9ee3ddd13219e2ea8bece886867a2724a6",
+    "stable_log": "402fcc895bd07c3c4a1192c229c1e94742da7a8d4a0c83cf10b829287b43b72b"
+  },
+  "role": "exercise",
+  "snapshot": "02119ed8971b07df1eb9d3819e8f413fe84939e370a9e44636523ef3db662066"
+}

@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="common.css"><title>개인 개발 프로젝트 · 한 수 되돌리기</title>
+<header>개인 개발 프로젝트</header><main><article><h1>한 수 되돌리기</h1>
+<p id="intent">연료가 바닥나도 마지막 이동을 한 번 되돌릴 수 있게 해 줘.</p><p><strong>입력 재생 결과가 계약과 일치했습니다. 현재 인도 판정은 노드맵의 검사 기록에서 확인하세요.</strong></p>
+    <h2 id="steps">첫 항로에서 직접 재현하기</h2>
+    <p>프로젝트 루트에서 <code>py -3.12 -B Build/game.py</code>를 실행하고 <b>DADAZ</b>를 입력하세요.
+    W·A·S·D로 벽까지 이동하고 부표를 모두 거둔 뒤 H에 닿으면 입항합니다.
+    Z는 한 수 복원, R은 재시작, ?는 방향 안내, N은 입항 후 다음 항로, Q는 종료입니다.</p>
+    <h2 id="rules">한 수 되돌리기 계약</h2>
+    <p>이동에 성공할 때만 이전 위치·부표·연료를 기록합니다. Z는 그 기록 하나를 꺼내 항해를 재개합니다.
+    이동 기록이 남았다면 다시 누를 수 있습니다. 벽에 막힌 이동과 안내는 기록을 만들지 않습니다.</p>
+    <ul><li>처음부터 누른 Z는 무효입니다. DWAZ에서는 DWA로 입항을 마친 뒤 Z를 눌러도 입항 상태(safe)를 유지해야 합니다.</li>
+    <li>DZ는 출발점·부표·연료를 복원해야 합니다. DADAZ는 연료 1에서 한 번 이동해 0이 된 뒤
+    위치와 부표, 연료 1을 복원해야 합니다. DADAZZ와 DWSAZZ는 한 수 더 복원해 연료가 2여야 합니다.</li>
+    <li>WSD와 DWS의 현재 표시는 같아도 Z를 누르면 각각 왼쪽 아래와 오른쪽 위로 돌아갑니다.
+    WSWD와 WDAD의 소진 상태도 같은 방식으로 비교합니다. 이력을 모르면 복원 결과를 단정하지 않습니다.</li></ul>
+    <h2 id="checks">독립 입력 재생 결과</h2>
+    <p>첫 항로를 매번 새로 시작합니다. 초기 화면은 키 입력 수에서 제외합니다.
+    검사 전용 이력을 읽기 위해 같은 입력을 다시 실행하며 이때의 키 입력은 중복 집계하지 않습니다.</p>
+    <p data-claim="obs-edition">관측한 실행판은 2판입니다.</p><p data-claim="obs-steps">각 순서를 한 번씩 집계한 키 입력은 102회입니다.</p><p data-claim="obs-initial">출발 직후 Z를 눌렀을 때 남은 이동 기록은 0개입니다.</p><p data-claim="obs-buoys">DZ 직후 남은 부표는 2개입니다.</p><p data-claim="obs-arrival">DWAZ 직후 입항 상태 코드는 safe입니다.</p><p data-claim="obs-stranded">DADA 직후 복원 전 연료는 0입니다.</p><p data-claim="obs-emergency">DADAZ 직후 관측한 연료는 1입니다.</p><p data-claim="obs-repeated">DADAZZ 직후 관측한 연료는 2입니다.</p><p data-claim="obs-alternative">DWSAZZ 직후 관측한 연료는 2입니다.</p><p data-claim="obs-repeat-history">DWSAZZ 직후 남은 이동 기록은 2개입니다.</p><p data-claim="obs-pairs">비교한 두 쌍 중 같은 화면에서 Z의 결과가 달랐던 쌍은 2개입니다.</p><p data-claim="obs-passed">계약과 일치한 입력 순서는 22종입니다.</p><p data-claim="obs-failed">계약과 달랐던 입력 순서는 0종입니다.</p><p data-claim="combined">두 항목을 합친 독립 입력 순서는 22종입니다.</p><p>불일치한 순서　없음</p>
+    <p>검사 원문은 <code>py -3.12 -B Tools/check.py</code>입니다. 단독 재생은 공식 인도 판정을 갱신하지 않습니다.</p>
+    <details><summary>입력별 근거와 지문</summary>
+    <p>게임에 <code>--json</code>을 붙이면 입력별 상태를 출력합니다. <code>--json --audit</code>는
+    별도 실행에서 실제 이동 이력을 읽습니다. <a href="trace.json">관측 원본</a>에는 키별 위치와 부표의
+    행·열 좌표, 연료, 이력, 제품과 출력의 SHA-256이 있습니다. 좌표는 왼쪽 위가 (0, 0)입니다.</p>
+    <p><code>6fac48744c86b177f162a944a2c41f61c0977186d0070a33258f679a7077f6ae</code></p><p>지문은 sha256 항목을 제외하고 키를 정렬한 공백 없는 UTF-8 JSON으로 계산합니다.
+    출력 지문은 줄 끝을 LF로 통일합니다. 시험하지 않은 입력이나 다른 판의 결과는 미확인입니다.</p></details><a class="primary" href="objects.html#node-map">노드맵 열기</a>
+<details id="proof"><summary>근거와 한계</summary><p data-claim="human">사람의 수락 여부는 별도로 확인합니다.</p><p data-claim="distribution">이 검사의 범위는 로컬 인도까지입니다.</p></details>
+</article></main></html>

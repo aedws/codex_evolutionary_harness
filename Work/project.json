@@ -1,0 +1,727 @@
+{
+  "id": "HARNESS-30",
+  "version": 1,
+  "kind": "harness",
+  "node_view": "object-map-v1",
+  "title": "하네스 3.0",
+  "headline": "한 수를 되돌리면 무엇이 달라지나요?",
+  "purpose": "요청을 계약에 연결하고 실제 입력과 출력, 근거를 검증합니다.",
+  "boundary": "단일 로컬 CLI · 공개 사본은 원본의 실행 권한을 이전하지 않습니다.",
+  "limit": "사람의 수락·사용률·임의 의존성 자동 발견은 미확인입니다.",
+  "policy_files": [
+    "ops",
+    "standards",
+    "scripts",
+    "tests",
+    "promotion",
+    "journey",
+    "README.md",
+    "AGENTS.md",
+    "installation.json",
+    "demo.py",
+    "Demo/Tools",
+    "Work/field.py",
+    "Work/suite.py"
+  ],
+  "inputs": [
+    "seed",
+    "seed-manifest.json",
+    "Wiki",
+    "assets",
+    "Demo",
+    "ops",
+    "standards",
+    "scripts",
+    "tests",
+    "promotion",
+    "journey",
+    "README.md",
+    "AGENTS.md",
+    "installation.json",
+    "demo.py",
+    "Demo/Tools",
+    "Work/field.py",
+    "Work/suite.py"
+  ],
+  "required_jobs": [
+    "READ-FINAL"
+  ],
+  "command": "py -3.12 -B ops/flow.py",
+  "guide": "#start",
+  "checks": {
+    "TEST-CORE": {
+      "file": "Work/suite.py",
+      "marker": "HARNESS_SUITE_OK 236",
+      "timeout": 300,
+      "evidence": [
+        "seed-manifest.json",
+        "ops/manual.py",
+        "ops/Wiki.lean",
+        "README.md",
+        "installation.json",
+        "tests/test_manual.py",
+        "tests/test_identity.py"
+      ]
+    },
+    "TEST-FIELD": {
+      "file": "Work/field.py",
+      "marker": "EXAMPLE_OK",
+      "timeout": 100,
+      "evidence": [
+        "Wiki/summary.json",
+        "Demo/Wiki/trace.json",
+        "Demo/record.json",
+        "demo.py",
+        "assets/walk.gif",
+        "journey/cli.py"
+      ]
+    }
+  },
+  "objects": [
+    {
+      "id": "REQ",
+      "type": "Requirement",
+      "title": "첫 실행",
+      "purpose": "연료가 없어도 되돌릴 수 있나요?",
+      "source": "README.md",
+      "criteria": "입력·복원·예외가 한 화면에 표시됩니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B demo.py",
+      "limit": "실제 이해도는 미측정입니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "첫 실행"
+      ]
+    },
+    {
+      "id": "TASK",
+      "type": "Task",
+      "title": "독립 검토",
+      "purpose": "변경은 누가 확인하나요?",
+      "source": "ops/agent.py",
+      "criteria": "배정·수신·회신·검토 자료를 대조합니다.",
+      "owner": "GPT 메인",
+      "next": "ops/README.md를 읽으세요.",
+      "limit": "호출은 호스트가 담당합니다.",
+      "tests": [
+        "TEST-CORE"
+      ],
+      "aliases": [
+        "독립 검토"
+      ]
+    },
+    {
+      "id": "DEC",
+      "type": "Decision",
+      "title": "미지 영역",
+      "purpose": "표시만으로 복구를 예측할 수 있나요?",
+      "source": "Demo/Wiki/trace.json",
+      "criteria": "입항·이력·연료를 별도로 대조합니다.",
+      "owner": "GPT 메인",
+      "next": "DADAZZ와 DWSAZZ를 비교하세요.",
+      "limit": "이력 누락은 UNKNOWN입니다.",
+      "tests": [
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "미지 영역"
+      ]
+    },
+    {
+      "id": "MOD",
+      "type": "Module",
+      "title": "한 수 되돌리기",
+      "purpose": "어떤 상태가 돌아오나요?",
+      "source": "Demo/Build/rescue.py",
+      "criteria": "입항 전 기록이 있으면 위치·부표·연료를 복원합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B demo.py --wiki",
+      "limit": "입항 후와 이력 없음에서는 유지합니다.",
+      "tests": [
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "한 수 되돌리기"
+      ]
+    },
+    {
+      "id": "TEST-CORE",
+      "type": "Test",
+      "title": "기본 회귀",
+      "purpose": "기존 계약이 유지됐나요?",
+      "source": "Work/suite.py",
+      "criteria": "모든 등록 검사와 고유 지문 일치를 요구합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B ops/flow.py proof",
+      "limit": "로컬 설치에서 확인합니다.",
+      "tests": [
+        "TEST-CORE"
+      ],
+      "aliases": [
+        "기본 회귀"
+      ]
+    },
+    {
+      "id": "TEST-FIELD",
+      "type": "Test",
+      "title": "독립 프로젝트",
+      "purpose": "변경 전후와 입력 이력은 어떻게 확인하나요?",
+      "source": "Work/field.py",
+      "criteria": "실제 제품 검사와 예제 파일을 대조합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B demo.py --check",
+      "limit": "다른 입력의 성공은 보장하지 않습니다.",
+      "tests": [
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "독립 프로젝트"
+      ]
+    },
+    {
+      "id": "REL",
+      "type": "Release",
+      "title": "인도와 복구",
+      "purpose": "무엇을 인도할 수 있나요?",
+      "source": "Wiki/summary.json",
+      "criteria": "위키와 실행 지문 및 복구 근거를 확인합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B ops/flow.py check",
+      "limit": "사람 수락과 운영 배포는 별도입니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "인도와 복구"
+      ]
+    },
+    {
+      "id": "V21",
+      "type": "Module",
+      "title": "2.1 · 노드 계약",
+      "purpose": "명령과 보장, 예외를 함께 읽습니다.",
+      "source": "journey/cli.py",
+      "criteria": "필수 정보와 복구 경로를 유지합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/cli.py show MOD --project <경로>",
+      "limit": "과거 검토 자료는 내부에서 보존합니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "2.1 · 노드 계약"
+      ]
+    },
+    {
+      "id": "V22",
+      "type": "Module",
+      "title": "2.2 · 진단",
+      "purpose": "거부 원인과 복구 조건을 확인합니다.",
+      "source": "journey/cli.py",
+      "criteria": "필수 정보와 복구 경로를 유지합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/cli.py diagnose MOD --project <경로>",
+      "limit": "과거 검토 자료는 내부에서 보존합니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "2.2 · 진단"
+      ]
+    },
+    {
+      "id": "V23",
+      "type": "Module",
+      "title": "2.3 · 영향",
+      "purpose": "등록된 의존 관계의 방향을 확인합니다.",
+      "source": "journey/cli.py",
+      "criteria": "필수 정보와 복구 경로를 유지합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/cli.py impact MOD --project <경로>",
+      "limit": "과거 검토 자료는 내부에서 보존합니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "2.3 · 영향"
+      ]
+    },
+    {
+      "id": "V24",
+      "type": "Module",
+      "title": "2.4 · 탐색",
+      "purpose": "관측하지 않은 요구를 제안으로 남깁니다.",
+      "source": "journey/cli.py",
+      "criteria": "필수 정보와 복구 경로를 유지합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/cli.py explore MOD --project <경로>",
+      "limit": "과거 검토 자료는 내부에서 보존합니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "2.4 · 탐색"
+      ]
+    },
+    {
+      "id": "V25",
+      "type": "Module",
+      "title": "2.5 · 위키 실행",
+      "purpose": "검사와 복구를 로컬 화면에서 요청합니다.",
+      "source": "journey/cli.py",
+      "criteria": "필수 정보와 복구 경로를 유지합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/cli.py desk MOD --project <경로>",
+      "limit": "과거 검토 자료는 내부에서 보존합니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "2.5 · 위키 실행"
+      ]
+    },
+    {
+      "id": "V26",
+      "type": "Module",
+      "title": "2.6 · 비용",
+      "purpose": "긴 출력과 준비 작업을 대조합니다.",
+      "source": "journey/cli.py",
+      "criteria": "필수 정보와 복구 경로를 유지합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/cli.py brief MOD --project <경로>",
+      "limit": "과거 검토 자료는 내부에서 보존합니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "2.6 · 비용"
+      ]
+    },
+    {
+      "id": "V26R",
+      "type": "Module",
+      "title": "2.6R · 재검증",
+      "purpose": "다음에 가능한 명령을 찾습니다.",
+      "source": "journey/cli.py",
+      "criteria": "필수 정보와 복구 경로를 유지합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/cli.py guide MOD --project <경로>",
+      "limit": "과거 검토 자료는 내부에서 보존합니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "2.6R · 재검증"
+      ]
+    },
+    {
+      "id": "V30",
+      "type": "Module",
+      "title": "3.0 · 독립 재현",
+      "purpose": "실제 입력과 복원 기록을 대조합니다.",
+      "source": "demo.py",
+      "criteria": "필수 정보와 복구 경로를 유지합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B demo.py",
+      "limit": "과거 검토 자료는 내부에서 보존합니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "3.0 · 독립 재현"
+      ]
+    }
+  ],
+  "relations": [
+    [
+      "V21",
+      "확인",
+      "TEST-CORE",
+      "confirmed_by_test"
+    ],
+    [
+      "V22",
+      "확인",
+      "TEST-CORE",
+      "confirmed_by_test"
+    ],
+    [
+      "V23",
+      "확인",
+      "TEST-CORE",
+      "confirmed_by_test"
+    ],
+    [
+      "V24",
+      "확인",
+      "TEST-CORE",
+      "confirmed_by_test"
+    ],
+    [
+      "V25",
+      "확인",
+      "TEST-CORE",
+      "confirmed_by_test"
+    ],
+    [
+      "V26",
+      "확인",
+      "TEST-CORE",
+      "confirmed_by_test"
+    ],
+    [
+      "V26R",
+      "확인",
+      "TEST-CORE",
+      "confirmed_by_test"
+    ],
+    [
+      "V30",
+      "확인",
+      "TEST-CORE",
+      "confirmed_by_test"
+    ],
+    [
+      "REQ",
+      "연결",
+      "TASK",
+      "confirmed_by_code"
+    ],
+    [
+      "TASK",
+      "연결",
+      "MOD",
+      "confirmed_by_code"
+    ],
+    [
+      "DEC",
+      "연결",
+      "MOD",
+      "confirmed_by_code"
+    ],
+    [
+      "MOD",
+      "연결",
+      "TEST-FIELD",
+      "confirmed_by_code"
+    ],
+    [
+      "REL",
+      "연결",
+      "TEST-CORE",
+      "confirmed_by_code"
+    ],
+    [
+      "TEST-FIELD",
+      "연결",
+      "REL",
+      "confirmed_by_code"
+    ]
+  ],
+  "guides": {
+    "REQ": "#start",
+    "TASK": "#flow",
+    "DEC": "#flow",
+    "MOD": "#flow",
+    "TEST-CORE": "#flow",
+    "TEST-FIELD": "#flow",
+    "REL": "#flow",
+    "V21": "#flow",
+    "V22": "#flow",
+    "V23": "#flow",
+    "V24": "#flow",
+    "V25": "#flow",
+    "V26": "#flow",
+    "V26R": "#flow",
+    "V30": "#flow"
+  },
+  "roles": [
+    [
+      "처음 실행",
+      "REQ"
+    ],
+    [
+      "실제 변경",
+      "MOD"
+    ],
+    [
+      "검증과 복구",
+      "TEST-FIELD"
+    ]
+  ],
+  "topics": [
+    [
+      "연료가 없어도 되돌릴 수 있나요?",
+      "첫 실행",
+      "REQ"
+    ],
+    [
+      "변경은 누가 확인하나요?",
+      "독립 검토",
+      "TASK"
+    ],
+    [
+      "표시만으로 복구를 예측할 수 있나요?",
+      "미지 영역",
+      "DEC"
+    ],
+    [
+      "어떤 상태가 돌아오나요?",
+      "한 수 되돌리기",
+      "MOD"
+    ],
+    [
+      "기존 계약이 유지됐나요?",
+      "기본 회귀",
+      "TEST-CORE"
+    ],
+    [
+      "변경 전후와 입력 이력은 어떻게 확인하나요?",
+      "독립 프로젝트",
+      "TEST-FIELD"
+    ],
+    [
+      "무엇을 인도할 수 있나요?",
+      "인도와 복구",
+      "REL"
+    ],
+    [
+      "명령과 보장, 예외를 함께 읽습니다.",
+      "2.1 · 노드 계약",
+      "V21"
+    ],
+    [
+      "거부 원인과 복구 조건을 확인합니다.",
+      "2.2 · 진단",
+      "V22"
+    ],
+    [
+      "등록된 의존 관계의 방향을 확인합니다.",
+      "2.3 · 영향",
+      "V23"
+    ],
+    [
+      "관측하지 않은 요구를 제안으로 남깁니다.",
+      "2.4 · 탐색",
+      "V24"
+    ],
+    [
+      "검사와 복구를 로컬 화면에서 요청합니다.",
+      "2.5 · 위키 실행",
+      "V25"
+    ],
+    [
+      "긴 출력과 준비 작업을 대조합니다.",
+      "2.6 · 비용",
+      "V26"
+    ],
+    [
+      "다음에 가능한 명령을 찾습니다.",
+      "2.6R · 재검증",
+      "V26R"
+    ],
+    [
+      "실제 입력과 복원 기록을 대조합니다.",
+      "3.0 · 독립 재현",
+      "V30"
+    ]
+  ],
+  "logic": {
+    "sources": [
+      {
+        "id": "before",
+        "test": "TEST-FIELD",
+        "file": "Wiki/summary.json",
+        "path": [
+          "prior_failures"
+        ],
+        "label": "초기 구현에서 실패한 입력 순서는 {value}종입니다."
+      },
+      {
+        "id": "cases",
+        "test": "TEST-FIELD",
+        "file": "Wiki/summary.json",
+        "path": [
+          "cases"
+        ],
+        "label": "수정판에서 재현한 입력 순서는 {value}종입니다."
+      },
+      {
+        "id": "events",
+        "test": "TEST-FIELD",
+        "file": "Wiki/summary.json",
+        "path": [
+          "events"
+        ],
+        "label": "수정판에서 각 순서를 한 번씩 집계한 입력은 {value}회입니다."
+      },
+      {
+        "id": "old",
+        "test": "TEST-FIELD",
+        "file": "Wiki/summary.json",
+        "path": [
+          "field",
+          "previous",
+          "actions"
+        ],
+        "label": "2.6R에서 복원 조건과 현재 검사를 확인하는 사용자 조작은 {value}회입니다."
+      },
+      {
+        "id": "new",
+        "test": "TEST-FIELD",
+        "file": "Wiki/summary.json",
+        "path": [
+          "field",
+          "candidate",
+          "actions"
+        ],
+        "label": "3.0에서 같은 정보를 확인하는 사용자 조작은 {value}회입니다."
+      },
+      {
+        "id": "oldread",
+        "test": "TEST-FIELD",
+        "file": "Wiki/summary.json",
+        "path": [
+          "field",
+          "previous",
+          "read"
+        ],
+        "label": "2.6R에서 답을 찾기까지 {value}행입니다."
+      },
+      {
+        "id": "newread",
+        "test": "TEST-FIELD",
+        "file": "Wiki/summary.json",
+        "path": [
+          "field",
+          "candidate",
+          "read"
+        ],
+        "label": "3.0에서 답을 찾기까지 {value}행입니다."
+      }
+    ],
+    "sums": [],
+    "steps": [
+      {
+        "id": "human",
+        "subject": "human",
+        "value": "pending",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "distribution",
+        "subject": "distribution",
+        "value": "local",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "same-input-passed-damaged",
+        "subject": "same-input-passed-damaged",
+        "value": "repair",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "abandoned-attempt",
+        "subject": "abandoned-attempt",
+        "value": "recover",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "changed-input",
+        "subject": "changed-input",
+        "value": "run",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "before",
+        "subject": "before",
+        "value": 6,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "cases",
+        "subject": "cases",
+        "value": 22,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "events",
+        "subject": "events",
+        "value": 102,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "old",
+        "subject": "old",
+        "value": 2,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "new",
+        "subject": "new",
+        "value": 1,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "oldread",
+        "subject": "oldread",
+        "value": 80,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "newread",
+        "subject": "newread",
+        "value": 7,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      }
+    ]
+  }
+}

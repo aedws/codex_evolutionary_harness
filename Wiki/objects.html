@@ -1,0 +1,634 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>하네스 3.0 · 프로젝트 탐색</title>
+<link rel="stylesheet" href="common.css"><style>
+header div,main{max-width:1150px;margin:auto;padding:0 20px}
+header div{display:flex;gap:14px;align-items:center;height:55px}header a{margin-left:auto}
+main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:35px;padding-bottom:80px}
+aside{position:sticky;top:82px;align-self:start;max-height:calc(100vh - 98px);overflow:auto}
+aside a{display:block;padding:9px 10px;color:var(--foreground);border-radius:10px}
+aside a:hover,.row:hover{background:var(--surface-elevated);text-decoration:none}
+aside small{display:block;margin:15px 10px 4px}
+.mobile{display:none}h1,h2,h3,p,dl,dd{margin:0}h1{font-size:28px;line-height:1.38;letter-spacing:-.8px}
+h2{font-size:19px;margin-bottom:10px}h3{font-size:15px}
+.content{min-width:0}article{margin:14px 0}.hero{padding:28px 0 18px}
+.hero p,dd,.sub{color:#bec7d1;line-height:1.78}.hero p{margin:9px 0 16px;font-size:16px}
+.blue,summary,.status{color:var(--accent-text);font-weight:650}
+.cards,.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.cards a{background:var(--surface-elevated);padding:15px 17px;border-radius:14px;color:var(--foreground)}
+.cards b{display:block;font-size:17px;margin-top:4px}.cards small{color:#abb7c3}
+.row{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 4px;border-top:1px solid var(--border);color:var(--foreground)}
+.row small,.badge{white-space:nowrap;color:var(--accent-text);font-size:13px}
+dt{margin:15px 0 4px;font-weight:650}code{font:13px/1.7 Consolas,monospace;color:#b6caea;word-break:break-all}
+.crumb{margin:24px 0 15px;color:var(--muted)}.crumb a{padding:8px 0}
+.pane{scroll-margin-top:68px}
+@supports selector(:has(*)) {
+body:has(.pane:target,.pane :target) .home{display:none}
+.pane:not(:target):not(:has(:target)){display:none}
+}
+#roles,#home{scroll-margin-top:70px}
+.linkline{display:flex;gap:14px;flex-wrap:wrap}.pill{border-radius:10px;padding:10px 13px;background:var(--surface-elevated)}
+summary{padding:4px 0}.result{border-radius:12px;padding:14px;background:var(--surface-elevated);margin-top:12px}
+footer{margin-top:22px;color:var(--muted);font-size:13px}
+@media(max-width:767px){main{display:block;padding:0 14px 42px}header div{padding:0 14px}header small,aside{display:none}
+.mobile{display:flex}.mobile a{padding:12px 4px;font-size:13px}h1{font-size:23px}
+.cards{gap:7px;grid-template-columns:1fr 1fr}.cards a{padding:13px}.cards b{font-size:15px}
+.columns{grid-template-columns:1fr}.row{gap:7px}.row small{font-size:12px}}
+#node-map{padding:20px;scroll-margin-top:72px}
+#node-map [hidden]{display:none!important}
+.nm-head,.nm-choice,.nm-open,.nm-root,.nm-obj,.nm-edge{display:flex;align-items:center;gap:8px}
+.nm-head,.nm-choice{justify-content:space-between}
+.nm-head h2{margin:0}
+.nm-head p,.nm-col>h3,.nm-col small{color:#afbac8;font-size:13px;font-weight:500}
+.nm-search{width:min(44%,330px)}
+#node-search{background:var(--background);color:var(--foreground);padding:10px 12px;width:100%;border:1px solid #465364;border-radius:8px;font:inherit}
+#node-search:focus{outline:2px solid var(--accent-text)}
+#node-search::placeholder{color:#a8b4c0}
+#node-results{margin-top:6px;max-height:170px;overflow:auto}
+#node-results a,.nm-docs a{display:block;padding:6px 3px}
+#node-route{margin:16px 0;padding:12px 0;border-block:1px solid var(--border);color:#bac7d8;font-size:13px}
+#node-route a,.nm-docs a,.nm-open a{color:#84baff}
+.nm-tree{display:grid;grid-template-columns:.88fr .92fr 1.19fr 1.52fr;gap:20px}
+.nm-col{min-width:0;position:relative}
+.nm-col>h3{margin-bottom:9px}
+.nm-root,.nm-choice,.nm-obj,.nm-edge{position:relative;padding:10px 11px;border:1px solid #39404a;border-radius:8px;color:var(--foreground);background:var(--surface-elevated);line-height:1.48;scroll-margin:144px 0 96px}
+.nm-root{font-weight:650}
+.nm-tree a:hover{border-color:#76acff;text-decoration:none;color:#99c8ff}
+.nm-obj,.nm-edge{flex-direction:column;align-items:stretch;gap:3px}
+.nm-obj span,.nm-edge span{font-size:13px;color:#95c6ff}
+.nm-obj small{font-family:Consolas,monospace}
+.nm-focus p{margin:5px 0;color:#c6ced9}
+.nm-open{flex-wrap:wrap;gap:3px 12px;margin:6px 0 13px;font-size:13px}
+.nm-open a{padding:5px 0;border-bottom:1px solid #3f6389}
+.nm-links,.nm-rail{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);position:relative}
+.nm-choice:before,.nm-obj:before,.nm-edge:before,.nm-focus h3:before{position:absolute;left:-12px;top:19px;width:11px;height:1px;content:"";background:#58769b}
+.nm-choice:after,.nm-obj:after,.nm-edge:after{content:"";position:absolute;left:-12px;top:-11px;bottom:-11px;width:1px;background:#43536a}
+.nm-rail a:first-child:after,.nm-obj.first:after,.nm-links a:first-child:after{top:19px}
+.nm-rail a:last-child:after,.nm-obj.last:after,.nm-links a:last-child:after{bottom:calc(100% - 20px)}
+.nm-focus h3{position:relative}
+.nm-focus h3:before{display:none}
+.nm-col:nth-child(3)>.nm-rail{max-height:clamp(260px,54vh,620px);overflow:auto;padding:6px 6px 6px 13px;margin:-6px -6px -6px -13px}
+.nm-links{max-height:clamp(250px,48vh,540px);overflow:auto;padding:6px 6px 6px 13px;margin:-6px -6px -6px -13px}
+.nm-rail,.nm-links{scrollbar-width:thin;scrollbar-color:#506077 transparent}
+.nm-choice[aria-current]:before{background:#76acff}
+.nm-choice b:after,.nm-obj b:after{content:"";display:var(--nm-arrow,none);position:absolute;right:10px;top:16px;width:6px;height:6px;border-top:2px solid #91c9ff;border-right:2px solid #91c9ff;transform:rotate(45deg)}
+.nm-choice b:after{right:-14px}
+.nm-obj small{padding-right:12px}
+.nm-root:after{content:"";position:absolute;right:-11px;top:19px;width:10px;height:1px;background:#58769b}
+.nm-docs div{columns:2}
+.nm-docs a{break-inside:avoid}
+@media(max-width:1099px){
+.nm-tree{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.nm-tree .nm-col:nth-child(3){padding-left:12px}
+.nm-choice b:after{display:none}
+}
+@media(max-width:620px){
+#node-map{padding:14px}
+.nm-tree{display:block}
+.nm-col+.nm-col{margin-top:15px}
+.nm-tree .nm-col:nth-child(3),.nm-focus .nm-links{padding-left:13px}
+.nm-focus .nm-links{margin-left:0}
+.nm-col:nth-child(2) .nm-rail{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+.nm-choice:before,.nm-choice:after,.nm-root:after{display:none}
+.nm-head{align-items:stretch;flex-direction:column}
+.nm-search{width:100%}
+.nm-docs div{columns:1}
+.nm-obj{scroll-margin-top:90px}
+}
+</style></head><body>
+<header><div><b>하네스 3.0</b><small>프로젝트 탐색</small><a href="index.html">사용 안내로  ↗</a></div></header>
+<main><aside><a href="#home">전체 보기</a><a href="#node-map">노드맵</a><a href="#topics">주제별 안내</a><small>객체별 보기</small><a href="#kind-Requirement">요구사항   1</a><a href="#kind-Task">작업   1</a><a href="#kind-Decision">결정   1</a><a href="#kind-Module">모듈   9</a><a href="#kind-Test">검사   2</a><a href="#kind-Release">배포   1</a>
+<small>운영</small><a href="#logic">논리 검증</a><a href="#trace">실행 기록</a><a href="#roles">역할별 시작점</a></aside>
+<div class="content"><div class="home" id="home"><div class="hero">
+<span class="blue">필수 검사 2 / 2  ·  사람 수락 미결</span>
+<h1>한 수를 되돌리면 무엇이 달라지나요?</h1><p>요청을 계약에 연결하고 실제 입력과 출력, 근거를 검증합니다.</p>
+<div class="linkline" id="roles"><a class="pill" href="#REQ">처음 실행  ›</a><a class="pill" href="#MOD">실제 변경  ›</a><a class="pill" href="#TEST-FIELD">검증과 복구  ›</a></div></div>
+<article id="node-map" aria-labelledby="node-title" data-contract="object-map-v1">
+<style>@supports selector(:has(*)){
+#node-map .nm-focus,#node-map .nm-obj{display:none}
+#node-map:not(:has(.nm-obj:target)) [data-focus="REQ"]{display:block}
+#node-map:not(:has(.nm-obj:target)) [data-kind="Requirement"]{display:flex}
+#node-map:has(#node-REQ:target) [data-focus="REQ"]{display:block}#node-map:has(#node-TASK:target) [data-focus="TASK"]{display:block}#node-map:has(#node-DEC:target) [data-focus="DEC"]{display:block}#node-map:has(#node-MOD:target) [data-focus="MOD"]{display:block}#node-map:has(#node-TEST-CORE:target) [data-focus="TEST-CORE"]{display:block}#node-map:has(#node-TEST-FIELD:target) [data-focus="TEST-FIELD"]{display:block}#node-map:has(#node-REL:target) [data-focus="REL"]{display:block}#node-map:has(#node-V21:target) [data-focus="V21"]{display:block}#node-map:has(#node-V22:target) [data-focus="V22"]{display:block}#node-map:has(#node-V23:target) [data-focus="V23"]{display:block}#node-map:has(#node-V24:target) [data-focus="V24"]{display:block}#node-map:has(#node-V25:target) [data-focus="V25"]{display:block}#node-map:has(#node-V26:target) [data-focus="V26"]{display:block}#node-map:has(#node-V26R:target) [data-focus="V26R"]{display:block}#node-map:has(#node-V30:target) [data-focus="V30"]{display:block}#node-map:has([data-kind="Requirement"]:target) [data-kind="Requirement"]{display:flex}#node-map:has([data-kind="Task"]:target) [data-kind="Task"]{display:flex}#node-map:has([data-kind="Decision"]:target) [data-kind="Decision"]{display:flex}#node-map:has([data-kind="Module"]:target) [data-kind="Module"]{display:flex}#node-map:has([data-kind="Test"]:target) [data-kind="Test"]{display:flex}#node-map:has([data-kind="Release"]:target) [data-kind="Release"]{display:flex}
+#node-map:has([data-kind="Requirement"]:target) [data-type="Requirement"], #node-map:has([data-kind="Task"]:target) [data-type="Task"], #node-map:has([data-kind="Decision"]:target) [data-type="Decision"], #node-map:has([data-kind="Module"]:target) [data-type="Module"], #node-map:has([data-kind="Test"]:target) [data-type="Test"], #node-map:has([data-kind="Release"]:target) [data-type="Release"], #node-map:not(:has(.nm-obj:target)) [data-type="Requirement"], #node-map:not(:has(.nm-obj:target)) #node-REQ, #node-map .nm-obj:target{--nm-arrow:block;background:#172e49;border-color:#589feb;color:#fff}
+}</style>
+<div class="nm-head"><div><h2 id="node-title">프로젝트 노드맵</h2><p>객체 15개 · 관계 14개</p></div>
+<div class="nm-search" hidden><input id="node-search" type="search" placeholder="객체 이름, ID, 별칭 검색" aria-label="전체 객체와 문서 검색" aria-controls="node-results">
+<div id="node-results" role="status" aria-live="polite" hidden></div></div></div>
+<div id="node-route" aria-live="polite">유형을 선택하고 연결된 객체를 따라가세요. → 나가는 관계　← 들어오는 관계</div>
+<div class="nm-tree">
+<div class="nm-col"><h3>프로젝트</h3><a class="nm-root" href="#node-map">하네스 3.0</a></div>
+<div class="nm-col"><h3>객체 유형</h3><div class="nm-rail"><a class="nm-choice" data-type="Requirement" href="#node-REQ"><b>요구사항</b><small>1</small></a><a class="nm-choice" data-type="Task" href="#node-TASK"><b>작업</b><small>1</small></a><a class="nm-choice" data-type="Decision" href="#node-DEC"><b>결정</b><small>1</small></a><a class="nm-choice" data-type="Module" href="#node-MOD"><b>모듈</b><small>9</small></a><a class="nm-choice" data-type="Test" href="#node-TEST-CORE"><b>검사</b><small>2</small></a><a class="nm-choice" data-type="Release" href="#node-REL"><b>배포</b><small>1</small></a></div></div>
+<div class="nm-col"><h3>객체</h3><div class="nm-rail"><a class="nm-obj first last" id="node-REQ" data-object="REQ" data-kind="Requirement" data-search="REQ 요구사항 첫 실행 첫 실행" href="#node-REQ"><small>REQ</small><b>첫 실행</b><span>검사 통과</span></a><a class="nm-obj first last" id="node-TASK" data-object="TASK" data-kind="Task" data-search="TASK 작업 독립 검토 독립 검토" href="#node-TASK"><small>TASK</small><b>독립 검토</b><span>검사 통과</span></a><a class="nm-obj first last" id="node-DEC" data-object="DEC" data-kind="Decision" data-search="DEC 결정 미지 영역 미지 영역" href="#node-DEC"><small>DEC</small><b>미지 영역</b><span>검사 통과</span></a><a class="nm-obj first" id="node-MOD" data-object="MOD" data-kind="Module" data-search="MOD 모듈 한 수 되돌리기 한 수 되돌리기" href="#node-MOD"><small>MOD</small><b>한 수 되돌리기</b><span>검사 통과</span></a><a class="nm-obj" id="node-V21" data-object="V21" data-kind="Module" data-search="V21 모듈 2.1 · 노드 계약 2.1 · 노드 계약" href="#node-V21"><small>V21</small><b>2.1 · 노드 계약</b><span>검사 통과</span></a><a class="nm-obj" id="node-V22" data-object="V22" data-kind="Module" data-search="V22 모듈 2.2 · 진단 2.2 · 진단" href="#node-V22"><small>V22</small><b>2.2 · 진단</b><span>검사 통과</span></a><a class="nm-obj" id="node-V23" data-object="V23" data-kind="Module" data-search="V23 모듈 2.3 · 영향 2.3 · 영향" href="#node-V23"><small>V23</small><b>2.3 · 영향</b><span>검사 통과</span></a><a class="nm-obj" id="node-V24" data-object="V24" data-kind="Module" data-search="V24 모듈 2.4 · 탐색 2.4 · 탐색" href="#node-V24"><small>V24</small><b>2.4 · 탐색</b><span>검사 통과</span></a><a class="nm-obj" id="node-V25" data-object="V25" data-kind="Module" data-search="V25 모듈 2.5 · 위키 실행 2.5 · 위키 실행" href="#node-V25"><small>V25</small><b>2.5 · 위키 실행</b><span>검사 통과</span></a><a class="nm-obj" id="node-V26" data-object="V26" data-kind="Module" data-search="V26 모듈 2.6 · 비용 2.6 · 비용" href="#node-V26"><small>V26</small><b>2.6 · 비용</b><span>검사 통과</span></a><a class="nm-obj" id="node-V26R" data-object="V26R" data-kind="Module" data-search="V26R 모듈 2.6R · 재검증 2.6R · 재검증" href="#node-V26R"><small>V26R</small><b>2.6R · 재검증</b><span>검사 통과</span></a><a class="nm-obj last" id="node-V30" data-object="V30" data-kind="Module" data-search="V30 모듈 3.0 · 독립 재현 3.0 · 독립 재현" href="#node-V30"><small>V30</small><b>3.0 · 독립 재현</b><span>검사 통과</span></a><a class="nm-obj first" id="node-TEST-CORE" data-object="TEST-CORE" data-kind="Test" data-search="TEST-CORE 검사 기본 회귀 기본 회귀" href="#node-TEST-CORE"><small>TEST-CORE</small><b>기본 회귀</b><span>검사 통과</span></a><a class="nm-obj last" id="node-TEST-FIELD" data-object="TEST-FIELD" data-kind="Test" data-search="TEST-FIELD 검사 독립 프로젝트 독립 프로젝트" href="#node-TEST-FIELD"><small>TEST-FIELD</small><b>독립 프로젝트</b><span>검사 통과</span></a><a class="nm-obj first last" id="node-REL" data-object="REL" data-kind="Release" data-search="REL 배포 인도와 복구 인도와 복구" href="#node-REL"><small>REL</small><b>인도와 복구</b><span>검사 통과</span></a></div></div>
+<div class="nm-col"><h3>연결과 근거</h3><div class="nm-focus" data-focus="REQ"><h3>첫 실행</h3><p>연료가 없어도 되돌릴 수 있나요?</p><div class="nm-open"><a href="#REQ">상세 보기</a><a href="#REQ-proof">검사 근거</a><a href="index.html#start">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="8" data-dir="out" data-basis="confirmed_by_code" href="#node-TASK"><span>→ 연결</span><b>독립 검토</b><small>코드 확인</small></a></div></div><div class="nm-focus" data-focus="TASK"><h3>독립 검토</h3><p>변경은 누가 확인하나요?</p><div class="nm-open"><a href="#TASK">상세 보기</a><a href="#TASK-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="8" data-dir="in" data-basis="confirmed_by_code" href="#node-REQ"><span>← 연결</span><b>첫 실행</b><small>코드 확인</small></a><a class="nm-edge" data-edge="9" data-dir="out" data-basis="confirmed_by_code" href="#node-MOD"><span>→ 연결</span><b>한 수 되돌리기</b><small>코드 확인</small></a></div></div><div class="nm-focus" data-focus="DEC"><h3>미지 영역</h3><p>표시만으로 복구를 예측할 수 있나요?</p><div class="nm-open"><a href="#DEC">상세 보기</a><a href="#DEC-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="10" data-dir="out" data-basis="confirmed_by_code" href="#node-MOD"><span>→ 연결</span><b>한 수 되돌리기</b><small>코드 확인</small></a></div></div><div class="nm-focus" data-focus="MOD"><h3>한 수 되돌리기</h3><p>어떤 상태가 돌아오나요?</p><div class="nm-open"><a href="#MOD">상세 보기</a><a href="#MOD-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="9" data-dir="in" data-basis="confirmed_by_code" href="#node-TASK"><span>← 연결</span><b>독립 검토</b><small>코드 확인</small></a><a class="nm-edge" data-edge="10" data-dir="in" data-basis="confirmed_by_code" href="#node-DEC"><span>← 연결</span><b>미지 영역</b><small>코드 확인</small></a><a class="nm-edge" data-edge="11" data-dir="out" data-basis="confirmed_by_code" href="#node-TEST-FIELD"><span>→ 연결</span><b>독립 프로젝트</b><small>코드 확인</small></a></div></div><div class="nm-focus" data-focus="V21"><h3>2.1 · 노드 계약</h3><p>명령과 보장, 예외를 함께 읽습니다.</p><div class="nm-open"><a href="#V21">상세 보기</a><a href="#V21-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="0" data-dir="out" data-basis="confirmed_by_test" href="#node-TEST-CORE"><span>→ 확인</span><b>기본 회귀</b><small>검사 확인</small></a></div></div><div class="nm-focus" data-focus="V22"><h3>2.2 · 진단</h3><p>거부 원인과 복구 조건을 확인합니다.</p><div class="nm-open"><a href="#V22">상세 보기</a><a href="#V22-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="1" data-dir="out" data-basis="confirmed_by_test" href="#node-TEST-CORE"><span>→ 확인</span><b>기본 회귀</b><small>검사 확인</small></a></div></div><div class="nm-focus" data-focus="V23"><h3>2.3 · 영향</h3><p>등록된 의존 관계의 방향을 확인합니다.</p><div class="nm-open"><a href="#V23">상세 보기</a><a href="#V23-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="2" data-dir="out" data-basis="confirmed_by_test" href="#node-TEST-CORE"><span>→ 확인</span><b>기본 회귀</b><small>검사 확인</small></a></div></div><div class="nm-focus" data-focus="V24"><h3>2.4 · 탐색</h3><p>관측하지 않은 요구를 제안으로 남깁니다.</p><div class="nm-open"><a href="#V24">상세 보기</a><a href="#V24-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="3" data-dir="out" data-basis="confirmed_by_test" href="#node-TEST-CORE"><span>→ 확인</span><b>기본 회귀</b><small>검사 확인</small></a></div></div><div class="nm-focus" data-focus="V25"><h3>2.5 · 위키 실행</h3><p>검사와 복구를 로컬 화면에서 요청합니다.</p><div class="nm-open"><a href="#V25">상세 보기</a><a href="#V25-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="4" data-dir="out" data-basis="confirmed_by_test" href="#node-TEST-CORE"><span>→ 확인</span><b>기본 회귀</b><small>검사 확인</small></a></div></div><div class="nm-focus" data-focus="V26"><h3>2.6 · 비용</h3><p>긴 출력과 준비 작업을 대조합니다.</p><div class="nm-open"><a href="#V26">상세 보기</a><a href="#V26-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="5" data-dir="out" data-basis="confirmed_by_test" href="#node-TEST-CORE"><span>→ 확인</span><b>기본 회귀</b><small>검사 확인</small></a></div></div><div class="nm-focus" data-focus="V26R"><h3>2.6R · 재검증</h3><p>다음에 가능한 명령을 찾습니다.</p><div class="nm-open"><a href="#V26R">상세 보기</a><a href="#V26R-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="6" data-dir="out" data-basis="confirmed_by_test" href="#node-TEST-CORE"><span>→ 확인</span><b>기본 회귀</b><small>검사 확인</small></a></div></div><div class="nm-focus" data-focus="V30"><h3>3.0 · 독립 재현</h3><p>실제 입력과 복원 기록을 대조합니다.</p><div class="nm-open"><a href="#V30">상세 보기</a><a href="#V30-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="7" data-dir="out" data-basis="confirmed_by_test" href="#node-TEST-CORE"><span>→ 확인</span><b>기본 회귀</b><small>검사 확인</small></a></div></div><div class="nm-focus" data-focus="TEST-CORE"><h3>기본 회귀</h3><p>기존 계약이 유지됐나요?</p><div class="nm-open"><a href="#TEST-CORE">상세 보기</a><a href="#TEST-CORE-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="0" data-dir="in" data-basis="confirmed_by_test" href="#node-V21"><span>← 확인</span><b>2.1 · 노드 계약</b><small>검사 확인</small></a><a class="nm-edge" data-edge="1" data-dir="in" data-basis="confirmed_by_test" href="#node-V22"><span>← 확인</span><b>2.2 · 진단</b><small>검사 확인</small></a><a class="nm-edge" data-edge="2" data-dir="in" data-basis="confirmed_by_test" href="#node-V23"><span>← 확인</span><b>2.3 · 영향</b><small>검사 확인</small></a><a class="nm-edge" data-edge="3" data-dir="in" data-basis="confirmed_by_test" href="#node-V24"><span>← 확인</span><b>2.4 · 탐색</b><small>검사 확인</small></a><a class="nm-edge" data-edge="4" data-dir="in" data-basis="confirmed_by_test" href="#node-V25"><span>← 확인</span><b>2.5 · 위키 실행</b><small>검사 확인</small></a><a class="nm-edge" data-edge="5" data-dir="in" data-basis="confirmed_by_test" href="#node-V26"><span>← 확인</span><b>2.6 · 비용</b><small>검사 확인</small></a><a class="nm-edge" data-edge="6" data-dir="in" data-basis="confirmed_by_test" href="#node-V26R"><span>← 확인</span><b>2.6R · 재검증</b><small>검사 확인</small></a><a class="nm-edge" data-edge="7" data-dir="in" data-basis="confirmed_by_test" href="#node-V30"><span>← 확인</span><b>3.0 · 독립 재현</b><small>검사 확인</small></a><a class="nm-edge" data-edge="12" data-dir="in" data-basis="confirmed_by_code" href="#node-REL"><span>← 연결</span><b>인도와 복구</b><small>코드 확인</small></a></div></div><div class="nm-focus" data-focus="TEST-FIELD"><h3>독립 프로젝트</h3><p>변경 전후와 입력 이력은 어떻게 확인하나요?</p><div class="nm-open"><a href="#TEST-FIELD">상세 보기</a><a href="#TEST-FIELD-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="11" data-dir="in" data-basis="confirmed_by_code" href="#node-MOD"><span>← 연결</span><b>한 수 되돌리기</b><small>코드 확인</small></a><a class="nm-edge" data-edge="13" data-dir="out" data-basis="confirmed_by_code" href="#node-REL"><span>→ 연결</span><b>인도와 복구</b><small>코드 확인</small></a></div></div><div class="nm-focus" data-focus="REL"><h3>인도와 복구</h3><p>무엇을 인도할 수 있나요?</p><div class="nm-open"><a href="#REL">상세 보기</a><a href="#REL-proof">검사 근거</a><a href="index.html#flow">사용 안내</a></div><div class="nm-links"><a class="nm-edge" data-edge="12" data-dir="out" data-basis="confirmed_by_code" href="#node-TEST-CORE"><span>→ 연결</span><b>기본 회귀</b><small>코드 확인</small></a><a class="nm-edge" data-edge="13" data-dir="in" data-basis="confirmed_by_code" href="#node-TEST-FIELD"><span>← 연결</span><b>독립 프로젝트</b><small>코드 확인</small></a></div></div></div></div>
+<details class="nm-docs"><summary>위키 문서 1개</summary><div><a data-doc="index.html" href="index.html">index.html</a></div></details>
+</article><!-- end-object-map -->
+<div class="cards"><a href="#kind-Requirement"><small>1개 항목</small><b>요구사항  ›</b></a><a href="#kind-Task"><small>1개 항목</small><b>작업  ›</b></a><a href="#kind-Decision"><small>1개 항목</small><b>결정  ›</b></a><a href="#kind-Module"><small>9개 항목</small><b>모듈  ›</b></a><a href="#kind-Test"><small>2개 항목</small><b>검사  ›</b></a><a href="#kind-Release"><small>1개 항목</small><b>배포  ›</b></a></div><article id="topics"><h2>무엇을 찾고 있나요?</h2><a class="row" href="#REQ"><b>연료가 없어도 되돌릴 수 있나요?</b><small>첫 실행  ›</small></a><a class="row" href="#TASK"><b>변경은 누가 확인하나요?</b><small>독립 검토  ›</small></a><a class="row" href="#DEC"><b>표시만으로 복구를 예측할 수 있나요?</b><small>미지 영역  ›</small></a><a class="row" href="#MOD"><b>어떤 상태가 돌아오나요?</b><small>한 수 되돌리기  ›</small></a><a class="row" href="#TEST-CORE"><b>기존 계약이 유지됐나요?</b><small>기본 회귀  ›</small></a><a class="row" href="#TEST-FIELD"><b>변경 전후와 입력 이력은 어떻게 확인하나요?</b><small>독립 프로젝트  ›</small></a><a class="row" href="#REL"><b>무엇을 인도할 수 있나요?</b><small>인도와 복구  ›</small></a><a class="row" href="#V21"><b>명령과 보장, 예외를 함께 읽습니다.</b><small>2.1 · 노드 계약  ›</small></a><a class="row" href="#V22"><b>거부 원인과 복구 조건을 확인합니다.</b><small>2.2 · 진단  ›</small></a><a class="row" href="#V23"><b>등록된 의존 관계의 방향을 확인합니다.</b><small>2.3 · 영향  ›</small></a><a class="row" href="#V24"><b>관측하지 않은 요구를 제안으로 남깁니다.</b><small>2.4 · 탐색  ›</small></a><a class="row" href="#V25"><b>검사와 복구를 로컬 화면에서 요청합니다.</b><small>2.5 · 위키 실행  ›</small></a><a class="row" href="#V26"><b>긴 출력과 준비 작업을 대조합니다.</b><small>2.6 · 비용  ›</small></a><a class="row" href="#V26R"><b>다음에 가능한 명령을 찾습니다.</b><small>2.6R · 재검증  ›</small></a><a class="row" href="#V30"><b>실제 입력과 복원 기록을 대조합니다.</b><small>3.0 · 독립 재현  ›</small></a></article>
+<article id="kind-Requirement"><h2>요구사항</h2><a class="row" href="#REQ"><b>첫 실행</b><small>검사 통과  ›</small></a></article><article id="kind-Task"><h2>작업</h2><a class="row" href="#TASK"><b>독립 검토</b><small>검사 통과  ›</small></a></article><article id="kind-Decision"><h2>결정</h2><a class="row" href="#DEC"><b>미지 영역</b><small>검사 통과  ›</small></a></article><article id="kind-Module"><h2>모듈</h2><a class="row" href="#MOD"><b>한 수 되돌리기</b><small>검사 통과  ›</small></a><a class="row" href="#V21"><b>2.1 · 노드 계약</b><small>검사 통과  ›</small></a><a class="row" href="#V22"><b>2.2 · 진단</b><small>검사 통과  ›</small></a><a class="row" href="#V23"><b>2.3 · 영향</b><small>검사 통과  ›</small></a><a class="row" href="#V24"><b>2.4 · 탐색</b><small>검사 통과  ›</small></a><a class="row" href="#V25"><b>2.5 · 위키 실행</b><small>검사 통과  ›</small></a><a class="row" href="#V26"><b>2.6 · 비용</b><small>검사 통과  ›</small></a><a class="row" href="#V26R"><b>2.6R · 재검증</b><small>검사 통과  ›</small></a><a class="row" href="#V30"><b>3.0 · 독립 재현</b><small>검사 통과  ›</small></a></article><article id="kind-Test"><h2>검사</h2><a class="row" href="#TEST-CORE"><b>기본 회귀</b><small>검사 통과  ›</small></a><a class="row" href="#TEST-FIELD"><b>독립 프로젝트</b><small>검사 통과  ›</small></a></article><article id="kind-Release"><h2>배포</h2><a class="row" href="#REL"><b>인도와 복구</b><small>검사 통과  ›</small></a></article><article id="logic"><h2>위키 논리 검증</h2>
+<p>Lean 4.22.0에서 네 정리를 확인했습니다. 객체 15개와 검사 2개의 관계, 아래 12개 문장을 다룹니다.</p>
+<p>같은 조건의 결론이 서로 맞고, 등록한 값과 일치합니다. 필요한 전제가 먼저 나오며 필수 항목이 모두 있습니다. 노드맵에서 유형, 객체, 관계 방향, 근거 링크와 문서 경로를 대조한 항목은 110개입니다.</p>
+<details><summary>위키의 어떤 문장을 검사했나요?</summary><ol><li>사람의 수락 여부는 별도로 확인합니다.<br><small>운영 규칙 · human · 전제 verified</small></li><li>이 검사의 범위는 로컬 인도까지입니다.<br><small>운영 규칙 · distribution · 전제 verified</small></li><li>입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다.<br><small>운영 규칙 · same-input-passed-damaged · 전제 verified</small></li><li>작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다.<br><small>운영 규칙 · abandoned-attempt · 전제 verified</small></li><li>입력이 바뀌었다면 변경 내용을 검토한 뒤 run으로 다시 검사합니다.<br><small>운영 규칙 · changed-input · 전제 verified</small></li><li>초기 구현에서 실패한 입력 순서는 6종입니다.<br><small>Wiki/summary.json → prior_failures · 전제 test/TEST-FIELD</small></li><li>수정판에서 재현한 입력 순서는 22종입니다.<br><small>Wiki/summary.json → cases · 전제 test/TEST-FIELD</small></li><li>수정판에서 각 순서를 한 번씩 집계한 입력은 102회입니다.<br><small>Wiki/summary.json → events · 전제 test/TEST-FIELD</small></li><li>2.6R에서 복원 조건과 현재 검사를 확인하는 사용자 조작은 2회입니다.<br><small>Wiki/summary.json → field → previous → actions · 전제 test/TEST-FIELD</small></li><li>3.0에서 같은 정보를 확인하는 사용자 조작은 1회입니다.<br><small>Wiki/summary.json → field → candidate → actions · 전제 test/TEST-FIELD</small></li><li>2.6R에서 답을 찾기까지 80행입니다.<br><small>Wiki/summary.json → field → previous → read · 전제 test/TEST-FIELD</small></li><li>3.0에서 답을 찾기까지 7행입니다.<br><small>Wiki/summary.json → field → candidate → read · 전제 test/TEST-FIELD</small></li></ol></details><details><summary>README와 함께 검증한 내용</summary><ul><li>작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다.</li><li>입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다.</li><li>입력이 바뀌었다면 변경 내용을 검토한 뒤 run으로 다시 검사합니다.</li><li>이 문서는 로컬 CLI 3.0 기준입니다.</li><li>새 프로젝트의 씨앗 버전은 0.7.0입니다.</li><li>씨앗에는 계약 6이 적용됩니다.</li><li>설치할 때 원본 파일 39개의 지문을 대조합니다.</li><li>위키에서 탐색하는 객체 유형은 6가지입니다.</li><li>모든 새 프로젝트에 적용하는 노드맵 계약은 object-map-v1입니다.</li><li>논리 검증에 쓰는 Lean 버전은 4.22.0입니다.</li><li>Lean은 동일한 입력에 대해 정리 4개를 검사합니다.</li><li>하네스의 회귀 검사 대상은 테스트 모듈 18개입니다.</li><li>현재 버전의 필수 회귀 검사는 236건입니다.</li><li>개인 개발 프로젝트에서 재실행하는 입력 순서는 22종입니다.</li><li>연료가 소진된 뒤 DADAZ의 마지막 입력으로 돌아오는 연료는 1입니다.</li><li>DZ 뒤 남은 부표는 2개입니다.</li><li>후속 승급 전에 따로 판정한 위험은 4가지입니다.</li><li>초안으로 인도할 수 없습니다.</li><li>이 검사의 범위는 로컬 인도까지입니다.</li><li>사람의 수락 여부는 별도로 확인합니다.</li><li>격리 시험이 끝나면 게임에 자동으로 적용되는 변경은 없습니다.</li></ul>
+<p>명령 순서 <code>outline → draft → bootstrap → plan → seal → run → check → proof → ready → package → compare</code></p>
+<p>README SHA-256 <code>4d7ec42aa96b096ebe1e64ada5b493a128d07df69e1953ac9142192afde7b4aa</code></p></details>
+<details><summary>증명 코드와 실행 결과</summary>
+<p>대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code></p><p>증명 SHA-256 <code>0356a9b868f7895c730da3aba3145b3f3d224ebd8a5bb82ad1f7e46dd048eb89</code></p>
+<p>관측 수치는 원래 값에 1,000,000을 더해 기호 번호와 구분합니다.</p><p>기호표 <code>1=test/TEST-CORE · 2=verified · 3=test/TEST-FIELD · 4=object/REQ · 5=object/TASK · 6=object/DEC · 7=object/MOD · 8=object/TEST-CORE · 9=object/TEST-FIELD · 10=object/REL · 11=object/V21 · 12=object/V22 · 13=object/V23 · 14=object/V24 · 15=object/V25 · 16=object/V26 · 17=object/V26R · 18=object/V30 · 19=human · 20=pending · 21=distribution · 22=local · 23=same-input-passed-damaged · 24=repair · 25=abandoned-attempt · 26=recover · 27=changed-input · 28=run · 29=before · 30=cases · 31=events · 32=old · 33=new · 34=oldread · 35=newread · 36=readme/edition · 37=3.0 · 38=readme/seed · 39=0.7.0 · 40=readme/contract · 41=readme/files · 42=readme/families · 43=readme/node-view · 44=object-map-v1 · 45=readme/lean · 46=4.22.0 · 47=readme/theorems · 48=readme/modules · 49=readme/tests · 50=readme/examples · 51=readme/undo-fuel · 52=readme/undo-buoys · 53=readme/criteria · 54=readme/draft · 55=없습니다 · 56=readme/adoption · 57=cli/outline · 58=called · 59=cli/draft · 60=cli/bootstrap · 61=cli/plan · 62=cli/seal · 63=cli/run · 64=cli/check · 65=cli/proof · 66=cli/ready · 67=cli/package · 68=cli/compare · 69=trace/DZ · 70=항해 중 · 연료 4 · 부표 2 · 71=trace/DADAZ · 72=항해 중 · 연료 1 · 부표 1 · 73=trace/DWAZ · 74=입항 완료 · 연료 1 · 부표 0 · 75=trace/Z · 76=readme/human · 77=readme/distribution · 78=readme/same-input-passed-damaged · 79=readme/abandoned-attempt · 80=readme/changed-input · 81=map/[&quot;doc&quot;,&quot;index.html&quot;,&quot;index.html&quot;] · 82=map/[&quot;edge&quot;,&quot;0&quot;,&quot;TEST-CORE&quot;,&quot;in&quot;,&quot;confirmed_by_test&quot;,&quot;#node-V21&quot;] · 83=map/[&quot;edge&quot;,&quot;0&quot;,&quot;V21&quot;,&quot;out&quot;,&quot;confirmed_by_test&quot;,&quot;#node-TEST-CORE&quot;] · 84=map/[&quot;edge&quot;,&quot;1&quot;,&quot;TEST-CORE&quot;,&quot;in&quot;,&quot;confirmed_by_test&quot;,&quot;#node-V22&quot;] · 85=map/[&quot;edge&quot;,&quot;1&quot;,&quot;V22&quot;,&quot;out&quot;,&quot;confirmed_by_test&quot;,&quot;#node-TEST-CORE&quot;] · 86=map/[&quot;edge&quot;,&quot;10&quot;,&quot;DEC&quot;,&quot;out&quot;,&quot;confirmed_by_code&quot;,&quot;#node-MOD&quot;] · 87=map/[&quot;edge&quot;,&quot;10&quot;,&quot;MOD&quot;,&quot;in&quot;,&quot;confirmed_by_code&quot;,&quot;#node-DEC&quot;] · 88=map/[&quot;edge&quot;,&quot;11&quot;,&quot;MOD&quot;,&quot;out&quot;,&quot;confirmed_by_code&quot;,&quot;#node-TEST-FIELD&quot;] · 89=map/[&quot;edge&quot;,&quot;11&quot;,&quot;TEST-FIELD&quot;,&quot;in&quot;,&quot;confirmed_by_code&quot;,&quot;#node-MOD&quot;] · 90=map/[&quot;edge&quot;,&quot;12&quot;,&quot;REL&quot;,&quot;out&quot;,&quot;confirmed_by_code&quot;,&quot;#node-TEST-CORE&quot;] · 91=map/[&quot;edge&quot;,&quot;12&quot;,&quot;TEST-CORE&quot;,&quot;in&quot;,&quot;confirmed_by_code&quot;,&quot;#node-REL&quot;] · 92=map/[&quot;edge&quot;,&quot;13&quot;,&quot;REL&quot;,&quot;in&quot;,&quot;confirmed_by_code&quot;,&quot;#node-TEST-FIELD&quot;] · 93=map/[&quot;edge&quot;,&quot;13&quot;,&quot;TEST-FIELD&quot;,&quot;out&quot;,&quot;confirmed_by_code&quot;,&quot;#node-REL&quot;] · 94=map/[&quot;edge&quot;,&quot;2&quot;,&quot;TEST-CORE&quot;,&quot;in&quot;,&quot;confirmed_by_test&quot;,&quot;#node-V23&quot;] · 95=map/[&quot;edge&quot;,&quot;2&quot;,&quot;V23&quot;,&quot;out&quot;,&quot;confirmed_by_test&quot;,&quot;#node-TEST-CORE&quot;] · 96=map/[&quot;edge&quot;,&quot;3&quot;,&quot;TEST-CORE&quot;,&quot;in&quot;,&quot;confirmed_by_test&quot;,&quot;#node-V24&quot;] · 97=map/[&quot;edge&quot;,&quot;3&quot;,&quot;V24&quot;,&quot;out&quot;,&quot;confirmed_by_test&quot;,&quot;#node-TEST-CORE&quot;] · 98=map/[&quot;edge&quot;,&quot;4&quot;,&quot;TEST-CORE&quot;,&quot;in&quot;,&quot;confirmed_by_test&quot;,&quot;#node-V25&quot;] · 99=map/[&quot;edge&quot;,&quot;4&quot;,&quot;V25&quot;,&quot;out&quot;,&quot;confirmed_by_test&quot;,&quot;#node-TEST-CORE&quot;] · 100=map/[&quot;edge&quot;,&quot;5&quot;,&quot;TEST-CORE&quot;,&quot;in&quot;,&quot;confirmed_by_test&quot;,&quot;#node-V26&quot;] · 101=map/[&quot;edge&quot;,&quot;5&quot;,&quot;V26&quot;,&quot;out&quot;,&quot;confirmed_by_test&quot;,&quot;#node-TEST-CORE&quot;] · 102=map/[&quot;edge&quot;,&quot;6&quot;,&quot;TEST-CORE&quot;,&quot;in&quot;,&quot;confirmed_by_test&quot;,&quot;#node-V26R&quot;] · 103=map/[&quot;edge&quot;,&quot;6&quot;,&quot;V26R&quot;,&quot;out&quot;,&quot;confirmed_by_test&quot;,&quot;#node-TEST-CORE&quot;] · 104=map/[&quot;edge&quot;,&quot;7&quot;,&quot;TEST-CORE&quot;,&quot;in&quot;,&quot;confirmed_by_test&quot;,&quot;#node-V30&quot;] · 105=map/[&quot;edge&quot;,&quot;7&quot;,&quot;V30&quot;,&quot;out&quot;,&quot;confirmed_by_test&quot;,&quot;#node-TEST-CORE&quot;] · 106=map/[&quot;edge&quot;,&quot;8&quot;,&quot;REQ&quot;,&quot;out&quot;,&quot;confirmed_by_code&quot;,&quot;#node-TASK&quot;] · 107=map/[&quot;edge&quot;,&quot;8&quot;,&quot;TASK&quot;,&quot;in&quot;,&quot;confirmed_by_code&quot;,&quot;#node-REQ&quot;] · 108=map/[&quot;edge&quot;,&quot;9&quot;,&quot;MOD&quot;,&quot;in&quot;,&quot;confirmed_by_code&quot;,&quot;#node-TASK&quot;] · 109=map/[&quot;edge&quot;,&quot;9&quot;,&quot;TASK&quot;,&quot;out&quot;,&quot;confirmed_by_code&quot;,&quot;#node-MOD&quot;] · 110=map/[&quot;focus&quot;,&quot;DEC&quot;] · 111=map/[&quot;focus&quot;,&quot;MOD&quot;] · 112=map/[&quot;focus&quot;,&quot;REL&quot;] · 113=map/[&quot;focus&quot;,&quot;REQ&quot;] · 114=map/[&quot;focus&quot;,&quot;TASK&quot;] · 115=map/[&quot;focus&quot;,&quot;TEST-CORE&quot;] · 116=map/[&quot;focus&quot;,&quot;TEST-FIELD&quot;] · 117=map/[&quot;focus&quot;,&quot;V21&quot;] · 118=map/[&quot;focus&quot;,&quot;V22&quot;] · 119=map/[&quot;focus&quot;,&quot;V23&quot;] · 120=map/[&quot;focus&quot;,&quot;V24&quot;] · 121=map/[&quot;focus&quot;,&quot;V25&quot;] · 122=map/[&quot;focus&quot;,&quot;V26&quot;] · 123=map/[&quot;focus&quot;,&quot;V26R&quot;] · 124=map/[&quot;focus&quot;,&quot;V30&quot;] · 125=map/[&quot;object&quot;,&quot;DEC&quot;,&quot;node-DEC&quot;,&quot;Decision&quot;,&quot;#node-DEC&quot;] · 126=map/[&quot;object&quot;,&quot;MOD&quot;,&quot;node-MOD&quot;,&quot;Module&quot;,&quot;#node-MOD&quot;] · 127=map/[&quot;object&quot;,&quot;REL&quot;,&quot;node-REL&quot;,&quot;Release&quot;,&quot;#node-REL&quot;] · 128=map/[&quot;object&quot;,&quot;REQ&quot;,&quot;node-REQ&quot;,&quot;Requirement&quot;,&quot;#node-REQ&quot;] · 129=map/[&quot;object&quot;,&quot;TASK&quot;,&quot;node-TASK&quot;,&quot;Task&quot;,&quot;#node-TASK&quot;] · 130=map/[&quot;object&quot;,&quot;TEST-CORE&quot;,&quot;node-TEST-CORE&quot;,&quot;Test&quot;,&quot;#node-TEST-CORE&quot;] · 131=map/[&quot;object&quot;,&quot;TEST-FIELD&quot;,&quot;node-TEST-FIELD&quot;,&quot;Test&quot;,&quot;#node-TEST-FIELD&quot;] · 132=map/[&quot;object&quot;,&quot;V21&quot;,&quot;node-V21&quot;,&quot;Module&quot;,&quot;#node-V21&quot;] · 133=map/[&quot;object&quot;,&quot;V22&quot;,&quot;node-V22&quot;,&quot;Module&quot;,&quot;#node-V22&quot;] · 134=map/[&quot;object&quot;,&quot;V23&quot;,&quot;node-V23&quot;,&quot;Module&quot;,&quot;#node-V23&quot;] · 135=map/[&quot;object&quot;,&quot;V24&quot;,&quot;node-V24&quot;,&quot;Module&quot;,&quot;#node-V24&quot;] · 136=map/[&quot;object&quot;,&quot;V25&quot;,&quot;node-V25&quot;,&quot;Module&quot;,&quot;#node-V25&quot;] · 137=map/[&quot;object&quot;,&quot;V26&quot;,&quot;node-V26&quot;,&quot;Module&quot;,&quot;#node-V26&quot;] · 138=map/[&quot;object&quot;,&quot;V26R&quot;,&quot;node-V26R&quot;,&quot;Module&quot;,&quot;#node-V26R&quot;] · 139=map/[&quot;object&quot;,&quot;V30&quot;,&quot;node-V30&quot;,&quot;Module&quot;,&quot;#node-V30&quot;] · 140=map/[&quot;open&quot;,&quot;DEC&quot;,&quot;#DEC&quot;] · 141=map/[&quot;open&quot;,&quot;DEC&quot;,&quot;#DEC-proof&quot;] · 142=map/[&quot;open&quot;,&quot;DEC&quot;,&quot;index.html#flow&quot;] · 143=map/[&quot;open&quot;,&quot;MOD&quot;,&quot;#MOD&quot;] · 144=map/[&quot;open&quot;,&quot;MOD&quot;,&quot;#MOD-proof&quot;] · 145=map/[&quot;open&quot;,&quot;MOD&quot;,&quot;index.html#flow&quot;] · 146=map/[&quot;open&quot;,&quot;REL&quot;,&quot;#REL&quot;] · 147=map/[&quot;open&quot;,&quot;REL&quot;,&quot;#REL-proof&quot;] · 148=map/[&quot;open&quot;,&quot;REL&quot;,&quot;index.html#flow&quot;] · 149=map/[&quot;open&quot;,&quot;REQ&quot;,&quot;#REQ&quot;] · 150=map/[&quot;open&quot;,&quot;REQ&quot;,&quot;#REQ-proof&quot;] · 151=map/[&quot;open&quot;,&quot;REQ&quot;,&quot;index.html#start&quot;] · 152=map/[&quot;open&quot;,&quot;TASK&quot;,&quot;#TASK&quot;] · 153=map/[&quot;open&quot;,&quot;TASK&quot;,&quot;#TASK-proof&quot;] · 154=map/[&quot;open&quot;,&quot;TASK&quot;,&quot;index.html#flow&quot;] · 155=map/[&quot;open&quot;,&quot;TEST-CORE&quot;,&quot;#TEST-CORE&quot;] · 156=map/[&quot;open&quot;,&quot;TEST-CORE&quot;,&quot;#TEST-CORE-proof&quot;] · 157=map/[&quot;open&quot;,&quot;TEST-CORE&quot;,&quot;index.html#flow&quot;] · 158=map/[&quot;open&quot;,&quot;TEST-FIELD&quot;,&quot;#TEST-FIELD&quot;] · 159=map/[&quot;open&quot;,&quot;TEST-FIELD&quot;,&quot;#TEST-FIELD-proof&quot;] · 160=map/[&quot;open&quot;,&quot;TEST-FIELD&quot;,&quot;index.html#flow&quot;] · 161=map/[&quot;open&quot;,&quot;V21&quot;,&quot;#V21&quot;] · 162=map/[&quot;open&quot;,&quot;V21&quot;,&quot;#V21-proof&quot;] · 163=map/[&quot;open&quot;,&quot;V21&quot;,&quot;index.html#flow&quot;] · 164=map/[&quot;open&quot;,&quot;V22&quot;,&quot;#V22&quot;] · 165=map/[&quot;open&quot;,&quot;V22&quot;,&quot;#V22-proof&quot;] · 166=map/[&quot;open&quot;,&quot;V22&quot;,&quot;index.html#flow&quot;] · 167=map/[&quot;open&quot;,&quot;V23&quot;,&quot;#V23&quot;] · 168=map/[&quot;open&quot;,&quot;V23&quot;,&quot;#V23-proof&quot;] · 169=map/[&quot;open&quot;,&quot;V23&quot;,&quot;index.html#flow&quot;] · 170=map/[&quot;open&quot;,&quot;V24&quot;,&quot;#V24&quot;] · 171=map/[&quot;open&quot;,&quot;V24&quot;,&quot;#V24-proof&quot;] · 172=map/[&quot;open&quot;,&quot;V24&quot;,&quot;index.html#flow&quot;] · 173=map/[&quot;open&quot;,&quot;V25&quot;,&quot;#V25&quot;] · 174=map/[&quot;open&quot;,&quot;V25&quot;,&quot;#V25-proof&quot;] · 175=map/[&quot;open&quot;,&quot;V25&quot;,&quot;index.html#flow&quot;] · 176=map/[&quot;open&quot;,&quot;V26&quot;,&quot;#V26&quot;] · 177=map/[&quot;open&quot;,&quot;V26&quot;,&quot;#V26-proof&quot;] · 178=map/[&quot;open&quot;,&quot;V26&quot;,&quot;index.html#flow&quot;] · 179=map/[&quot;open&quot;,&quot;V26R&quot;,&quot;#V26R&quot;] · 180=map/[&quot;open&quot;,&quot;V26R&quot;,&quot;#V26R-proof&quot;] · 181=map/[&quot;open&quot;,&quot;V26R&quot;,&quot;index.html#flow&quot;] · 182=map/[&quot;open&quot;,&quot;V30&quot;,&quot;#V30&quot;] · 183=map/[&quot;open&quot;,&quot;V30&quot;,&quot;#V30-proof&quot;] · 184=map/[&quot;open&quot;,&quot;V30&quot;,&quot;index.html#flow&quot;] · 185=map/[&quot;type&quot;,&quot;Decision&quot;,&quot;#node-DEC&quot;] · 186=map/[&quot;type&quot;,&quot;Module&quot;,&quot;#node-MOD&quot;] · 187=map/[&quot;type&quot;,&quot;Release&quot;,&quot;#node-REL&quot;] · 188=map/[&quot;type&quot;,&quot;Requirement&quot;,&quot;#node-REQ&quot;] · 189=map/[&quot;type&quot;,&quot;Task&quot;,&quot;#node-TASK&quot;] · 190=map/[&quot;type&quot;,&quot;Test&quot;,&quot;#node-TEST-CORE&quot;]</code></p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">&#x27;NoContradictions&#x27; does not depend on any axioms
+&#x27;MatchesEvidence&#x27; does not depend on any axioms
+&#x27;PremisesFirst&#x27; does not depend on any axioms
+&#x27;AllCovered&#x27; does not depend on any axioms</pre>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">/- Finite, closed-world checks for a single wiki snapshot. Indices are assigned
+   by the exporter. The only inserted terms are decimal numerals and lists. -/
+set_option maxRecDepth 8192
+set_option maxHeartbeats 4000000
+
+structure Rule where
+  subject : Nat
+  answer : Nat
+  needs : List Nat
+
+structure Statement where
+  label : Nat
+  subject : Nat
+  answer : Nat
+  cites : List Nat
+
+def agrees (rules : List Rule) (s : Statement) : Bool :=
+  rules.any (fun r =&gt; r.subject == s.subject &amp;&amp; r.answer == s.answer)
+
+def consistent (xs : List Statement) : Bool :=
+  xs.all fun a =&gt; xs.all fun b =&gt; a.subject != b.subject || a.answer == b.answer
+
+def justified (rules : List Rule) (past : List Statement) (s : Statement) : Bool :=
+  !past.any (fun p =&gt; p.label == s.label) &amp;&amp;
+  rules.any (fun r =&gt; r.subject == s.subject &amp;&amp;
+    s.cites.length == r.needs.length &amp;&amp;
+    s.cites.all (fun c =&gt; past.any (fun p =&gt; p.label == c &amp;&amp; r.needs.contains p.subject)) &amp;&amp;
+    r.needs.all (fun k =&gt; past.any (fun p =&gt; p.subject == k &amp;&amp; s.cites.contains p.label)))
+
+def follows (rules : List Rule) (past : List Statement) : List Statement → Bool
+  | [] =&gt; true
+  | s :: rest =&gt; justified rules past s &amp;&amp; follows rules (s :: past) rest
+
+def covered (rules : List Rule) (xs : List Statement) : Bool :=
+  !rules.isEmpty &amp;&amp; rules.all (fun r =&gt; xs.any (fun s =&gt; s.subject == r.subject))
+
+-- The tested finite instance follows. No solver, sorry, axioms or native evaluation.
+
+-- snapshot 56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23
+def facts : List Rule := [
+  ⟨1, 2, []⟩,
+  ⟨3, 2, []⟩,
+  ⟨4, 2, [1,3]⟩,
+  ⟨5, 2, [1]⟩,
+  ⟨6, 2, [3]⟩,
+  ⟨7, 2, [3]⟩,
+  ⟨8, 2, [1]⟩,
+  ⟨9, 2, [3]⟩,
+  ⟨10, 2, [1,3]⟩,
+  ⟨11, 2, [1,3]⟩,
+  ⟨12, 2, [1,3]⟩,
+  ⟨13, 2, [1,3]⟩,
+  ⟨14, 2, [1,3]⟩,
+  ⟨15, 2, [1,3]⟩,
+  ⟨16, 2, [1,3]⟩,
+  ⟨17, 2, [1,3]⟩,
+  ⟨18, 2, [1,3]⟩,
+  ⟨2, 2, [1,3]⟩,
+  ⟨19, 20, [2]⟩,
+  ⟨21, 22, [2]⟩,
+  ⟨23, 24, [2]⟩,
+  ⟨25, 26, [2]⟩,
+  ⟨27, 28, [2]⟩,
+  ⟨29, 1000006, [3]⟩,
+  ⟨30, 1000022, [3]⟩,
+  ⟨31, 1000102, [3]⟩,
+  ⟨32, 1000002, [3]⟩,
+  ⟨33, 1000001, [3]⟩,
+  ⟨34, 1000080, [3]⟩,
+  ⟨35, 1000007, [3]⟩,
+  ⟨36, 37, [2]⟩,
+  ⟨38, 39, [2]⟩,
+  ⟨40, 1000006, [2]⟩,
+  ⟨41, 1000039, [2]⟩,
+  ⟨42, 1000006, [2]⟩,
+  ⟨43, 44, [2]⟩,
+  ⟨45, 46, [2]⟩,
+  ⟨47, 1000004, [2]⟩,
+  ⟨48, 1000018, [2]⟩,
+  ⟨49, 1000236, [2]⟩,
+  ⟨50, 1000022, [2]⟩,
+  ⟨51, 1000001, [2]⟩,
+  ⟨52, 1000002, [2]⟩,
+  ⟨53, 1000004, [2]⟩,
+  ⟨54, 55, [2]⟩,
+  ⟨56, 55, [2]⟩,
+  ⟨57, 58, [2]⟩,
+  ⟨59, 58, [57]⟩,
+  ⟨60, 58, [59]⟩,
+  ⟨61, 58, [60]⟩,
+  ⟨62, 58, [61]⟩,
+  ⟨63, 58, [62]⟩,
+  ⟨64, 58, [63]⟩,
+  ⟨65, 58, [64]⟩,
+  ⟨66, 58, [65]⟩,
+  ⟨67, 58, [66]⟩,
+  ⟨68, 58, [67]⟩,
+  ⟨69, 70, [2]⟩,
+  ⟨71, 72, [2]⟩,
+  ⟨73, 74, [2]⟩,
+  ⟨75, 70, [2]⟩
+]
+def page : List Statement := [
+  ⟨1, 1, 2, []⟩,
+  ⟨3, 3, 2, []⟩,
+  ⟨4, 4, 2, [1,3]⟩,
+  ⟨5, 5, 2, [1]⟩,
+  ⟨6, 6, 2, [3]⟩,
+  ⟨7, 7, 2, [3]⟩,
+  ⟨8, 8, 2, [1]⟩,
+  ⟨9, 9, 2, [3]⟩,
+  ⟨10, 10, 2, [1,3]⟩,
+  ⟨11, 11, 2, [1,3]⟩,
+  ⟨12, 12, 2, [1,3]⟩,
+  ⟨13, 13, 2, [1,3]⟩,
+  ⟨14, 14, 2, [1,3]⟩,
+  ⟨15, 15, 2, [1,3]⟩,
+  ⟨16, 16, 2, [1,3]⟩,
+  ⟨17, 17, 2, [1,3]⟩,
+  ⟨18, 18, 2, [1,3]⟩,
+  ⟨2, 2, 2, [1,3]⟩,
+  ⟨19, 19, 20, [2]⟩,
+  ⟨21, 21, 22, [2]⟩,
+  ⟨23, 23, 24, [2]⟩,
+  ⟨25, 25, 26, [2]⟩,
+  ⟨27, 27, 28, [2]⟩,
+  ⟨29, 29, 1000006, [3]⟩,
+  ⟨30, 30, 1000022, [3]⟩,
+  ⟨31, 31, 1000102, [3]⟩,
+  ⟨32, 32, 1000002, [3]⟩,
+  ⟨33, 33, 1000001, [3]⟩,
+  ⟨34, 34, 1000080, [3]⟩,
+  ⟨35, 35, 1000007, [3]⟩,
+  ⟨36, 36, 37, [2]⟩,
+  ⟨38, 38, 39, [2]⟩,
+  ⟨40, 40, 1000006, [2]⟩,
+  ⟨41, 41, 1000039, [2]⟩,
+  ⟨42, 42, 1000006, [2]⟩,
+  ⟨43, 43, 44, [2]⟩,
+  ⟨45, 45, 46, [2]⟩,
+  ⟨47, 47, 1000004, [2]⟩,
+  ⟨48, 48, 1000018, [2]⟩,
+  ⟨49, 49, 1000236, [2]⟩,
+  ⟨50, 50, 1000022, [2]⟩,
+  ⟨51, 51, 1000001, [2]⟩,
+  ⟨52, 52, 1000002, [2]⟩,
+  ⟨53, 53, 1000004, [2]⟩,
+  ⟨54, 54, 55, [2]⟩,
+  ⟨56, 56, 55, [2]⟩,
+  ⟨76, 19, 20, [2]⟩,
+  ⟨77, 21, 22, [2]⟩,
+  ⟨78, 23, 24, [2]⟩,
+  ⟨79, 25, 26, [2]⟩,
+  ⟨80, 27, 28, [2]⟩,
+  ⟨57, 57, 58, [2]⟩,
+  ⟨59, 59, 58, [57]⟩,
+  ⟨60, 60, 58, [59]⟩,
+  ⟨61, 61, 58, [60]⟩,
+  ⟨62, 62, 58, [61]⟩,
+  ⟨63, 63, 58, [62]⟩,
+  ⟨64, 64, 58, [63]⟩,
+  ⟨65, 65, 58, [64]⟩,
+  ⟨66, 66, 58, [65]⟩,
+  ⟨67, 67, 58, [66]⟩,
+  ⟨68, 68, 58, [67]⟩,
+  ⟨69, 69, 70, [2]⟩,
+  ⟨71, 71, 72, [2]⟩,
+  ⟨73, 73, 74, [2]⟩,
+  ⟨75, 75, 70, [2]⟩
+]
+def expectedMap : List Nat := [81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190]
+def observedMap : List Nat := [81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190]
+theorem NoContradictions : consistent page = true := by decide
+#print axioms NoContradictions
+theorem MatchesEvidence : page.all (agrees facts) = true := by decide
+#print axioms MatchesEvidence
+theorem PremisesFirst : follows facts [] page = true := by decide
+#print axioms PremisesFirst
+theorem AllCovered : (covered facts page &amp;&amp; decide (observedMap = expectedMap)) = true := by decide
+#print axioms AllCovered
+</pre></details>
+<p>자유롭게 쓴 설명의 의미와 문장 흐름은 독자가 별도로 검토합니다. <code>py -3.12 -B ops/flow.py proof</code>로 다시 검사할 수 있습니다.</p></article><article id="trace"><h2>실행 기록</h2><p>사건 2 · 2026-12-12T05:59:44.030221+00:00</p>
+<dl><dt>이번 범위</dt><dd>단일 로컬 CLI · 공개 사본은 원본의 실행 권한을 이전하지 않습니다.</dd><dt>남은 확인</dt><dd>사람의 수락·사용률·임의 의존성 자동 발견은 미확인입니다.</dd></dl>
+<details><summary>근거와 검색 범위</summary><p>객체 15개 · 주제 15개 · 관계 14개.
+CLI는 이 프로젝트의 이름, 별칭, 목적과 판정 기준을 검색합니다. 파일 본문과 다른 프로젝트는 제외합니다.</p>
+<p>사용자 설명은 Work/project.json에서, 검사 결과는 Work/runs.jsonl에서 읽습니다. 표시는 이 실행 시점에 한정됩니다.</p>
+<code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code></details></article></div><div class="pane" id="REQ">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Requirement">요구사항</a>　/　REQ</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>첫 실행</h1><p>연료가 없어도 되돌릴 수 있나요?</p>
+<div class="linkline"><a href="#node-REQ">노드맵</a><a href="#REQ-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#REQ-links">연결된 항목</a> <a href="index.html#start">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B demo.py</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>입력·복원·예외가 한 화면에 표시됩니다.</dd><dt>확인할 수 없는 부분</dt><dd>실제 이해도는 미측정입니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>README.md</p><code>py -3.12 -B ops/flow.py view REQ</code></details></article>
+<article id="REQ-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">기본 회귀</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>4d7ec42aa96b096e</code></p><p>installation.json　<code>d3b73d4f71a45e17</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>11f2c2a31042d4cf</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_identity.py　<code>795e97b64d2d41f9</code></p><p>tests/test_manual.py　<code>0ba00b948e62fe40</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 236</p>
+<code>da2f10414b57fb4044da68cf1f8641a99d951e0280b3511cc1514a3e822d10a2</code></details></div><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="REQ-links"><h2>연결된 항목</h2><a class="row" href="#TASK"><b>→  독립 검토</b><small>연결  ›</small></a><small>confirmed_by_code</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Requirement">요구사항 목록으로</a></div></div><div class="pane" id="TASK">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Task">작업</a>　/　TASK</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>독립 검토</h1><p>변경은 누가 확인하나요?</p>
+<div class="linkline"><a href="#node-TASK">노드맵</a><a href="#TASK-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#TASK-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>ops/README.md를 읽으세요.</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>배정·수신·회신·검토 자료를 대조합니다.</dd><dt>확인할 수 없는 부분</dt><dd>호출은 호스트가 담당합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>ops/agent.py</p><code>py -3.12 -B ops/flow.py view TASK</code></details></article>
+<article id="TASK-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">기본 회귀</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>4d7ec42aa96b096e</code></p><p>installation.json　<code>d3b73d4f71a45e17</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>11f2c2a31042d4cf</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_identity.py　<code>795e97b64d2d41f9</code></p><p>tests/test_manual.py　<code>0ba00b948e62fe40</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 236</p>
+<code>da2f10414b57fb4044da68cf1f8641a99d951e0280b3511cc1514a3e822d10a2</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="TASK-links"><h2>연결된 항목</h2><a class="row" href="#REQ"><b>←  첫 실행</b><small>연결  ›</small></a><small>confirmed_by_code</small><a class="row" href="#MOD"><b>→  한 수 되돌리기</b><small>연결  ›</small></a><small>confirmed_by_code</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Task">작업 목록으로</a></div></div><div class="pane" id="DEC">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Decision">결정</a>　/　DEC</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>미지 영역</h1><p>표시만으로 복구를 예측할 수 있나요?</p>
+<div class="linkline"><a href="#node-DEC">노드맵</a><a href="#DEC-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#DEC-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>DADAZZ와 DWSAZZ를 비교하세요.</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>입항·이력·연료를 별도로 대조합니다.</dd><dt>확인할 수 없는 부분</dt><dd>이력 누락은 UNKNOWN입니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Demo/Wiki/trace.json</p><code>py -3.12 -B ops/flow.py view DEC</code></details></article>
+<article id="DEC-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="DEC-links"><h2>연결된 항목</h2><a class="row" href="#MOD"><b>→  한 수 되돌리기</b><small>연결  ›</small></a><small>confirmed_by_code</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Decision">결정 목록으로</a></div></div><div class="pane" id="MOD">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　MOD</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>한 수 되돌리기</h1><p>어떤 상태가 돌아오나요?</p>
+<div class="linkline"><a href="#node-MOD">노드맵</a><a href="#MOD-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#MOD-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B demo.py --wiki</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>입항 전 기록이 있으면 위치·부표·연료를 복원합니다.</dd><dt>확인할 수 없는 부분</dt><dd>입항 후와 이력 없음에서는 유지합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Demo/Build/rescue.py</p><code>py -3.12 -B ops/flow.py view MOD</code></details></article>
+<article id="MOD-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="MOD-links"><h2>연결된 항목</h2><a class="row" href="#TASK"><b>←  독립 검토</b><small>연결  ›</small></a><small>confirmed_by_code</small><a class="row" href="#DEC"><b>←  미지 영역</b><small>연결  ›</small></a><small>confirmed_by_code</small><a class="row" href="#TEST-FIELD"><b>→  독립 프로젝트</b><small>연결  ›</small></a><small>confirmed_by_code</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><div class="pane" id="TEST-CORE">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Test">검사</a>　/　TEST-CORE</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>기본 회귀</h1><p>기존 계약이 유지됐나요?</p>
+<div class="linkline"><a href="#node-TEST-CORE">노드맵</a><a href="#TEST-CORE-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#TEST-CORE-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B ops/flow.py proof</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>모든 등록 검사와 고유 지문 일치를 요구합니다.</dd><dt>확인할 수 없는 부분</dt><dd>로컬 설치에서 확인합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Work/suite.py</p><code>py -3.12 -B ops/flow.py view TEST-CORE</code></details></article>
+<article id="TEST-CORE-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">기본 회귀</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>4d7ec42aa96b096e</code></p><p>installation.json　<code>d3b73d4f71a45e17</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>11f2c2a31042d4cf</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_identity.py　<code>795e97b64d2d41f9</code></p><p>tests/test_manual.py　<code>0ba00b948e62fe40</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 236</p>
+<code>da2f10414b57fb4044da68cf1f8641a99d951e0280b3511cc1514a3e822d10a2</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="TEST-CORE-links"><h2>연결된 항목</h2><a class="row" href="#V21"><b>←  2.1 · 노드 계약</b><small>확인  ›</small></a><small>confirmed_by_test</small><a class="row" href="#V22"><b>←  2.2 · 진단</b><small>확인  ›</small></a><small>confirmed_by_test</small><a class="row" href="#V23"><b>←  2.3 · 영향</b><small>확인  ›</small></a><small>confirmed_by_test</small><a class="row" href="#V24"><b>←  2.4 · 탐색</b><small>확인  ›</small></a><small>confirmed_by_test</small><a class="row" href="#V25"><b>←  2.5 · 위키 실행</b><small>확인  ›</small></a><small>confirmed_by_test</small><a class="row" href="#V26"><b>←  2.6 · 비용</b><small>확인  ›</small></a><small>confirmed_by_test</small><a class="row" href="#V26R"><b>←  2.6R · 재검증</b><small>확인  ›</small></a><small>confirmed_by_test</small><a class="row" href="#V30"><b>←  3.0 · 독립 재현</b><small>확인  ›</small></a><small>confirmed_by_test</small><a class="row" href="#REL"><b>←  인도와 복구</b><small>연결  ›</small></a><small>confirmed_by_code</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Test">검사 목록으로</a></div></div><div class="pane" id="TEST-FIELD">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Test">검사</a>　/　TEST-FIELD</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>독립 프로젝트</h1><p>변경 전후와 입력 이력은 어떻게 확인하나요?</p>
+<div class="linkline"><a href="#node-TEST-FIELD">노드맵</a><a href="#TEST-FIELD-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#TEST-FIELD-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B demo.py --check</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>실제 제품 검사와 예제 파일을 대조합니다.</dd><dt>확인할 수 없는 부분</dt><dd>다른 입력의 성공은 보장하지 않습니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Work/field.py</p><code>py -3.12 -B ops/flow.py view TEST-FIELD</code></details></article>
+<article id="TEST-FIELD-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="TEST-FIELD-links"><h2>연결된 항목</h2><a class="row" href="#MOD"><b>←  한 수 되돌리기</b><small>연결  ›</small></a><small>confirmed_by_code</small><a class="row" href="#REL"><b>→  인도와 복구</b><small>연결  ›</small></a><small>confirmed_by_code</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Test">검사 목록으로</a></div></div><div class="pane" id="REL">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Release">배포</a>　/　REL</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>인도와 복구</h1><p>무엇을 인도할 수 있나요?</p>
+<div class="linkline"><a href="#node-REL">노드맵</a><a href="#REL-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#REL-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B ops/flow.py check</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>위키와 실행 지문 및 복구 근거를 확인합니다.</dd><dt>확인할 수 없는 부분</dt><dd>사람 수락과 운영 배포는 별도입니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Wiki/summary.json</p><code>py -3.12 -B ops/flow.py view REL</code></details></article>
+<article id="REL-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">기본 회귀</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>4d7ec42aa96b096e</code></p><p>installation.json　<code>d3b73d4f71a45e17</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>11f2c2a31042d4cf</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_identity.py　<code>795e97b64d2d41f9</code></p><p>tests/test_manual.py　<code>0ba00b948e62fe40</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 236</p>
+<code>da2f10414b57fb4044da68cf1f8641a99d951e0280b3511cc1514a3e822d10a2</code></details></div><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="REL-links"><h2>연결된 항목</h2><a class="row" href="#TEST-CORE"><b>→  기본 회귀</b><small>연결  ›</small></a><small>confirmed_by_code</small><a class="row" href="#TEST-FIELD"><b>←  독립 프로젝트</b><small>연결  ›</small></a><small>confirmed_by_code</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Release">배포 목록으로</a></div></div><div class="pane" id="V21">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　V21</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>2.1 · 노드 계약</h1><p>명령과 보장, 예외를 함께 읽습니다.</p>
+<div class="linkline"><a href="#node-V21">노드맵</a><a href="#V21-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#V21-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B journey/cli.py show MOD --project &lt;경로&gt;</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>필수 정보와 복구 경로를 유지합니다.</dd><dt>확인할 수 없는 부분</dt><dd>과거 검토 자료는 내부에서 보존합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>journey/cli.py</p><code>py -3.12 -B ops/flow.py view V21</code></details></article>
+<article id="V21-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">기본 회귀</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>4d7ec42aa96b096e</code></p><p>installation.json　<code>d3b73d4f71a45e17</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>11f2c2a31042d4cf</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_identity.py　<code>795e97b64d2d41f9</code></p><p>tests/test_manual.py　<code>0ba00b948e62fe40</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 236</p>
+<code>da2f10414b57fb4044da68cf1f8641a99d951e0280b3511cc1514a3e822d10a2</code></details></div><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="V21-links"><h2>연결된 항목</h2><a class="row" href="#TEST-CORE"><b>→  기본 회귀</b><small>확인  ›</small></a><small>confirmed_by_test</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><div class="pane" id="V22">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　V22</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>2.2 · 진단</h1><p>거부 원인과 복구 조건을 확인합니다.</p>
+<div class="linkline"><a href="#node-V22">노드맵</a><a href="#V22-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#V22-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B journey/cli.py diagnose MOD --project &lt;경로&gt;</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>필수 정보와 복구 경로를 유지합니다.</dd><dt>확인할 수 없는 부분</dt><dd>과거 검토 자료는 내부에서 보존합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>journey/cli.py</p><code>py -3.12 -B ops/flow.py view V22</code></details></article>
+<article id="V22-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">기본 회귀</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>4d7ec42aa96b096e</code></p><p>installation.json　<code>d3b73d4f71a45e17</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>11f2c2a31042d4cf</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_identity.py　<code>795e97b64d2d41f9</code></p><p>tests/test_manual.py　<code>0ba00b948e62fe40</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 236</p>
+<code>da2f10414b57fb4044da68cf1f8641a99d951e0280b3511cc1514a3e822d10a2</code></details></div><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="V22-links"><h2>연결된 항목</h2><a class="row" href="#TEST-CORE"><b>→  기본 회귀</b><small>확인  ›</small></a><small>confirmed_by_test</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><div class="pane" id="V23">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　V23</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>2.3 · 영향</h1><p>등록된 의존 관계의 방향을 확인합니다.</p>
+<div class="linkline"><a href="#node-V23">노드맵</a><a href="#V23-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#V23-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B journey/cli.py impact MOD --project &lt;경로&gt;</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>필수 정보와 복구 경로를 유지합니다.</dd><dt>확인할 수 없는 부분</dt><dd>과거 검토 자료는 내부에서 보존합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>journey/cli.py</p><code>py -3.12 -B ops/flow.py view V23</code></details></article>
+<article id="V23-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">기본 회귀</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>4d7ec42aa96b096e</code></p><p>installation.json　<code>d3b73d4f71a45e17</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>11f2c2a31042d4cf</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_identity.py　<code>795e97b64d2d41f9</code></p><p>tests/test_manual.py　<code>0ba00b948e62fe40</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 236</p>
+<code>da2f10414b57fb4044da68cf1f8641a99d951e0280b3511cc1514a3e822d10a2</code></details></div><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="V23-links"><h2>연결된 항목</h2><a class="row" href="#TEST-CORE"><b>→  기본 회귀</b><small>확인  ›</small></a><small>confirmed_by_test</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><div class="pane" id="V24">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　V24</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>2.4 · 탐색</h1><p>관측하지 않은 요구를 제안으로 남깁니다.</p>
+<div class="linkline"><a href="#node-V24">노드맵</a><a href="#V24-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#V24-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B journey/cli.py explore MOD --project &lt;경로&gt;</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>필수 정보와 복구 경로를 유지합니다.</dd><dt>확인할 수 없는 부분</dt><dd>과거 검토 자료는 내부에서 보존합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>journey/cli.py</p><code>py -3.12 -B ops/flow.py view V24</code></details></article>
+<article id="V24-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">기본 회귀</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>4d7ec42aa96b096e</code></p><p>installation.json　<code>d3b73d4f71a45e17</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>11f2c2a31042d4cf</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_identity.py　<code>795e97b64d2d41f9</code></p><p>tests/test_manual.py　<code>0ba00b948e62fe40</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 236</p>
+<code>da2f10414b57fb4044da68cf1f8641a99d951e0280b3511cc1514a3e822d10a2</code></details></div><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="V24-links"><h2>연결된 항목</h2><a class="row" href="#TEST-CORE"><b>→  기본 회귀</b><small>확인  ›</small></a><small>confirmed_by_test</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><div class="pane" id="V25">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　V25</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>2.5 · 위키 실행</h1><p>검사와 복구를 로컬 화면에서 요청합니다.</p>
+<div class="linkline"><a href="#node-V25">노드맵</a><a href="#V25-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#V25-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B journey/cli.py desk MOD --project &lt;경로&gt;</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>필수 정보와 복구 경로를 유지합니다.</dd><dt>확인할 수 없는 부분</dt><dd>과거 검토 자료는 내부에서 보존합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>journey/cli.py</p><code>py -3.12 -B ops/flow.py view V25</code></details></article>
+<article id="V25-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">기본 회귀</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>4d7ec42aa96b096e</code></p><p>installation.json　<code>d3b73d4f71a45e17</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>11f2c2a31042d4cf</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_identity.py　<code>795e97b64d2d41f9</code></p><p>tests/test_manual.py　<code>0ba00b948e62fe40</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 236</p>
+<code>da2f10414b57fb4044da68cf1f8641a99d951e0280b3511cc1514a3e822d10a2</code></details></div><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="V25-links"><h2>연결된 항목</h2><a class="row" href="#TEST-CORE"><b>→  기본 회귀</b><small>확인  ›</small></a><small>confirmed_by_test</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><div class="pane" id="V26">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　V26</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>2.6 · 비용</h1><p>긴 출력과 준비 작업을 대조합니다.</p>
+<div class="linkline"><a href="#node-V26">노드맵</a><a href="#V26-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#V26-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B journey/cli.py brief MOD --project &lt;경로&gt;</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>필수 정보와 복구 경로를 유지합니다.</dd><dt>확인할 수 없는 부분</dt><dd>과거 검토 자료는 내부에서 보존합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>journey/cli.py</p><code>py -3.12 -B ops/flow.py view V26</code></details></article>
+<article id="V26-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">기본 회귀</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>4d7ec42aa96b096e</code></p><p>installation.json　<code>d3b73d4f71a45e17</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>11f2c2a31042d4cf</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_identity.py　<code>795e97b64d2d41f9</code></p><p>tests/test_manual.py　<code>0ba00b948e62fe40</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 236</p>
+<code>da2f10414b57fb4044da68cf1f8641a99d951e0280b3511cc1514a3e822d10a2</code></details></div><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="V26-links"><h2>연결된 항목</h2><a class="row" href="#TEST-CORE"><b>→  기본 회귀</b><small>확인  ›</small></a><small>confirmed_by_test</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><div class="pane" id="V26R">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　V26R</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>2.6R · 재검증</h1><p>다음에 가능한 명령을 찾습니다.</p>
+<div class="linkline"><a href="#node-V26R">노드맵</a><a href="#V26R-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#V26R-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B journey/cli.py guide MOD --project &lt;경로&gt;</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>필수 정보와 복구 경로를 유지합니다.</dd><dt>확인할 수 없는 부분</dt><dd>과거 검토 자료는 내부에서 보존합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>journey/cli.py</p><code>py -3.12 -B ops/flow.py view V26R</code></details></article>
+<article id="V26R-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">기본 회귀</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>4d7ec42aa96b096e</code></p><p>installation.json　<code>d3b73d4f71a45e17</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>11f2c2a31042d4cf</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_identity.py　<code>795e97b64d2d41f9</code></p><p>tests/test_manual.py　<code>0ba00b948e62fe40</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 236</p>
+<code>da2f10414b57fb4044da68cf1f8641a99d951e0280b3511cc1514a3e822d10a2</code></details></div><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="V26R-links"><h2>연결된 항목</h2><a class="row" href="#TEST-CORE"><b>→  기본 회귀</b><small>확인  ›</small></a><small>confirmed_by_test</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><div class="pane" id="V30">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　V30</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>3.0 · 독립 재현</h1><p>실제 입력과 복원 기록을 대조합니다.</p>
+<div class="linkline"><a href="#node-V30">노드맵</a><a href="#V30-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#V30-links">연결된 항목</a> <a href="index.html#flow">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>py -3.12 -B demo.py</p>
+<dl><dt>담당</dt><dd>GPT 메인</dd><dt>판정 기준</dt><dd>필수 정보와 복구 경로를 유지합니다.</dd><dt>확인할 수 없는 부분</dt><dd>과거 검토 자료는 내부에서 보존합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>demo.py</p><code>py -3.12 -B ops/flow.py view V30</code></details></article>
+<article id="V30-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">기본 회귀</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>4d7ec42aa96b096e</code></p><p>installation.json　<code>d3b73d4f71a45e17</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>11f2c2a31042d4cf</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_identity.py　<code>795e97b64d2d41f9</code></p><p>tests/test_manual.py　<code>0ba00b948e62fe40</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 236</p>
+<code>da2f10414b57fb4044da68cf1f8641a99d951e0280b3511cc1514a3e822d10a2</code></details></div><div class="result"><a href="#TEST-FIELD">독립 프로젝트</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>Demo/Wiki/trace.json　<code>96b2fe1240f4a888</code></p><p>Demo/record.json　<code>83183b2f501014f7</code></p><p><a href="summary.json">Wiki/summary.json</a>　<code>284b23fa8109556d</code></p><p>assets/walk.gif　<code>13954f0c1f5572de</code></p><p>demo.py　<code>b2983b6fa5c65bec</code></p><p>journey/cli.py　<code>1abeb0027a30cbd2</code></p><p>반환 코드 0 · EXAMPLE_OK</p>
+<code>b83599df94ce8fd6a33a1409f76f5d17eadb8cb7b9999c66a8b4bc85db813655</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 2 · 2026-12-12T05:59:44.030221+00:00 · project-v6-joint</p>
+대상 <code>56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23</code><br>정책 <code>554c78790c4b2a14eb065056f60c102d92db51427bad20e9b44bb906be834d42</code><br>사건 <code>9698fe94322ab62952a2288398de37e099400dbb96faea5aff04cd25d7434515</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="V30-links"><h2>연결된 항목</h2><a class="row" href="#TEST-CORE"><b>→  기본 회귀</b><small>확인  ›</small></a><small>confirmed_by_test</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><footer>실행 당시의 기록입니다. 최신 상태는 CLI의 check로 확인하세요.</footer></div></main>
+<nav class="mobile"><a href="#home">전체</a><a href="#node-map">노드맵</a><a href="#topics">주제</a><a href="#kind-Module">모듈</a><a href="#kind-Test">검사</a><a href="#trace">기록</a></nav><script id="node-controls">(() => {
+  "use strict";
+  const map = document.getElementById("node-map");
+  const all = (selector, scope = map) => Array.from(scope.querySelectorAll(selector));
+  const objects = all(".nm-obj");
+  const kinds = all(".nm-choice");
+  const panels = all(".nm-focus");
+  const root = map.querySelector(".nm-root");
+  const route = map.querySelector("#node-route");
+  const input = map.querySelector("#node-search");
+  const results = map.querySelector("#node-results");
+  const index = [...objects, ...all("[data-doc]")];
+  const link = (node, title) => {
+    const a = document.createElement("a");
+    a.textContent = title;
+    a.href = node.getAttribute("href");
+    return a;
+  };
+  const selected = () => objects.find(a => "#" + a.id === location.hash) || objects[0];
+  const currentType = a => kinds.find(k => k.dataset.type === a.dataset.kind);
+  function update() {
+    const a = selected(), k = currentType(a);
+    for (const item of [...objects, ...kinds]) {
+      if (item === a || item === k) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+    }
+    route.replaceChildren(link(root, root.textContent), " › ", link(k, k.firstChild.textContent),
+      " › ", a.querySelector("b").textContent, "　·　→ 나가는 관계　← 들어오는 관계");
+  }
+  function search() {
+    const terms = input.value.trim().toLowerCase().split(/\s+/);
+    results.replaceChildren();
+    results.hidden = !terms[0];
+    if (results.hidden) return;
+    for (const item of index) {
+      const text = (item.dataset.search || item.dataset.doc).toLowerCase();
+      if (terms.every(t => text.includes(t))) {
+        results.append(link(item, item.dataset.doc || item.dataset.object + " · " + item.querySelector("b").textContent));
+      }
+    }
+    if (!results.childElementCount) results.textContent = "일치하는 객체나 문서가 없습니다.";
+  }
+  function clear() {
+    input.value = "";
+    search();
+  }
+  input.parentElement.hidden = false;
+  input.addEventListener("input", search);
+  results.addEventListener("click", e => {
+    if (e.target.closest("a")) setTimeout(clear, 0);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+    if (e.key === "/" && e.target !== input && map.getClientRects().length) {
+      e.preventDefault();
+      input.focus();
+      return;
+    }
+    if (input.parentElement.contains(e.target)) {
+      if (e.key === "Escape") {
+        clear();
+        input.focus();
+      } else if (e.key === "Enter" && e.target === input && results.firstElementChild) {
+        results.firstElementChild.click();
+      } else if (["ArrowDown", "ArrowUp"].includes(e.key)) {
+        const list = [input, ...all("a", results)];
+        e.preventDefault();
+        list[(list.indexOf(e.target) + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length].focus();
+      }
+      return;
+    }
+    if (!e.key.startsWith("Arrow") || !e.target.closest(".nm-tree")) return;
+    const a = selected();
+    const columns = [[root], kinds, objects.filter(o => o.dataset.kind === a.dataset.kind),
+      all("a", panels.find(p => p.dataset.focus === a.dataset.object))];
+    const col = columns.findIndex(c => c.includes(e.target));
+    if (col < 0) return;
+    const row = columns[col], pos = row.indexOf(e.target);
+    let next;
+    if (e.key === "ArrowRight" && col < 3) {
+      if (col === 1 || col === 2) e.target.click();
+      next = [currentType(a), document.getElementById(e.target.hash.slice(1)), columns[3][0]][col];
+      if (col === 2) next = panels.find(p => p.dataset.focus === e.target.dataset.object).querySelector("a");
+    } else if (e.key === "ArrowLeft") next = [null, root, currentType(a), a][col];
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp")
+      next = row[(pos + (e.key === "ArrowDown" ? 1 : -1) + row.length) % row.length];
+    if (next) {
+      e.preventDefault();
+      next.focus();
+    }
+  });
+  window.addEventListener("hashchange", update);
+  update();
+})();</script></body></html>

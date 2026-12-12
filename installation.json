@@ -1,0 +1,32 @@
+{
+  "delivery": {
+    "files": 5,
+    "index_sha256": "cb1b4377800444c988006c85276322fd834b23e60d48eeb936a46c7a06773a9b",
+    "profile": "common-1",
+    "sha256": "60d73bb668cc5fbe0cec8da900f0a42c4e80bdb02932ea1ce4b67c6963629e0f",
+    "version": "2.0"
+  },
+  "edition": "2.0",
+  "instructions": {
+    ".delivery/README.md": "2ae2c9956a54bc242573c483e5883f7c658486b9d38833591c0d198fb39ae9c7",
+    ".ops/README.md": "08b1a69e899f3f7fb9a571953e19bd818a0aecdef30b4c0d1c46f1657108825d",
+    "AGENTS.md": "63236e16525da865f41bdf82fcc32589248c4ba427c00e5248d1f592798e2978",
+    "BOOTSTRAP_PROMPT.md": "46f0ef719c0781b2695312d01368f28e51dee2bb2ae37eb385f31229613de788"
+  },
+  "ops": {
+    "files": 19,
+    "index_sha256": "1f516c01b85628cbb462dc3a79f2c4aaa97e1b6fdfd481b1d8a6e0b667b3c9c1",
+    "sha256": "dd5441d40a815c99f11ac7e48aebfeb7bc320c0531b80efc37739e0092c7547b",
+    "version": "2.0"
+  },
+  "seed": {
+    "contract": 6,
+    "files": 39,
+    "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "receipt_sha256": "f007b18f4976ba0a10c109ad3cd43ade3bdf7f245b4c8d4164104b602ec37772",
+    "sha256": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+    "version": "0.7.0"
+  },
+  "seed_version": "0.7.0",
+  "sha256": "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
+}

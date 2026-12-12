@@ -1,0 +1,93 @@
+{
+  "contract": {
+    "scope": {
+      "automatic_discovery": false,
+      "estimated": [
+        "TEST"
+      ],
+      "policy": "Graph estimates are advisory. Release requires all checks.",
+      "preview": [
+        "EXTRA",
+        "TEST"
+      ],
+      "required": [
+        "EXTRA",
+        "TEST"
+      ],
+      "unresolved": [
+        "no observed coverage"
+      ]
+    },
+    "core": {
+      "accepted": [
+        "inventory",
+        "outline",
+        "draft",
+        "bootstrap",
+        "plan",
+        "seal",
+        "run",
+        "status",
+        "check",
+        "proof",
+        "head",
+        "ready",
+        "ask",
+        "view",
+        "package",
+        "repair",
+        "repair",
+        "archive check",
+        "head",
+        "recover",
+        "run"
+      ],
+      "fixture": "synthetic, isolated",
+      "panel": {
+        "attempts_blocked": 9,
+        "checked": true,
+        "read_only": true,
+        "rechecked": true,
+        "repaired": true
+      },
+      "recovered": true,
+      "refused": {
+        ".ops/node-map.css": "installation",
+        "AGENTS.md": "installation",
+        "Build/port.py": "review",
+        "Wiki/results.json": "review",
+        "Work/access.json": "bootstrap",
+        "interrupted": "verification",
+        "missing projection": "verification",
+        "no access": "bootstrap",
+        "no review": "review",
+        "other snapshot": "verification"
+      }
+    },
+    "guide": {
+      "baseline": {
+        "actions": 4,
+        "read": 553,
+        "input": 90,
+        "page_moves": 17,
+        "output": 791
+      },
+      "previous": {
+        "actions": 2,
+        "read": 80,
+        "input": 150,
+        "page_moves": 2,
+        "output": 363
+      },
+      "candidate": {
+        "actions": 1,
+        "read": 7,
+        "input": 19,
+        "page_moves": 0,
+        "output": 9
+      }
+    },
+    "evidence": "284b23fa8109556d5a509d9631658ea240ac6117aff9882dd79e2a125f1d98d3"
+  },
+  "origin": "sealed local comparison"
+}
