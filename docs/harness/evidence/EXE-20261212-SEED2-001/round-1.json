@@ -1,0 +1,93 @@
+{
+  "revision": 1,
+  "ready": {
+    "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+    "bootstrap": "bootstrap_ready",
+    "review": "reviewed",
+    "verification": "verified",
+    "delivery": "eligible_local",
+    "human": "pending",
+    "scope": "exercise",
+    "snapshot": "4282bc13e16e41f27299251217d25ff39db15e989fc8b2b99abe37176222f12c"
+  },
+  "joint": {
+    "bootstrap": {
+      "binding": "8cbb560c267421a24cb71a0c48d6b84afb01979897d7d9548daa854b9d4f52ed",
+      "documents": 11,
+      "head": "93e90d8d43d0d81d999c7713357b6b21f5bd87fdd18b936f709df772deac1e9e",
+      "objects": 6,
+      "scope": "exercise",
+      "state": "bootstrap_ready"
+    },
+    "edition": "2.0",
+    "human": "pending",
+    "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+    "review": "2bb5f3abf8ff7261c661bc578b349959dec6ae3c9c089f65c9c7f077b4338b8c"
+  },
+  "seq": 2,
+  "head": "281891c7f51bcb78add9d02206f3a85bbcfc40ec928b901debdf68778f89d4d6",
+  "claims": 6,
+  "proof": "8d378891df4a1117a6694427fec35779097b576a23efbe2c2543e48c3813b636",
+  "node": {
+    "contract": "object-map-v1",
+    "objects": 6,
+    "relations": 5,
+    "sha256": "97d08db2da6da9a65060b9e3a0d7ba0c2255407fbe24acf1d916ff64f4546e64"
+  },
+  "archive": {
+    "archive": "Harbor-1.zip",
+    "files": 8,
+    "sha256": "66b01c20d691d4be3ace7ac9201f3a5e1c87877516da0486455d3857babe2458",
+    "wiki": "Wiki/index.html",
+    "human": "pending"
+  },
+  "zip": "66b01c20d691d4be3ace7ac9201f3a5e1c87877516da0486455d3857babe2458",
+  "observed": {
+    "edition": 1,
+    "arrivals": [
+      {
+        "port": 1,
+        "lights": 2,
+        "moves": 3,
+        "fuel_left": 1
+      },
+      {
+        "port": 2,
+        "lights": 3,
+        "moves": 6,
+        "fuel_left": 2
+      },
+      {
+        "port": 3,
+        "lights": 3,
+        "moves": 8,
+        "fuel_left": 0
+      }
+    ],
+    "failed_voyages": 1,
+    "blocked_inputs": 2,
+    "fuel_spent": 4,
+    "trace_sha256": "6027d93d337938972845f2c8468152af2968783618fc26f663ca76855fbf5cd1",
+    "product": {
+      "harbor.py": "37253d7f25e12c3aaf0c549082c5630d1e68b6a1702824309c145ce8c984754d",
+      "routes.json": "c9488262de98842e9310b374c6dba5715dd12d4225bf3bc2588d6599adc83d05"
+    }
+  },
+  "reviews": [
+    {
+      "job": "PLAY-1",
+      "state": "reviewed",
+      "revision": "3d393df8e39e3f8ff43fc4b0b8cc218b7c7e49a230c730f4b4c32f5f0e0b4c70"
+    },
+    {
+      "job": "READ-1",
+      "state": "rejected",
+      "revision": "e150cff92b0aa1e067619f72dafe6a8ecf227b63efb06bd3219d86fff495bb29"
+    },
+    {
+      "job": "READ-1B",
+      "state": "reviewed",
+      "revision": "485325a8d52d9703ecd52b530b157bac963def9aad960e45e6a6cd7ac8b6c134"
+    }
+  ]
+}

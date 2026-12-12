@@ -2,6 +2,16 @@
 
 이 계약은 프로젝트 전용이다. 대상 프로젝트 루트에서 명령을 실행한다. 원본 씨앗의 AGENTS.md와 bootstrap 절차, 접근 권한은 그대로 유지한다. 이 로컬 위키는 권한별 서버를 제공하지 않는다. 모든 객체와 근거 파일은 배포 대상이 읽을 수 있는 내용만 작성한다.
 
+## 2.0 설치 프로젝트의 초기 설정과 독립 검토
+
+이 절차는 설치한 프로젝트에서 적용한다. 배포판 저장소 자체는 ops/flow.py와 전체 시험을 쓴다. 원본 0.7.0의 39개 파일과 계약 6을 유지하고 로컬 읽기 전용 프로필 하나를 지원한다. 프로젝트에 순서가 있는 세 가지 입력이 필요하다.
+
+1. **접근 결정**　오너에게 역할, 문서 범위, 읽기·수정·승인·실행 권한을 확인한다. 이 프로필은 단일 local 역할이 모든 동봉 문서를 읽는 경우에만 사용한다. 서버를 열지 않는다. 실제 결정 근거를 Work/owner.json에 `{"project":"프로젝트ID","mode":"loopback_read_only","role":"local","reference":"실제 결정 근거"}` 형식으로 남긴다. Work/access.json에는 `{"mode":"loopback_read_only","role":"local","source":"owner:Work/owner.json"}`을 적는다. 프로젝트 ID는 Work/project.json과 맞추고 근거를 임의로 만들지 않는다. 파일은 결정의 기록이며 사람의 신원을 증명하지 않는다.
+2. **원본 초기 설정**　프로젝트 초안을 준비하고 outline, draft를 거친다. `python -B .ops/flow.py bootstrap`은 검토한 설치본에서 원본의 정책과 작업을 초기화하고 역할 위키와 노드맵이 같은 객체·관계를 사용하도록 한다. Work/bootstrap에 문서 원본을 만들고 docs/wiki/roles/local에 열람본을 둔다. 원본 실행 원장과 .local/bootstrap-binding.json을 다시 대조한다. 빈 시험 폴더의 재현 예제에서만 첫 실행에 `bootstrap exercise`를 사용한다. 이 경우 열람 설정과 최종 결과에 exercise가 남고 실제 오너 선택과 수락은 미확인이다. 실운영 폴더와 원장을 공유하지 않는다.
+3. **독립 읽기**　Work/project.json의 required_jobs에 새 질의 ID를 먼저 넣는다. 기본은 READ-1이다. bootstrap이 만든 Work/review.json에는 설치, 설정과 실제 입력 지문이 있다. 메인이 `python -B .ops/agent.py assign READ-1 --mode query --worker reader --role 독립검토 --request "제품·검사·설명 대조" --criteria "현재 입력과 한계 확인"`으로 배정한다. 구현에 참여하지 않은 독자가 원본과 실행 근거를 읽고 receive, return에서 `--files Work/review.json Wiki/index.html` 두 파일을 포함한다. 메인은 결과와 지문을 검토하고 review한다. 질의 ID나 입력이 바뀌면 사용하지 않은 ID로 바꾼 뒤 bootstrap부터 다시 검증한다. 기존 검토를 덮어쓰지 않는다. 원장은 담당자 문자열과 파일 지문을 확인한다. 실제 사람의 신원 인증이나 별도 모델 호출을 보장하지 않는다.
+
+`python -B .ops/flow.py inventory`는 설치 계층과 지침을 재계산한다. 신뢰하는 배포본의 installation.json과 비교한다. `python -B .ops/flow.py ready`는 실패한 첫 단계와 남은 판정을 보여 준다. 초기 설정·검토·실행·위키가 모두 유효할 때만 로컬 인도를 허용한다. 실제 ZIP 대조와 사람 수락은 별도다. 서버, 다중 역할 또는 기존 코어 정책과 충돌하는 설치는 자동으로 전환하지 않는다.
+
 ## 위키 작성과 Lean 검증
 
 - 위키를 작성하거나 수정할 때 내부 모순은 Lean 4로 검증한다. 요구사항, 조건별 동작, 수치, 예외와 수락 범위를 먼저 확인한다. 같은 조건을 다른 이름으로 나눠 충돌을 숨기지 않는다. 버전이나 대상이 다르면 그 차이를 본문에 적는다.
@@ -57,9 +67,9 @@ Windows x64에서는 처음에 `python -B .ops/install_lean.py`로 [Lean 4.22.0]
 
 1. `python -B .delivery/delivery.py prepare`를 실행한다. Wiki/index.html에 사용법과 근거, 한계, vstock.css 및 objects.html#node-map 연결을 넣는다. 제품은 Build에 둔다.
 2. `python -B .ops/start.py PROJECT 이름 "사용 목적" Tools/check.py 실제성공문구 Proof/play.json`으로 초안을 만든다. 실제 검사기와 근거가 먼저 있어야 한다. Work/project.json에 여섯 객체 유형의 목적·담당·기준·관계·출처와 주제, 역할을 적는다. inputs에는 코드·데이터·의존성·원본을, policy_files에는 검사기의 의존 파일을 넣는다. 각 검사에 필수 근거, 제한 시간과 출력 문구를 지정한다. 상태를 직접 입력하지 않는다.
-3. `python -B .ops/flow.py outline`으로 문장과 전제를 펼치고 `python -B .ops/flow.py draft`로 초안을 검사한다. 독립 검토 후 `python -B .ops/flow.py plan`이 표시한 검사기와 기준을 직접 검토한다. `python -B .ops/flow.py seal 검토한지문`으로 고정한다. 신뢰할 수 없는 검사기에 seal을 사용하지 않는다. 검사기는 현재 계정 권한으로 실행된다.
+3. `python -B .ops/flow.py outline`으로 문장과 전제를 펼치고 `python -B .ops/flow.py draft`로 초안을 검사한다. 위의 bootstrap과 독립 검토 후 `python -B .ops/flow.py plan`이 표시한 검사기와 기준을 직접 검토한다. `python -B .ops/flow.py seal 검토한지문`으로 고정한다. 신뢰할 수 없는 검사기에 seal을 사용하지 않는다. 검사기는 현재 계정 권한으로 실행된다.
 4. `python -B .ops/flow.py run`으로 실행하고 `check`로 원본·검사·위키·증거를 대조한다. `status`는 현재 판정, `view MOD`는 모듈의 근거, `ask "질문"`은 이름·별칭·설명에 따른 관련 항목을 보여 준다. 핵심 질문은 필요에 따라 담당자에게 의뢰한다. 생성한 객체 문서를 직접 고치지 않는다.
-5. `python -B .ops/flow.py check`와 `python -B .ops/flow.py proof`로 실행 근거와 증명을 다시 대조한다.
+5. check, proof로 실행 근거와 증명을 다시 대조하고 ready로 인도 자격을 확인한다.
 6. `python -B .delivery/delivery.py package Result.zip`과 `python -B .delivery/delivery.py check Result.zip`으로 동봉하고 대조한다. 최신 근거가 깨지면 먼저 원인과 파일 변경을 확인한다. 실행 중단 시 아래 복구 절차를 사용한다.
 
 제품·위키·도구를 수정하면 기존 증거는 현재 판정으로 쓸 수 없다. 권한 정책 변경과 전역 승격은 별도 절차다.

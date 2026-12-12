@@ -5,6 +5,7 @@ import sys
 sys.dont_write_bytecode=True
 from records import key, safe, require
 import json
+import readiness
 import wiki_lean
 import nodes
 
@@ -32,6 +33,8 @@ def create(root, project, title, intent, checker, marker, evidence):
            roles=[["시작","REQ"],["개발","TASK"],["검증","TEST"]],
            topics=[[a,"안내",k] for a,k in [("시작","REQ"),("동작","MOD"),("데이터","MOD"),("구조","MOD"),
                     ("작업 순서","TASK"),("검증과 문제 해결","TEST"),("결정","DEC"),("버전","REL"),("역할","TASK")]])
+    if readiness.installed(root):
+        p.update(profile=readiness.PROFILE,required_jobs=["READ-1"])
     dest=safe(root,"Work/project.json")
     dest.parent.mkdir(exist_ok=True)
     with dest.open("x",encoding="utf8") as f:

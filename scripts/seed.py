@@ -12,6 +12,7 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.dont_write_bytecode = True
 RECEIPT = ".harness-seed.json"
 PENDING = ".harness-seed.pending.json"
 
@@ -193,12 +194,20 @@ def with_delivery(payload: dict[str, bytes]) -> dict[str, bytes]:
         no_links(path)
         extras[".delivery/" + name] = path.read_bytes()
     extras[".delivery/files.json"] = encoded({name: sha(data) for name, data in extras.items()})
-    for name in ("records.py","agent.py","start.py","flow.py","views.py","README.md","audit.py","attest.py","wiki_lean.py","install_lean.py","Wiki.lean","manual.py","nodes.py","node-map.css","node-map.js"):
+    for name in ("records.py","agent.py","start.py","flow.py","views.py","README.md","audit.py","attest.py","wiki_lean.py","install_lean.py","Wiki.lean","manual.py","nodes.py","node-map.css","node-map.js","atlas.py","identity.py","readiness.py"):
         path = ROOT / ("standards" if name == "audit.py" else "ops") / name
         no_links(path)
         extras[".ops/" + name] = path.read_bytes()
     extras[".ops/files.json"] = encoded({k:sha(v) for k,v in extras.items() if k.startswith(".ops/")})
     return {**payload, **extras}
+
+
+def distribution(payload,receipt):
+    import importlib.util
+    spec=importlib.util.spec_from_file_location("installation", ROOT/"ops/identity.py")
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.release(payload,receipt)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -214,6 +223,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         manifest, payload, receipt = load_seed()
         combined = with_delivery(payload)
+        installation = distribution(combined,receipt)
+        reference = ROOT/"installation.json"
+        no_links(reference)
+        if json.loads(reference.read_bytes()) != installation:
+            raise SeedError(2, "Installation identity drift. Verify the original distribution.")
+        combined[".harness-release.json"] = encoded(installation)
         if args.command == "check":
             result = {"outcome": "checked", "version": manifest["distribution_version"],
                       "files": len(payload), "delivery_files": sum(k.startswith(".delivery/") for k in combined), "ops_files": sum(k.startswith(".ops/") for k in combined), "manifest_sha256": receipt["manifest_sha256"]}
@@ -234,6 +249,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 write_new(path, data)
                 result = {"outcome": "packed", "path": str(path), "sha256": sha(data)}
+        result["installation"]=installation
         result["project_contract"] = {"ui": "vstock-1", "node_view": "object-map-v1",
                                       "entry": "Wiki/objects.html#node-map", "guide": ".ops/README.md", "agents": "python -B .ops/agent.py list", "verify": "python -B .ops/flow.py check",
                                       "prepare": "python -B .delivery/delivery.py prepare",

@@ -1,0 +1,60 @@
+{
+  "task": "TASK-20261212-SEED2-001",
+  "execution": "EXE-20261212-SEED2-001",
+  "scope": "local harness 2.0",
+  "verified": true,
+  "decision": "development_complete",
+  "games": "e0843265058f3231cead773f63e5b604beda54e44fd648e62b02c437ab67b564",
+  "human_acceptance": "pending",
+  "snapshot": "e760a8db9e26c9af43b905fe5398874e72469ffa97f08d396550a236974f12ee",
+  "head": "2e4accac7a7585e3dd4c0aa6409a16c614e661162427ec481140fb94305312cd",
+  "proof": "c8df5975597dda62e9bb0938f8ee295cdac478c5305a70c68f40fcb885f5bd04",
+  "reviews": {
+    "PIN-20": {
+      "review": "3fc51010ebf8aed99acf1da50d6b306729e63726f3dc42ef0573ba0ddba1c2e6",
+      "notes": "설치 지문 회귀 8건 통과. 원본 씨앗 39개, .ops 19개, .delivery 5개인 현재 combined에서 seed.distribution과 identity.release의 값이 일치했다. 일반 사용자 코드 변경은 설치 지문을 유지하고 AGENTS 및 운영·인도 지침 변경은 감지한다. 파일과 자체 목록 동시 변경은 앵커로 차단한다. 앵커까지 재발행한 경우 기존 정책 지문 비교가 필요하며 로컬 신원은 서명이 아니다. 실제 CLI 설치 검증은 메인이 실행한다."
+    },
+    "TREE-20": {
+      "review": "205bc3bbb780ea09747dfbb9a86f84b63e8200efecef169b3cda383b976c3c69",
+      "notes": "EXE-20261212-TREE-20. ops/atlas.py가 씨앗 0.7.0의 wiki_template.render·wiki_core·bootstrap.artifacts를 실행해 원본과 로컬 역할 화면, 객체·관계·결정 지문을 한 바인딩에 연결한다. 임시 설치 Python 3.12에서 readiness.original과 실제 Core로 exercise 및 시험용 결정 형식의 bootstrap_ready, 11개 문서·객체 6개·관계 5개와 태스크 확장 16문서, 파일명 충돌, 반복 생성과 복원, 잘못된 역할과 경로·쓰기·입력 변경 거부를 확인했다. 실제 오너 수락, 서버와 OS 권한, 정식 배포 및 Lean 최종 검증은 범위 밖이다. no_candidate — 임시 시험의 파일명 충돌은 이 모듈에서 수정해 재검증했고 공통 씨앗 변경은 필요하지 않았다."
+    },
+    "FIELD-FIX": {
+      "review": "9316ba0909938c1f3cd0d8026c99daa4f1c86d67d4869cb4653453e0135a0b0b",
+      "notes": "W는 H에서 부표 2개와 함께 sail, DWA는 같은 H에서 부표 0개로 safe. 1·2판 입력 9종에서 필수 작업 교체와 유지 확인. 1.3 기준선 지문 유지 및 두 파일만 변경 확인. 운영 2판 검증은 PLAY-2에서 별도 수행."
+    },
+    "READ-SEED2": {
+      "review": "d2caeaf4e66e42d79c7a25c6f44b3b6cb6d506cf13077a097ed73fe53ffcbf31",
+      "notes": "독립 검토. 설치 40·61·65, 시작 ZIP 40·63·67, 시험 80·213·236과 두 회차 항구 3·5, 입력 변경 5종, exercise·사람 수락 미결이 집계와 일치한다. 11단계 명령, 문장과 내부 앵커를 대조했다. 입력 변경 시 새 검토·초기 설정 절차, repair 범위, 1.3 근거 위치, 오류문 개인 경로 제거를 수정 후 확인했다. 실제 시험 재실행과 이전 전체 시험 ID 대조 및 사람 수락은 이 검토 범위 밖이다."
+    }
+  },
+  "evidence": {
+    "README.ko.md": "c0aea94e57b485426fee2fa495ec0083849481ba36a16d376ae66ffb443b2066",
+    "Seed2.lean": "c8df5975597dda62e9bb0938f8ee295cdac478c5305a70c68f40fcb885f5bd04",
+    "baselines.json": "79b55b692ddf745f94e6c8f9febc5b7cd43b1fd23d742f00dcbed092ecb2c0fc",
+    "browser.cjs": "d4ac9bdf9ecc478ca38e1723869bc5b18ed3c7f32b12e569fd097b661d127be0",
+    "browser.json": "4ddaeff111ec614152e6386eb87becf8aee67c510ce2d45341e1912046a54ae5",
+    "criteria.json": "dfb37cca2428aaedf35082e327dba786c6cff5055f7977eacad4993572ce8707",
+    "delta.json": "8d17e8e95262c7d48f618113e88c28e3ec1b20b5ee3e980a037adf3f9ad9288c",
+    "example.json": "d194edde47fc2bf501f7db2036b5eda48e4394c64273a5428d2f8b02058f24c3",
+    "map-1440.png": "96bccabbe2b2792589a7974d2e6d8796aae6276c46b8829d2ca7490154f27bac",
+    "map-390.png": "66729fabef1377c9bbed0ea05ec5fa9d361da9ffd99402d81da6bfa225456bde",
+    "portable.json": "26fecc442c5d9bf648291916ed887d3299eb43217eb1af387c7e0f0e8309473d",
+    "proof.json": "a12b7eac7c24e64b22a2c065e75c9d52611f54958735e7d61d8e7ce989c02506",
+    "recovery.json": "26bae499b1d32f897aacd50908c1545f5b0fcb254ce5db19cada1a6e6c72e4ef",
+    "round-0.json": "2445a8381e0377fb3eb59f0a27974ce1b55b05536d82c559b828545e5862896d",
+    "round-1.json": "7f888647d79b47464d89c6ee770fe033fac1380d5ad42bbadd1f3111ec770dd3",
+    "round-2.json": "c621417273d09e2d7c677079038f7a7a58e46d67308f14fdc6ba5b6006c9de43",
+    "signatures.json": "a36e9e444eb4ade0180ad9afee451d05f0fd8df9fa42baa5a28a3610a6168d5e"
+  },
+  "tests": 236,
+  "extracted": "Ran 236 tests in 133.807s",
+  "kit": "629e3efb5c5bf4b83209a799b81942853f3e8633b8cd49594cf9f4a69fa3e802",
+  "script": "de6fdfa3093eb309f2d89834e0dbce956edee9a45194a7bb487690c1c6ac3375",
+  "outside": [
+    "arbitrary prose and natural language equivalence",
+    "semantic quality of source mapping",
+    "user comprehension",
+    "migration of prior game projects",
+    "production identity"
+  ]
+}

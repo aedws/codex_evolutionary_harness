@@ -1,0 +1,367 @@
+{
+  "versions": [
+    {
+      "edition": "0.7.0",
+      "commit": "6b978ebd7d0be205634b5609e18f0b95f86f9dde",
+      "seed": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+      "install": 40,
+      "packed": 40,
+      "modules": 7,
+      "passed": 80
+    },
+    {
+      "edition": "1.3",
+      "commit": "bf4593163d8b29b011c01d5f03ac54c020f3ebb0",
+      "seed": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+      "install": 61,
+      "packed": 63,
+      "modules": 16,
+      "passed": 213
+    },
+    {
+      "edition": "2.0",
+      "install": 65,
+      "packed": 67,
+      "modules": 18,
+      "passed": 236,
+      "seed": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449"
+    }
+  ],
+  "previous_example": {
+    "state": {
+      "status": "verified",
+      "seq": 2,
+      "snapshot": "5d1dd189d2d3933c3e31a251a39f9f2a6ffa513ea81997e2b1c406e78151e899",
+      "results": {
+        "TEST": "verified"
+      },
+      "agents": {}
+    },
+    "core_only": {
+      "path": "AGENTS.md",
+      "check": 0,
+      "package": 0,
+      "same_payload": true
+    },
+    "bootstrap_after": 6,
+    "proof": "df1f55e4c9d6a1fcbd6a3cb5f70364cbe08a2966eb906c53489f2440a43354b4"
+  },
+  "rounds": [
+    {
+      "revision": 1,
+      "ready": {
+        "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+        "bootstrap": "bootstrap_ready",
+        "review": "reviewed",
+        "verification": "verified",
+        "delivery": "eligible_local",
+        "human": "pending",
+        "scope": "exercise",
+        "snapshot": "4282bc13e16e41f27299251217d25ff39db15e989fc8b2b99abe37176222f12c"
+      },
+      "joint": {
+        "bootstrap": {
+          "binding": "8cbb560c267421a24cb71a0c48d6b84afb01979897d7d9548daa854b9d4f52ed",
+          "documents": 11,
+          "head": "93e90d8d43d0d81d999c7713357b6b21f5bd87fdd18b936f709df772deac1e9e",
+          "objects": 6,
+          "scope": "exercise",
+          "state": "bootstrap_ready"
+        },
+        "edition": "2.0",
+        "human": "pending",
+        "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+        "review": "2bb5f3abf8ff7261c661bc578b349959dec6ae3c9c089f65c9c7f077b4338b8c"
+      },
+      "seq": 2,
+      "head": "281891c7f51bcb78add9d02206f3a85bbcfc40ec928b901debdf68778f89d4d6",
+      "claims": 6,
+      "proof": "8d378891df4a1117a6694427fec35779097b576a23efbe2c2543e48c3813b636",
+      "node": {
+        "contract": "object-map-v1",
+        "objects": 6,
+        "relations": 5,
+        "sha256": "97d08db2da6da9a65060b9e3a0d7ba0c2255407fbe24acf1d916ff64f4546e64"
+      },
+      "archive": {
+        "archive": "Harbor-1.zip",
+        "files": 8,
+        "sha256": "66b01c20d691d4be3ace7ac9201f3a5e1c87877516da0486455d3857babe2458",
+        "wiki": "Wiki/index.html",
+        "human": "pending"
+      },
+      "zip": "66b01c20d691d4be3ace7ac9201f3a5e1c87877516da0486455d3857babe2458",
+      "observed": {
+        "edition": 1,
+        "arrivals": [
+          {
+            "port": 1,
+            "lights": 2,
+            "moves": 3,
+            "fuel_left": 1
+          },
+          {
+            "port": 2,
+            "lights": 3,
+            "moves": 6,
+            "fuel_left": 2
+          },
+          {
+            "port": 3,
+            "lights": 3,
+            "moves": 8,
+            "fuel_left": 0
+          }
+        ],
+        "failed_voyages": 1,
+        "blocked_inputs": 2,
+        "fuel_spent": 4,
+        "trace_sha256": "6027d93d337938972845f2c8468152af2968783618fc26f663ca76855fbf5cd1",
+        "product": {
+          "harbor.py": "37253d7f25e12c3aaf0c549082c5630d1e68b6a1702824309c145ce8c984754d",
+          "routes.json": "c9488262de98842e9310b374c6dba5715dd12d4225bf3bc2588d6599adc83d05"
+        }
+      },
+      "reviews": [
+        {
+          "job": "PLAY-1",
+          "state": "reviewed",
+          "revision": "3d393df8e39e3f8ff43fc4b0b8cc218b7c7e49a230c730f4b4c32f5f0e0b4c70"
+        },
+        {
+          "job": "READ-1",
+          "state": "rejected",
+          "revision": "e150cff92b0aa1e067619f72dafe6a8ecf227b63efb06bd3219d86fff495bb29"
+        },
+        {
+          "job": "READ-1B",
+          "state": "reviewed",
+          "revision": "485325a8d52d9703ecd52b530b157bac963def9aad960e45e6a6cd7ac8b6c134"
+        }
+      ]
+    },
+    {
+      "revision": 2,
+      "ready": {
+        "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+        "bootstrap": "bootstrap_ready",
+        "review": "reviewed",
+        "verification": "verified",
+        "delivery": "eligible_local",
+        "human": "pending",
+        "scope": "exercise",
+        "snapshot": "4c0fa08d44fb9a070c66c32e821c1f721721cb436b397170150faf5f26d6ef58"
+      },
+      "joint": {
+        "bootstrap": {
+          "binding": "1067fc03ea43096c1b2b1141bb9f351c27d5d697ba0dc7f6cf1b076928e11470",
+          "documents": 11,
+          "head": "db4be69663f37dd5ad88a9a4d556bdc241004e78ae53d5dd9b01755bf36b370d",
+          "objects": 6,
+          "scope": "exercise",
+          "state": "bootstrap_ready"
+        },
+        "edition": "2.0",
+        "human": "pending",
+        "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+        "review": "4a33797af5f7ebc10bc7742db03524cc34e7d0367a82b95b80be9fb547ed45c8"
+      },
+      "seq": 4,
+      "head": "5863e91f8f7448c8f640a36fddde21c129ef7476cac72105ebd1b467f2268baa",
+      "claims": 8,
+      "proof": "83e3189ee0b22e9c53ea82106cd0f2cef3ceb13221d00558f41289a59087fb04",
+      "node": {
+        "contract": "object-map-v1",
+        "objects": 6,
+        "relations": 5,
+        "sha256": "84677b73b4588d204d5051042c831d4c019f3541428853b578f2367369095a05"
+      },
+      "archive": {
+        "archive": "Harbor-2.zip",
+        "files": 9,
+        "sha256": "501dea77a5d05a554fbf33831b37aeeea25973685f8d0249b637a2186f3a4b06",
+        "wiki": "Wiki/index.html",
+        "human": "pending"
+      },
+      "zip": "501dea77a5d05a554fbf33831b37aeeea25973685f8d0249b637a2186f3a4b06",
+      "observed": {
+        "edition": 2,
+        "arrivals": [
+          {
+            "port": 1,
+            "lights": 2,
+            "moves": 3,
+            "fuel_left": 1
+          },
+          {
+            "port": 2,
+            "lights": 3,
+            "moves": 6,
+            "fuel_left": 2
+          },
+          {
+            "port": 3,
+            "lights": 3,
+            "moves": 8,
+            "fuel_left": 0
+          },
+          {
+            "port": 4,
+            "lights": 3,
+            "moves": 10,
+            "fuel_left": 2
+          },
+          {
+            "port": 5,
+            "lights": 3,
+            "moves": 12,
+            "fuel_left": 1
+          }
+        ],
+        "failed_voyages": 1,
+        "blocked_inputs": 2,
+        "fuel_spent": 4,
+        "trace_sha256": "1d1b4e60a51a6c8afb1c508384795256c07850b2fa000251499142a500b5412b",
+        "undo_replays": [
+          "empty",
+          "buoy"
+        ],
+        "preview_moves": 3,
+        "product": {
+          "harbor.py": "37253d7f25e12c3aaf0c549082c5630d1e68b6a1702824309c145ce8c984754d",
+          "rescue.py": "9b7f6839d13d0051b7bb1045aa89708c014d7656815a49f21170bc9969d491fa",
+          "routes.json": "61f2c05345458bb385de4d5267f5182a94cc7ed46e99ccdf99e70e72cc27bf15"
+        }
+      },
+      "reviews": [
+        {
+          "job": "PLAY-1",
+          "state": "reviewed",
+          "revision": "3d393df8e39e3f8ff43fc4b0b8cc218b7c7e49a230c730f4b4c32f5f0e0b4c70"
+        },
+        {
+          "job": "READ-1",
+          "state": "rejected",
+          "revision": "e150cff92b0aa1e067619f72dafe6a8ecf227b63efb06bd3219d86fff495bb29"
+        },
+        {
+          "job": "READ-1B",
+          "state": "reviewed",
+          "revision": "485325a8d52d9703ecd52b530b157bac963def9aad960e45e6a6cd7ac8b6c134"
+        },
+        {
+          "job": "PLAY-2",
+          "state": "reviewed",
+          "revision": "40e115feb525f777096065c3b398f75c13a64c44f6b882203fdb551c02937d4d"
+        },
+        {
+          "job": "READ-2",
+          "state": "reviewed",
+          "revision": "5b5e7b26c691297188b4dd14b87670f438be74eb86129e0866c1a36a875c051e"
+        }
+      ]
+    }
+  ],
+  "recovery": {
+    "scope": "isolated copy",
+    "tests": {
+      "AGENTS.md": {
+        "check": {
+          "exit": 1,
+          "reason": "BLOCKED · Seed file mismatch: AGENTS.md"
+        },
+        "ready": {
+          "exit": 1,
+          "reason": "BLOCKED · Seed file mismatch: AGENTS.md"
+        },
+        "archive": {
+          "exit": 1,
+          "reason": ""
+        }
+      },
+      ".ops/node-map.css": {
+        "check": {
+          "exit": 1,
+          "reason": "BLOCKED · .ops/files.json file mismatch: .ops/node-map.css"
+        },
+        "ready": {
+          "exit": 1,
+          "reason": "BLOCKED · .ops/files.json file mismatch: .ops/node-map.css"
+        },
+        "archive": {
+          "exit": 1,
+          "reason": "BLOCKED · Operational rule drift"
+        }
+      },
+      "docs/wiki/roles/local/index.html": {
+        "check": {
+          "exit": 1,
+          "reason": "BLOCKED · Bootstrap input stale: docs/wiki/roles/local/index.html"
+        },
+        "ready": {
+          "exit": 1,
+          "reason": "BLOCKED · Bootstrap input stale: docs/wiki/roles/local/index.html"
+        },
+        "archive": {
+          "exit": 1,
+          "reason": ""
+        }
+      },
+      "Build/harbor.py": {
+        "check": {
+          "exit": 1,
+          "reason": "BLOCKED · Review snapshot stale. Repeat bootstrap and independent review"
+        },
+        "ready": {
+          "exit": 1,
+          "reason": "BLOCKED · Review snapshot stale. Repeat bootstrap and independent review"
+        },
+        "archive": {
+          "exit": 1,
+          "reason": ""
+        }
+      },
+      "Wiki/index.html": {
+        "check": {
+          "exit": 1,
+          "reason": "BLOCKED · Review snapshot stale. Repeat bootstrap and independent review"
+        },
+        "ready": {
+          "exit": 1,
+          "reason": "BLOCKED · Review snapshot stale. Repeat bootstrap and independent review"
+        },
+        "archive": {
+          "exit": 1,
+          "reason": ""
+        }
+      }
+    },
+    "head": "5863e91f8f7448c8f640a36fddde21c129ef7476cac72105ebd1b467f2268baa",
+    "missing": {
+      "exit": 1,
+      "reason": "BLOCKED - missing Wiki/objects.html (project path omitted)"
+    },
+    "restored": {
+      "Wiki/objects.html": "e6b07ead24c9046f57f3235165c69325f8902895dcb9adc0db6b69ffea61b0fb",
+      "Work/projection.json": "2f8e0b3b12a4a6063f7f9fb18907b02ebff5bdbed17328b6e93a602ffcd37c9b"
+    },
+    "same_ready": true,
+    "original_zip": "66b01c20d691d4be3ace7ac9201f3a5e1c87877516da0486455d3857babe2458",
+    "final_zip": "501dea77a5d05a554fbf33831b37aeeea25973685f8d0249b637a2186f3a4b06",
+    "script": "3211cfc5b5a0f31a4724ffc96f18ea892a78d01f18e731a1d25c9085456803fc"
+  },
+  "transition": {
+    "notes": "Harbor-1.zip SHA256=66b01c20d691d4be3ace7ac9201f3a5e1c87877516da0486455d3857babe2458. 1판 ZIP 대조 exit=0, 2판 전환 직후 status=1 check=1 proof=1 .delivery/delivery.py check Harbor-1.zip=1 모두 Stale bootstrap binding, ZIP 지문 유지. READ-1B에서 READ-2로 전환. Tools/check.py HARBOR_OK edition 2 arrivals 5, 연료 소진 1, 되돌리기 2, 안내 3수. outline=0 draft=0 bootstrap=0 ready=1 Missing independent review READ-2. 사람 수락과 최종 검증 미결. no_candidate 기존 입력 변경 차단으로 처리.",
+    "hash": "004030f7d3a3559fc1568b9510c258a36d0a7f10dddfa5fe51eb87a6333a29e1"
+  },
+  "seedfiles": 39,
+  "base": 80,
+  "previous": 213,
+  "current": 236,
+  "extra": 23,
+  "installed": 65,
+  "packed": 67,
+  "faults": 5,
+  "ports1": 3,
+  "ports2": 5
+}

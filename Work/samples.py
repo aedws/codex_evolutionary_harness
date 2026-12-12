@@ -70,4 +70,54 @@ need(c["observations"]["base"]+c["observations"]["history"]==c["observations"]["
 # Preserve the exact 1.2 measurements, including the engine that produced them.
 need(hashlib.sha256((wiki/"trials.json").read_bytes()).hexdigest()==
      "0e789c91f782146dbbd71ad201891da9283995589e52dc2825921ec0204d54a4")
+# Compare independent releases on identical game inputs. Never infer a new playthrough
+# from a retained observation or copy an earlier approval into a different edition.
+comparison=json.loads((wiki/"comparison.json").read_bytes())
+install=json.loads((root/"installation.json").read_bytes())
+harbor=root/"examples/Harbor"
+baseline=json.loads((harbor/"baseline.json").read_bytes())
+need(baseline["distribution"]=="1.3")
+for name in ("charts.json","harbor.py","rescue.py","check.py"):
+    need(hashlib.sha256((harbor/name).read_bytes()).hexdigest()==baseline["example"][name])
+versions=comparison["versions"]
+need([(v["edition"],v["modules"],v["passed"],v["install"],v["packed"]) for v in versions]==
+     [("0.7.0",7,80,40,40),("1.3",16,213,61,63),("2.0",18,236,65,67)])
+need(all(v["seed"]==baseline["seed"]==install["seed"]["manifest_sha256"]==
+         hashlib.sha256((root/"seed-manifest.json").read_bytes()).hexdigest() for v in versions))
+need(comparison["seedfiles"]==install["seed"]["files"]==39)
+need([comparison[k] for k in ("base","previous","current")]==[v["passed"] for v in versions])
+need(comparison["extra"]==comparison["current"]-comparison["previous"])
+need(comparison["installed"]==versions[-1]["install"]==sum(install[k]["files"] for k in ("seed","ops","delivery"))+2)
+need(comparison["packed"]==versions[-1]["packed"]==comparison["installed"]+2)
+prior=comparison["previous_example"]
+need(prior["bootstrap_after"]==6 and prior["state"]["status"]=="verified" and prior["core_only"]["package"]==0)
+one,two=comparison["rounds"]
+for n,row in enumerate((one,two),1):
+    b=baseline["editions"][n-1]
+    seen=row["observed"]
+    need(row["revision"]==seen["edition"]==n and seen==b["results"])
+    need(row["claims"]==b["claims"] and row["seq"]==n*2)
+    need(comparison["ports"+str(n)]==len(seen["arrivals"])==n*2+1)
+    joint=row["joint"]
+    boot=joint["bootstrap"]
+    status=row["ready"]
+    need(boot["state"]==status["bootstrap"]=="bootstrap_ready" and boot["scope"]==status["scope"]=="exercise")
+    need(boot["objects"]==row["node"]["objects"]==6 and boot["documents"]==11 and row["node"]["relations"]==5)
+    need(joint["installation"]==status["installation"]==install["sha256"])
+    need(status["review"]=="reviewed" and status["verification"]==b["verification"]=="verified")
+    need(status["delivery"]=="eligible_local" and status["human"]==row["archive"]["human"]=="pending")
+    need(row["archive"]["sha256"]==row["zip"] and row["archive"]["wiki"]=="Wiki/index.html")
+    need(row["reviews"][-1]["state"]=="reviewed" and row["reviews"][-1]["job"]==("READ-1B" if n==1 else "READ-2"))
+need(one["reviews"][1]["state"]=="rejected" and two["reviews"][:3]==one["reviews"])
+need(one["ready"]["snapshot"]!=two["ready"]["snapshot"])
+need(all(one[k]!=two[k] and len(two[k])==64 for k in ("head","proof","zip")))
+transition=comparison["transition"]["notes"]
+need(all(s in transition for s in (one["zip"],"status=1","check=1","proof=1","Harbor-1.zip=1","Missing independent review READ-2")))
+restore=comparison["recovery"]
+need(restore["original_zip"]==one["zip"] and restore["final_zip"]==two["zip"])
+need(restore["head"]==two["head"] and restore["same_ready"] and restore["missing"]["exit"]!=0)
+need(set(restore["restored"])=={"Wiki/objects.html","Work/projection.json"})
+need(comparison["faults"]==len(restore["tests"])==5)
+for attempts in restore["tests"].values():
+    need(set(attempts)=={"check","ready","archive"} and all(x["exit"]!=0 for x in attempts.values()))
 print("SAMPLES_OK retained cases and game iterations")

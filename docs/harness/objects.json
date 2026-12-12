@@ -2168,5 +2168,138 @@
       "lean",
       "local-only"
     ]
+  },
+  {
+    "id": "TASK-20261212-SEED2-001",
+    "type": "task",
+    "name": "Require joint delivery and installation identity",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-SEED2-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/README.ko.md",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/Seed2.lean",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/baselines.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/browser.cjs",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/delta.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/example.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/map-1440.png",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/map-390.png",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/recovery.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/round-0.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/round-1.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/round-2.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/signatures.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-SEED2-001"
+    ],
+    "unknowns": [
+      "arbitrary prose and natural language equivalence",
+      "semantic quality of source mapping",
+      "user comprehension",
+      "migration of prior game projects",
+      "production identity"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "lean",
+      "local-only"
+    ]
+  },
+  {
+    "id": "EXE-20261212-SEED2-001",
+    "type": "execution",
+    "name": "Replay the port puzzle and test recovery and instruction drift",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-SEED2-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/README.ko.md",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/Seed2.lean",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/baselines.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/browser.cjs",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/delta.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/example.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/map-1440.png",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/map-390.png",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/recovery.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/round-0.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/round-1.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/round-2.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/signatures.json"
+    ],
+    "relation_refs": [],
+    "unknowns": [
+      "arbitrary prose and natural language equivalence",
+      "semantic quality of source mapping",
+      "user comprehension",
+      "migration of prior game projects",
+      "production identity"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "lean",
+      "local-only"
+    ]
+  },
+  {
+    "id": "EVD-20261212-SEED2-001",
+    "type": "evidence",
+    "name": "Lean proof, independent reading, portable replay and negative cases",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-SEED2-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/README.ko.md",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/Seed2.lean",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/baselines.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/browser.cjs",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/delta.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/example.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/map-1440.png",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/map-390.png",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/recovery.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/round-0.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/round-1.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/round-2.json",
+      "docs/harness/evidence/EXE-20261212-SEED2-001/signatures.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-SEED2-001"
+    ],
+    "unknowns": [
+      "arbitrary prose and natural language equivalence",
+      "semantic quality of source mapping",
+      "user comprehension",
+      "migration of prior game projects",
+      "production identity"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "lean",
+      "local-only"
+    ]
   }
 ]

@@ -1,60 +1,30 @@
-# 씨앗 가져오기·업데이트·복구
+# 로컬 CLI 2.0 설치·이전·복구
 
-## 1. 권장: 태그 고정 clone 후 안전한 복사
+## 설치 기준 확인
 
-저장소 접근 권한이 있는 GitHub 계정으로 로그인한다. 계정/credential 변경은 설치 도구가 수행하지 않는다.
-
-```powershell
-gh repo clone aedws/codex_evolutionary_harness C:/tools/evolutionary-harness
-git -C C:/tools/evolutionary-harness checkout v0.4.0
-python C:/tools/evolutionary-harness/scripts/seed.py check
-python C:/tools/evolutionary-harness/scripts/seed.py init --target C:/projects/my-project --dry-run
-python C:/tools/evolutionary-harness/scripts/seed.py init --target C:/projects/my-project
-```
-
-예시 경로를 환경에 맞게 바꾼다. 도구는 Python 3.10+ 표준 라이브러리만 사용하며 패키지를 설치하지 않는다. clone은 배포 저장소용 별도 경로에 둔다. 대상 프로젝트에 전체 저장소를 복사하거나 GitHub의 전체 repository template 기능을 사용하면 감사 기록까지 섞이므로 이 방식으로 안내하지 않는다.
-
-`check`는 seed allowlist/hash, 빈 기록, seed capability 표시를 검사한다. 전체 하네스 스키마·의미·정책 검증기가 아니다. `init`는 대상 파일을 신규 작성하고 `.harness-seed.json`에 설치 원본 manifest hash와 파일별 hash를 남긴다. 제품 Git init/commit/push를 자동 수행하지 않는다.
-
-## 2. 기존 프로젝트
-
-이름이 겹치지 않는 기존 파일은 보존한다. 설치할 경로 중 하나라도 점유되어 있으면 아무 payload도 쓰지 않고 exit 5다. `AGENTS.md`가 이미 있는 프로젝트는 먼저 임시 빈 디렉터리에 seed를 생성하고, 현재 정책과 비교하여 명시적으로 통합한다. 기존 정책을 seed로 대체하지 않는다. 원본 권위나 권한이 충돌하면 해당 항목을 인터뷰한다.
-
-수동 통합에서는 적용 파일/변경 diff, 기존 지침의 보존, seed version/hash, 결정 이유를 프로젝트 Execution/Evidence에 기록한다. 서로 다른 파일을 섞은 통합을 원본 그대로 설치한 영수증으로 가장하지 않는다.
-
-설치가 끝나면 `BOOTSTRAP_PROMPT.md`를 사용해 프로젝트 목표·도메인·원본·필수 검사부터 조사한다. 공통 계약은 유지하고 `docs/harness/overlays/project.json`에 프로젝트별 규칙과 출처를 추가한다. 과거 프로젝트의 Task/Execution/권한을 가져오지 않는다.
-
-## 3. ZIP 대안
+기준은 원본 씨앗 0.7.0과 설치 확장 2.0이다. 저장소의 검토한 커밋을 별도 경로에 받아 지문을 남긴다. Python 3.12와 Lean 4.22.0을 준비한다.
 
 ```powershell
-gh release download v0.4.0 --repo aedws/codex_evolutionary_harness --pattern 'evolutionary-harness-seed-0.4.0.zip' --pattern 'SHA256SUMS.txt' --dir C:/downloads/harness-seed
-Get-FileHash C:/downloads/harness-seed/evolutionary-harness-seed-0.4.0.zip -Algorithm SHA256
+git clone https://github.com/aedws/codex_evolutionary_harness.git
+Set-Location codex_evolutionary_harness
+git rev-parse HEAD
+py -3.12 -B scripts/seed.py check
+py -3.12 -B scripts/seed.py init --target ../MyProject --dry-run
+py -3.12 -B scripts/seed.py init --target ../MyProject
+Set-Location ../MyProject
+py -3.12 -B .ops/flow.py inventory
+py -3.12 -B .delivery/delivery.py prepare
 ```
 
-출력 hash를 SHA256SUMS.txt와 비교한다. ZIP에는 seed payload와 설치 영수증만 들어 있다. 새 빈 디렉터리에만 푼다. 기존 프로젝트 위로 압축을 풀면 압축 프로그램의 덮어쓰기 동작이 적용되므로 안전한 init를 대신하지 못한다. 일반 GitHub 소스 ZIP은 개발 기록을 포함하므로 seed 전용 자산과 구분한다.
+inventory의 sha256과 검토한 배포본의 installation.json을 대조한다. .harness-seed.json은 원본 39개, .harness-release.json은 설치 확장과 운영 지침까지 식별한다. 설치용 ZIP은 배포 폴더에서 `py -3.12 -B scripts/seed.py pack --out Seed-2.0.zip`으로 만들고 빈 폴더에 푼다. 포함한 Wiki/index.html의 설치 안내와 미완료 문구를 프로젝트 내용으로 교체한다. [시작 절차](../README.md)와 [독립 검토 및 인도](../ops/README.md)를 따른다.
 
-## 4. 재실행·실패
+## 이전과 복구
 
-| 상황 | 결과 / 다음 행동 |
-|---|---|
-| dry-run | 신규 대상 경로도 생성하지 않음; 예상 파일만 반환 |
-| 같은 manifest와 영수증, 파일 hash 일치 | exit 0, unchanged; 파일·mtime 불변 |
-| 기존 파일, 다른 version/영수증, 설치 후 프로젝트 변경 | exit 5; 덮어쓰기 없이 diff/upgrade 검토 |
-| `.harness-seed.pending.json` 존재 | exit 5; 중단/진행 중 설치를 확인. 시간만 보고 삭제하지 않음 |
-| source hash/manifest/version 오류 | exit 2; 검증된 태그를 다시 취득 |
-| 복사 도중 디스크/권한/OS 실패 | exit 9; 생성된 파일과 pending을 남겨 부분 상태를 식별 |
+기존 원장과 제품을 먼저 보존한다. 0.7.0이나 1.3 폴더에 설치본을 덮어쓰지 않는다. 새 설치에 제품과 검사 소스, 직접 작성한 위키만 옮긴다. 접근 결정과 프로젝트 의존성을 다시 확인하고 bootstrap, 검토 및 실행을 새로 한다. 옛 설치기의 unchanged는 새 확장을 검증하지 않는다. 목적지에 충돌이나 .harness-seed.pending.json이 있으면 자동으로 비우지 말고 내용을 점검한다. 실제 프로젝트로의 승격 적용은 별도 결정이다.
 
-CLI 출력은 JSON이며 인자 파싱 오류는 argparse의 표준 usage/exit 2를 사용한다. 성공적인 복사 영수증은 runtime crash durability나 task verification의 증거가 아니다. 동시에 실행한 install은 pending marker로 구분하며 adversarial filesystem 교체나 전원 장애 안전성은 별도 미검증이다.
+## 과거 계약을 읽을 때
 
-중단 시 자동 삭제·자동 rollback은 없다. 실행이 끝났는지 확인하고 pending/영수증/배포 manifest를 비교한다. 아직 쓰이지 않은 파일이 배포 hash와 정확히 일치하면 해당 생성 파일만 삭제하거나 별도 검토 디렉터리로 보존한 뒤 재시도할 수 있다. 프로젝트 기록이나 변경 파일은 먼저 snapshot을 만들고 사람과 복구 범위를 정한다. 디렉터리 전체를 삭제하지 않는다.
-
-## 5. 업데이트·되돌리기
-
-새 태그를 별도 checkout에 받아 manifest와 계약 diff를 검토한다. Core 변경은 새 release로 받고 Project/Domain overlay, 객체, 이벤트, 증거, 인간 결정은 보존한다. 새 seed를 기존 프로젝트 위에 재설치하는 명령은 제공하지 않는다.
-
-적용 전 입력 snapshot, 현재 seed/overlay versions, 변경 계획, 검사·rollback 범위를 기록한다. 계약 호환과 필요한 검사를 확인한 뒤 명시적으로 적용한다. 실제 controller가 없는 현재는 수동 계획·기록 단계다. 자동 migration이나 Canary가 실행됐다고 주장하지 않는다.
-
-되돌리기는 이전 계약과 현재 기록의 호환성을 확인한 뒤 수행한다. 설치 이후의 증거·이벤트를 과거 snapshot으로 덮어 없애지 않는다. 호환되지 않으면 pin/blocked로 유지하고 forward repair를 계획한다.
+아래 기록은 각 버전 당시의 절차를 설명한다. 현재판의 설치 명령은 위 절을 따른다.
 
 ## 6. v0.1.0 / contract 1에서 v0.2.0 / contract 2로
 

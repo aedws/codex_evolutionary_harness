@@ -1,0 +1,88 @@
+{
+  "scope": "isolated copy",
+  "tests": {
+    "AGENTS.md": {
+      "check": {
+        "exit": 1,
+        "reason": "BLOCKED · Seed file mismatch: AGENTS.md"
+      },
+      "ready": {
+        "exit": 1,
+        "reason": "BLOCKED · Seed file mismatch: AGENTS.md"
+      },
+      "archive": {
+        "exit": 1,
+        "reason": ""
+      }
+    },
+    ".ops/node-map.css": {
+      "check": {
+        "exit": 1,
+        "reason": "BLOCKED · .ops/files.json file mismatch: .ops/node-map.css"
+      },
+      "ready": {
+        "exit": 1,
+        "reason": "BLOCKED · .ops/files.json file mismatch: .ops/node-map.css"
+      },
+      "archive": {
+        "exit": 1,
+        "reason": "BLOCKED · Operational rule drift"
+      }
+    },
+    "docs/wiki/roles/local/index.html": {
+      "check": {
+        "exit": 1,
+        "reason": "BLOCKED · Bootstrap input stale: docs/wiki/roles/local/index.html"
+      },
+      "ready": {
+        "exit": 1,
+        "reason": "BLOCKED · Bootstrap input stale: docs/wiki/roles/local/index.html"
+      },
+      "archive": {
+        "exit": 1,
+        "reason": ""
+      }
+    },
+    "Build/harbor.py": {
+      "check": {
+        "exit": 1,
+        "reason": "BLOCKED · Review snapshot stale. Repeat bootstrap and independent review"
+      },
+      "ready": {
+        "exit": 1,
+        "reason": "BLOCKED · Review snapshot stale. Repeat bootstrap and independent review"
+      },
+      "archive": {
+        "exit": 1,
+        "reason": ""
+      }
+    },
+    "Wiki/index.html": {
+      "check": {
+        "exit": 1,
+        "reason": "BLOCKED · Review snapshot stale. Repeat bootstrap and independent review"
+      },
+      "ready": {
+        "exit": 1,
+        "reason": "BLOCKED · Review snapshot stale. Repeat bootstrap and independent review"
+      },
+      "archive": {
+        "exit": 1,
+        "reason": ""
+      }
+    }
+  },
+  "head": "5863e91f8f7448c8f640a36fddde21c129ef7476cac72105ebd1b467f2268baa",
+  "missing": {
+    "exit": 1,
+    "reason": "BLOCKED - missing Wiki/objects.html (project path omitted)"
+  },
+  "restored": {
+    "Wiki/objects.html": "e6b07ead24c9046f57f3235165c69325f8902895dcb9adc0db6b69ffea61b0fb",
+    "Work/projection.json": "2f8e0b3b12a4a6063f7f9fb18907b02ebff5bdbed17328b6e93a602ffcd37c9b"
+  },
+  "same_ready": true,
+  "original_zip": "66b01c20d691d4be3ace7ac9201f3a5e1c87877516da0486455d3857babe2458",
+  "final_zip": "501dea77a5d05a554fbf33831b37aeeea25973685f8d0249b637a2186f3a4b06",
+  "script": "3211cfc5b5a0f31a4724ffc96f18ea892a78d01f18e731a1d25c9085456803fc"
+}

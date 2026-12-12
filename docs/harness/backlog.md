@@ -1,5 +1,10 @@
 # Backlog
 
+## Local 2.0
+
+- TASK-20261212-SEED2-001 connects the original setup check, installed files, independent review and current game delivery. [Comparison](../../Wiki/REPORT.ko.md) and [two game rounds](../../Wiki/comparison.json).
+- Preserve the 0.7.0 seed, local 2.0 evidence and previous project histories. A single offline role does not demonstrate production access control or user acceptance.
+
 ## Local 1.3 completed
 
 - TASK-20261212-NODES-001 requires one connected [project map](../../Wiki/objects.html#node-map), verified paths, scriptless navigation and recovery. See the [test record](evidence/EXE-20261212-NODES-001/validation.json).

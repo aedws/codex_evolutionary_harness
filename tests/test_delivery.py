@@ -34,6 +34,9 @@ class Delivery(unittest.TestCase):
         self.page.write_text(self.html, encoding="utf8")
         (self.root/"sample.py").write_text("from pathlib import Path\nassert Path('Build/example.txt').read_bytes()==b'sample'\nprint('SAMPLE_OK')\n")
         self.run_cli(".ops/start.py","EXAMPLE","Sample","Sample inspection","sample.py","SAMPLE_OK","Build/example.txt")
+        self.run_cli(".ops/flow.py","bootstrap","exercise")
+        from test_joint import fixture_review
+        fixture_review(self.root)
         rule=json.loads(self.run_cli(".ops/flow.py","plan"))
         self.run_cli(".ops/flow.py","seal",rule["digest"])
         self.run_cli(".ops/flow.py","run")

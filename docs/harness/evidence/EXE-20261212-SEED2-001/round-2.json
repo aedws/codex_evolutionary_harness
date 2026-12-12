@@ -1,0 +1,121 @@
+{
+  "revision": 2,
+  "ready": {
+    "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+    "bootstrap": "bootstrap_ready",
+    "review": "reviewed",
+    "verification": "verified",
+    "delivery": "eligible_local",
+    "human": "pending",
+    "scope": "exercise",
+    "snapshot": "4c0fa08d44fb9a070c66c32e821c1f721721cb436b397170150faf5f26d6ef58"
+  },
+  "joint": {
+    "bootstrap": {
+      "binding": "1067fc03ea43096c1b2b1141bb9f351c27d5d697ba0dc7f6cf1b076928e11470",
+      "documents": 11,
+      "head": "db4be69663f37dd5ad88a9a4d556bdc241004e78ae53d5dd9b01755bf36b370d",
+      "objects": 6,
+      "scope": "exercise",
+      "state": "bootstrap_ready"
+    },
+    "edition": "2.0",
+    "human": "pending",
+    "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+    "review": "4a33797af5f7ebc10bc7742db03524cc34e7d0367a82b95b80be9fb547ed45c8"
+  },
+  "seq": 4,
+  "head": "5863e91f8f7448c8f640a36fddde21c129ef7476cac72105ebd1b467f2268baa",
+  "claims": 8,
+  "proof": "83e3189ee0b22e9c53ea82106cd0f2cef3ceb13221d00558f41289a59087fb04",
+  "node": {
+    "contract": "object-map-v1",
+    "objects": 6,
+    "relations": 5,
+    "sha256": "84677b73b4588d204d5051042c831d4c019f3541428853b578f2367369095a05"
+  },
+  "archive": {
+    "archive": "Harbor-2.zip",
+    "files": 9,
+    "sha256": "501dea77a5d05a554fbf33831b37aeeea25973685f8d0249b637a2186f3a4b06",
+    "wiki": "Wiki/index.html",
+    "human": "pending"
+  },
+  "zip": "501dea77a5d05a554fbf33831b37aeeea25973685f8d0249b637a2186f3a4b06",
+  "observed": {
+    "edition": 2,
+    "arrivals": [
+      {
+        "port": 1,
+        "lights": 2,
+        "moves": 3,
+        "fuel_left": 1
+      },
+      {
+        "port": 2,
+        "lights": 3,
+        "moves": 6,
+        "fuel_left": 2
+      },
+      {
+        "port": 3,
+        "lights": 3,
+        "moves": 8,
+        "fuel_left": 0
+      },
+      {
+        "port": 4,
+        "lights": 3,
+        "moves": 10,
+        "fuel_left": 2
+      },
+      {
+        "port": 5,
+        "lights": 3,
+        "moves": 12,
+        "fuel_left": 1
+      }
+    ],
+    "failed_voyages": 1,
+    "blocked_inputs": 2,
+    "fuel_spent": 4,
+    "trace_sha256": "1d1b4e60a51a6c8afb1c508384795256c07850b2fa000251499142a500b5412b",
+    "undo_replays": [
+      "empty",
+      "buoy"
+    ],
+    "preview_moves": 3,
+    "product": {
+      "harbor.py": "37253d7f25e12c3aaf0c549082c5630d1e68b6a1702824309c145ce8c984754d",
+      "rescue.py": "9b7f6839d13d0051b7bb1045aa89708c014d7656815a49f21170bc9969d491fa",
+      "routes.json": "61f2c05345458bb385de4d5267f5182a94cc7ed46e99ccdf99e70e72cc27bf15"
+    }
+  },
+  "reviews": [
+    {
+      "job": "PLAY-1",
+      "state": "reviewed",
+      "revision": "3d393df8e39e3f8ff43fc4b0b8cc218b7c7e49a230c730f4b4c32f5f0e0b4c70"
+    },
+    {
+      "job": "READ-1",
+      "state": "rejected",
+      "revision": "e150cff92b0aa1e067619f72dafe6a8ecf227b63efb06bd3219d86fff495bb29"
+    },
+    {
+      "job": "READ-1B",
+      "state": "reviewed",
+      "revision": "485325a8d52d9703ecd52b530b157bac963def9aad960e45e6a6cd7ac8b6c134"
+    },
+    {
+      "job": "PLAY-2",
+      "state": "reviewed",
+      "revision": "40e115feb525f777096065c3b398f75c13a64c44f6b882203fdb551c02937d4d"
+    },
+    {
+      "job": "READ-2",
+      "state": "reviewed",
+      "revision": "5b5e7b26c691297188b4dd14b87670f438be74eb86129e0866c1a36a875c051e"
+    }
+  ]
+}

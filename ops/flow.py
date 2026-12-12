@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from records import append, atomic, canonical, digest, exclusive, identity, key, read, require, safe, sha
 import agent
+import readiness
 import views
 import nodes
 import wiki_lean
@@ -24,7 +25,7 @@ else:
     import audit
 
 TYPES=("Requirement","Task","Decision","Module","Test","Release")
-VERSION="project-v5-nodes"
+VERSION="project-v6-joint"
 MEDIA={"Wiki/objects.html","Wiki/ui.json"}
 
 
@@ -60,6 +61,7 @@ def load_plan(root):
     plan=json.loads(safe(root,"Work/project.json").read_bytes())
     require(plan["version"]==1 and plan["kind"] in ("game","harness"),"Unknown contract")
     key(plan["id"])
+    if readiness.installed(root):readiness.validate(root,plan)
     if plan["kind"]=="harness":
         require("README.md" in plan["inputs"] and "README.md" in plan["policy_files"],
                 "Harness README required in both input and policy inventory")
@@ -100,9 +102,13 @@ def load_plan(root):
 
 
 def contract(root,plan):
-    modules=[Path(x.__file__) for x in (agent,views,nodes,audit,wiki_lean,wiki_lean.manual,sys.modules["records"])]+[Path(__file__),wiki_lean.MODEL,nodes.STYLE,nodes.CONTROLS]
-    return {"rule":VERSION,"project":identity(plan),"prose":wiki_lean.outline(wiki(root)),"engine":{p.name:sha(p) for p in modules},
+    modules=[Path(x.__file__) for x in (agent,readiness,views,nodes,audit,wiki_lean,wiki_lean.manual,sys.modules["records"])]+[Path(__file__),wiki_lean.MODEL,nodes.STYLE,nodes.CONTROLS]
+    rule={"rule":VERSION,"project":identity(plan),"prose":wiki_lean.outline(wiki(root)),"engine":{p.name:sha(p) for p in modules},
             "verifiers":files(root,[c["file"] for c in plan["checks"].values()]+plan["policy_files"])}
+
+    if readiness.installed(root):
+        rule.update(readiness.snapshot(root,plan,files))
+    return rule
 
 
 def configured(root):
@@ -129,6 +135,7 @@ def target(root,plan,rule):
             path=locate(root,rel)
             require(path.is_file() and sha(path)==pin,"Reviewed handoff changed "+name+" · "+rel+
                     " · Preserve the previous review and request a new one before sealing.")
+    if readiness.installed(root):readiness.reviewed(jobs,plan,rule)
     return dict(policy=identity(rule),inputs=facts,environment=dict(python=sys.version.split()[0],platform=sys.platform),
                 reviewed={n:jobs[n]["revision"] for n in plan.get("required_jobs",[])})
 
@@ -187,13 +194,15 @@ def materialize(root, plan, rule, t, events, certified=None):
     if status=="verified":
         proof=certified or wiki_lean.certify(plan,wiki(root),snapshot,last["data"]["results"],claims,t["inputs"],root)
         require(last["data"].get("logic")==identity(proof),"Wiki proof receipt differs")
-    return dict(status=status,claims=claims,logic=proof,snapshot=snapshot,rule=rule["rule"],policy=identity(rule),
+    joint=dict(bootstrap=rule["bootstrap"],edition=rule["release"]["edition"],installation=rule["release"]["sha256"],
+               review=rule["review"],human="pending") if "bootstrap" in rule else None
+    return dict(joint=joint,status=status,claims=claims,logic=proof,snapshot=snapshot,rule=rule["rule"],policy=identity(rule),
                 seq=last.get("seq",0),at=last.get("time",""),head=last.get("hash"),results=results,
                 documents=nodes.documents(t["inputs"]),agents=t["reviewed"],provenance=last.get("data",{}).get("results",{}))
 
 
 def binding(project,state,html):
-    return dict(project=project["id"],rule=state["rule"],policy=state["policy"],target=state["snapshot"],
+    return dict(joint=state["joint"],project=project["id"],rule=state["rule"],policy=state["policy"],target=state["snapshot"],
                 seq=state["seq"],head=state["head"],claims=state["claims"],output=digest(html),
                 logic={k:v for k,v in (state["logic"] or {}).items() if k!="program"},
                 nodes=nodes.checked(project,state["claims"],state["documents"],html),
@@ -336,13 +345,50 @@ def execute(root):
         return verify(root,proof)
 
 
+def ready(root):
+    """Recompute gates in order. Do not expose a successful leaf as overall readiness."""
+    report=dict(installation="pending",bootstrap="pending",review="pending",
+                verification="pending",delivery="blocked",human="pending")
+    gate="installation"
+    try:
+        require(readiness.installed(root),"Use this command in an installed project")
+        report[gate]=readiness.release(root)["sha256"]
+        gate="bootstrap"
+        p=load_plan(root)
+        report[gate]=readiness.original(root,p)["state"]
+        gate="review"
+        target(root,p,contract(root,p))
+        report[gate]="reviewed"
+        gate="verification"
+        state=verify(root)
+        report[gate]=state["status"]
+        report.update(delivery="eligible_local",scope=state["joint"]["bootstrap"]["scope"],
+                      snapshot=state["snapshot"])
+    except (OSError,ValueError,TypeError,KeyError,IndexError,RuntimeError) as exc:
+        report[gate]="blocked"
+        report["reason"]=str(exc)
+    return report
+
+
 def cli():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root",type=Path,default=Path.cwd())
-    cli.add_argument("cmd",choices=["plan","seal","run","check","ask","status","view","recover","repair","head","proof","outline","draft"])
+    cli.add_argument("cmd",choices=["ready","bootstrap","inventory","plan","seal","run","check","ask","status","view","recover","repair","head","proof","outline","draft"])
     cli.add_argument("args",nargs="*")
     a=cli.parse_args()
     root=a.root.resolve()
+    if a.cmd=="ready":
+        report=ready(root)
+        print(json.dumps(report,ensure_ascii=False))
+        if report["delivery"]=="blocked":sys.exit("BLOCKED · "+report["reason"])
+        return
+    if a.cmd=="inventory":
+        print(json.dumps(readiness.release(root),ensure_ascii=False,indent=2))
+        return
+    if a.cmd=="bootstrap":
+        require(a.args in ([],["--exercise"],["exercise"]),"Use bootstrap [exercise]")
+        print(json.dumps(readiness.bootstrap(root,load_plan(root),files,bool(a.args)),ensure_ascii=False,indent=2))
+        return
     if a.cmd=="draft":
         p=load_plan(root)
         print(json.dumps(wiki_lean.draft(p,wiki(root),files(root,["Wiki"]+(["README.md"] if p["kind"]=="harness" else [])),root),ensure_ascii=False,indent=2))
@@ -362,6 +408,7 @@ def cli():
         p=load_plan(root)
         rule=contract(root,p)
         if a.cmd=="seal":
+            if readiness.installed(root):target(root,p,rule)
             require(a.args==[identity(rule)],"Review the current contract digest first")
             atomic(safe(root,"Work/policy.json"),canonical(rule))
         print(json.dumps({"digest":identity(rule),"policy":rule},ensure_ascii=False))
@@ -384,7 +431,7 @@ def cli():
         if a.cmd in ("view","ask"):
             print(views.answer(p,state," ".join(a.args),a.cmd=="view"))
             return
-    print(json.dumps({k:state[k] for k in ("status","seq","snapshot","results","agents")},ensure_ascii=False))
+    print(json.dumps({k:state[k] for k in ("status","seq","snapshot","results","agents","joint")},ensure_ascii=False))
 
 
 if __name__=="__main__":

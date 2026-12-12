@@ -6,9 +6,13 @@ Vstock의 로컬 소스와 업데이트 화면이 기준이다. ui.json이 네 �
 2. 배경, 표면, 선택, 테두리를 구분한다. 흰 글자 버튼에는 accent-fill, 강조 글자에는 accent-text를 쓴다. 상태에는 글자도 함께 쓴다. 키보드 초점과 작은 창의 넘침을 확인한다.
 3. 웹은 56px 상단과 768px 미만의 64px 하단 탐색을 기준으로 삼는다. 게임은 배율과 입력 방식을 별도로 기록한다. 스크린샷으로 판단할 사항은 사람이 검토한다.
 4. 프로젝트 루트에서 `python -B .delivery/delivery.py prepare`로 Wiki/vstock.css와 시작 페이지를 만든다. 기존 페이지를 덮어쓰지 않는다. 실제 사용법, 검증 근거, 미확인 범위를 채우고 시작 표시를 지운다.
-5. .ops/README.md를 따라 메인이 작업과 질문을 배정한다. Work/project.json에서 입력 파일과 검사 기준을 정한다. Wiki/index.html과 objects.html#node-map을 연결하고 .ops/flow.py에서 outline, draft, plan, seal, run, check, proof 순으로 검증한다. 검증을 완료한 뒤 `python -B .delivery/delivery.py package 결과.zip`을 실행한다. 같은 명령의 package 자리에 check를 넣어 재확인한다. 결과는 제품과 위키, 기준, 파일 해시를 묶은 ZIP이다. 변경된 결과는 새 이름으로 보관한다. 결과 ZIP은 프로젝트 루트에만 둔다.
+5. .ops/README.md를 따라 메인이 작업과 질문을 배정한다. Work/project.json에서 입력 파일과 검사 기준을 정한다. Wiki/index.html과 objects.html#node-map을 연결하고 .ops/flow.py에서 outline, draft, bootstrap, 독립 검토, plan, seal, run, check, proof, ready 순으로 검증한다. 검증을 완료한 뒤 `python -B .delivery/delivery.py package 결과.zip`을 실행한다. 같은 명령의 package 자리에 check를 넣어 재확인한다. 결과는 제품과 위키, 기준, 파일 해시를 묶은 ZIP이다. 변경된 결과는 새 이름으로 보관한다. 결과 ZIP은 프로젝트 루트에만 둔다.
 
 이 규칙은 CLI 설치물의 프로젝트 공통 부속 계약이다. 승인이나 승격은 별도다. CSS와 링크 검사가 실제 화면의 사용성을 보장하지 않는다.
+
+## 통합 인도 조건
+
+설치본의 .ops/README.md에 따라 단일 로컬 열람 결정과 원본 초기 설정을 확인한다. 설치 지문, 필수 독립 검토, 최신 제품과 Lean 검증이 모두 유효할 때만 ZIP을 만들 수 있다. delivery.json의 joint에서 설치·초기 설정·검토 지문을 확인한다. exercise는 격리 시험에 한정된다. 제품에 포함한 모든 문서와 파일을 수령자가 열 수 있다.
 
 ## 위키 작성과 Lean 검증
 

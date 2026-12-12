@@ -1,0 +1,120 @@
+{
+  "id": "HARNESS-REQ-20261212-SEED2-01",
+  "schema_version": 1,
+  "scope": "project",
+  "origin": "codex_evolutionary_harness",
+  "execution": "EXE-20261212-SEED2-001",
+  "status": "local_candidate",
+  "classification": "wiki coherence",
+  "base": {
+    "outcome": "checked",
+    "version": "0.7.0",
+    "files": 39,
+    "delivery_files": 5,
+    "ops_files": 19,
+    "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "installation": {
+      "edition": "2.0",
+      "seed_version": "0.7.0",
+      "seed": {
+        "version": "0.7.0",
+        "contract": 6,
+        "files": 39,
+        "sha256": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+        "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+        "receipt_sha256": "f007b18f4976ba0a10c109ad3cd43ade3bdf7f245b4c8d4164104b602ec37772"
+      },
+      "ops": {
+        "version": "2.0",
+        "files": 19,
+        "sha256": "664342d7fcc45350369f36b0de77cfa770ccbdb7e37299fe5379de2916bf6ab8",
+        "index_sha256": "e28cec557c902ebe9ffd527f3a46c7b7d7664eee804fa45b664d85c8c51f6114"
+      },
+      "delivery": {
+        "version": "2.0",
+        "files": 5,
+        "sha256": "f6701139e7cc1e84edd600282e6a2c9a61ce780398a0e9921bc2f8acda85122a",
+        "index_sha256": "7f7e1de6a976f87d779017fe1351986eb44cc2e7f012be1182f16a814afbf614",
+        "profile": "vstock-1"
+      },
+      "instructions": {
+        "AGENTS.md": "63236e16525da865f41bdf82fcc32589248c4ba427c00e5248d1f592798e2978",
+        "BOOTSTRAP_PROMPT.md": "46f0ef719c0781b2695312d01368f28e51dee2bb2ae37eb385f31229613de788",
+        ".ops/README.md": "9055317fd2058e51f8562132cae7bdd55bb3866e880aa9c66b4a7e6007397c5a",
+        ".delivery/README.md": "6652c23a1e25c5a74b86bad2dd22527def455331d3add4499999e15bdb27bc99"
+      },
+      "sha256": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4"
+    },
+    "project_contract": {
+      "ui": "vstock-1",
+      "node_view": "object-map-v1",
+      "entry": "Wiki/objects.html#node-map",
+      "guide": ".ops/README.md",
+      "agents": "python -B .ops/agent.py list",
+      "verify": "python -B .ops/flow.py check",
+      "prepare": "python -B .delivery/delivery.py prepare",
+      "package": "python -B .delivery/delivery.py package Result.zip"
+    }
+  },
+  "normalization_version": 1,
+  "canonical": [
+    "V01",
+    "V03",
+    "V05",
+    "X03",
+    "bootstrap_disjoint",
+    "unreviewed_input",
+    "project"
+  ],
+  "fingerprint": "03aa2b725fa3b88ab17310155cbe5bcb0a6b17993e239951fa5717ff01908b87",
+  "change": {
+    "ops/identity.py": "84a30694f1c4c77b77fe82df8c868d00d94902cc6acc2f2dfe73cabb6d212cf2",
+    "ops/readiness.py": "783ade34769d9327b81e342ceff4b2969973ef6692a5fa00275f51227423c9a3",
+    "ops/atlas.py": "f5db0a1788822f1be27e3a3fcbad1b583b683eece5381a64d0684310d37ef8cb",
+    "installation.json": "7d9b82674a70951d2332d1767898004deb60d944315469958b4092212804e8a6",
+    "tests/test_identity.py": "795e97b64d2d41f91775897390eb87be9cb199a5095226e4d18dfaad8ebb5534",
+    "tests/test_joint.py": "c7464c9f019995386edde62674871fda8e1eb7abc44961bc30e6b2d91c74f3da",
+    "ops/flow.py": "10646ca5bbb429e9768315c3423861e5547859030d931e9145be11229f0a73bb",
+    "ops/nodes.py": "aac4b6c214024dcb66cc392681b6a2b46fcceaf1c16248e92f92653328b7e170",
+    "ops/node-map.css": "a885fcf528a6cde3a7faa62e52567cbe2161ba2ba03fea4066865affd6ded9c9",
+    "ops/node-map.js": "89f9db69cf444bf2f6793e0b27362aafa4c51af51976460d8002ba4c460cef9a",
+    "standards/audit.py": "bb881cfa3fa94b69c40828b20787bb91f3da4c2e879571752d24f9be5a436c57",
+    "tests/test_nodes.py": "ea75c020668981ec35abf1c5edbd8463d2131cfa81a0cc46e1ff0debddf07392",
+    "ops/wiki_lean.py": "3a12f9626e4d852d08f6f39052aba13ec278288aeae1c86f006f4e69f05effba",
+    "ops/README.md": "9055317fd2058e51f8562132cae7bdd55bb3866e880aa9c66b4a7e6007397c5a",
+    "ops/views.py": "f37b0851b7b357d03fa6f300ea97b62c1222e4e174c33d0d98f343ff3fb6da89",
+    "ops/manual.py": "921195cbdb8f25a4f378a0d8d4ae5ad8268e927e2bf879102c586c83aadd0683",
+    "README.md": "8c8e0e3de886401560757799e437c8ed3e2651135fa207c4dc66bc0f90f72da3",
+    "scripts/example.py": "41a036618b5d086e39b532c4a07b803e011934e050c38f25f6061149bc6fb531",
+    "tests/test_manual.py": "0ba00b948e62fe40b1334f11dd19193f25a9074cb797a692b4d02f3d4695bcc9",
+    "AGENTS.md": "c5cd23c87697ca47de41a45fb135f036a7bf9ea85063c3508ae5d067785ac463"
+  },
+  "change_digest": "46c2162165981a211efca5070ac44c32b32ebd214639b172c0b004e6e1bcb415",
+  "observation": "The 1.3 port sample could be packaged with a partial legacy bootstrap and a changed instruction.",
+  "hypothesis": "Require original bootstrap, installation identity, review, proof and game inputs at the same snapshot.",
+  "counterexamples": [
+    "Stale owner record",
+    "Duplicate writer and reader",
+    "Missing extension file",
+    "Changed role tree"
+  ],
+  "refs": [
+    "comparison.json",
+    "proof.json",
+    "browser.json",
+    "Work/agents.jsonl#READ-SEED2"
+  ],
+  "baseline": "1.3 / 213 checks",
+  "candidate": "2.0 / 236 checks / joined local delivery",
+  "assumptions_to_remove": [
+    "Windows Lean toolchain",
+    "Local identities",
+    "Single offline role"
+  ],
+  "complexity_budget": "No server, no changes to original seed.",
+  "compatibility": "Use in new installs. Do not override older evidence.",
+  "rollback": "Keep prior 1.3 and 0.7.0 separately. Use existing receipts only in original locations.",
+  "skill_review": "Local CLI replay, offline browser and independent reading",
+  "sharing_manifest": [],
+  "submission_receipts": []
+}

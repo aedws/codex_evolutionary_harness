@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "project": "HARBOR",
+  "job": "FIELD-20",
+  "distribution": "1.3",
+  "platform": "Windows",
+  "python": "3.12.10",
+  "seed": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+  "installer": "7e55addf2294b80b5a00790ee5bbc526601da789aac051679346b7f874e4e56e",
+  "example": {
+    "charts.json": "9495bf56e822c8068d0359743eda1b5ab06be9273f2d0205c13c2ba36e444d8e",
+    "check.py": "d225a6b0fb5b5be1043f2da0b9a446b6e1a69231251ac56a62af95d3999b6ab9",
+    "harbor.py": "37253d7f25e12c3aaf0c549082c5630d1e68b6a1702824309c145ce8c984754d",
+    "project.py": "1c2a7839ded1f0df7d73681fc1071a88db7933479b050f27e0a6e813993e0855",
+    "README.md": "d047f35c35d7752d39cec12b669cf063594bd7b4e9fb3d488cd9e19a3692731a",
+    "rescue.py": "9b7f6839d13d0051b7bb1045aa89708c014d7656815a49f21170bc9969d491fa"
+  },
+  "installed_commands": {
+    ".ops/flow.py": "eb8fd3df1d08bf1a31d9fe570e6a854b1d3d2d53384a030fc5b34d3b564f3001",
+    ".ops/start.py": "08b971d04043957db1fb1165047f5a69bc4f4b4346343e5788701010990bd854",
+    ".delivery/delivery.py": "45dda8a8c4bdb383380c57f3499fa89389e1e6e02100cc4327d83a2505a58d01",
+    ".ops/wiki_lean.py": "3a12f9626e4d852d08f6f39052aba13ec278288aeae1c86f006f4e69f05effba"
+  },
+  "editions": [
+    {
+      "edition": 1,
+      "recorded_utc": "2026-12-12T03:54:32.894693+00:00",
+      "snapshot": "269cfe57ac73e782556ba539b4e16a1073e75465a0395e36618a98ed5305d325",
+      "seq": 2,
+      "verification": "verified",
+      "tests": {
+        "TEST": "verified"
+      },
+      "seal": "bd48a6f10df251e06d2b77acd65ec046e71690405ba235227b300d9a456d1425",
+      "claims": 6,
+      "statements": 9,
+      "lean_sha256": "3fd11f25c34434fd2e45442dee3c94811de6ef963166d5f375dcf40554e636ab",
+      "theorems": [
+        "NoContradictions",
+        "MatchesEvidence",
+        "PremisesFirst",
+        "AllCovered"
+      ],
+      "axiom_free": true,
+      "package": {
+        "archive": "Harbor-R1.zip",
+        "files": 8,
+        "sha256": "db0a8f64e63136acbb55ca20c48736d59b114ea6eb4977d1ef15714810f53dac",
+        "wiki": "Wiki/index.html",
+        "human": "pending"
+      },
+      "extracted_game_smoke": "first port reached",
+      "bytes": 17832,
+      "timing_ms": {
+        "outline": 86,
+        "draft": 684,
+        "plan": 86,
+        "seal": 85,
+        "run": 996,
+        "check": 704,
+        "proof": 719,
+        "status": 1318,
+        "view": 1315,
+        "ask": 1332,
+        "zip-package": 1476,
+        "zip-check": 792
+      },
+      "results": {
+        "edition": 1,
+        "arrivals": [
+          {
+            "port": 1,
+            "lights": 2,
+            "moves": 3,
+            "fuel_left": 1
+          },
+          {
+            "port": 2,
+            "lights": 3,
+            "moves": 6,
+            "fuel_left": 2
+          },
+          {
+            "port": 3,
+            "lights": 3,
+            "moves": 8,
+            "fuel_left": 0
+          }
+        ],
+        "failed_voyages": 1,
+        "blocked_inputs": 2,
+        "fuel_spent": 4,
+        "trace_sha256": "6027d93d337938972845f2c8468152af2968783618fc26f663ca76855fbf5cd1",
+        "product": {
+          "harbor.py": "37253d7f25e12c3aaf0c549082c5630d1e68b6a1702824309c145ce8c984754d",
+          "routes.json": "c9488262de98842e9310b374c6dba5715dd12d4225bf3bc2588d6599adc83d05"
+        }
+      },
+      "sha256": {
+        "Tools/check.py": "d225a6b0fb5b5be1043f2da0b9a446b6e1a69231251ac56a62af95d3999b6ab9",
+        "Tools/cases.json": "c287247853bb642c8fd6ece73f69810afcfb1dafe914fc2efc3d77addd8d1e8a",
+        "Work/project.json": "fe10b203e8efd8fb0dfd92a51deb771cf01bb8299d499812e4bb61160a0da005",
+        "Work/projection.json": "2da4ee43fe31c0f426f9bc16bee1075f63dfe65db31da5d4fc719e11db761c5e",
+        "Wiki/index.html": "e1a9294e0204fdb319c96e4b71c24ba8ea0ca322aee7968b9b267fba9699ec48",
+        "Wiki/objects.html": "746f70242485f0e47151f58c368d3faeeb488b357932d9b132b94072b378575c",
+        "Wiki/results.json": "3584e15f566e4d198f7edb203af372b01f2b728f3571fb6725338f8796ad8bfc"
+      },
+      "ask_view_match": "MOD",
+      "wiki_text_sha256": "e1a9294e0204fdb319c96e4b71c24ba8ea0ca322aee7968b9b267fba9699ec48",
+      "log_sha256": "6b69ec912dc6866974942a2a8dd1e9960e70d78c1b7cccaacd9406772ca14d61",
+      "object_count": 6
+    },
+    {
+      "edition": 2,
+      "recorded_utc": "2026-12-12T03:55:04.881177+00:00",
+      "snapshot": "1ec814914693a8089203cfaf0806dfc0479d8f38fab8ddc001782bb6c74083bf",
+      "seq": 4,
+      "verification": "verified",
+      "tests": {
+        "TEST": "verified"
+      },
+      "seal": "ce45be1c4bcae358ef9363966fb505fa6d2de2609f7b64200688f7e24699477c",
+      "claims": 8,
+      "statements": 11,
+      "lean_sha256": "d89494baa24e581da75aed8cc50bfa17e37b7bff602c06fe603b9ba0ecc9a946",
+      "theorems": [
+        "NoContradictions",
+        "MatchesEvidence",
+        "PremisesFirst",
+        "AllCovered"
+      ],
+      "axiom_free": true,
+      "package": {
+        "archive": "Harbor-R2.zip",
+        "files": 9,
+        "sha256": "b554cabd87fdd78f47dfa0b92046f7fa08da8ea81ed96a0fed777d4dd54d75d9",
+        "wiki": "Wiki/index.html",
+        "human": "pending"
+      },
+      "extracted_game_smoke": "first port reached",
+      "bytes": 19335,
+      "timing_ms": {
+        "outline": 85,
+        "draft": 742,
+        "plan": 91,
+        "seal": 88,
+        "run": 1265,
+        "check": 774,
+        "proof": 764,
+        "status": 1406,
+        "view": 1401,
+        "ask": 1384,
+        "zip-package": 1556,
+        "zip-check": 802
+      },
+      "results": {
+        "edition": 2,
+        "arrivals": [
+          {
+            "port": 1,
+            "lights": 2,
+            "moves": 3,
+            "fuel_left": 1
+          },
+          {
+            "port": 2,
+            "lights": 3,
+            "moves": 6,
+            "fuel_left": 2
+          },
+          {
+            "port": 3,
+            "lights": 3,
+            "moves": 8,
+            "fuel_left": 0
+          },
+          {
+            "port": 4,
+            "lights": 3,
+            "moves": 10,
+            "fuel_left": 2
+          },
+          {
+            "port": 5,
+            "lights": 3,
+            "moves": 12,
+            "fuel_left": 1
+          }
+        ],
+        "failed_voyages": 1,
+        "blocked_inputs": 2,
+        "fuel_spent": 4,
+        "trace_sha256": "1d1b4e60a51a6c8afb1c508384795256c07850b2fa000251499142a500b5412b",
+        "undo_replays": [
+          "empty",
+          "buoy"
+        ],
+        "preview_moves": 3,
+        "product": {
+          "harbor.py": "37253d7f25e12c3aaf0c549082c5630d1e68b6a1702824309c145ce8c984754d",
+          "rescue.py": "9b7f6839d13d0051b7bb1045aa89708c014d7656815a49f21170bc9969d491fa",
+          "routes.json": "61f2c05345458bb385de4d5267f5182a94cc7ed46e99ccdf99e70e72cc27bf15"
+        }
+      },
+      "sha256": {
+        "Tools/check.py": "d225a6b0fb5b5be1043f2da0b9a446b6e1a69231251ac56a62af95d3999b6ab9",
+        "Tools/cases.json": "31dccce49721d3a49794a52b46a67243a72de351f981779f946fc5938f14ab22",
+        "Work/project.json": "9c24033c5c83400d0d71e3fe28413484045c57f1621721e8ca67168a3db0475b",
+        "Work/projection.json": "2c3f29a81cd04a8eae5656b424e7ec71b77e4177b19a0833ce0f17861a5641df",
+        "Wiki/index.html": "27acc552d0e08a6cdb782a0944292e3f89da654f5b292d05c8ecebf329badd62",
+        "Wiki/objects.html": "a0659f6622bc28ad248b3be87cdf49c1c5ca12e602b963593b28b91a79cd1585",
+        "Wiki/results.json": "7cf9d6b87720a3b7f3500264080b7790a94dde94c8f2f4120802893a825983da"
+      },
+      "ask_view_match": "MOD",
+      "wiki_text_sha256": "27acc552d0e08a6cdb782a0944292e3f89da654f5b292d05c8ecebf329badd62",
+      "log_sha256": "c94aadb7dd2ab5881dbc93a40f4e6ce7cdf1eac1686248552ef4457641bf4c73",
+      "object_count": 6
+    }
+  ],
+  "between_editions": {
+    "preserved_sha256": {
+      "Work/runs.jsonl": "6b69ec912dc6866974942a2a8dd1e9960e70d78c1b7cccaacd9406772ca14d61",
+      "Work/policy.json": "bd48a6f10df251e06d2b77acd65ec046e71690405ba235227b300d9a456d1425",
+      "Work/projection.json": "2da4ee43fe31c0f426f9bc16bee1075f63dfe65db31da5d4fc719e11db761c5e",
+      "Wiki/objects.html": "746f70242485f0e47151f58c368d3faeeb488b357932d9b132b94072b378575c",
+      "Harbor-R1.zip": "db0a8f64e63136acbb55ca20c48736d59b114ea6eb4977d1ef15714810f53dac"
+    },
+    "rejections": [
+      {
+        "command": [
+          ".ops/flow.py",
+          "status"
+        ],
+        "exit": 1,
+        "reason": "BLOCKED · Policy changed. Verification stale. Inspect the plan, test sources and generator before sealing."
+      },
+      {
+        "command": [
+          ".ops/flow.py",
+          "check"
+        ],
+        "exit": 1,
+        "reason": "BLOCKED · Policy changed. Verification stale. Inspect the plan, test sources and generator before sealing."
+      },
+      {
+        "command": [
+          ".ops/flow.py",
+          "proof"
+        ],
+        "exit": 1,
+        "reason": "BLOCKED · Policy changed. Verification stale. Inspect the plan, test sources and generator before sealing."
+      },
+      {
+        "command": [
+          ".delivery/delivery.py",
+          "check",
+          "Harbor-R1.zip"
+        ],
+        "exit": 1,
+        "reason": "BLOCKED · Project verification needed · BLOCKED · Policy changed. Verification stale. Inspect the plan, test sources and generator before sealing."
+      }
+    ],
+    "append_only_prefix": true
+  },
+  "timing_scope": "One local invocation per operation including process startup, milliseconds, no model or network benchmark.",
+  "acceptance": "human_pending",
+  "release": "local_only",
+  "access": "unverified",
+  "promotion": "none"
+}

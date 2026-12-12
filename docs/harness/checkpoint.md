@@ -1,5 +1,12 @@
 # Checkpoint
 
+## Local CLI 2.0 · Project readiness and delivery
+
+TASK-20261212-SEED2-001 / EXE-20261212-SEED2-001 · 2026-12-12
+
+- See the [README](../../README.md), [wiki](../../Wiki/index.html#delta) and [comparison](../../Wiki/REPORT.ko.md). The CLI checks the installed release, original bootstrap, review, game and current proof together.
+- [Evidence](evidence/EXE-20261212-SEED2-001/validation.json) connects the two baselines, two Harbor editions, a separate installation, refusal checks, recovery, independent reviews, Lean and the portable release. Offline exercise only. No candidate adoption.
+
 ## Local CLI 1.3 · View to OOP
 
 TASK-20261212-NODES-001 / EXE-20261212-NODES-001 · 2026-12-12

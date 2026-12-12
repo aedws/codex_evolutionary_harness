@@ -1,0 +1,13 @@
+{
+  "task": "TASK-20261212-SEED2-001",
+  "execution": "EXE-20261212-SEED2-001",
+  "base": "bf4593163d8b29b011c01d5f03ac54c020f3ebb0",
+  "seed": "6b978ebd7d0be205634b5609e18f0b95f86f9dde",
+  "goals": [
+    "combine the original readiness and local checks at delivery",
+    "bind the offline role tree to project objects",
+    "verify installation, agent and instruction scope",
+    "replay two iterations and compare against both references",
+    "keep original seed and local-only acceptance"
+  ]
+}

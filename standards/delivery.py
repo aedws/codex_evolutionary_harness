@@ -82,7 +82,7 @@ def collect(root):
                     for n in ("vstock.css", "ui.json", "README.md", "delivery.py")}
         need(pins == expected, "Changed UI contract")
         ops = root / ".ops"
-        for name in ("records.py","agent.py","audit.py","start.py","flow.py","views.py","README.md","attest.py","wiki_lean.py","install_lean.py","Wiki.lean","manual.py","nodes.py","node-map.css","node-map.js"):
+        for name in ("records.py","agent.py","audit.py","start.py","flow.py","views.py","README.md","attest.py","wiki_lean.py","install_lean.py","Wiki.lean","manual.py","nodes.py","node-map.css","node-map.js","atlas.py","identity.py","readiness.py"):
             relative = ".ops/" + name
             safe(ops/name)
             need(json.loads((ops/"files.json").read_bytes()).get(relative)==sha((ops/name).read_bytes()),"Operational rule drift")
@@ -90,6 +90,10 @@ def collect(root):
         p = subprocess.run([sys.executable,"-X","utf8","-B",".ops/flow.py","check"], cwd=root,
                            capture_output=True, encoding="utf8", timeout=120)
         need(p.returncode==0, "Project verification needed · "+p.stderr[-300:])
+        outcome=json.loads(p.stdout)
+        joint=outcome.get("joint")
+        need(outcome["status"]=="verified" and joint and joint["bootstrap"]["state"]=="bootstrap_ready"
+             and joint["edition"]=="2.0" and outcome["agents"],"Joint verification required")
     files = {}
     for folder in ("Build", "Wiki"):
         directory = root / folder
@@ -120,6 +124,7 @@ def collect(root):
     need("Wiki/ui.json" not in files, "Reserved profile path")
     if BASE.name == ".delivery":
         binding=json.loads((root/"Work/projection.json").read_bytes())
+        need(binding["joint"]==joint and binding["target"]==outcome["snapshot"],"Checked revision changed")
         need(sha(files["Wiki/objects.html"])==binding["output"], "Wrong object view")
         records=(root/"Work/runs.jsonl").read_bytes().splitlines()
         tested=json.loads(records[-2])["data"]["inputs"]
@@ -128,6 +133,7 @@ def collect(root):
     files["Wiki/ui.json"] = (BASE / "ui.json").read_bytes()
     manifest = dict(profile=json.loads(files["Wiki/ui.json"])["id"], human="pending",
                     files={k: sha(v) for k, v in files.items()})
+    if BASE.name == ".delivery":manifest["joint"]=joint
     files["delivery.json"] = json.dumps(manifest, indent=2, sort_keys=True).encode()
     return files
 

@@ -43,7 +43,8 @@ def create(target):
     p["logic"]["steps"].append({"id":"cases","subject":"cases","value":3,"inline":True,"after":["test/TEST"]})
     spec.write_text(json.dumps(p,ensure_ascii=False,indent=2),"utf8")
     page.write_text(page.read_text("utf8").replace("</article>",'<p data-claim="cases">등록한 수문 사례는 3건입니다.</p></article>'),"utf8")
-    print("Review Tools/check.py, Work/project.json and Wiki/index.html before sealing.")
+    print("Isolated trial: run outline, draft, then .ops/flow.py bootstrap exercise. "
+          "A reader must return Work/review.json and Wiki/index.html under READ-1 before seal.")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)

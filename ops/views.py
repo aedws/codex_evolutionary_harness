@@ -130,6 +130,14 @@ def render(p,s):
         families+=f'<article id="{tag}"><h2>{label}</h2>'+''.join(row(o["id"],o["title"],status(o["id"])) for o in members)+'</article>'
     topics="".join(row(i,t,caption) for t,caption,i in p["topics"])
     actions="".join(f'<a class="pill" href="#{esc(i)}">{esc(label)}  ›</a>' for label,i in p["roles"])
+    joint=s.get("joint")
+    readiness=""
+    if joint:
+        boot=joint["bootstrap"]
+        scope="격리 시험" if boot["scope"]=="exercise" else "기록된 오너 결정"
+        readiness=(f'<p>초기 설정 {esc(boot["state"])} · 로컬 읽기 전용 · {scope} · 독립 검토 {len(s["agents"])}건</p>'
+                   f'<details><summary>설치와 검토 지문</summary>설치 <code>{esc(joint["installation"])}</code><br>'
+                   f'초기 설정 <code>{esc(boot["binding"])}</code><br>검토 대상 <code>{esc(joint["review"])}</code></details>')
     total=sum(v=="verified" for v in s["results"].values())
     out=[f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(p["title"])} · 프로젝트 탐색</title>
@@ -140,7 +148,7 @@ def render(p,s):
 <div class="content"><div class="home" id="home"><div class="hero">
 <span class="blue">필수 검사 {total} / {len(p["checks"])}  ·  사람 수락 미결</span>
 <h1>{esc(p["headline"])}</h1><p>{esc(p["purpose"])}</p>
-<div class="linkline" id="roles">{actions}</div></div>
+{readiness}<div class="linkline" id="roles">{actions}</div></div>
 {nodes.render(p,s["claims"],s["documents"])}
 <div class="cards">{cards}</div><article id="topics"><h2>무엇을 찾고 있나요?</h2>{topics}</article>
 {families}{logic_view(p,s)}<article id="trace"><h2>실행 기록</h2><p>사건 {s["seq"]} · {esc(s["at"])}</p>

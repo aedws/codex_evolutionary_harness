@@ -1,0 +1,83 @@
+{
+  "archive": {
+    "archive": "Harness-Local-2.0.zip",
+    "files": 122,
+    "sha256": "629e3efb5c5bf4b83209a799b81942853f3e8633b8cd49594cf9f4a69fa3e802",
+    "wiki": "Wiki/index.html",
+    "human": "pending"
+  },
+  "proof": "c8df5975597dda62e9bb0938f8ee295cdac478c5305a70c68f40fcb885f5bd04",
+  "snapshot": "e760a8db9e26c9af43b905fe5398874e72469ffa97f08d396550a236974f12ee",
+  "extracted_suite": "Ran 236 tests in 133.807s",
+  "ask": [
+    "서브에이전트",
+    "승격",
+    "Vstock",
+    "동봉"
+  ],
+  "promotion": {
+    "receipt": "89d26c70d50a9e50731267d7c3efad77ab21f9076db4f10a74555160fb5b2199",
+    "restored": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+    "journal_head": "0b068183e9a5637aac58405ecc37b8e1fb16ec2e63ed447cc10f3b79db58d412",
+    "invalid_receipt": "blocked",
+    "idempotent": true,
+    "project_adoption": false
+  },
+  "status": {
+    "active": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+    "scope": "local_canary_only",
+    "events": 5
+  },
+  "rechecked_after_rollback": true,
+  "seed": {
+    "outcome": "checked",
+    "version": "0.7.0",
+    "files": 39,
+    "delivery_files": 5,
+    "ops_files": 19,
+    "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "installation": {
+      "edition": "2.0",
+      "seed_version": "0.7.0",
+      "seed": {
+        "version": "0.7.0",
+        "contract": 6,
+        "files": 39,
+        "sha256": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+        "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+        "receipt_sha256": "f007b18f4976ba0a10c109ad3cd43ade3bdf7f245b4c8d4164104b602ec37772"
+      },
+      "ops": {
+        "version": "2.0",
+        "files": 19,
+        "sha256": "664342d7fcc45350369f36b0de77cfa770ccbdb7e37299fe5379de2916bf6ab8",
+        "index_sha256": "e28cec557c902ebe9ffd527f3a46c7b7d7664eee804fa45b664d85c8c51f6114"
+      },
+      "delivery": {
+        "version": "2.0",
+        "files": 5,
+        "sha256": "f6701139e7cc1e84edd600282e6a2c9a61ce780398a0e9921bc2f8acda85122a",
+        "index_sha256": "7f7e1de6a976f87d779017fe1351986eb44cc2e7f012be1182f16a814afbf614",
+        "profile": "vstock-1"
+      },
+      "instructions": {
+        "AGENTS.md": "63236e16525da865f41bdf82fcc32589248c4ba427c00e5248d1f592798e2978",
+        "BOOTSTRAP_PROMPT.md": "46f0ef719c0781b2695312d01368f28e51dee2bb2ae37eb385f31229613de788",
+        ".ops/README.md": "9055317fd2058e51f8562132cae7bdd55bb3866e880aa9c66b4a7e6007397c5a",
+        ".delivery/README.md": "6652c23a1e25c5a74b86bad2dd22527def455331d3add4499999e15bdb27bc99"
+      },
+      "sha256": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4"
+    },
+    "project_contract": {
+      "ui": "vstock-1",
+      "node_view": "object-map-v1",
+      "entry": "Wiki/objects.html#node-map",
+      "guide": ".ops/README.md",
+      "agents": "python -B .ops/agent.py list",
+      "verify": "python -B .ops/flow.py check",
+      "prepare": "python -B .delivery/delivery.py prepare",
+      "package": "python -B .delivery/delivery.py package Result.zip"
+    }
+  },
+  "test_sha": "0762e6649c8c9be73e1df8461da4d8607a7703e4f217296c152f285c41d0005f"
+}

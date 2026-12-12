@@ -1,0 +1,74 @@
+{
+  "revision": 0,
+  "ready": {
+    "installation": "1fbfa93ccb7ae3cae6f1c81f1c9bb26ba44d8a95c9ad2ee7c8aa2607dd6ffd5d",
+    "bootstrap": "bootstrap_ready",
+    "review": "reviewed",
+    "verification": "verified",
+    "delivery": "eligible_local",
+    "human": "pending",
+    "scope": "exercise",
+    "snapshot": "13ee9eb01dc271801c3eec82dca393d7de38a925f8c6c8415f48c09f74ffe2f7"
+  },
+  "joint": {
+    "bootstrap": {
+      "binding": "7d668ef60b30e33508edc2ae5a3f56e2c1d9c29857eb3e492fa866aacbe68000",
+      "documents": 11,
+      "head": "ef0f135c748b3ab9c01aab5dba43b8614c2cc372788e998ce50159598554db46",
+      "objects": 6,
+      "scope": "exercise",
+      "state": "bootstrap_ready"
+    },
+    "edition": "2.0",
+    "human": "pending",
+    "installation": "1fbfa93ccb7ae3cae6f1c81f1c9bb26ba44d8a95c9ad2ee7c8aa2607dd6ffd5d",
+    "review": "132b39a23dd8e3d8310114393cc74d42fa53fe99238ae19cda01f00d77858bb0"
+  },
+  "seq": 2,
+  "head": "c6765757273cae6c03a1ec5d8f754052ca5192878229d3b61b7f766726b538d5",
+  "claims": 3,
+  "proof": "db0b9f3a6aa3e5f63d6e1648bd3da90cb0a2dbfa3806fc0f001cafb2402ba2f7",
+  "node": {
+    "contract": "object-map-v1",
+    "objects": 6,
+    "relations": 5,
+    "sha256": "36bf7f9c0fd4b8d64ac2e5c63c345193e61d6a91575577b2d47a0f1acc97e762"
+  },
+  "archive": {
+    "archive": "Port.zip",
+    "files": 7,
+    "sha256": "21957eed80532dbff575b37b237ee55506b9448d9e5c5be4bc70cb372683552f",
+    "wiki": "Wiki/index.html",
+    "human": "pending"
+  },
+  "zip": "21957eed80532dbff575b37b237ee55506b9448d9e5c5be4bc70cb372683552f",
+  "observed": {
+    "cases": [
+      {
+        "closed": [],
+        "safe": false
+      },
+      {
+        "closed": [
+          true,
+          false
+        ],
+        "safe": false
+      },
+      {
+        "closed": [
+          true,
+          true
+        ],
+        "safe": true
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "job": "READ-1",
+      "state": "reviewed",
+      "revision": "d267af415dea6de4447ba602eef8a99066cbf5313d653b3025677da37152270d"
+    }
+  ]
+}

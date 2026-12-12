@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 from records import digest, require, safe
 
-STAGES=("outline","draft","plan","seal","run","check","proof","package","compare")
+STAGES=("outline","draft","bootstrap","plan","seal","run","check","proof","ready","package","compare")
 FORMATS={
     "node-view":"모든 새 프로젝트에 적용하는 노드맵 계약은 {v}입니다.",
     "edition":"이 문서는 로컬 CLI {v} 기준입니다.",
