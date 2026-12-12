@@ -5,9 +5,9 @@ import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-ACTION = "다음 · 변경 내용을 검토하고 새 검토 ID로 초기 설정과 독립 검토를 거쳐 다시 검사하세요."
-HOLD = "인도 보류 · 지금 파일에는 지난 검사 결과를 쓸 수 없습니다."
-REASON = "이유 · 마지막 검사 뒤에 파일이 바뀌었습니다. 이 변경 이후의 검사 통과 기록이 없습니다."
+ACTION = "다음 · 변경을 검토하고 새 검토 ID로 초기 설정과 독립 검토를 마친 뒤 다시 검사하세요."
+HOLD = "인도 보류 · 지난 검토가 만료됐습니다. 코드 오류 여부는 아직 모릅니다."
+REASON = "이유 · 마지막 검사 뒤 파일이 바뀌었고, 이번 변경을 검사한 통과 기록이 없습니다."
 PASS = "로컬 인도 가능 · 현재 파일의 검사와 검토가 일치합니다."
 AFTER = "다음 · 결과와 예외를 확인하고 사람이 수락할지 결정하세요."
 
@@ -19,8 +19,7 @@ def sha(data):
 def changed(name, before, after):
     if before == after:
         raise ValueError("Same file")
-    return "\n".join([HOLD, REASON, ACTION, f"근거 · {name}  {before[:12]} → {after[:12]}",
-                      "검토가 만료됐습니다. 코드 오류 여부는 재검사로 확인합니다."])
+    return "\n".join([HOLD, REASON, ACTION, f"근거 · {name}  {before[:12]} → {after[:12]}"])
 
 
 def current():

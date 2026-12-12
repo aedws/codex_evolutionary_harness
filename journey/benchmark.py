@@ -13,7 +13,7 @@ from now import changed, current
 from boundary import measure
 
 
-def capture(root, baseline, folder):
+def capture(root, baseline, folder, previous=None):
     samples = []
     screens = {}
     direct = folder / "manual"
@@ -56,6 +56,11 @@ def capture(root, baseline, folder):
                 screens[phase+key]=p.stdout.strip()
             if phase=="changed":
                 samples.append(sample)
+        if previous is not None and phase=="changed":
+            p,_=launch(previous,["journey/cli.py","now","MOD","--project",str(root)])
+            need(p.returncode==1 and prior["file"][:12] in p.stdout and step["source"][:12] in p.stdout
+                 and all(x in p.stdout for x in ["인도 보류","다음","독립 검토","다시 검사"]),"Previous answer")
+            screens["changedprevious"]=p.stdout.strip()
         test,_=launch(direct,["Tools/check.py"])
         need(test.returncode==0 and test.stdout.strip()==step["test"]=="EXPORT_OK","Unequal test")
         if phase=="initial":write(direct/"previous.json",dict(file=digest(direct/SOURCE),test=step["test"]))
@@ -72,6 +77,8 @@ def capture(root, baseline, folder):
         cost[key]=dict(**measure([(cmd,screens["changed"+key])]),setup=0,retries=0)
         times=sorted(t[key] for t in samples)
         print(key,cost[key],"median, p90 (ns)",statistics.median(times),times[8])
+    if previous is not None:
+        cost["previous"]=dict(**measure([(cmd,screens["changedprevious"])]),setup=0,retries=0)
     write(folder/"screens.json",screens)
     write(folder/"change.json",fixture)
     write(folder/"timing.json",dict(cost=cost,ns=samples,task="last-check-validity",rounds=10))
@@ -81,10 +88,11 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("baseline",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--previous",type=Path)
     args=parser.parse_args()
     output=args.output.resolve()
     previous=args.baseline.resolve(strict=True)
     need(previous!=ROOT and not output.is_relative_to(ROOT) and not output.is_relative_to(previous),
          "Use a separate baseline and a fresh folder")
     output.mkdir()
-    capture(output/"Project",previous,output)
+    capture(output/"Project",previous,output,args.previous)

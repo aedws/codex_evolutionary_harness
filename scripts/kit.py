@@ -95,7 +95,7 @@ OPTIONAL = (
     "Work/projection.json", "Work/runs.jsonl", "Work/agents.jsonl", "Work/field.py",
     "journey/evidence/2.5/verified.json", "journey/panel.html", "journey/reference.json",
 )
-WIKI_FILES = ("index.html", "objects.html", "common.css", "summary.json", "observations.json", "change.json")
+WIKI_FILES = ("index.html", "objects.html", "common.css", "summary.json", "observations.json", "change.json", "history.json", "names.json", "claims.json")
 PUBLIC_TYPES = {".py", ".md", ".html", ".css", ".json", ".txt", ".js", ".svg",
                 ".webp", ".png", ".jpg", ".jpeg", ".gif", ".ogg", ".wav", ".mp3", ".pdf"}
 

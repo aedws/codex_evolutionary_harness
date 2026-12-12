@@ -1,0 +1,298 @@
+{
+  "paths": 2,
+  "blocked": 3,
+  "left": "초안",
+  "right": "교정",
+  "cases": [
+    {
+      "id": "draft",
+      "window": [
+        1,
+        2
+      ],
+      "inputs": [
+        "초안",
+        "완료"
+      ],
+      "before": "완료",
+      "command": "undo",
+      "after": "초안",
+      "status": "restored",
+      "target": "초안"
+    },
+    {
+      "id": "revision",
+      "window": [
+        1,
+        2
+      ],
+      "inputs": [
+        "교정",
+        "완료"
+      ],
+      "before": "완료",
+      "command": "undo",
+      "after": "교정",
+      "status": "restored",
+      "target": "교정"
+    },
+    {
+      "id": "unknown",
+      "window": null,
+      "inputs": null,
+      "before": "완료",
+      "command": "undo",
+      "after": "완료",
+      "status": "unknown",
+      "target": null
+    },
+    {
+      "id": "empty",
+      "window": [],
+      "inputs": [],
+      "before": "완료",
+      "command": "undo",
+      "after": "완료",
+      "status": "empty",
+      "target": null
+    },
+    {
+      "id": "mismatch",
+      "window": [
+        1,
+        1
+      ],
+      "inputs": [
+        "초안"
+      ],
+      "before": "완료",
+      "command": "undo",
+      "after": "완료",
+      "status": "mismatch",
+      "target": null
+    },
+    {
+      "id": "first",
+      "window": [
+        1,
+        1
+      ],
+      "inputs": [
+        "첫 줄"
+      ],
+      "before": "첫 줄",
+      "command": "undo",
+      "after": "",
+      "status": "restored",
+      "target": ""
+    }
+  ],
+  "report_sha256": "1dc5605071fd3a929d3cb730519024d8cec9792481369bd2cd79efb6fcc30662",
+  "report": {
+    "scope": "isolated offline exercise, synthetic project reviews, no user confirmation",
+    "commands": [
+      "scripts/seed.py init",
+      "Build/editor.py",
+      ".ops/flow.py ready",
+      "journey/cli.py diagnose MOD",
+      "Tools/check.py",
+      ".ops/flow.py repair"
+    ],
+    "old": {
+      "install": "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c",
+      "source": "Build/editor.py",
+      "change": "Comment on missing history branch",
+      "tests": "a1b3557eed2fcfd1ace8d839afd6363258e8407621fc290bc197ae03e8a45461",
+      "cases": [
+        {
+          "text": "완료",
+          "history": [
+            "초안",
+            "완료"
+          ],
+          "result": [
+            "초안",
+            "restored"
+          ]
+        },
+        {
+          "text": "완료",
+          "history": [
+            "교정",
+            "완료"
+          ],
+          "result": [
+            "교정",
+            "restored"
+          ]
+        },
+        {
+          "text": "완료",
+          "history": null,
+          "result": [
+            "완료",
+            "unknown"
+          ]
+        },
+        {
+          "text": "완료",
+          "history": [],
+          "result": [
+            "완료",
+            "empty"
+          ]
+        },
+        {
+          "text": "완료",
+          "history": [
+            "초안"
+          ],
+          "result": [
+            "완료",
+            "mismatch"
+          ]
+        },
+        {
+          "text": "첫 줄",
+          "history": [
+            "첫 줄"
+          ],
+          "result": [
+            "",
+            "restored"
+          ]
+        }
+      ],
+      "before": {
+        "source": "8b13a64a25572246a0ffab06caa8c23eba6bcec4481372ef42d282b8b3483272",
+        "review": "d863c5351632d3d10805001915b6f1de7f4362be72b66f16c970c9629fba9d09",
+        "snapshot": "613a2d487b0226d8bdfbb8f9c7024fc500c67f8f6b3f596953e8dfb237ab8150",
+        "proof": "a81d3a5a71af90e7f46be768541445d9e376b337cdec95dbaac3f596032c863d",
+        "head": "dd52720f3dab14b7e887d78dc255677f52349c17cb0b8d8d5713986636caba8a",
+        "ready": "eligible_local",
+        "human": "pending"
+      },
+      "after": {
+        "source": "ae8f741d45350ed9f4a5dee6ab7890171773726b12a16fa5b84016b0a1626877",
+        "review": "59cd07efd9f885707404153c129dde5c25aaf953a5cb7ef152c274cbdf79fbce",
+        "snapshot": "048c920304a8f2a0a4b8ca603551ac1a7c63b9fef2381a22f92f7df6e0abbd0f",
+        "proof": "b19ddd3402d85f774937d26c07b581f6d7ca829c9cc560e616589e0755617bb0",
+        "head": "ac1ee1708cb85da4547e0832ff7c199747de29bd439ad772dde53de380717b6b",
+        "ready": "eligible_local",
+        "human": "pending"
+      },
+      "changed": {
+        "ready": "blocked",
+        "diagnose": "blocked",
+        "stage": "review",
+        "reason": "Review snapshot stale. Repeat bootstrap and independent review",
+        "check": "EDITOR_OK"
+      },
+      "recovery": {
+        "missing": "blocked",
+        "original": "736c12a5d85de61480f9b8d3858837b330d4fe29887b5ebc0791b47d7881bbfd",
+        "restored": "736c12a5d85de61480f9b8d3858837b330d4fe29887b5ebc0791b47d7881bbfd",
+        "runs": "70b53c7b4406bbaa3f5a82a1f3e90129085138a0a6e36ac33c7aa926bae61cc0",
+        "ready": "eligible_local"
+      }
+    },
+    "new": {
+      "install": "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c",
+      "source": "Build/editor.py",
+      "change": "Comment on missing history branch",
+      "tests": "a1b3557eed2fcfd1ace8d839afd6363258e8407621fc290bc197ae03e8a45461",
+      "cases": [
+        {
+          "text": "완료",
+          "history": [
+            "초안",
+            "완료"
+          ],
+          "result": [
+            "초안",
+            "restored"
+          ]
+        },
+        {
+          "text": "완료",
+          "history": [
+            "교정",
+            "완료"
+          ],
+          "result": [
+            "교정",
+            "restored"
+          ]
+        },
+        {
+          "text": "완료",
+          "history": null,
+          "result": [
+            "완료",
+            "unknown"
+          ]
+        },
+        {
+          "text": "완료",
+          "history": [],
+          "result": [
+            "완료",
+            "empty"
+          ]
+        },
+        {
+          "text": "완료",
+          "history": [
+            "초안"
+          ],
+          "result": [
+            "완료",
+            "mismatch"
+          ]
+        },
+        {
+          "text": "첫 줄",
+          "history": [
+            "첫 줄"
+          ],
+          "result": [
+            "",
+            "restored"
+          ]
+        }
+      ],
+      "before": {
+        "source": "8b13a64a25572246a0ffab06caa8c23eba6bcec4481372ef42d282b8b3483272",
+        "review": "7098ce36bb2a84cbd6268e7b0e5fcd230c2c05d0ef0c48f9f01762267fd34f6a",
+        "snapshot": "a9070e28ba94e21678f65e3fe66d476ac65196b19c770d0f02e87fe44d6fb4ea",
+        "proof": "24591dc38e95de6d6a43943fb25cb39f7c92c059576f34bf3d7d298cc92d468f",
+        "head": "1e45ed2f1b98326550cbdba4a2c0984764cdc9362f17fa495507c8e787d709b5",
+        "ready": "eligible_local",
+        "human": "pending"
+      },
+      "after": {
+        "source": "ae8f741d45350ed9f4a5dee6ab7890171773726b12a16fa5b84016b0a1626877",
+        "review": "7157654cb617958a8662c78f4c9e9c658b70b077f611da05433dfd5b358c5154",
+        "snapshot": "ca66f2318027b14a28d949bd131bb9bc6b0767df2f965fe64863b982523f8df0",
+        "proof": "17ce6c1669b51fd69718f00d7fde40d47508ded66719dd0d31defba2dc81e3d5",
+        "head": "4d93739176c442b47865760b712c8fff3c59aeb052f1a6d10f43a274b807479b",
+        "ready": "eligible_local",
+        "human": "pending"
+      },
+      "changed": {
+        "ready": "blocked",
+        "diagnose": "blocked",
+        "stage": "review",
+        "reason": "Review snapshot stale. Repeat bootstrap and independent review",
+        "check": "EDITOR_OK"
+      },
+      "recovery": {
+        "missing": "blocked",
+        "original": "525c37f5754823f53272a302d0560f1cdc84c106c52ee4a37ff988d6d8f4efa9",
+        "restored": "525c37f5754823f53272a302d0560f1cdc84c106c52ee4a37ff988d6d8f4efa9",
+        "runs": "af23db0ed8282f0210d408694d25a8fb8458e96302bba2af333cd5557288c973",
+        "ready": "eligible_local"
+      }
+    }
+  }
+}

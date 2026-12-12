@@ -117,6 +117,17 @@ def inspect_trials(folder):
     need(edit["old"]["cases"]==edit["new"]["cases"] and edit["old"]["tests"]==edit["new"]["tests"]
          and all(edit["old"][k]["source"]==edit["new"][k]["source"] for k in ("before","after")),
          "Editor cases are not comparable")
+    previous=screens["changedprevious"]
+    need(all(k in previous for k in ("인도 보류",story["before"][:12],story["after"][:12],"독립 검토","다시 검사")),
+         "Missing prior candidate comparison")
+    prior=dict(**measure([(cmd,previous)]),setup=0,retries=0)
+    need(prior==trial["cost"]["previous"] and lower(prior,trial["cost"]["new"]),
+         "Previous version's answer lost or no improvement")
+    observed=read(ROOT/"Wiki/history.json")
+    need(observed["report"]==edit and sha((folder/"editor/report.json").read_bytes())==observed["report_sha256"]
+         and observed["paths"]==2 and observed["blocked"]==3,"Mismatched history")
+    need(sha((folder/"data/report.json").read_bytes())=="b946773d52af982467e71bcf26cb48681076df66d2b98aa2170eb53cd1f5c8d7",
+         "Cross-project evidence differs from the reviewed execution")
     need(performance(trial) and lower(trial["cost"]["old"],trial["cost"]["new"]),"Cost regression")
     return digest([data,edit,trial,screens])
 
@@ -224,7 +235,7 @@ def run_gate(action,old,folder,user,keyfile):
                      history=report["history_checks"]=="verified",
                      repeatable=report["snapshot"]==proof["snapshot"]==pair["revision"],
                      noRegressions=report["status"]=="local_replay_verified",
-                     reader={"READ31","MODEL31","DATA-FINAL","EDIT31"}<=set(plan["required_jobs"]))
+                     reader={"READ32","AUDIT32","DATA32","EDIT32"}<=set(plan["required_jobs"]))
         need(decide(signals,pair,[])["machine"],"Incomplete machine checks")
         fact=dict(comparison=pair,certification=report,signals=signals)
         save(ticket,dict(fact=fact,mac=signed(key,fact)))

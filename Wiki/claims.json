@@ -1,0 +1,736 @@
+{
+  "facts": [
+    {
+      "document": "README.md",
+      "subject": "approval",
+      "version": "3.2",
+      "condition": "같은 기록 묶음",
+      "unit": "신원",
+      "conclusion": "unknown",
+      "evidence": "journey/boundary.py"
+    },
+    {
+      "document": "README.md",
+      "subject": "keep",
+      "version": "3.2",
+      "condition": "명단 내보내기",
+      "unit": "도시와 이름 안의 공백",
+      "conclusion": "unchanged",
+      "evidence": "Wiki/names.json"
+    },
+    {
+      "document": "README.md",
+      "subject": "limit",
+      "version": "3.2",
+      "condition": "명단 검사 제외",
+      "unit": "관측",
+      "conclusion": "unknown",
+      "evidence": "Wiki/names.json"
+    },
+    {
+      "document": "README.md",
+      "subject": "count",
+      "version": "3.2",
+      "condition": "명단 검사 입력",
+      "unit": "가지",
+      "conclusion": 9,
+      "evidence": "Wiki/names.json"
+    },
+    {
+      "document": "Wiki/index.html",
+      "subject": "keep",
+      "version": "3.2",
+      "condition": "명단 내보내기",
+      "unit": "도시와 이름 안의 공백",
+      "conclusion": "unchanged",
+      "evidence": "Wiki/names.json"
+    },
+    {
+      "document": "Wiki/index.html",
+      "subject": "limit",
+      "version": "3.2",
+      "condition": "명단 검사 제외",
+      "unit": "관측",
+      "conclusion": "unknown",
+      "evidence": "Wiki/names.json"
+    },
+    {
+      "document": "Wiki/index.html",
+      "subject": "operations",
+      "version": "2.6R",
+      "condition": "복원 조건과 현재 검사",
+      "unit": "회",
+      "conclusion": 2,
+      "evidence": "Wiki/summary.json"
+    },
+    {
+      "document": "Wiki/index.html",
+      "subject": "operations",
+      "version": "3.0",
+      "condition": "복원 조건과 현재 검사",
+      "unit": "회",
+      "conclusion": 1,
+      "evidence": "Wiki/summary.json"
+    },
+    {
+      "document": "Wiki/index.html",
+      "subject": "count",
+      "version": "3.2",
+      "condition": "명단 검사 입력",
+      "unit": "가지",
+      "conclusion": 9,
+      "evidence": "Wiki/names.json"
+    },
+    {
+      "document": "Wiki/index.html",
+      "subject": "approval",
+      "version": "3.2",
+      "condition": "같은 기록 묶음",
+      "unit": "신원",
+      "conclusion": "unknown",
+      "evidence": "journey/boundary.py"
+    }
+  ],
+  "independent_review": [
+    {
+      "document": "README.md",
+      "review": "코드를 전부 이해하지 않아도 프로젝트를 이해할 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "Codex Evolutionary Harness는 코딩 에이전트의 작업을 관리하고, 개발 과정을 검증하며, 프로젝트 전체를 탐색 가능한 위키로 구성하는 개발 보조 시스템입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.2 후보"
+    },
+    {
+      "document": "README.md",
+      "review": "[3.2 후보 내려받기 · [시연 코드 · [내 프로젝트에 연결하기"
+    },
+    {
+      "document": "README.md",
+      "review": "“이름만 고쳐 달라고 했는데 도시까지 바뀌지는 않았을까?” 이런 질문에 답하려고 변경 내역과 검사 기록을 따로 찾을 필요가 줄어듭니다."
+    },
+    {
+      "document": "README.md",
+      "review": "에이전트가 코드를 고치고 검사 조건을 적습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "위키에서 기능 하나를 펼치면 요청한 일, 지킨 조건, 아직 확인하지 못한 부분을 함께 볼 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "어디까지 보장할 수 있나요?"
+    },
+    {
+      "document": "README.md",
+      "review": "관측하지 않은 의존성이나 숨은 이력은 화면만 보고 모두 알아낼 수 없습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "명시한 전제를 증명해도, 사람이 뜻한 조건이 빠짐없이 담겼는지는 그 증명만으로 알 수 없습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "명령 수와 읽는 분량으로 개인의 이해도나 만족도를 확정할 수 없습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "도시 칸의 앞뒤 공백도 그대로 둡니다."
+    },
+    {
+      "document": "README.md",
+      "review": "기존 코드로는 새 검사가 실패했습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "에이전트가 이름을 처리하는 부분을 고친 뒤 같은 검사를 다시 실행했습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "두 경로 모두 검사하고, 하네스에서는 명단 노드에 연결된 조건과 미확인 범위를 펼칩니다."
+    },
+    {
+      "document": "README.md",
+      "review": "두 경로 모두 같은 코드와 입력을 검사했습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "직접 확인할 때는 코드와 결과 파일을 열어 도시 값이 같은지 대조했습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "하네스를 연결하면 명단 노드에서 어떤 조건으로 검사했는지 찾아보고, 더 궁금할 때만 입력과 구현까지 내려갈 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "Python 3.12로 작은 명단을 임시 폴더에 만들어 변경 전후를 다시 검사합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "위키와 복구 정보는 저장된 시연 기록에서 읽습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "도시 칸도 바뀌었나요?"
+    },
+    {
+      "document": "README.md",
+      "review": "검사한 행에서 도시 값은 변경 전후 모두 앞뒤에 공백이 있는 \" 부산 \"이었습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "에이전트가 Build/export.py에 추가한 부분입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "탭이나 줄바꿈까지 지우도록 요청하지 않았습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "기존 여섯 가지에 공백이 섞인 행, 공백뿐인 이름, 이름 열이 없는 명단을 더했습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "형식이 틀린 행을 거절하는지도 확인했습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "[입력과 예상 결과를 확인할 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "이전 구현은 Unexpected conversion으로 실패했고, 변경한 구현은 EXPORT_OK를 출력했습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "이 시연은 검토 절차를 격리 사본에서 모의로 실행했습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "실제 사용자의 수락은 아직 확인하지 않았습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "첫 명령은 아직 없는 폴더에 시연용 사본을 만들고 검사와 위키 생성, 손상된 노드맵 복원을 재현합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "다음 명령은 현재 판을 읽습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "검사 근거에서 같은 판의 기록을 볼 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "GIF에는 실제 실행을 요약한 자막과 생성된 노드맵을 담았습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "시연에서는 복원 전후의 위키 파일이 일치했고 코드는 그대로였습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "에이전트와 대화하는 동안 하네스가 남기는 기록을 위키에서도 따라갈 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "코드 오류 여부는 다시 검사해야 알 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "다음은 명단을 정리하기 전의 내보내기 기능으로 실행한 별도 시험입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "같은 동작을 다른 방식으로 쓰면서 파일 지문이 99c76e70d3d0에서 651623172d43으로 바뀌었습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "모의 검토와 재검사 과정을 [기록에서 읽을 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "내보내기 검사에 쓴 입력은 6가지입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "비교한 파일 버전은 2개입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "변경 전후에 기록한 검토는 2건입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "| 확인 시점 | 로컬 인도 상태 |"
+    },
+    {
+      "document": "README.md",
+      "review": "| 사람의 수락 | pending |"
+    },
+    {
+      "document": "README.md",
+      "review": "blocked는 인도 보류, eligible_local은 이 환경에서 인도 조건 충족, pending은 사람의 수락 대기입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "편집기에서 ‘초안 → 완료’와 ‘교정 → 완료’를 각각 실행했습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "정상 작업과 선택 가능한 조합, 복구 경로를 유지합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "같은 목표를 이루는 데 필요한 사용자의 수고를 줄입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "기존 기능과 개선 작업은 계속 쓸 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "[승격 절차에서 확인 범위를 읽을 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "사용만으로 자동 학습하거나 기존 프로젝트를 갱신하지 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "복잡한 시스템에는 우리가 아직 이해하지 못한 부분이 남습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "그 기능을 어떤 조건에서 쓸 수 있는지, 무엇을 보장하는지, 문제가 생겼을 때 어떻게 대응할지 함께 정합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "여러분이 이해해야 하는 범위를 스스로 결정할 수 있도록."
+    },
+    {
+      "document": "README.md",
+      "review": "그것이 이 하네스를 만든 이유입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "Windows x64, Python 3.12 기준입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "설치 계층은 2.0 규약을 유지합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "설치용 문서 검사기는 3.0 확정본을 보존하고, 이 페이지의 비교 기록은 배포 저장소에서 별도로 검사합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "처음 설치한 프로젝트에서 검사하고 인도하기"
+    },
+    {
+      "document": "README.md",
+      "review": "프로젝트에서 py -3.12 -B .delivery/delivery.py prepare를 실행하세요."
+    },
+    {
+      "document": "README.md",
+      "review": "실사용자의 결정을 대신할 수 없습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "다음은 작업 순서입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "proof에서 위키 명제의 증명 결과를 읽습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "노드 탐색, 제안, 위키 실행과 복구"
+    },
+    {
+      "document": "README.md",
+      "review": "summary는 현재 실행 지문과 검사 범위, 예외와 다음 명령을 함께 보여 줍니다."
+    },
+    {
+      "document": "README.md",
+      "review": "guide의 2.5 수치는 과거 위키 과제의 비교값입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "이 화면에서 현재 근거를 대조하거나 조건에 맞을 때 생성 문서 복원을 요청할 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "제안은 원본을 수정하지 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "그래프가 추정한 영향과 인도에 필요한 전체 검사를 따로 읽으세요."
+    },
+    {
+      "document": "README.md",
+      "review": "임의의 의존성을 전부 찾는다는 보장은 없습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "기존 폴더를 통째로 복사해도 이전 실행 권한은 따라가지 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "이전 위치의 실행이나 사람의 수락은 승계하지 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "View to OOP에서 요구·작업·결정·모듈·검사·인도 노드를 따라갑니다."
+    },
+    {
+      "document": "README.md",
+      "review": "각 노드의 명령과 입력·출력, 보장과 예외, 영향·부작용, 근거와 복구 방법을 읽습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "코드 내부를 몰라도 사용할 수 있는 범위와 아직 관측하지 못한 영역을 구분합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "MUST는 지켜야 하는 조건, MAY는 선택할 수 있는 행동, MUST NOT은 금지 행동입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "UNKNOWN은 근거가 부족한 지식 상태입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "새 요구는 여러 노드를 연결한 제안으로 만들고, 사본에서 규칙을 수정해 반례를 재현한 다음 독립 검토를 받습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "시연 명령은 에이전트를 호출하지 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "Lean은 문서에 적은 조건과 결론이 서로 맞는지 검사하는 증명 도구입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "공개판은 py -3.12 -B journey/certify.py로 봉인한 원본과 위키, 회귀·예제 검사, 정상 경로와 거부·복구를 재대조합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "[문장별 확인 목록에서 설명과 근거의 연결을 확인할 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "이 문서는 로컬 CLI 3.2 기준입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "새 프로젝트의 씨앗 버전은 0.7.0입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "씨앗에는 계약 6이 적용됩니다."
+    },
+    {
+      "document": "README.md",
+      "review": "설치할 때 원본 파일 39개의 지문을 대조합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "위키에서 탐색하는 객체 유형은 6가지입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "모든 새 프로젝트에 적용하는 노드맵 계약은 object-map-v1입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "논리 검증에 쓰는 Lean 버전은 4.22.0입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "Lean은 동일한 입력에 대해 정리 4개를 검사합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "하네스의 회귀 검사 대상은 테스트 모듈 18개입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "현재 버전의 필수 회귀 검사는 236건입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "후속 승급 전에 따로 판정한 위험은 4가지입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "초안으로 인도할 수 없습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "이 검사의 범위는 로컬 인도까지입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "사람의 수락 여부는 별도로 확인합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "격리 시험이 끝나면 기존 프로젝트에 자동으로 적용되는 변경은 없습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "승격을 위한 사용자 확인은 실제 사용률을 측정하지 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "검증된 사례를 쉽게 실행하도록 돕는 것이 공개판의 목표입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "Codex Evolutionary Harness · 노드로 읽는 실행 기록 Codex Evolutionary Harness / 3.2 후보"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "에이전트가 명단을 내보내는 코드를 바꿨습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "도시 칸도 바뀌었나요?"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "예시의 도시 값은 앞뒤에 공백이 있는 \" 부산 \"입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "변경 전과 후의 값이 같았습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "실제 수락은 사람이 결정합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "py -3.12 -B journey/names.py로 시연의 변경 전후를 다시 검사합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "자기 프로젝트에는 py -3.12 -B journey/cli.py now MOD --project ../MyProject를 씁니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "독립 설치본에서 검토와 검사를 완료한 뒤 하네스에서 py -3.12 -B journey/cli.py summary MOD --project ../MyProject를 실행합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "추정한 검사가 일부뿐이어도 인도할 때는 전체를 확인합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "같은 검사기로 연료가 소진된 직후 복원하지 못하는 초기 구현과 수정판을 대조했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "입항한 뒤나 기록이 없는 상태에서 Z를 누르면 그대로입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "사람의 수락 여부는 별도로 확인합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이 검사의 범위는 로컬 인도까지입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "초기 구현에서 실패한 입력 순서는 6종입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "수정판에서 재현한 입력 순서는 22종입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "수정판에서 각 순서를 한 번씩 집계한 입력은 102회입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "2.6R에서 답을 찾기까지 80행입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "3.0에서 답을 찾기까지 7행입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "두 경로에서 내보내기 검사는 모두 통과했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "검토한 파일과 달라졌다는 사실은 오류 발생 여부와 별개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "독립 검토는 이 시험에서 모의로 재현했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "내보내기 검사에 쓴 입력은 6가지입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "비교한 파일 버전은 2개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "변경 전후에 기록한 검토는 2건입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "처음 검사한 뒤의 로컬 인도 상태는 eligible_local입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "파일을 고친 직후의 로컬 인도 상태는 blocked입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "새 검토와 검사 후의 로컬 인도 상태는 eligible_local입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이 사례의 사용자 수락 상태는 pending입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이해하기 쉬워졌는지는 실제 사용자가 비교하는 별도 승격 조건입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이 기록으로 대신하지 않습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "명단에 쓰인 일반 공백과 열 개수를 확인했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "같은 입력에서 이전 코드는 실패했고, 이름 양끝의 공백을 정리한 뒤 성공했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "별도 내보내기 비교에는 기존 입력만 썼습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이 설치본에서 검사한 구간은 변경한 내보내기의 시작부터 종료까지입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "그 실행에서 나온 노드맵의 복구도 대조했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "다른 버전과 미등록 연결은 미확인입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "다중 검사 표본에서 연결을 따라 추정한 검사는 TEST였습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "관측이 없어 EXTRA도 빠뜨릴 수 있었습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "미리보기와 인도에 둘 다 포함했고, 제안과 위키에서도 전체가 필요하다고 표시했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이력이 있는 사례는 기록된 수정 순서를 따라갔습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "모든 사례에서 되돌리기를 한 번 시도했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "완료에서 직전 문장으로 돌아간 경로는 2개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "초안 → 완료는 초안으로, 교정 → 완료는 교정으로 돌아갔습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이 두 사례에서는 직전 문장이 달라 복원 결과도 달랐습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "빈 이력, 미관측, 끝 문장 불일치로 복원하지 않은 사례는 3개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "빈 기록은 해당 구간에 기록된 수정이 없다는 뜻입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이력이 현재 문장과 다를 때도 복원할 수 없습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "편집기는 지어낸 앞부분을 구별하지 못했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "다른 문서의 과거를 보장하지 않습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "사건별 입력과 결과 복원 조건 열기"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "3.0 보존 회귀 기록은 이번 내보내기 사례와 별도입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "같은 설치본에서 100열 30행으로 필수 답의 마지막 줄까지 측정했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "사용률과 체감은 측정하지 않았습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "실행 권한을 이전하지 않습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "위키에서 모듈을 선택해 버전별 명령을 읽을 수 있습니다."
+    }
+  ]
+}

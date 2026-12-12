@@ -1,0 +1,53 @@
+{
+  "request": "명단을 내보낼 때 이름 양끝의 공백만 지워 주세요.",
+  "question": "도시 칸도 바뀌었나요?",
+  "answer": "이름 안의 공백과 도시 칸은 그대로 둡니다.",
+  "unknown": "중복 열 이름과 다른 문자 인코딩은 확인하지 않았습니다.",
+  "coverage": {
+    "estimated": [
+      "TEST"
+    ],
+    "preview": [
+      "TEST"
+    ],
+    "required": [
+      "TEST"
+    ],
+    "unresolved": [
+      "empty selection",
+      "unconfirmed dependency",
+      "unspecified impact direction"
+    ],
+    "policy": "Graph estimates are advisory. Release requires all checks.",
+    "automatic_discovery": false
+  },
+  "map": "0418075bb55077a14ecff65a70535a4b37c60e78ba6ca602822496643a933d21",
+  "snapshot": "1e151be14ffcb71b220cbe5df77ad090c196f0d305f7ff077bbfdbec3c16baf4",
+  "head": "3e44a6de5848da2bac67e95eb89cc882a82c38bb8f37ba68558bf3b7b6ac9e47",
+  "proof": "428e16611db7388c0c45c3ebed91205b32f7aaabbed27d56f7d65a0477628922",
+  "repair": "objects.html",
+  "mode": "synthetic review",
+  "human": "pending",
+  "now": "로컬 인도 가능 · 현재 파일의 검사와 검토가 일치합니다.\n이유 · 등록된 전체 검사와 위키 증명이 같은 판을 가리킵니다.\n다음 · 결과와 예외를 확인하고 사람이 수락할지 결정하세요.",
+  "before": {
+    "sha": "99c76e70d3d0b111e681308367e09494619210bb951a4faae7208d1a409e6739",
+    "row": {
+      "name": "  이 하나  ",
+      "city": " 부산 "
+    },
+    "test": "Unexpected conversion"
+  },
+  "after": {
+    "sha": "1c29e483d859672b7ab749db17ddca34df1a1eb22a3daa5e970944db0f34b30d",
+    "row": {
+      "name": "이 하나",
+      "city": " 부산 "
+    },
+    "test": "EXPORT_OK"
+  },
+  "change": "for row in rows:\n    if \"name\" in row:\n        row[\"name\"] = row[\"name\"].strip(\" \")\n",
+  "file": "Build/export.py",
+  "cases": 9,
+  "checker": "e0666201a4a2c651e183fc25a79de7c421e4e9313a01315370e148b3cde4d916",
+  "inputs": "3d65bb9cf9a5bbf97705d7e9582b5993f683fe1d2aa31eb048eb2e9057ff7aee"
+}

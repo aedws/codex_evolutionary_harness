@@ -3,8 +3,8 @@
   "version": 1,
   "kind": "harness",
   "node_view": "object-map-v1",
-  "title": "하네스 3.1",
-  "headline": "검사를 마친 뒤 코드가 바뀌어도 인도할 수 있을까요?",
+  "title": "하네스 3.2",
+  "headline": "명단을 내보낼 때 도시 칸도 바뀌었나요?",
   "purpose": "요청을 계약에 연결하고 실제 입력과 출력, 근거를 검증합니다.",
   "boundary": "단일 로컬 CLI · 공개 사본은 원본의 실행 권한을 이전하지 않습니다.",
   "limit": "사람의 수락·사용률·임의 의존성 자동 발견은 미확인입니다.",
@@ -44,10 +44,10 @@
     "Work/suite.py"
   ],
   "required_jobs": [
-    "DATA-FINAL",
-    "EDIT31",
-    "MODEL31",
-    "READ31"
+    "DATA32",
+    "EDIT32",
+    "AUDIT32",
+    "READ32"
   ],
   "command": "py -3.12 -B ops/flow.py",
   "guide": "#start",
@@ -85,7 +85,14 @@
         "journey/now.py",
         "assets/decision.gif",
         "assets/decision.png",
-        "promotion/Eligibility.lean"
+        "promotion/Eligibility.lean",
+        "Wiki/names.json",
+        "Wiki/history.json",
+        "Wiki/claims.json",
+        "journey/claims.py",
+        "journey/names.py",
+        "journey/history_view.py",
+        "journey/history_check.py"
       ]
     }
   },
@@ -94,11 +101,11 @@
       "id": "REQ",
       "type": "Requirement",
       "title": "첫 실행",
-      "purpose": "검사를 마친 뒤 코드가 바뀌어도 인도할 수 있을까요?",
+      "purpose": "명단을 내보낼 때 도시 칸도 바뀌었나요?",
       "source": "README.md",
-      "criteria": "같은 입력으로 검사하고 새 검토가 필요한 이유를 확인합니다.",
+      "criteria": "요청한 변경과 그대로 유지한 값, 확인하지 못한 대상을 구분합니다.",
       "owner": "GPT 메인",
-      "next": "py -3.12 -B journey/now.py",
+      "next": "py -3.12 -B journey/names.py",
       "limit": "실제 이해도는 미측정입니다.",
       "tests": [
         "TEST-CORE",
@@ -372,6 +379,78 @@
       "aliases": [
         "판 대조"
       ]
+    },
+    {
+      "id": "NAMES",
+      "type": "Module",
+      "title": "명단 내보내기",
+      "purpose": "도시 칸도 바뀌었나요?",
+      "source": "Wiki/names.json",
+      "criteria": "이름 안의 공백과 도시 칸은 그대로 둡니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/names.py",
+      "limit": "중복 열 이름과 다른 문자 인코딩은 확인하지 않았습니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "명단 내보내기"
+      ]
+    },
+    {
+      "id": "HISTORY",
+      "type": "Module",
+      "title": "편집 이력과 복원",
+      "purpose": "같은 완료 문장이 어디로 돌아가나요?",
+      "source": "Wiki/history.json",
+      "criteria": "첫 편집부터 마지막 수정까지 순서를 대조합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/history_view.py",
+      "limit": "표본 밖에서 과거의 진위를 보장하지 않습니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "편집 이력과 복원"
+      ]
+    },
+    {
+      "id": "OBSERVE",
+      "type": "Module",
+      "title": "추정과 확인 범위",
+      "purpose": "어떤 검사를 빠뜨릴 수 있나요?",
+      "source": "journey/multi.py",
+      "criteria": "관측이 없으면 모든 등록 검사를 실행합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/multi.py",
+      "limit": "관측하지 않은 연결을 모두 발견할 수 없습니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "추정과 확인 범위"
+      ]
+    },
+    {
+      "id": "CLAIMS",
+      "type": "Module",
+      "title": "설명과 근거",
+      "purpose": "등록하지 않은 반대 문장이 추가되면 어떻게 하나요?",
+      "source": "Wiki/claims.json",
+      "criteria": "판·조건·단위·대상과 결론을 대조하고 미분류 변경을 다시 검토합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/claims.py",
+      "limit": "등록 범위 밖의 모든 문장 의미를 보장하지 않습니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "설명과 근거"
+      ]
     }
   ],
   "relations": [
@@ -470,10 +549,62 @@
       "검사",
       "TEST-FIELD",
       "confirmed_by_test"
+    ],
+    [
+      "NAMES",
+      "확인",
+      "TEST-FIELD",
+      "confirmed_by_test"
+    ],
+    [
+      "NAMES",
+      "근거",
+      "BASIS",
+      "confirmed_by_code"
+    ],
+    [
+      "HISTORY",
+      "확인",
+      "TEST-FIELD",
+      "confirmed_by_test"
+    ],
+    [
+      "HISTORY",
+      "근거",
+      "BASIS",
+      "confirmed_by_code"
+    ],
+    [
+      "OBSERVE",
+      "확인",
+      "TEST-FIELD",
+      "confirmed_by_test"
+    ],
+    [
+      "OBSERVE",
+      "근거",
+      "BASIS",
+      "confirmed_by_code"
+    ],
+    [
+      "CLAIMS",
+      "확인",
+      "TEST-FIELD",
+      "confirmed_by_test"
+    ],
+    [
+      "CLAIMS",
+      "근거",
+      "BASIS",
+      "confirmed_by_code"
     ]
   ],
   "guides": {
-    "REQ": "#compare",
+    "REQ": "#start",
+    "NAMES": "#records",
+    "HISTORY": "#records",
+    "OBSERVE": "#records",
+    "CLAIMS": "#records",
     "TASK": "#flow",
     "DEC": "#compare",
     "MOD": "#compare",
@@ -506,7 +637,7 @@
   ],
   "topics": [
     [
-      "검사를 마친 뒤 코드가 바뀌어도 인도할 수 있을까요?",
+      "명단을 내보낼 때 도시 칸도 바뀌었나요?",
       "첫 실행",
       "REQ"
     ],
@@ -579,6 +710,26 @@
       "실제 변경과 검사 기록을 대조합니다.",
       "3.0 · 독립 재현",
       "V30"
+    ],
+    [
+      "도시 칸도 바뀌었나요?",
+      "명단 내보내기",
+      "NAMES"
+    ],
+    [
+      "같은 완료 문장이 어디로 돌아가나요?",
+      "편집 이력과 복원",
+      "HISTORY"
+    ],
+    [
+      "어떤 검사를 빠뜨릴 수 있나요?",
+      "추정과 확인 범위",
+      "OBSERVE"
+    ],
+    [
+      "등록하지 않은 반대 문장이 추가되면 어떻게 하나요?",
+      "설명과 근거",
+      "CLAIMS"
     ]
   ],
   "logic": {
@@ -718,6 +869,33 @@
         ],
         "file": "Wiki/change.json",
         "label": "이 사례의 사용자 수락 상태는 {value}입니다.",
+        "test": "TEST-FIELD"
+      },
+      {
+        "id": "names-inputs",
+        "path": [
+          "cases"
+        ],
+        "file": "Wiki/names.json",
+        "label": "명단 검사에 쓴 입력은 {value}가지입니다.",
+        "test": "TEST-FIELD"
+      },
+      {
+        "id": "history-paths",
+        "path": [
+          "paths"
+        ],
+        "file": "Wiki/history.json",
+        "label": "완료에서 직전 문장으로 돌아간 경로는 {value}개입니다.",
+        "test": "TEST-FIELD"
+      },
+      {
+        "id": "history-holds",
+        "path": [
+          "blocked"
+        ],
+        "file": "Wiki/history.json",
+        "label": "빈 이력, 미관측, 끝 문장 불일치로 복원하지 않은 사례는 {value}개입니다.",
         "test": "TEST-FIELD"
       }
     ],
@@ -889,6 +1067,33 @@
         "id": "human-review",
         "subject": "human-review",
         "value": "pending",
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "names-inputs",
+        "subject": "names-inputs",
+        "value": 9,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "history-paths",
+        "subject": "history-paths",
+        "value": 2,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "history-holds",
+        "subject": "history-holds",
+        "value": 3,
         "inline": true,
         "after": [
           "test/TEST-FIELD"

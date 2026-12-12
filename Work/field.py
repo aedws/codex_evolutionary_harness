@@ -67,9 +67,9 @@ limits=json.loads(run(["journey/boundary.py"]))
 need(limits["replay"]==22 and limits["history_refusals"]==8 and
      limits["invalid_observations"]==3 and limits["unbound_versions"]==3 and
      limits["changed_limit_claims"]==2)
-need(digest("assets/decision.gif")=="80145c3e43ff336a09d63bcbb508402e8da7330c6b4a87baf763bcc5f41c0e8d")
-need(digest("assets/decision.png")=="fd51835a6e155bb83bd15dcc79b262a71d369785739096c9261b0ff1828cc648")
-need(digest("Wiki/change.json")=="d5cf4779015d946117bfdd3d5dc9fe336f15cdae3756d95d6674141d37d45753")
+need(digest("assets/decision.gif")=="944f4d8cab53d8a1ef37d0793963eb3c71041a3319339cb29f50dd7c217b6430")
+need(digest("assets/decision.png")=="95cc054eb4590115a6305d8b8b9cb2710ea4e9d7c84389b5765ff7d1bb5b3fe0")
+need(digest("Wiki/change.json")=="a8a8a4b1d659cf10c56b4e3417d5ec42eb5b7e47a3272312243ec2f8d1e89298")
 sys.path.insert(0,str(Path.cwd()/"journey"))
 from trial_data import CODE, EDIT, CASES
 from boundary import scope, evaluate
@@ -102,4 +102,19 @@ lean=wiki_lean.executable()
 proof=subprocess.run([lean,"promotion/Eligibility.lean"],check=True,stdout=subprocess.PIPE,
                      timeout=60,encoding="utf8")
 need(proof.stdout.count("does not depend on any axioms")==4 and "sorry" not in program)
+need(digest("Wiki/names.json")=="682f65209c10a8af554b07f00302ab62d5c311ecaf8358317b69f61938ba0ccc")
+from names import replay
+for key in ["head","map","snapshot","proof","preview","automatic_discovery"]:
+    fake=load("Wiki/names.json")
+    if key in fake:
+        fake[key]="0"*64
+    else:
+        fake["coverage"][key]=[] if key=="preview" else True
+    try: replay(fake)
+    except ValueError: pass
+    else: raise ValueError("Tampered replay: "+key)
+need("EXPORT_OK" in run(["journey/names.py"]))
+need("HISTORY32_OK" in run(["journey/history_check.py"]))
+claims=json.loads(run(["journey/claims.py"]))
+need(claims["blocked"]>=25 and claims["kept"]>=9 and len(claims["lean"])==64)
 print("EXAMPLE_OK")
