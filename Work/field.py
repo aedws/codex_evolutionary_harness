@@ -32,7 +32,7 @@ need(r["head"]["hash"]==s["product_run"] and r["snapshot"]==s["snapshot"])
 need(s["requirements"]==["cost","dependencies","interactions","metrics"] and s["adopted"] is False)
 need(s["human"]=="pending" and s["prior_failures"]==6 and s["restored"]==digest("Demo/Wiki/objects.html"))
 need(s["cost"]["before"]>s["cost"]["after"]>0)
-need(s["installation"]==load("installation.json")["sha256"] and s["markers"]==236)
+need(s["installation"]=="c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c" and load("installation.json")["sha256"]=="bc718a22480dfead241ae2aa0324b95e4f114c047e65a4b92fee73a42487eb95" and s["markers"]==236)
 need(t["samples"]["DADAZZ"][-2]==t["samples"]["DWSAZZ"][-2] and
      t["samples"]["DADAZZ"][-1]!=t["samples"]["DWSAZZ"][-1])
 def run(args,cwd="."):
@@ -101,7 +101,25 @@ program=Path("promotion/Eligibility.lean").read_text("utf8")
 lean=wiki_lean.executable()
 proof=subprocess.run([lean,"promotion/Eligibility.lean"],check=True,stdout=subprocess.PIPE,
                      timeout=60,encoding="utf8")
-need(proof.stdout.count("does not depend on any axioms")==4 and "sorry" not in program)
+theorems=("passRequiresAll","passRequiresDirect","noAutoAdopt","noBypass","observationLimit","changedVeto","journalCannotCertifyDelivery")
+need(proof.stdout.splitlines()==[f"'{name}' does not depend on any axioms" for name in theorems] and "sorry" not in program)
+need(run(["promotion/agency.py"]).strip()=="AGENCY_OK 24")
+need(gate["machine_blocked"]==52)
+need(digest("Wiki/agency.json")=="6388bd7fe334cad80a88dc1a07b5208b610c7a4b7df833fe04440355a1bba093")
+from cli import contract as feature_contract
+project=load("Work/project.json")
+# Compare the release allowlist with the declared evidence before shipping.
+sys.path.insert(0,str(Path.cwd()/"scripts"))
+import kit
+paths=set(kit.PUBLIC_FILES)|set(kit.optional_files())|{"Wiki/"+k for k in kit.WIKI_FILES}
+paths.update("seed/"+k for k in kit.load_seed()[1])
+for item in project["checks"].values():
+    need(set(item["evidence"])<=paths)
+need({"promotion/agency.py","Wiki/agency.json","Wiki/objects.html","Work/project.json"}<=paths)
+features=[feature_contract(project,k) for k in project["features"]]
+need(len(features)==len(project["objects"])==23)
+for field in ("outputs","effects","recovery","exceptions"):
+    need(len({tuple(card[field]) for card in features})==23 and all("lookup" in c for c in features))
 need(digest("Wiki/names.json")=="682f65209c10a8af554b07f00302ab62d5c311ecaf8358317b69f61938ba0ccc")
 from names import replay
 for key in ["head","map","snapshot","proof","preview","automatic_discovery"]:
@@ -116,7 +134,7 @@ for key in ["head","map","snapshot","proof","preview","automatic_discovery"]:
 need("EXPORT_OK" in run(["journey/names.py"]))
 need("HISTORY32_OK" in run(["journey/history_check.py"]))
 claims=json.loads(run(["journey/claims.py"]))
-need(claims["blocked"]>=77 and claims["kept"]>=25 and len(claims["lean"])==64)
+need(claims["blocked"]>=121 and claims["kept"]>=25 and len(claims["lean"])==64)
 need(run(["journey/installation_checks.py"]).strip()=="CAPABILITIES_OK")
 need(run(["journey/rounds.py"]).strip()=="ROUNDTRIPS_OK")
 need(run(["journey/change_checks.py"]).strip()=="CHANGES_OK 10")

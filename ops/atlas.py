@@ -144,8 +144,14 @@ def _render(p, template, content, tree, pages):
             f'<h3>연결과 근거</h3><ul>{related}</ul></article>')
     for page, rows in sections.items():
         name = "local/" + page
-        extra = "".join(rows).encode()
+        # The original navigation contract allows page names and local fragments separately.
+        jumps = "".join(f'<li><a href="#object-{obj["id"]}">{obj["id"]} · {escape(obj["title"])}</a></li>'
+                        for obj in p["objects"] if pages[obj["id"]] == page)
+        menu = f'<nav><h2>이 페이지의 노드</h2><ul>{jumps}</ul></nav>' if jumps else ""
+        extra = (menu+"".join(rows)).encode()
         outputs[name] = outputs[name].replace(b"</main>", extra + b"</main>")
+        require(all(f'id="object-{i}"'.encode() in outputs[name] for i,target in pages.items()
+                    if target==page),"Missing article")
     return outputs
 
 

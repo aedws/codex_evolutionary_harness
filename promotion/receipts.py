@@ -9,7 +9,11 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/"journey"),str(ROOT/"ops")]
 from records import identity, read as events, safe
-from cli import installed, PIN
+from cli import PIN
+from identity import inventory
+from roundtrip_edit import PAUSE
+OLD="c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
+PINS=dict(old=OLD,new=PIN)
 from trial_data import CODE, EDIT, CHECKER, SOURCE
 from trial_edit import EDITOR, CHANGED, CHECK, SRC
 from measure import need
@@ -34,7 +38,7 @@ def collect(kind,folder):
     for r in rows:
         i,s=r["round"],r["side"]
         copy=safe(folder,str(i)+"/"+s if kind=="table" else f"{s}-{i}")
-        installed(copy)
+        need(inventory(copy)["sha256"]==PINS[s] and OLD!=PIN,"Mixed installation")
         before=events(copy,"runs")
         program=subprocess.check_output([sys.executable,"-B","-X","utf8",".ops/flow.py","proof","source"],
                                         cwd=copy,timeout=90).decode("utf8")
@@ -73,13 +77,17 @@ def validate(records):
         for r,w in zip(rows,pack["witnesses"],strict=True):
             need(type(r["round"]) is int and all(r[k] is True for k in
                  ("restored","recovered","wrong_rejected","proposed","blocked")) and
-                 r["human"]=="pending" and r["installation"]==PIN,"Missing recovery, proposal or isolation")
+                 r["human"]=="pending" and r["installation"]==PINS[r["side"]]==w["policy"]["release"]["sha256"],"Missing recovery, proposal or isolation")
             need([r[k] for k in ("source","edited","checker")]==[sha(x.encode()) for x in
                  (original,edited,checker)],"Different task")
             out=r["now"]
-            need(src in out and "인도 보류" in out and
-                 ("Tools/check.py" in out)==r["both_listed"] and
-                 (r["side"]!="new" or r["both_listed"] is True),"Incomplete file list")
+            changed=CHECK+PAUSE if kind=="text" else CHECKER.replace("if len(cases) != 6:","if not len(cases) == 6:")
+            need(r["changed_checker"]==sha(changed.encode()) and r["both_listed"] is True,"Wrong checker")
+            for name,x,y in ((src,"source","edited"),("Tools/check.py","checker","changed_checker")):
+                a,b=(r[x],r[y]) if kind=="table" else (r[y],r[x])
+                line=f"{name}  {a[:12]} → {b[:12]}"
+                need(line in out and "인도 보류" in out and line+"\n  이전 "+a+"\n  현재 "+b in r["now_details"],
+                     "Incomplete change view")
             summary=verify_step(r)
             need(type(summary["wall_ns"]) is int and summary["wall_ns"]>=summary["max_ns"],"Invalid elapsed time")
             summaries.append(dict(project=kind,side=r["side"],round=r["round"],**summary))
@@ -94,6 +102,11 @@ def validate(records):
                 a,b=log[i]["data"],log[i+1]["data"]
                 need(a["attempt"]==b["attempt"] and a["target"]==b["target"]
                      and a["inputs"][src]==r["source" if i in (0,8) else "edited"],"Changed execution")
+                if r["side"]=="new":
+                    need(identity(a["rule"])==a["policy"] and a["rule"]["release"]["sha256"]==PIN and
+                         identity(a["review"])==a["rule"]["review"] and
+                         all(a["review"]["sources"][k]==v for k,v in a["rule"]["verifiers"].items()),
+                         "Crossed historical review")
                 if i==4:
                     need(b["cancelled"] is True and not b["results"],"Missing interrupted trial")
                 else:

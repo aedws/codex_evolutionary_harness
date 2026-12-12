@@ -38,6 +38,8 @@ structure Evidence where
   risks : Risks
   repeatable : Bool
   noRegressions : Bool
+  cognitiveIndependence : Bool
+  expressionFreedom : Bool
 
 structure Comparison where
   baseline : Nat
@@ -76,7 +78,7 @@ def confirmed (c : Comparison) : List Response → Bool
 
 def candidate (e : Evidence) (old new : Cost) (c : Comparison) (rs : List Response) : Bool :=
   e.sameTask && e.fullTests && e.preserved && allRisks e.risks &&
-  e.repeatable && e.noRegressions && lower old new && confirmed c rs
+  e.repeatable && e.noRegressions && e.cognitiveIndependence && e.expressionFreedom && lower old new && confirmed c rs
 
 def adopt (eligible authorized : Bool) : Bool :=
   eligible && authorized
@@ -91,10 +93,13 @@ theorem passRequiresAll (e : Evidence) (o n : Cost) (c : Comparison) (rs : List 
     e.risks.waitTime = true ∧ e.risks.dependencies = true ∧
     e.risks.distortion = true ∧ e.risks.history = true ∧
     e.repeatable = true ∧ e.noRegressions = true ∧
+    e.cognitiveIndependence = true ∧ e.expressionFreedom = true ∧
     noMore o n = true ∧ n ≠ o ∧ 0 < n.actions ∧ confirmed c rs = true := by
   have h7 := both h
   have h6 := both h7.1
-  have h5 := both h6.1
+  have free := both h6.1
+  have cog := both free.1
+  have h5 := both cog.1
   have h4 := both h5.1
   have h3 := both h4.1
   have h2 := both h3.1
@@ -104,7 +109,7 @@ theorem passRequiresAll (e : Evidence) (o n : Cost) (c : Comparison) (rs : List 
   have r1 := both r2.1
   have active := both h6.2
   have k := both active.1
-  exact ⟨h1.1, h1.2, h2.2, r1.1, r1.2, r2.2, r3.2, h4.2, h5.2,
+  exact ⟨h1.1, h1.2, h2.2, r1.1, r1.2, r2.2, r3.2, h4.2, h5.2, cog.2, free.2,
          k.1, of_decide_eq_true k.2, of_decide_eq_true active.2, h7.2⟩
 
 theorem passRequiresDirect (e : Evidence) (o n : Cost) (c : Comparison) (rs : List Response)
@@ -128,13 +133,15 @@ theorem noBypass (authorized : Bool) : adopt false authorized = false := by
   cases authorized <;> rfl
 
 namespace Examples
-def good : Evidence := ⟨true, true, true, ⟨true, true, true, true⟩, true, true⟩
+def good : Evidence := ⟨true, true, true, ⟨true, true, true, true⟩, true, true, true, true⟩
 def before : Cost := ⟨1,20,3,0,0,0⟩
 def after : Cost := ⟨1,1,3,0,0,0⟩
 def view : Comparison := ⟨1,2,3,4,5,6,7⟩
 def input : Response := ⟨view, .direct, .less, 8⟩
 
 example : candidate good before after view [input] = true := by decide
+example : candidate {good with cognitiveIndependence := false} before after view [input] = false := by decide
+example : candidate {good with expressionFreedom := false} before after view [input] = false := by decide
 example : candidate good before before view [input] = false := by decide
 example : candidate good before {after with setup := 1} view [input] = false := by decide
 example : candidate good before {after with retries := 1} view [input] = false := by decide
@@ -174,3 +181,42 @@ end Examples
 #print axioms passRequiresDirect
 #print axioms noAutoAdopt
 #print axioms noBypass
+
+
+-- 같은 입력으로 관찰되는 두 경우의 정답이 다르면, 그 입력만 받는 전함수는 둘 다 맞힐 수 없다.
+theorem observationLimit {World Observation Answer : Type}
+    (observe : World → Observation) (truth : World → Answer)
+    (a b : World) (same : observe a = observe b) (diff : truth a ≠ truth b)
+    (predict : Observation → Answer) :
+    ¬ (predict (observe a) = truth a ∧ predict (observe b) = truth b) := by
+  intro h
+  exact diff (h.1.symm.trans ((congrArg predict same).trans h.2))
+
+-- 관측 가능한 기록을 버려서 생긴 한계는 위 정리의 대상이 아니다.
+structure Capture where
+  reviewed : Nat
+  current : Nat
+  independent : Bool
+  checked : Bool
+
+def mayDeliver (s : Capture) : Bool :=
+  decide (s.reviewed = s.current) && s.independent && s.checked
+
+theorem changedVeto (s : Capture) (h : s.reviewed ≠ s.current) : mayDeliver s = false := by
+  have q : decide (s.reviewed = s.current) = false := decide_eq_false h
+  unfold mayDeliver
+  rw [q]
+  rfl
+
+-- 기록이 같아도 물건의 실제 전달 여부는 외부 관측이다.
+structure Handoff where
+  journal : Nat
+  physical : Bool
+
+theorem journalCannotCertifyDelivery (f : Nat → Bool) (n : Nat) :
+    ¬ (f n = true ∧ f n = false) :=
+  observationLimit Handoff.journal Handoff.physical ⟨n,true⟩ ⟨n,false⟩ rfl (show true ≠ false from by decide) f
+
+#print axioms observationLimit
+#print axioms changedVeto
+#print axioms journalCannotCertifyDelivery

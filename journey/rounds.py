@@ -4,7 +4,9 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from cli import ROOT, PIN
+from cli import ROOT
+# Archived comparison; fresh installations are checked by promotion/receipts.py.
+PIN="c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
 
 REPORTS={
     "data/report.json":"2db835f0fb6d4b126a2aef09dc6b8eb13765aa8d13c47bca55a51ca490a131cc",

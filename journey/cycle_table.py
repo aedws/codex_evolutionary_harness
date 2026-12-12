@@ -12,12 +12,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import perf_counter_ns
 
+from cli import PIN
 from roundtrip_data import FLOW, PY, interrupt, invoke, trial
 from trial_data import CHECKER, CODE, EDIT, ROOT, SOURCE, digest, need, write
 
 CHECK = "Tools/check.py"
 REQUEST = "빈 열 이름을 거부하되 원래 행 번호도 알려 줘."
 COMMAND = "journey/cli.py"
+BASELINE_PIN = "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
 
 
 class Trace:
@@ -88,6 +90,20 @@ def git(root, *args):
     return result.stdout.splitlines()
 
 
+def check_changes(answer, details, expected):
+    """Bind each old and current digest to its own path, in both CLI views."""
+    for output in (answer, details):
+        need("인도 보류" in output and "2건 변경" in output, "Expected two blocked changes")
+    for path, old, new in expected:
+        need(old != new, "Unchanged fixture")
+        suffix = f"{path}  {old[:12]} → {new[:12]}"
+        for output in (answer, details):
+            need(output.count(path) == 1 and any(line.endswith(suffix) for line in output.splitlines()),
+                 "Incorrect change or digest prefix: " + path)
+        need(f"{suffix}\n  이전 {old}\n  현재 {new}\n" in details + "\n",
+             "Unbound old or current digest: " + path)
+
+
 def additional(tool, root, row):
     source, checker = root / SOURCE, root / CHECK
     need(source.read_bytes() == CODE.encode() and checker.read_bytes() == CHECKER.encode(),
@@ -96,7 +112,7 @@ def additional(tool, root, row):
     git(root, "add", "--", SOURCE, CHECK)
     query = ["MOD", "--project", str(root)]
     stable = {name: digest(root / name) for name in
-              ("Work/runs.jsonl", "Work/project.json", "Work/review.json",
+              ("Work/runs.jsonl", "Work/project.json", "Work/review.json", "Work/policy.json",
                "Work/agents.jsonl", "Wiki/objects.html", "Work/projection.json")}
     proposal = json.loads(invoke(tool, COMMAND, "explore", *query, "--propose", REQUEST))
     draft = proposal["draft"]
@@ -112,10 +128,11 @@ def additional(tool, root, row):
         changed = digest(checker)
         need(changed != row["checker"] and digest(source) == row["edited"], "No second edit")
         answer = invoke(tool, COMMAND, "now", *query, blocked=True)
-        listed = SOURCE in answer and CHECK in answer
+        details = invoke(tool, COMMAND, "now", *query, "--details", blocked=True)
+        check_changes(answer, details, [(SOURCE, row["source"], digest(source)),
+                                        (CHECK, row["checker"], changed)])
         names = git(root, "diff", "--name-only")
-        need(set(names) == {SOURCE, CHECK} and SOURCE in answer and "인도 보류" in answer
-             and listed == (row["side"] == "new"), "Incorrect changed-file view")
+        need(set(names) == {SOURCE, CHECK}, "Incorrect changed-file view")
         status = json.loads(invoke(root, FLOW, "ready", blocked=True))
         need(status["delivery"] == "blocked" and status["human"] == "pending", "Edit not blocked")
     finally:
@@ -129,8 +146,9 @@ def additional(tool, root, row):
          and ready["delivery"] == "eligible_local" and ready["human"] == "pending"
          and digest(source) == row["source"] and digest(checker) == row["checker"]
          and all(digest(root / k) == v for k, v in stable.items()), "Unexpected state change")
-    row.update(proposed=True, blocked=True, both_listed=listed, changed_checker=changed,
-               git=names, now=answer, restored_now=final, journals=stable, proposal=draft["knowledge"])
+    row.update(proposed=True, blocked=True, both_listed=SOURCE in answer and CHECK in answer,
+               changed_checker=changed, git=names, now=answer, now_details=details,
+               restored_now=final, journals=stable, proposal=draft["knowledge"])
 
 
 def audit(root, row):
@@ -163,6 +181,8 @@ def cycle(number, side, tool, stage):
     sys.setprofile(trace.observe)
     try:
         row = trial(number, side, tool, stage)
+        need(row["installation"] == {"old": BASELINE_PIN, "new": PIN}[side],
+             "Installation does not match the selected version")
         additional(tool, root, row)
     finally:
         sys.setprofile(None)
@@ -178,7 +198,7 @@ def cycle(number, side, tool, stage):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline", type=Path, required=True, help="Trusted 3.3 source")
+    parser.add_argument("--baseline", type=Path, required=True, help="Trusted 3.4 source")
     parser.add_argument("--out", type=Path, required=True, help="New folder, outside both sources")
     args = parser.parse_args()
     old = args.baseline.resolve(strict=True)
@@ -202,10 +222,13 @@ def main():
             jobs = [pool.submit(cycle, n, side, tool, stage) for n, stage in enumerate(stages, 1)]
             rows.extend(job.result() for job in jobs)
             print("TABLE_PAIR_OK", side, flush=True)
+    need([(r["side"], r["round"], r["installation"]) for r in rows] ==
+         [(side, n, pin) for side, pin in (("old", BASELINE_PIN), ("new", PIN)) for n in (1, 2)],
+         "Missing or mixed installations")
     events = [event for row in rows for event in (
         row["initial"], row["edited_head"], row["started"], row["closed"], row["retry"]["head"], row["head"])]
     need(len(set(events)) == 24 and all(len({r[key] for r in rows}) == 1
-         for key in ("source", "edited", "checker", "changed_checker", "cases", "installation")),
+         for key in ("source", "edited", "checker", "changed_checker", "cases")),
          "Repeated execution or different task")
     report = json.dumps(dict(rows=rows, scope="isolated exercise; synthetic reviews", human="pending"),
                         ensure_ascii=False, indent=2)

@@ -1,6 +1,6 @@
 """Two installations per version. Run only with synthetic reviews, in fresh copies.
 
-py -3.12 -B journey/cycle_text.py --baseline ../Candidate33 --out ../verify34/text/A
+py -3.12 -B journey/cycle_text.py --baseline ../Candidate34 --out ../verify35/text/A
 """
 import argparse
 import hashlib
@@ -18,6 +18,8 @@ from roundtrip_edit import PAUSE, flow, interrupt, review, run, verify
 from trial_edit import CASES, CHANGED, CHECK, EDITOR, FLOW, ROOT, SRC, need, play, sha, write
 
 TEST = "Tools/check.py"
+BASELINE_PIN = "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
+VERSIONS = {"old": "3.4", "new": "3.5"}
 REQUEST = "되돌린 문장을 다시 적용하는 기능을 추가해 주세요."
 HEADS = ("initial", "edited_head", "started", "closed", "head")
 KINDS = ("setup", "lookup", "retry", "interrupt", "other")
@@ -25,6 +27,27 @@ KINDS = ("setup", "lookup", "retry", "interrupt", "other")
 
 def digest(text):
     return hashlib.sha256(text.encode("utf8")).hexdigest()
+
+
+def installation(side):
+    need(side in VERSIONS and PIN != BASELINE_PIN, "Different installations required")
+    return BASELINE_PIN if side == "old" else PIN
+
+
+def verify_changes(summary, details, pairs):
+    # This exercise observes the change back to the original editor and checker.
+    for text, expanded in ((summary, False), (details, True)):
+        lines = text.splitlines()
+        need(lines and lines[0].startswith("인도 보류") and re.search(r"(?<!\d)2건 변경", lines[0]),
+             "Both files must block delivery")
+        for label, path, old, new in pairs:
+            entry = f"{label} 수정 · {path}  {old[:12]} → {new[:12]}"
+            need(old != new and text.count(path) == 1 and entry in lines,
+                 "Wrong changed path or revision: " + path)
+            if expanded:
+                i = lines.index(entry)
+                need(lines[i+1:i+3] == ["  이전 " + old, "  현재 " + new],
+                     "Full digests do not match the file: " + path)
 
 
 class Trace:
@@ -86,6 +109,9 @@ def cli(tool, root, action, *args, code):
 
 def exercise(tool, trace, side, index):
     root = trace.root
+    expected_pin = installation(side)
+    need(json.loads((tool / "installation.json").read_bytes())["sha256"] == expected_pin,
+         "Wrong distribution for " + side)
     trial = play(tool, root)
     product, checker, ledger = root / SRC, root / TEST, root / "Work/runs.jsonl"
     for file in (product, checker, root / "Work/project.json"):
@@ -115,13 +141,17 @@ def exercise(tool, trace, side, index):
     need(retry["snapshot"] == started["data"]["target"], "Retry input changed")
     retry_policy = json.loads((root / "Work/policy.json").read_bytes())
     trace.phase = "both-changed"
+    old_product, old_checker = sha(product), sha(checker)
+    need(old_product == edited["source"] and old_checker == digest(CHECK + PAUSE),
+         "Unexpected editor inputs after retry")
     write(product, EDITOR)
     write(checker, CHECK)
+    pairs = [("제품", SRC, old_product, sha(product)), ("검사", TEST, old_checker, sha(checker))]
     before = sha(ledger)
     answer = cli(tool, root, "now", code=1)
-    both = SRC in answer and TEST in answer
-    need("인도 보류" in answer and SRC in answer and both == (side == "new")
-         and str(root) not in answer and str(tool) not in answer
+    details = cli(tool, root, "now", "--details", code=1)
+    verify_changes(answer, details, pairs)
+    need(all(str(root) not in text and str(tool) not in text for text in (answer, details))
          and sha(ledger) == before, "Incorrect changed-file summary")
     need(flow(root, "ready", fail=True)["delivery"] == "blocked", "Old approval reused")
     trace.phase = "restore"
@@ -137,7 +167,8 @@ def exercise(tool, trace, side, index):
     unchanged = [sha(p) for p in (ledger, product, checker, root / "Work/project.json")]
     found = json.loads(cli(tool, root, "explore", "--propose", REQUEST, code=0))
     draft = found["draft"]
-    need(found["delivery"] == "eligible_local" and found["exploration"]["changes"] is False
+    need(found["version"] == VERSIONS[side] and draft["basis"]["installation"] == expected_pin
+         and found["delivery"] == "eligible_local" and found["exploration"]["changes"] is False
          and draft["request"] == REQUEST and draft["anchors"] == ["MOD"]
          and draft["knowledge"] == "UNKNOWN" and draft["execution"] is False
          and draft["approved"] is False and draft["delivery"] == "unverified"
@@ -159,12 +190,13 @@ def exercise(tool, trace, side, index):
          and events[8]["data"]["policy"] == identity(final_policy)
          and final_policy["verifiers"][TEST] == sha(checker)
          and flow(root, "head")["hash"] == final["head"]
-         and flow(root, "inventory")["sha256"] == trial["install"] == PIN, "Ledger mismatch")
+         and flow(root, "inventory")["sha256"] == trial["install"] == expected_pin, "Ledger mismatch")
     return dict(side=side, round=index, **final, retry=retry, initial=initial["head"],
                 edited_head=edited["head"], started=started["hash"], closed=closed["hash"],
                 interrupted_exit=exit_code, restored=True, recovered=True, wrong_rejected=True,
-                proposed=True, blocked=True, both_listed=both, source=sha(product),
-                edited=edited["source"], checker=sha(checker), edited_checker=digest(CHECK + PAUSE),
+                proposed=True, blocked=True, both_listed=SRC in answer and TEST in answer, source=sha(product),
+                edited=edited["source"], checker=sha(checker), edited_checker=old_checker,
+                changed_checker=old_checker, now_details=details, version=found["version"],
                 installation=trial["install"], human="pending", steps=trace.steps, writes=trace.writes,
                 ledger=sha(ledger), events=len(events), cases=len(CASES), now=answer,
                 policy=identity(final_policy), retry_policy=identity(retry_policy),
@@ -177,12 +209,21 @@ def validate(rows):
     ids = set()
     for r in rows:
         need(all(r[k] is True for k in ("restored","recovered","wrong_rejected","proposed","blocked"))
-             and r["both_listed"] is (r["side"] == "new") and r["human"] == "pending"
+             and r["both_listed"] is True and r["human"] == "pending"
+             and r["version"] == VERSIONS[r["side"]] and r["installation"] == installation(r["side"])
              and type(r["interrupted_exit"]) is int and r["interrupted_exit"] != 0
              and r["source"] == digest(EDITOR) and r["edited"] == digest(CHANGED)
-             and r["checker"] == digest(CHECK) and r["edited_checker"] == digest(CHECK + PAUSE)
+             and r["checker"] == digest(CHECK) and r["edited_checker"] == r["changed_checker"] == digest(CHECK + PAUSE)
              and {s["kind"] for s in r["steps"]} == set(KINDS)
              and all(type(s["ns"]) is int and s["ns"] > 0 for s in r["steps"]), "Bad trial")
+        verify_changes(r["now"], r["now_details"],
+                       [("제품", SRC, r["edited"], r["source"]),
+                        ("검사", TEST, r["changed_checker"], r["checker"])])
+        views = [s for s in r["steps"] if s["phase"] == "both-changed" and s["cmd"].startswith(
+            "py -3.12 -B journey/cli.py now MOD ")]
+        need(len(views) == 2 and all(s["code"] == 1 and s["output"] == digest(r[field] + "\n")
+             and s["cmd"].endswith("--details") == (field == "now_details")
+             for s, field in zip(views, ("now", "now_details"))), "Unbound editor output")
         for value in [*(r[k] for k in HEADS), r["ledger"], r["snapshot"], r["proof"],
                       *(r["retry"][k] for k in ("head","proof","snapshot"))]:
             need(re.fullmatch("[a-f0-9]{64}", value) and value not in ids and value != "0"*64,

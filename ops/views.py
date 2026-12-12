@@ -111,6 +111,15 @@ def logic_view(p,s):
 <p>자유롭게 쓴 설명의 의미와 문장 흐름은 독자가 별도로 검토합니다. <code>{esc(p["command"])} proof</code>로 다시 검사할 수 있습니다.</p></article>"""
 
 
+def feature(p,i,pair):
+    card=p.get("features",{}).get(i)
+    if not card:return ""
+    labels=dict(inputs="입력",conditions="조건과 조합",outputs="결과",effects="변화와 부작용",
+                exceptions="예외",recovery="복구 범위",unknown="미확인")
+    return '<article><h2>기능 사용 계약</h2><dl>'+''.join(
+        pair(title," · ".join(card[k])) for k,title in labels.items())+'</dl></article>'
+
+
 def render(p,s):
     esc=lambda v:html.escape(str(v),quote=True)
     objs={o["id"]:o for o in p["objects"]}
@@ -168,7 +177,7 @@ CLI는 이 프로젝트의 이름, 별칭, 목적과 판정 기준을 검색합�
 <article><h2>다음 행동</h2><p>{esc(o["next"])}</p>
 <dl>{pair("담당",o["owner"])}{pair("판정 기준",o["criteria"])}{pair("확인할 수 없는 부분",o["limit"])}</dl>
 <details><summary>설명의 출처와 명령</summary><p>{esc(o["source"])}</p><code>{esc(p["command"])} view {i}</code></details></article>
-<article id="{i}-proof"><h2>검사 근거</h2><p>{esc(claim["reason"])}</p>""")
+{feature(p,i,pair)}<article id="{i}-proof"><h2>검사 근거</h2><p>{esc(claim["reason"])}</p>""")
         for test in o["tests"]:
             item=s["provenance"].get(test,{})
             links=""

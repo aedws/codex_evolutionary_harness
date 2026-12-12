@@ -96,6 +96,53 @@ def read_text(source, wiki=False):
     return "".join(parser.parts)
 
 
+class Prose(Presentation):
+    """Published Markdown subset. Keep closed disclosures apart from initial prose."""
+    def __init__(self):
+        super().__init__(False)
+        self.disclosures = []
+        self.lines = []
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if tag == "details":
+            self.disclosures.append("open" in dict(attrs))
+
+    def handle_endtag(self, tag):
+        super().handle_endtag(tag)
+        if tag == "details":
+            self.disclosures.pop()
+
+    def handle_data(self, text):
+        if {"head", "title", "pre", "code"} & set(self.stack):
+            return
+        for line in text.splitlines():
+            if line.strip():
+                self.lines.append((line, all(self.disclosures)))
+
+
+def prose_lines(source):
+    """Exclude code examples, HTML comments and hidden elements from display checks."""
+    rows = []
+    delimiter = None
+    for line in source.splitlines():
+        if delimiter:
+            if re.fullmatch(r" {0,3}" + delimiter[0] + "{%s,}" % len(delimiter) + r"[ \t]*", line):
+                delimiter = None
+            continue
+        start = re.match(r" {0,3}(\x60{3,}|~{3,})", line)
+        if start:
+            delimiter = start[1]
+        elif not line.startswith(("    ", "\t")):
+            rows.append(line)
+    parser = Prose()
+    parser.feed("\n".join(rows))
+    parser.close()
+    if parser.stack or delimiter:
+        raise ValueError("펼침 요소 또는 코드 예시가 끝나지 않았습니다.")
+    return parser.lines
+
+
 def check_css(data):
     if sha256(data.replace(b"\r\n", b"\n")).hexdigest() != CSS:
         raise ValueError("위키 표시 규칙 변경 · 새 스타일을 별도로 검토하세요.")

@@ -8,13 +8,13 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"ops"))
-from records import safe
+from records import safe, key
 from identity import inventory
 
-PIN = "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
+PIN = "bc718a22480dfead241ae2aa0324b95e4f114c047e65a4b92fee73a42487eb95"
 LOCAL = {
-    "journey/cli.py":"4acdfdd43c31423de52096b3490f32efd97c23765c1894e46bc3dbd962846b4d",
-    "journey/now.py":"36f6ffc22270f046a94cc0978acca0a31892ac300165b5b82ae09bd20bc04f3f",
+    "journey/cli.py":"00877604a6067892428cc9c759e029a2cee181fdc6fd9a06d76961140c68d68e",
+    "journey/now.py":"0490f9a1dfd0c0fb3afd3ee64a220cbfdfdcc36a729f1a7d22f8adede606c345",
     "journey/desk.py":"006a49c239ebf5718c0f58e2c2949530ec117dd64f93bf2ec3a2e09ded42f560",
     "journey/panel.html":"2301cb0dcd5965c6102414e03d786dd139e32b7a21119af212b564f216582f22",
 }
@@ -63,7 +63,7 @@ def inspect(root,tool=ROOT,bundle="Tools/portcli/cli.py"):
         if inventory(root)["sha256"]!=PIN:
             return info
         data=entry(root,".ops/flow.py")
-        if sha256(data).hexdigest()!="10646ca5bbb429e9768315c3423861e5547859030d931e9145be11229f0a73bb":
+        if sha256(data).hexdigest()!="a1db7c6fbf4158ee7d240c71e579df1571ecc5ce2496bb62ce4ffefd8bfa5e14":
             return info
         verbs=choices(data,"cmd")
         if "ready" not in verbs:
@@ -83,8 +83,15 @@ def inspect(root,tool=ROOT,bundle="Tools/portcli/cli.py"):
         plan=safe(root,"Work/project.json")
         if plan.exists():
             spec=json.loads(entry(root,"Work/project.json"))
-            if any(obj["id"]=="MOD" for obj in spec["objects"]):
-                info["commands"].append("하네스 폴더 · py -3.12 -B journey/cli.py now MOD --project <프로젝트경로>")
+            names=[key(obj["id"]) for obj in spec["objects"]]
+            if len(set(names))!=len(names):raise ValueError("Duplicate ID")
+            modules=[obj["id"] for obj in spec["objects"] if obj.get("type")=="Module" or
+                     ("type" not in obj and obj["id"]=="MOD")]
+            info["modules"]=modules
+            for name in modules:
+                info["commands"].append(f"하네스 폴더 · py -3.12 -B journey/cli.py now {name} --project <프로젝트경로>")
+        else:
+            info["setup"]="프로젝트 설정 전 · py -3.12 -B .delivery/delivery.py prepare 후 py -3.12 -B .ops/start.py --help"
     except ERRORS:
         pass
     return info
@@ -94,6 +101,7 @@ def explain(info):
     if not info["installation"]:
         return "설치 미확인 · 원본 지문과 설치 폴더를 먼저 확인하세요. 실행 명령은 보류합니다."
     lines=["지금 상태를 확인하려면 해당 폴더에서 실행하세요.",*info["commands"]]
+    if "setup" in info:lines.insert(0,info["setup"])
     if not info["harness"]:
         lines.append("하네스 파일 미확인 · 프로젝트에 설치한 도구만 안내합니다.")
     if info["bundled"]!="absent":

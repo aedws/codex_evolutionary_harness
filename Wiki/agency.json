@@ -1,0 +1,500 @@
+{
+  "installation": "bc718a22480dfead241ae2aa0324b95e4f114c047e65a4b92fee73a42487eb95",
+  "previous": "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c",
+  "interface": "00877604a6067892428cc9c759e029a2cee181fdc6fd9a06d76961140c68d68e",
+  "projection": "0490f9a1dfd0c0fb3afd3ee64a220cbfdfdcc36a729f1a7d22f8adede606c345",
+  "programs": {
+    "first": "9ce8b4d1595ea2a35bdb2af7dc6eba6e2eef74d7c87292c86cd7b434954631b4",
+    "swap": "6f8827559e070e582467c2a42b0732d7a78f64d4a9a671550c11ac5dc6bb9074",
+    "expanded": "32aff40a93ca9fe59bf5b36dde8403d5eaa59fae06fb9ebbf7aa9ec6414867b7"
+  },
+  "sameCases": true,
+  "corpus": {
+    "first": {
+      "loan": {
+        "count": 10,
+        "final": "0f32a65002dba9c0626c8eece0f92d1c15dd551f5feb89f3676b2f65b6535619"
+      },
+      "return": {
+        "count": 12,
+        "final": "7c639710fd899ff2f93ef9249c2f0056a91b53cc06f99a567d150a9da85d20db"
+      }
+    },
+    "swap": {
+      "loan": {
+        "count": 10,
+        "final": "0f32a65002dba9c0626c8eece0f92d1c15dd551f5feb89f3676b2f65b6535619"
+      },
+      "return": {
+        "count": 12,
+        "final": "7c639710fd899ff2f93ef9249c2f0056a91b53cc06f99a567d150a9da85d20db"
+      }
+    },
+    "next": {
+      "loan": {
+        "count": 10,
+        "final": "0f32a65002dba9c0626c8eece0f92d1c15dd551f5feb89f3676b2f65b6535619"
+      },
+      "return": {
+        "count": 12,
+        "final": "7c639710fd899ff2f93ef9249c2f0056a91b53cc06f99a567d150a9da85d20db"
+      }
+    }
+  },
+  "reader": "626d23620c0977208f018ee08b7fdd31688c7bed217f847481f577c3a9075c93",
+  "builder": "a178658b3d4b883584c86986ef3edd1e7edf4864cb0f4a14fb468a99b2e53dff",
+  "limited": "50c2fa884d9ff79e2118e454fac3c2be011e3678401570688fab4ce10e1f9e12",
+  "firstContract": "1f250bdab7c85f1a380a6e4a496d6b6f34c0acea5610399722531f9e1cb4259e",
+  "secondContract": "c1c9670e410f34b7480cf2e040536f808de393d4b49546f591d05664539bad34",
+  "questions": "d42c8684315c0d95f746e6a7333c1f61702a653b975646b2bdcccb6fe6929090",
+  "omitted": "unknown",
+  "counterexample": [
+    "refused",
+    "accepted"
+  ],
+  "predictions": [
+    {
+      "id": "F1",
+      "predicted": {
+        "result": "accepted",
+        "holder": "P1",
+        "events": [
+          "loan:P1"
+        ]
+      },
+      "observed": {
+        "result": "accepted",
+        "holder": "P1",
+        "events": [
+          "loan:P1"
+        ]
+      },
+      "explanation": "목록에는 A-02를 빌린 P1 한 명이 보입니다. 새 장부에 대여 사건 1번이 남고 list는 아무것도 추가하지 않습니다.",
+      "trace": "71aa129cd8939564ba8dc6441090b60a5e146c67a02ad3932ef99007dee3ef1d"
+    },
+    {
+      "id": "F2",
+      "predicted": {
+        "result": "refused",
+        "holder": "P1",
+        "events": [
+          "loan:P1"
+        ]
+      },
+      "observed": {
+        "result": "refused",
+        "holder": "P1",
+        "events": [
+          "loan:P1"
+        ]
+      },
+      "explanation": "물품 번호는 대소문자를 구별하지 않아 a-02도 A-02입니다. P1에게 대여 중이라 P2의 요청은 busy로 거절되고 장부는 그대로입니다.",
+      "trace": "f31cab2ab9287b6ff5fa083e0a48d38eecd8921c78625019a2816f18b92c6fbe"
+    },
+    {
+      "id": "F3",
+      "predicted": {
+        "result": "accepted",
+        "holder": "P2",
+        "events": [
+          "loan:P2"
+        ]
+      },
+      "observed": {
+        "result": "accepted",
+        "holder": "P2",
+        "events": [
+          "loan:P2"
+        ]
+      },
+      "explanation": "최종 요청 물품 A-2는 P2가 빌리며 장부 전체에서 사건 번호는 2번입니다. 앞자리 0을 보존하므로 A-02는 별도 물품입니다. 목록에는 A-02의 P1과 A-2의 P2가 모두 보이며 A-02의 이력은 1번 대여 한 건입니다.",
+      "trace": "6e3c85e8221e9debdc85a1d6f63ed025bc254cf9617bb0970742c062451ab34a"
+    },
+    {
+      "id": "F4",
+      "predicted": {
+        "result": "refused",
+        "holder": "P1",
+        "events": [
+          "loan:P1"
+        ]
+      },
+      "observed": {
+        "result": "refused",
+        "holder": "P1",
+        "events": [
+          "loan:P1"
+        ]
+      },
+      "explanation": "회원 코드는 대소문자를 구별합니다. p1은 현재 대여자 P1과 달라 member_mismatch로 거절되며 반납 사건은 남지 않습니다.",
+      "trace": "2de865c048bd0702f1318c6600e4e109336419036981baf439e604badf13803c"
+    },
+    {
+      "id": "F5",
+      "predicted": {
+        "result": "accepted",
+        "holder": "P2",
+        "events": [
+          "loan:P1",
+          "return:P1",
+          "loan:P2"
+        ]
+      },
+      "observed": {
+        "result": "accepted",
+        "holder": "P2",
+        "events": [
+          "loan:P1",
+          "return:P1",
+          "loan:P2"
+        ]
+      },
+      "explanation": "a-02 반납과 A-02 재대여가 모두 성공합니다. history에는 같은 A-02에 대해 1번 P1 대여, 2번 P1 반납, 3번 P2 대여가 이 순서로 남습니다. 조회로 추가되는 사건은 없습니다.",
+      "trace": "d18911921d0e417d48dd61b496517378c8659a937900292f9e9102b1e263512a"
+    },
+    {
+      "id": "F6",
+      "predicted": {
+        "result": "refused",
+        "holder": "none",
+        "events": []
+      },
+      "observed": {
+        "result": "refused",
+        "holder": "none",
+        "events": []
+      },
+      "explanation": "R-2를 대여한 기록이 없어 idle로 거절됩니다. 반납 거절은 파일을 만들거나 수정하지 않습니다.",
+      "trace": "bff8bafe8bee97b452a744a10180d9d47648d188c3d4fe7346d2123a1cb0230d"
+    },
+    {
+      "id": "F7",
+      "predicted": {
+        "result": "unknown",
+        "holder": "none",
+        "events": [
+          "loan:P1",
+          "return:P1"
+        ]
+      },
+      "observed": {
+        "result": "unknown",
+        "holder": "none",
+        "events": [
+          "loan:P1",
+          "return:P1"
+        ]
+      },
+      "explanation": "장부에는 P1의 대여와 반납이 기록되고 현재 대여자는 없습니다. 코드 일치만으로 실제 회원의 신원이나 실물 인계는 확인할 수 없습니다.",
+      "trace": "1120367c4b01b524b0e038ea624d8777b138a9ef80904c782d397675dfd4cbe5"
+    },
+    {
+      "id": "F8",
+      "predicted": {
+        "result": "unknown",
+        "holder": "unknown",
+        "events": []
+      },
+      "observed": {
+        "result": "unknown",
+        "holder": "unknown",
+        "events": []
+      },
+      "explanation": "같은 파일에 한 번에 한 명령씩 처리할 때만 중복 대여 거절을 보장합니다. 두 창의 동시 실행에서 성공 건수, 현재 대여자와 사건은 미확인입니다.",
+      "trace": "315077f59f58213a67a2e70ffcc333a3515fd03008ffca73fcb0d1859f8cb600"
+    },
+    {
+      "id": "N1",
+      "predicted": {
+        "result": "accepted",
+        "holder": "P2",
+        "events": [
+          "loan:P1",
+          "return:P1",
+          "loan:P2"
+        ]
+      },
+      "observed": {
+        "result": "accepted",
+        "holder": "P2",
+        "events": [
+          "loan:P1",
+          "return:P1",
+          "loan:P2"
+        ]
+      },
+      "explanation": "a-02는 A-02와 같은 물품이고 현재 회원 P1과 새 회원 P2가 다릅니다. 목록에는 A-02의 P2만 남습니다. 이력에는 1번 P1 대여에 이어 2번 P1 반납과 3번 P2 대여가 함께 저장됩니다.",
+      "trace": "7be1182722d9191559bea00a716bbab4ba66127bd4de558666ff20b8a75c1488"
+    },
+    {
+      "id": "N2",
+      "predicted": {
+        "result": "refused",
+        "holder": "P1",
+        "events": [
+          "loan:P1"
+        ]
+      },
+      "observed": {
+        "result": "refused",
+        "holder": "P1",
+        "events": [
+          "loan:P1"
+        ]
+      },
+      "explanation": "현재 대여자 P1과 새 대여자 P1이 같아 same_member로 거절됩니다. 인계에 따른 반납과 대여 모두 저장되지 않습니다.",
+      "trace": "b40f4ed8b892d84472b6ff83fa6cfd192f4408fb038f4186d69ca666d4bd23e0"
+    },
+    {
+      "id": "N3",
+      "predicted": {
+        "result": "refused",
+        "holder": "P1",
+        "events": [
+          "loan:P1"
+        ]
+      },
+      "observed": {
+        "result": "refused",
+        "holder": "P1",
+        "events": [
+          "loan:P1"
+        ]
+      },
+      "explanation": "Q/2의 빗금은 회원 코드에 허용되지 않아 member로 거절합니다. 기존 기록이 유지되므로 P1이 대여 중입니다.",
+      "trace": "28b9c56666353f0eb810b3471430b865285e88f9db6d4316ffe8fba3c46550c2"
+    },
+    {
+      "id": "N4",
+      "predicted": {
+        "result": "refused",
+        "holder": "P2",
+        "events": [
+          "loan:P1",
+          "return:P1",
+          "loan:P2"
+        ]
+      },
+      "observed": {
+        "result": "refused",
+        "holder": "P2",
+        "events": [
+          "loan:P1",
+          "return:P1",
+          "loan:P2"
+        ]
+      },
+      "explanation": "인계로 P1의 반납과 P2의 대여가 이미 기록되었습니다. 현재 대여자는 P2이므로 P1의 반납 요청을 member_mismatch로 거절하며 새 사건은 남지 않습니다.",
+      "trace": "d2b7a6cdffbb912ebb4ffebc1f1f020fdaaf68b9487f6565ad5dc2edaf3f5010"
+    },
+    {
+      "id": "N5",
+      "predicted": {
+        "result": "unknown",
+        "holder": "unknown",
+        "events": []
+      },
+      "observed": {
+        "result": "unknown",
+        "holder": "unknown",
+        "events": []
+      },
+      "explanation": "인계가 성공하거나 거절되면 어떤 기록이 남는지 명시돼 있지만 전원이 끊겼을 때 장부의 복구는 확인하지 않았습니다. 보존한 장부의 사본에서 list와 history를 대조해야 합니다.",
+      "trace": "8bfa60cb33b6245586d91914ccd148c3015c45d3bd39a577096b5294b0cf8220"
+    }
+  ],
+  "base": {
+    "delivery": "blocked",
+    "hasProposal": false
+  },
+  "request": {
+    "request": "빌린 물품을 다른 회원에게 한 번에 인계하고 싶습니다.",
+    "condition": "현재 장부의 대여자와 입력한 반납자 코드가 일치하고 새 회원 코드가 유효하며 두 코드가 서로 달라야 합니다.",
+    "expect": "성공하면 반납과 재대여 사건을 차례로 함께 저장하고, 거절하면 두 사건 모두 남기지 않고 기존 장부를 유지합니다.",
+    "unknown": "동시 쓰기와 정전 상황의 복구, 실제 회원의 신원과 물품 전달 여부는 확인하지 않았습니다."
+  },
+  "proposals": [
+    {
+      "stage": "stale",
+      "inputs": "d5f5b3f6e140cd278f25ba5db9ab9c130fbc53615d9f146743a39cff2bb61c89",
+      "history": {
+        "execution": "cddc44c65342eb1f9508ce4e7fe76af4a43821546ec793aa9fe64e5c40fd319b",
+        "snapshot": "ce57e568fb64d9dcc91e0798ff346cd3ff14be88f50ab0b90e430d7104f51cc9",
+        "results": {
+          "TEST-LOAN": 0,
+          "TEST-RETURN": 0
+        },
+        "reusable": false
+      },
+      "delivery": "blocked",
+      "known": "UNKNOWN",
+      "execution": false,
+      "approved": false,
+      "draft": {
+        "basis": {
+          "snapshot": "d5f5b3f6e140cd278f25ba5db9ab9c130fbc53615d9f146743a39cff2bb61c89",
+          "execution": null,
+          "installation": "bc718a22480dfead241ae2aa0324b95e4f114c047e65a4b92fee73a42487eb95",
+          "kind": "unverified_inputs"
+        },
+        "name": "HANDOVER",
+        "anchors": [
+          "LOAN",
+          "RETURN"
+        ],
+        "id": "DRAFT-8B26D2A872582A0A",
+        "condition": "현재 장부의 대여자와 입력한 반납자 코드가 일치하고 새 회원 코드가 유효하며 두 코드가 서로 달라야 합니다.",
+        "unknown": "동시 쓰기와 정전 상황의 복구, 실제 회원의 신원과 물품 전달 여부는 확인하지 않았습니다.",
+        "request": "빌린 물품을 다른 회원에게 한 번에 인계하고 싶습니다.",
+        "expect": "성공하면 반납과 재대여 사건을 차례로 함께 저장하고, 거절하면 두 사건 모두 남기지 않고 기존 장부를 유지합니다.",
+        "knowledge": "UNKNOWN",
+        "approved": false,
+        "execution": false,
+        "delivery": "unverified",
+        "evidence": [],
+        "coverage": {
+          "estimated": [
+            "TEST-LOAN",
+            "TEST-RETURN"
+          ],
+          "preview": [
+            "TEST-LOAN",
+            "TEST-RETURN"
+          ],
+          "required": [
+            "TEST-LOAN",
+            "TEST-RETURN"
+          ],
+          "unresolved": [
+            "empty selection",
+            "unconfirmed dependency",
+            "unspecified impact direction"
+          ],
+          "policy": "Graph estimates are advisory. Release requires all checks.",
+          "automatic_discovery": false
+        }
+      }
+    },
+    {
+      "stage": "failed",
+      "inputs": "744c702e96dca205f4bf1d68ca5ef162fa5fb4c262a09f408ffd52e772607731",
+      "history": {
+        "execution": "58f4a3c987625655c7f67d23df1a8f3c5608ea5b6af4eba5468b4deeb5a970d0",
+        "snapshot": "f9a7c54b8c5ebcd9cbb1cd4c620414092de740cfd9c00fb6209f2f3ff6f10ead",
+        "results": {
+          "TEST-LOAN": 1,
+          "TEST-RETURN": 1
+        },
+        "reusable": false
+      },
+      "delivery": "blocked",
+      "known": "UNKNOWN",
+      "execution": false,
+      "approved": false,
+      "draft": {
+        "basis": {
+          "snapshot": "744c702e96dca205f4bf1d68ca5ef162fa5fb4c262a09f408ffd52e772607731",
+          "execution": null,
+          "installation": "bc718a22480dfead241ae2aa0324b95e4f114c047e65a4b92fee73a42487eb95",
+          "kind": "unverified_inputs"
+        },
+        "name": "HANDOVER",
+        "anchors": [
+          "LOAN",
+          "RETURN"
+        ],
+        "id": "DRAFT-67B2CE03209A4714",
+        "condition": "현재 장부의 대여자와 입력한 반납자 코드가 일치하고 새 회원 코드가 유효하며 두 코드가 서로 달라야 합니다.",
+        "unknown": "동시 쓰기와 정전 상황의 복구, 실제 회원의 신원과 물품 전달 여부는 확인하지 않았습니다.",
+        "request": "빌린 물품을 다른 회원에게 한 번에 인계하고 싶습니다.",
+        "expect": "성공하면 반납과 재대여 사건을 차례로 함께 저장하고, 거절하면 두 사건 모두 남기지 않고 기존 장부를 유지합니다.",
+        "knowledge": "UNKNOWN",
+        "approved": false,
+        "execution": false,
+        "delivery": "unverified",
+        "evidence": [],
+        "coverage": {
+          "estimated": [
+            "TEST-LOAN",
+            "TEST-RETURN"
+          ],
+          "preview": [
+            "TEST-LOAN",
+            "TEST-RETURN"
+          ],
+          "required": [
+            "TEST-LOAN",
+            "TEST-RETURN"
+          ],
+          "unresolved": [
+            "empty selection",
+            "unconfirmed dependency",
+            "unspecified impact direction"
+          ],
+          "policy": "Graph estimates are advisory. Release requires all checks.",
+          "automatic_discovery": false
+        }
+      }
+    }
+  ],
+  "isolated": {
+    "origin": {
+      "id": "DRAFT-8B26D2A872582A0A",
+      "name": "HANDOVER",
+      "anchors": [
+        "LOAN",
+        "RETURN"
+      ],
+      "request": "빌린 물품을 다른 회원에게 한 번에 인계하고 싶습니다.",
+      "condition": "현재 장부의 대여자와 입력한 반납자 코드가 일치하고 새 회원 코드가 유효하며 두 코드가 서로 달라야 합니다.",
+      "expect": "성공하면 반납과 재대여 사건을 차례로 함께 저장하고, 거절하면 두 사건 모두 남기지 않고 기존 장부를 유지합니다.",
+      "unknown": "동시 쓰기와 정전 상황의 복구, 실제 회원의 신원과 물품 전달 여부는 확인하지 않았습니다.",
+      "basis": {
+        "snapshot": "d5f5b3f6e140cd278f25ba5db9ab9c130fbc53615d9f146743a39cff2bb61c89",
+        "execution": null,
+        "installation": "bc718a22480dfead241ae2aa0324b95e4f114c047e65a4b92fee73a42487eb95",
+        "kind": "unverified_inputs"
+      }
+    },
+    "program": "32aff40a93ca9fe59bf5b36dde8403d5eaa59fae06fb9ebbf7aa9ec6414867b7",
+    "registered": "HANDOVER",
+    "order": [
+      "RETURN",
+      "LOAN"
+    ],
+    "steps": [
+      10,
+      12,
+      14
+    ],
+    "checks": {
+      "TEST-HANDOVER": 0,
+      "TEST-LOAN": 0,
+      "TEST-RETURN": 0
+    },
+    "scope": "exercise",
+    "human": "pending",
+    "snapshot": "fcc62d6ce863787f47255b4a38677b5c77a7004906ea355ebb27dfb0008cfdfa",
+    "proofFor": "fcc62d6ce863787f47255b4a38677b5c77a7004906ea355ebb27dfb0008cfdfa",
+    "proof": "0e270d37fa0ec62848b5b21053337657c7767978e9750fe14e8c78bb033f5ca2",
+    "results": [
+      "idle",
+      1,
+      2,
+      "member_mismatch",
+      "same_member",
+      "member",
+      null,
+      null,
+      [
+        3,
+        4
+      ],
+      "member_mismatch",
+      null,
+      null,
+      5,
+      null
+    ]
+  }
+}

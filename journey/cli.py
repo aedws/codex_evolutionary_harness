@@ -10,10 +10,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "ops"))
 from identity import inventory
-from records import safe, read, exclusive
+from records import safe, read, exclusive, identity, key as valid_key
 
-VERSION = "3.4"
-PIN = "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
+VERSION = "3.5"
+PIN = "bc718a22480dfead241ae2aa0324b95e4f114c047e65a4b92fee73a42487eb95"
 FLOW = "py -3.12 -B .ops/flow.py "
 STAGES = ("installation", "bootstrap", "review", "verification")
 REPAIR = {
@@ -53,13 +53,20 @@ def call(root, *args):
     return json.loads(p.stdout)
 
 
+FEATURE_FIELDS = ("inputs", "outputs", "effects", "conditions", "exceptions", "recovery", "unknown")
+
+
+def readable(text):
+    return isinstance(text, str) and text.strip() and all(c.isprintable() or c in "\r\n\t" for c in text)
+
+
 def contract(plan, key):
     nodes = {n["id"]: n for n in plan["objects"]}
     require(key in nodes, "Unknown node " + key)
     n = nodes[key]
     edges = [r for r in plan["relations"] if key == r[0] or key == r[2]]
     checks = {test: plan["checks"][test] for test in n["tests"]}
-    return dict(id=key, name=n["title"], role=n["type"], intent=n["purpose"],
+    card = dict(id=key, name=n["title"], role=n["type"], intent=n["purpose"],
                 inputs=list(dict.fromkeys([n["source"], *[c["file"] for c in checks.values()]])),
                 outputs=["delivery", "reason", "snapshot", "evidence"], checks=checks,
                 guarantee=n["criteria"], impact=edges, effects="조회만 수행합니다. 검토·실행·배포 기록은 변경하지 않습니다.",
@@ -70,6 +77,60 @@ def contract(plan, key):
                 UNKNOWN=[n["limit"], "실제 사용자의 수락과 운영 권한"],
                 evidence=sorted({v for c in checks.values() for v in c["evidence"]}),
                 recovery=REPAIR)
+    features = plan.get("features", {})
+    require(isinstance(features, dict) and features.keys() <= nodes.keys(), "Unknown feature anchor")
+    if key in features:
+        feature = features[key]
+        require(isinstance(feature, dict) and set(feature) == set(FEATURE_FIELDS)
+                and all(isinstance(values, list) and values and all(readable(v) for v in values)
+                        for values in feature.values()), "Invalid feature contract")
+        card["lookup"] = {name:card[name] for name in FEATURE_FIELDS if name in card}
+        card["lookup"]["unknown"] = list(card["UNKNOWN"])
+        card["feature"] = feature
+        card.update(feature)
+        card["UNKNOWN"].extend(feature["unknown"])
+    return card
+
+
+def blocked_inputs(root):
+    """Read declarations and the current bytes, never import a project module or run a test."""
+    from flow import load_plan, files
+    from readiness import scope
+    installed(root)
+    access = scope(root)
+    plan = load_plan(root)
+    paths = list(plan["inputs"]) + list(plan["policy_files"]) + ["Work/project.json", "Work/access.json"]
+    if access == "owner_recorded":
+        paths.append("Work/owner.json")
+    for check in plan["checks"].values():
+        paths.append(check["file"])
+        paths.extend(check["evidence"])
+    facts = files(root, list(dict.fromkeys(paths)))
+    require(plan == read_json(root, "Work/project.json") and scope(root) == access, "Changing inputs")
+    snapshot = identity(dict(installation=PIN, project=plan, files=facts))
+    runs = read(root, "runs")
+    history = None
+    if runs:
+        require(len(runs) >= 2 and runs[-2]["kind"] == "started" and runs[-1]["kind"] == "finished",
+                "Unfinished or conflicting execution")
+        start, end = runs[-2]["data"], runs[-1]["data"]
+        require(start["target"] == end["target"] and start["attempt"] == end["attempt"],
+                "Mismatched attempt")
+        history = dict(execution=runs[-1]["hash"], snapshot=start["target"],
+                       results={k:v["code"] for k,v in end["results"].items()},
+                       reusable=False)
+    return plan, dict(input_snapshot=snapshot, scope=access, history=history)
+
+
+def read_only_card(root, key, ready):
+    require(ready["installation"] == PIN and ready["bootstrap"] == "bootstrap_ready"
+            and ready["delivery"] == "blocked", "No local inspection scope")
+    plan, basis = blocked_inputs(root)
+    card = contract(plan, key)
+    require(blocked_inputs(root) == (plan, basis), "Input changed during inspection")
+    return dict(**basis, project=plan["id"], node=card, read_only=True, knowledge="UNKNOWN",
+                verified_for=None, execution=False, approved=False,
+                notice="현재 계약과 등록 입력만 열람합니다. 과거 실행은 현재 판의 통과 근거가 아닙니다.")
 
 
 def show(root, key):
@@ -80,7 +141,15 @@ def show(root, key):
         ready = call(root, "ready")
         if ready["delivery"] != "eligible_local":
             stage = next(s for s in STAGES if ready[s] == "blocked")
-            raise ValueError(ready["reason"])
+            refusal = dict(version=VERSION, delivery="blocked", stage=stage, human="pending",
+                           reason=ready["reason"], recovery=REPAIR[stage],
+                           check_cwd="--project로 지정한 프로젝트 루트", check=FLOW+"check")
+            if stage in ("review", "verification"):
+                try:
+                    refusal.update(read_only_card(root, key, ready))
+                except (OSError, KeyError, ValueError, TypeError, RuntimeError, IndexError, AttributeError):
+                    refusal["inspection"] = "계약 또는 입력을 대조하지 못해 조회를 보류합니다."
+            return refusal
         stage = "verification"
         plan = read_json(root, "Work/project.json")
         verified = call(root, "check")
@@ -275,6 +344,12 @@ def influence(plan, key):
 
 
 def confirmed_run(root,model,plan):
+    if model["delivery"] == "blocked":
+        current, basis = blocked_inputs(root)
+        require(model.get("read_only") is True and current == plan and
+                all(model[k] == value for k,value in basis.items()) and
+                model["run_head"] == call(root, "head"), "Blocked inspection inputs changed")
+        return
     verified=call(root,"check")
     require(verified["snapshot"]==model["snapshot"] and plan==read_json(root,"Work/project.json")
             and model["run_head"]==call(root,"head"), "Execution or input changed during lookup")
@@ -282,7 +357,8 @@ def confirmed_run(root,model,plan):
 
 def impact(root,key):
     result=diagnose(root,key)
-    if result["delivery"]=="eligible_local":
+    if result["delivery"]=="eligible_local" or (result.get("read_only") is True
+            and result["next"]["state"] not in ("waiting","interrupted","unknown")):
         try:
             plan=read_json(root,"Work/project.json")
             view=guarded_influence(plan,key)
@@ -307,22 +383,31 @@ def test_scope(plan,keys):
                 automatic_discovery=False)
 
 
-def proposal(plan, sources, text, *, context=None):
+def proposal(plan, sources, text, *, context=None, condition=None, expect=None, unknown=None, name=None):
     """Compose a proposal without project write authority or new executable commands."""
-    require(isinstance(text,str) and text.strip() and all(c.isprintable() or c in "\r\n\t" for c in text),
-            "A readable request is required")
+    require(readable(text), "A readable request is required")
+    extra = dict(condition=condition, expect=expect, unknown=unknown)
+    require(all(value is None or readable(value) for value in extra.values()), "Unreadable proposal detail")
     anchors=list(dict.fromkeys(sources))
     require(anchors,"Select an existing anchor")
+    if name is not None:
+        require(valid_key(name) not in {n["id"] for n in plan["objects"]}, "Name already registered")
     scope=test_scope(plan,anchors)
     cards=[contract(plan,k) for k in dict.fromkeys(anchors+scope["required"])]
-    material=json.dumps([plan,anchors,text,context],ensure_ascii=False,sort_keys=True).encode()
+    material=[plan,anchors,text,context]
+    if name is not None:
+        material.append(name)
+    if any(value is not None for value in extra.values()):
+        material.append(extra)
+    material=json.dumps(material,ensure_ascii=False,sort_keys=True).encode()
     identifier="DRAFT-"+hashlib.sha256(material).hexdigest()[:16].upper()
     require(identifier not in {n["id"] for n in plan["objects"]},"Draft identifier collision")
     union=lambda field:sorted({item for c in cards for item in c[field]})
-    return dict(id=identifier,basis=context,coverage=scope,request=text,anchors=anchors,knowledge="UNKNOWN",execution=False,
+    return dict(id=identifier,basis=context,coverage=scope,request=text,name=name or text,**extra,
+                anchors=anchors,knowledge="UNKNOWN",execution=False,
                 rules={"MUST":["새 관측과 수락 기준 등록","권한을 유지하고 새 검토 받기"],
                        "MAY":["독립 사본에서 실험","반례 기록"],"MUST NOT":["현재 판정 승계","인증·검토 생략"]},
-                unresolved=union("UNKNOWN")+["새 기능의 수락 조건, 부작용과 반례"],
+                unresolved=union("UNKNOWN")+["새 기능의 수락 조건, 부작용과 반례"]+([unknown] if unknown else []),
                 inherited_evidence=union("evidence"),references=[c["id"] for c in cards],
                 evidence=[],approved=False,
                 inputs=union("inputs"),outputs=[],delivery="unverified",
@@ -331,11 +416,22 @@ def proposal(plan, sources, text, *, context=None):
                            "권한 범위를 확인하고 초기 설정, 독립 검토와 새 실행을 거칩니다."])
 
 
-def explore(root,key,request=None,include=()):
-    result=impact(root,key)
-    if result["delivery"]!="eligible_local":return result
+def explore(root,key,request=None,include=(),*,condition=None,expect=None,unknown=None):
     try:
+        name = None
+        if request is not None and include:
+            installed(root)
+            from readiness import scope as access_scope
+            access_scope(root)
+            spec = read_json(root, "Work/project.json")
+            if key not in {n["id"] for n in spec["objects"]}:
+                name = valid_key(key)
+                key = include[0]
+        result=impact(root,key)
+        if "impact" not in result:return result
         plan=read_json(root,"Work/project.json")
+        if request is not None and include:
+            require(plan == spec,"Project changed while selecting proposal anchors")
         view=result["impact"]
         keys=list(dict.fromkeys([key,*include]))
         parts=[contract(plan,i) for i in keys]
@@ -344,11 +440,16 @@ def explore(root,key,request=None,include=()):
         cards=[contract(plan,k) for k in tests]
         result["exploration"]=dict(parts=parts,tests=cards,coverage=scope,
              unknown=sorted({u for c in parts+cards for u in c["UNKNOWN"]}),
-             verified_for=result["snapshot"],unproven_links=view["fallback"],
+             verified_for=result.get("snapshot"),unproven_links=view["fallback"],
              scope="read_only",changes=False)
         if request is not None:
-            context=dict(snapshot=result["snapshot"],execution=result["run_head"]["hash"],installation=PIN)
-            result["draft"]=proposal(plan,keys,request,context=context)
+            if result["delivery"]=="eligible_local":
+                context=dict(snapshot=result["snapshot"],execution=result["run_head"]["hash"],installation=PIN)
+            else:
+                context=dict(snapshot=result["input_snapshot"],execution=None,installation=PIN,
+                             kind="unverified_inputs")
+            result["draft"]=proposal(plan,keys,request,context=context,name=name,
+                                     condition=condition,expect=expect,unknown=unknown)
         confirmed_run(root,result,plan)
         return result
     except (OSError,KeyError,TypeError,ValueError,RuntimeError,subprocess.SubprocessError) as exc:
@@ -434,6 +535,18 @@ def summary(root,key):
     return 0,"\n".join(rows)
 
 
+def wire_card(value):
+    # Keep the legacy Python API used by desk. In JSON each new card already
+    # exposes both sets as lookup.unknown and unknown. Avoid colliding names
+    # for consumers that cannot distinguish "UNKNOWN" from "unknown".
+    if isinstance(value, list):
+        return [wire_card(item) for item in value]
+    if isinstance(value, dict):
+        extended = "feature" in value and "lookup" in value and "unknown" in value
+        return {k:wire_card(v) for k,v in value.items() if not (extended and k == "UNKNOWN")}
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["show","diagnose","impact","explore","desk","brief","guide","summary","now"])
@@ -441,6 +554,9 @@ def main():
     parser.add_argument("node")
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--propose")
+    parser.add_argument("--condition")
+    parser.add_argument("--expect")
+    parser.add_argument("--unknown")
     parser.add_argument("--include",action="append",default=[])
     parser.add_argument("--details", action="store_true", help="now에서 바뀐 파일별 전체 지문을 표시합니다.")
     args = parser.parse_args()
@@ -452,12 +568,16 @@ def main():
     args.project=lexical
     if args.details and args.action!="now":parser.error("--details requires now")
     if args.no_open and args.action!="desk":parser.error("--no-open requires desk")
+    details = dict(condition=args.condition, expect=args.expect, unknown=args.unknown)
+    if any(value is not None for value in details.values()):
+        if args.action != "explore" or args.propose is None:
+            parser.error("Use explore --propose to describe an unregistered requirement")
     if args.action=="desk":
         if args.propose is not None or args.include:parser.error("Use explore for proposals")
         from desk import serve
         return serve(args.project.absolute(),args.node,not args.no_open)
     if args.action=="explore":
-        result=explore(args.project.absolute(),args.node,args.propose,args.include)
+        result=explore(args.project.absolute(),args.node,args.propose,args.include,**details)
     elif args.propose is not None or args.include:
         parser.error("Proposals and composition require explore")
     elif args.action=="now":
@@ -479,7 +599,7 @@ def main():
         print(answer)
         return status
     else:result = {"show":show,"diagnose":diagnose,"impact":impact}[args.action](args.project.absolute(), args.node)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    print(json.dumps(wire_card(result), ensure_ascii=False, indent=2))
     return int(result["delivery"] != "eligible_local")
 
 

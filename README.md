@@ -7,11 +7,53 @@ Codex Evolutionary Harness는 코딩 에이전트의 작업을 관리하고, 개
 
 **명령으로 개발하고, 질문으로 이해하고, 노드로 탐색하세요.**
 
-지난 검사 뒤 바뀐 제품과 검사 파일을 한 번에 확인하세요. 어디까지 믿고 무엇을 다시 검사할지 직접 결정할 수 있습니다.
+**View to OOP, Set up to DOP.**
 
-![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.4](assets/cover.png)
+<details>
+<summary><strong>사람이 고르는 이해의 깊이와 시스템이 확인하는 사실</strong></summary>
 
-[3.4 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.4.zip)　·　[시연 코드](journey/names.py)　·　[내 프로젝트에 연결하기](ops/README.md)
+우리는 자신이 무엇을 모르는지조차 모를 수 있습니다. 그래도 이해한 범위 안에서 기능을 고르고 조합할 수 있어야 합니다. 내부가 보이지 않는 기능은 사용 조건과 결과, 실패했을 때 되돌릴 수 있는 범위로 이해합니다.
+
+**View to OOP**　사람은 목적에 맞는 기능을 고르고 관계를 따라가며 이해할 깊이를 선택합니다. 노드를 펼치면 입력과 결과, 다른 기능과 함께 쓸 조건, 예외와 미확인 영역을 볼 수 있습니다.
+
+**Set up to DOP**　하네스는 원본 파일과 실행 기록, 검사 결과로 상태를 다시 계산합니다. 마지막 검사 뒤 파일이 달라졌다면 무엇이 바뀌었는지 보여 주고 새 검사가 끝날 때까지 인도를 보류합니다.
+
+[설계 문서 5절](https://github.com/aedws/codex_evolutionary_harness/blob/6b978ebd7d0be205634b5609e18f0b95f86f9dde/docs/rfcs/RFC-0002-hierarchical-evolutionary-architecture.md#5-검증-가능한-블랙박스) · [원본 계약 7절](https://github.com/aedws/codex_evolutionary_harness/blob/6b978ebd7d0be205634b5609e18f0b95f86f9dde/seed/docs/harness/contract.md#7-verifiable-black-boxes)
+
+</details>
+
+<details>
+<summary><strong>0.7.0에서 출발한 17개 대원칙 · G01–G17</strong></summary>
+
+[최초 목표 원문](https://github.com/aedws/codex_evolutionary_harness/blob/6b978ebd7d0be205634b5609e18f0b95f86f9dde/docs/requirements/HARNESS-GOALS.md#L30-L50)의 순서와 문구를 유지했습니다. 아래 표는 설계 목표입니다. 구현과 시험 범위는 [검증 기록](Wiki/index.html)에서 따로 확인하세요.
+
+| ID | 사용자 원칙 | 최소 계약에 요구되는 결과 |
+|---|---|---|
+| G01 | View to OOP, Set up to DOP | 사람의 객체 표면과 내부 데이터 계약 분리 |
+| G02 | AI의 서술을 진실로 취급하지 않는다 | 사실 주장마다 외부 source/evidence 연결 |
+| G03 | 상태보다 증거가 먼저다 | verified/released/ready는 조건과 근거로 도출 |
+| G04 | 객체는 인터페이스이고 데이터가 진실이다 | Task 상태 대신 TestRun·Evidence·Acceptance로 판정 |
+| G05 | 모든 것을 추적할 수 있다고 가정하지 않는다 | unknown/unverified/stale/conflicted/blocked 허용 |
+| G06 | 검증 가능한 블랙박스로 만든다 | 입력·출력·상태 변화·실패 조건·검증 경계 기록 |
+| G07 | 상태의 생성 경로를 추적한다 | 입력 snapshot → rule version → projection 계보 |
+| G08 | Core를 포크하지 않고 Overlay로 확장한다 | 공통 규격 유지, domain/project 확장 지점과 충돌 처리 |
+| G09 | 로컬 성공을 보편적 진실로 승격하지 않는다 | 여러 프로젝트·여러 도메인의 독립 평가 |
+| G10 | 하네스 자체도 프로젝트처럼 관리한다 | Harness Requirement/Change/Eval/Release와 rollback |
+| G11 | 자기개선과 자기승격을 분리한다 | 제안·sandbox 평가와 위험 변경 승인 권한 분리 |
+| G12 | 자동화와 함께 검증·통제도 강화한다 | 자율 범위에 맞는 증거·policy·eval·auditability |
+| G13 | 프롬프트보다 실행 계층 강제를 선호한다 | 중요한 권한은 tool capability/policy에서 차단 |
+| G14 | 계속 진화하는 시스템이다 | V2 신뢰 기반 → V3 프로젝트 개선 → V4 계층 진화 |
+| G15 | 진화는 복잡도 증가가 아니다 | 규칙·workflow·context 축소도 개선으로 평가 |
+| G16 | 인간 판단의 영역을 남긴다 | human_verifiable/mixed의 명시적 인간 수락 |
+| G17 | 자동화 양보다 높은 신뢰도가 목적이다 | 더 적은 개입으로 재현성·검증 가능성·안전성 유지/개선 |
+
+</details>
+
+지난 검사 뒤 바뀐 파일과 다음 행동을 한 번에 확인하세요. 검사가 멈춘 동안에도 권한과 입력이 확인되면 노드를 읽고 새 기능을 제안할 수 있습니다.
+
+![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.5](assets/cover.png)
+
+[3.5 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.5.zip)　·　[시연 코드](journey/names.py)　·　[내 프로젝트에 연결하기](ops/README.md)
 
 ### AI에게 간단한 수정을 부탁했습니다.
 
@@ -208,12 +250,14 @@ py -3.12 -B journey/history_view.py
 
 AI도 실수하고 AI의 작업을 관리하는 하네스도 실수합니다. 가령 이전 검토를 새 코드에 그대로 적용했다면, 검토가 끝난 뒤 코드를 바꾸는 시험을 추가합니다.
 
-실수나 불편이 반복되면 개선안을 별도 환경에서 이전 판과 비교합니다. 다음 네 가지를 모두 확인해야 합니다.
+실수나 불편이 반복되면 개선안을 별도 환경에서 이전 판과 비교합니다. 다음 여섯 가지를 모두 확인해야 합니다.
 
 - 전에 찾아내던 결함을 계속 찾아냅니다.
 - 정상 작업과 선택 가능한 조합, 복구 경로를 유지합니다.
 - 같은 목표를 이루는 데 필요한 사용자의 수고를 줄입니다.
 - 직전 확정판보다 하네스의 용도와 다음 행동을 이해하기 쉬워졌는지 사용자가 직접 확인합니다.
+- **인지 독립성**을 확인합니다. 구현을 읽지 않은 독자가 기능 설명만으로 예측한 결과와 실제 동작을 대조합니다.
+- **표현의 자유도**를 확인합니다. 기존 목록에 없던 요구를 여러 노드와 연결하고, 조건과 모르는 부분을 보존한 채 독립 사본에서 시험합니다.
 
 <details>
 <summary><strong>사용자에게는 언제, 무엇을 묻나요?</strong></summary>
@@ -239,6 +283,10 @@ py -3.12 -B ops/install_lean.py
 py -3.12 -B scripts/seed.py check
 py -3.12 -B scripts/seed.py init --target ../MyProject
 ```
+
+설치한 폴더에서 `py -3.12 -B .ops/start.py --help`로 설정을 확인하세요. 새 프로젝트의 기본 종류는 `project`입니다. 명령줄 도구는 `--kind cli`로 시작합니다. 기존 `game`도 같은 검증을 거칩니다.
+
+검사나 검토가 보류된 뒤에는 `show`로 기능을 읽고 `impact`로 검사 범위를 찾으세요. `explore`에 새 ID를 쓰고 `--include`로 기존 노드를 하나 이상 지정하세요. 이어서 `--propose`, `--condition`, `--expect`, `--unknown`을 붙여 설계안을 만듭니다. 현재 결과는 미확인입니다. 제안은 실행 권한을 주지 않습니다. 격리된 사본에서 조건과 검사를 등록하고 새 검토를 받으세요.
 
 설치 계층은 2.0 규약을 유지합니다. 설치용 문서 검사기는 3.0 확정본을 보존하고, 이 페이지의 비교 기록은 배포 저장소에서 별도로 검사합니다. 이 공개판은 공통 스타일과 문서를 익명화해 설치 지문이 다릅니다. [설치 기준](installation.json)을 대조하세요. 하네스의 명령은 이 저장소 루트에서, 점으로 시작하는 `.ops`와 `.delivery` 명령은 프로젝트 루트에서 실행합니다.
 
@@ -328,7 +376,7 @@ Lean은 문서에 적은 조건과 결론이 서로 맞는지 검사하는 증�
 <summary><strong>Lean과 실제 실행이 확인한 범위</strong></summary>
 
 <!-- lean:edition -->
-이 문서는 로컬 CLI 3.4 기준입니다.
+이 문서는 로컬 CLI 3.5 기준입니다.
 <!-- lean:seed -->
 새 프로젝트의 씨앗 버전은 0.7.0입니다.
 <!-- lean:contract -->

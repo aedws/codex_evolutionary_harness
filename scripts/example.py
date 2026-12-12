@@ -35,7 +35,7 @@ def create(target):
     page=target/"Wiki/index.html"
     page.write_text(page.read_text("utf8").replace("REPLACE_BEFORE_DELIVERY",
         "수문이 하나 이상 있고 모두 닫혀야 안전합니다. 수문이 없거나 하나라도 열려 있으면 위험합니다."),"utf8")
-    run(target,".ops/start.py","PORT","개인 개발 프로젝트","모든 수문을 닫아 항구를 지킵니다.","Tools/check.py","PORT_OK","Wiki/results.json")
+    run(target,".ops/start.py","PORT","개인 개발 프로젝트","모든 수문을 닫아 항구를 지킵니다.","Tools/check.py","PORT_OK","Wiki/results.json","--kind","game")
     spec=target/"Work/project.json"
     p=json.loads(spec.read_bytes())
     p["logic"]["sources"].append({"id":"cases","test":"TEST","file":"Wiki/results.json","path":["cases","$length"],

@@ -59,7 +59,7 @@ def files(root,names):
 
 def load_plan(root):
     plan=json.loads(safe(root,"Work/project.json").read_bytes())
-    require(plan["version"]==1 and plan["kind"] in ("game","harness"),"Unknown contract")
+    require(plan["version"]==1 and plan["kind"] in (*readiness.PRODUCT_KINDS,"harness"),"Unknown contract")
     key(plan["id"])
     if readiness.installed(root):readiness.validate(root,plan)
     if plan["kind"]=="harness":
@@ -74,6 +74,14 @@ def load_plan(root):
         require(k not in ids and obj["type"] in TYPES and isinstance(obj["aliases"],list),"Invalid object")
         ids[k]=obj
     require({o["type"] for o in ids.values()}==set(TYPES),"Six object families required")
+    if "features" in plan:
+        fields={"inputs","outputs","conditions","effects","exceptions","recovery","unknown"}
+        features=plan["features"]
+        require(isinstance(features,dict) and set(features)==set(ids),"One feature contract per node required")
+        for spec in features.values():
+            require(isinstance(spec,dict) and set(spec)==fields and all(
+                isinstance(rows,list) and rows and all(isinstance(row,str) and row.strip() and
+                row.isprintable() for row in rows) for rows in spec.values()),"Incomplete feature contract")
     test_ids={k for k,v in ids.items() if v["type"]=="Test"}
     checks=plan["checks"]
     require(test_ids==set(checks) and all(x["tests"] and set(x["tests"])<=test_ids for x in ids.values()),
@@ -124,7 +132,7 @@ def target(root,plan,rule):
     facts=files(root,names)
     require(facts and all(k in facts for c in plan["checks"].values() for k in c["evidence"]),
             "Evidence outside the input inventory")
-    if plan["kind"]=="game":require(any(k.startswith("Build/") for k in facts),"No product")
+    if plan["kind"] in readiness.PRODUCT_KINDS:require(any(k.startswith("Build/") for k in facts),"No product")
     jobs,rev=agent.jobs(root)
     for name in plan.get("required_jobs",[]):
         job=jobs.get(name,{})
@@ -211,7 +219,7 @@ def binding(project,state,html):
 
 
 def validate_site(root,p):
-    if p["kind"]=="game":
+    if p["kind"] in readiness.PRODUCT_KINDS:
         return audit.validate(root)
     with tempfile.TemporaryDirectory(prefix="wiki-review-") as temp:
         stage=Path(temp)
@@ -304,7 +312,12 @@ def execute(root):
             require(page.exists() and receipt.exists() and sha(page)==json.loads(receipt.read_bytes())["output"],
                     "Generated page edited. Preserve the diff before restoring.")
         run=uuid.uuid4().hex
-        append(root,"runs","started",dict(attempt=run,target=snap,selection=list(p["checks"]),
+        history={}
+        if "review" in rule:
+            review=json.loads(safe(root,readiness.REVIEW).read_bytes())
+            require(identity(review)==rule["review"],"Review changed at start")
+            history=dict(review=review,rule=rule)
+        append(root,"runs","started",dict(**history,attempt=run,target=snap,selection=list(p["checks"]),
                policy=t["policy"],inputs=t["inputs"],environment=t["environment"],reviewed=t["reviewed"]),len(events))
         results={}
         for name,c in p["checks"].items():
@@ -354,6 +367,8 @@ def ready(root):
         require(readiness.installed(root),"Use this command in an installed project")
         report[gate]=readiness.release(root)["sha256"]
         gate="bootstrap"
+        require(safe(root,"Work/project.json").is_file(),
+                "프로젝트 설정 전입니다. py -3.12 -B .delivery/delivery.py prepare 후 py -3.12 -B .ops/start.py --help 로 입력을 확인하세요.")
         p=load_plan(root)
         report[gate]=readiness.original(root,p)["state"]
         gate="review"

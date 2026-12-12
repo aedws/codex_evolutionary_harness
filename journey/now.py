@@ -37,12 +37,16 @@ def reviewed_delta(root, key, before):
             or end["logic_error"] or not end["logic"] or not end["results"]
             or any(v["code"]!=0 for v in end["results"].values())):
         return
-    policy=read_json(root,"Work/policy.json")
+    from readiness import scope
+    scope(root)
+    policy=start.get("rule") or read_json(root,"Work/policy.json")
     require(identity(policy)==start["policy"],"Policy and run differ")
-    review=safe(root,"Work/review.json")
-    raw=review.read_bytes()
-    require(sha(raw)==policy["review"],"Review and run differ")
-    old=json.loads(raw)["sources"]
+    review=start.get("review") or read_json(root,"Work/review.json")
+    require(identity(review)==policy["review"],"Review and run differ")
+    old=review["sources"]
+    require(old["Work/access.json"]==file_sha(safe(root,"Work/access.json")),"Access changed")
+    if "Work/owner.json" in old:
+        require(old["Work/owner.json"]==file_sha(safe(root,"Work/owner.json")),"Decision changed")
     require(all(old.get(k)==v for k,v in {**start["inputs"],**policy["verifiers"]}.items()),"Mismatched sources")
     plan=read_json(root,"Work/project.json")
     if key not in [x["id"] for x in plan["objects"]]:
@@ -69,12 +73,13 @@ def reviewed_delta(root, key, before):
     return changes,same_plan
 
 
-def explain_delta(delta,details):
+def explain_delta(delta,details,step=None):
     changes,same=delta
     if not changes:
         return None
     title="등록 범위" if same else "기존 목록 기준 · 새 범위 미확인"
-    lines=[f"인도 보류 · {title} {len(changes)}건 변경 · 검토 만료, 오류 여부 미확인"]
+    status="이전 검사 만료" if step and step.startswith(("검토 완료","새 검토와 봉인")) else "검토 만료"
+    lines=[f"인도 보류 · {title} {len(changes)}건 변경 · {status}, 오류 여부 미확인"]
     labels={"Build":"제품","Wiki":"위키","Tools":"검사","Work":"계약",".delivery":"인도 도구"}
     for name,a,b in changes:
         event="추가" if a is None else "삭제" if b is None else "수정"
@@ -82,7 +87,7 @@ def explain_delta(delta,details):
         lines.append(f"{desc} {event} · {name}  {(a or '없음')[:12]} → {(b or '없음')[:12]}")
         if details:
             lines.extend(["  이전 "+(a or "없음"),"  현재 "+(b or "없음")])
-    lines.append("다음 · 변경을 확인하고 새 검토 ID로 초기 설정과 독립 검토 후 다시 검사하세요.")
+    lines.append("다음 · "+(step or "변경을 확인하고 새 검토 ID로 초기 설정과 독립 검토 후 다시 검사하세요."))
     if details:
         lines.extend(["등록된 제품·위키·검사와 검토 자료를 비교했습니다. 미등록 파일은 범위 밖입니다.",
                       "경로가 바뀌면 삭제와 추가를 구분합니다. 자동으로 원복하지 않습니다."])
@@ -90,7 +95,7 @@ def explain_delta(delta,details):
 
 
 def describe(root,key,details=False):
-    from cli import installed, diagnose
+    from cli import installed, diagnose, read_json
     from records import read, safe, exclusive
     try:
         lock=safe(root,"Work/execution.lck")
@@ -101,21 +106,42 @@ def describe(root,key,details=False):
                 delta=reviewed_delta(root,key,before)
                 if delta and delta[0]:
                     from flow import load_plan, target, contract
+                    step=None
+                    hint=None
                     try:
                         plan=load_plan(root)
-                        # contract() invokes readiness.snapshot and its original bootstrap verification.
-                        target(root,plan,contract(root,plan))
+                        rule=contract(root,plan)
+                        target(root,plan,rule)
+                        # The distribution carries the installation manual, not the publisher's.
+                        # inventory was checked above. Compare every engine entry against that copy.
+                        from records import sha as file_sha
+                        rule["engine"]={k:file_sha(safe(root,".ops/"+k)) for k in rule["engine"]}
+                        if read_json(root,"Work/policy.json")==rule:
+                            step="새 검토와 봉인 완료 · 현재 판을 다시 검사하세요."
+                        else:
+                            step="검토 완료 · 새 정책을 대조하고 봉인한 뒤 다시 검사하세요."
                     except (ValueError,OSError) as error:
-                        if before==read(root,"runs") and reviewed_delta(root,key,before)==delta:
-                            message=explain_delta(delta,details)
-                            if details and not str(error).startswith("Review snapshot stale."):
-                                message+="\n다른 확인 조건도 충족되지 않았습니다. diagnose로 먼저 확인하세요."
-                            return 1,message
+                        reason=str(error)
+                        if reason.startswith("Reviewed handoff changed"):
+                            step="새 ID로 초기 설정과 독립 검토 후 봉인하고 다시 검사하세요."
+                        elif reason.startswith(("Missing independent review","A separate reader")):
+                            step="새 판의 독립 검토를 마치고 봉인한 뒤 다시 검사하세요."
+                        elif "bootstrap binding" in reason.lower():
+                            step="설정 변경을 확인하고 초기 설정과 독립 검토 후 다시 검사하세요."
+                        elif not reason.startswith("Review snapshot stale."):
+                            hint="다른 확인 조건도 충족되지 않았습니다. diagnose로 먼저 확인하세요."
+                            step="diagnose로 검토 조건을 확인한 뒤 다시 검사하세요."
+                    if before==read(root,"runs") and reviewed_delta(root,key,before)==delta:
+                        message=explain_delta(delta,details,step)
+                        if details and hint:message+="\n"+hint
+                        return 1,message
     except (OSError,ValueError,KeyError,TypeError,IndexError,RuntimeError):
         pass
     result=diagnose(root,key)
     if result["delivery"]=="eligible_local":
         return 0,current()+("\n등록된 범위의 현재 기록을 읽었습니다. 새 실행은 하지 않았습니다." if details else "")
+    if result.get("stage")=="lookup" and result.get("available"):
+        return 1,"노드 미등록 · 프로젝트 자체의 검사와 별개입니다.\n다음 · ID 선택 · "+", ".join(result["available"])
     note=result["next"]
     return 1,"\n".join(["인도 보류 · 변경 범위 미확인", "이유 · "+result["reason"], "다음 · "+note["note"]]+
                          ([note["command"]] if note["command"] else []))

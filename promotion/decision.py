@@ -14,13 +14,13 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 STORE=ROOT/".local"/"qualification"
-import measure
-TASK="제품과 검사 파일을 함께 수정한 뒤 바뀐 파일과 인도 여부, 다음 조치 확인"
+import measure, agency
+TASK="제품과 검사 파일을 함께 수정하고 초기 설정을 다시 실행한 뒤 바뀐 파일과 인도 여부, 다음 조치 확인"
 QUESTION="이전판보다 하네스의 용도와 다음 행동을 이해하는 데 드는 노력이 어떻게 달라졌나요?"
 ANSWERS=("줄었음","비슷함","늘었음","판단 어려움")
 FILES=("before.png","after.png","commands.png","nodes.png")
 SIGNALS=("strength","freedom","sameTask","lowerCost","waitTime","dependencies","distortion",
-         "history","repeatable","noRegressions","reader")
+         "history","repeatable","noRegressions","reader",*agency.NAMES)
 DIMS={"actions","lines","input","scroll","setup","retries"}
 
 
@@ -98,6 +98,9 @@ def describe(previous,folder):
     new,new_run=identify(ROOT)
     need(old!=new,"Same input")
     evidence=inspect_trials(folder)
+    packet=read(folder/"contracts.json")
+    bound=sha((ROOT/"Wiki/agency.json").read_bytes())
+    evidence.update(agency=agency.check(packet,old,new,bound),materials=bound,contracts=digest(packet))
     images=[]
     for name in FILES:
         raw=(folder/name).read_bytes()
@@ -224,7 +227,7 @@ def run_gate(action,old,folder,user,keyfile,pin):
         proof=flow(ROOT,"proof")
         signals=dict(strength=report["cases"]==236 and report["negative_controls"]==38,
                      freedom=report["allowed"]==18 and report["denied"]==10,
-                     sameTask=timing["task"]=="two-files" and len(independent["observations"])==8,
+                     sameTask=timing["task"]=="review-window" and len(independent["observations"])==8,
                      lowerCost=all(lower(p["old"],p["new"]) for p in independent["cost"].values()),
                      waitTime=measure.performance(independent["wait"]),
                      dependencies=report["scope_test"]=="all_required",
@@ -232,7 +235,9 @@ def run_gate(action,old,folder,user,keyfile,pin):
                      history=report["history_checks"]=="verified",
                      repeatable=report["snapshot"]==proof["snapshot"]==pair["revision"],
                      noRegressions=report["status"]=="local_replay_verified",
-                     reader=set(roles())<=set(plan["required_jobs"]))
+                     reader=set(roles())<=set(plan["required_jobs"]),
+                     **agency.check(read(folder/"contracts.json"),pair["baseline"],pair["revision"],
+                                    sha((ROOT/"Wiki/agency.json").read_bytes())))
         need(decide(signals,pair,[])["machine"],"Incomplete machine checks")
         fact=dict(comparison=pair,certification=report,signals=signals)
         spec=read(folder/"round.json")

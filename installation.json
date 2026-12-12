@@ -15,8 +15,8 @@
   },
   "ops": {
     "files": 19,
-    "index_sha256": "1f516c01b85628cbb462dc3a79f2c4aaa97e1b6fdfd481b1d8a6e0b667b3c9c1",
-    "sha256": "dd5441d40a815c99f11ac7e48aebfeb7bc320c0531b80efc37739e0092c7547b",
+    "index_sha256": "2a2441d40cf5732d622492f670f39b29a875bbee2de5a899b5b393f06692b05d",
+    "sha256": "827256675082a21f68ec94f3ddc9642b3f7527aad7ae29e9fa38096f26a02cfc",
     "version": "2.0"
   },
   "seed": {
@@ -28,5 +28,5 @@
     "version": "0.7.0"
   },
   "seed_version": "0.7.0",
-  "sha256": "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
+  "sha256": "bc718a22480dfead241ae2aa0324b95e4f114c047e65a4b92fee73a42487eb95"
 }
