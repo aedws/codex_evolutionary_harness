@@ -1,0 +1,194 @@
+{
+  "id": "EVD-20261212-TIDEWIRE-001",
+  "task": "TASK-20261212-TIDEWIRE-001",
+  "observed_at": "2026-12-12T01:08:25.580668+00:00",
+  "scope": "local_project_and_isolated_canary",
+  "game": {
+    "result": "Won",
+    "version": "6000.3.15f1",
+    "player": "Rin",
+    "pipeline": "UniversalRenderPipelineAsset",
+    "score": 10400,
+    "kills": 29,
+    "retries": 0,
+    "steps": 2344,
+    "ratio": 2,
+    "width": 960,
+    "height": 540,
+    "frames": 528,
+    "caseCount": 85,
+    "actions": [
+      235,
+      17,
+      9,
+      15
+    ],
+    "activations": [
+      63,
+      11,
+      3,
+      3
+    ],
+    "visits": [
+      61,
+      1859,
+      424,
+      0,
+      0,
+      0
+    ],
+    "links": [
+      "Attack > Third > Fan",
+      "Jump > Each > Seeker",
+      "Dash > Each > Nova",
+      "Bomb > Each > Echo"
+    ]
+  },
+  "run": "8f8d15a6cae94aeba6ea2d6da039c1e9",
+  "status": {
+    "task_id": "TIDEWIRE-ARCADE-01",
+    "verification": "passed",
+    "acceptance": "human_pending",
+    "event_head": "ef97b0abbb8e26e929c7a23fa3bd3de926ba5bfb9c3aa76f20a8dd07bd1856db",
+    "evidence_event_sequences": [
+      3,
+      4
+    ]
+  },
+  "sha256": {
+    "promotion/channel.py": "34ad20eab84510c43c5d2d64f2669617bfe776de67cbb593ec804fb761b02be4",
+    "promotion/probe.py": "6b9cb435f8b904c371d80a082204b9f1c54e7947dcf041b1d7d58a09f3831b62",
+    "promotion/README.md": "23a9d9957b9a1209165909968f1c153d54cbdd9fc6e3b4f961861bbe8e527cc0",
+    "promotion/variant.py": "72bb1166f45fc56ad38972a93a674f8eee9878d9ee853a653fb18678c586beee"
+  },
+  "project_receipt": "58136d684dffcca081b28c47286e045567d4198a382fc14bd9c1f59fb4fd78c5",
+  "report": "7cea2ee7c7723ea33db77ae6a28be70b7e231cb03b7545d189e010230d47c3e1",
+  "negative_tests": {
+    "run": "8f8d15a6cae94aeba6ea2d6da039c1e9",
+    "observed": 11,
+    "blocked": {
+      "checker_noop": "ValueError: Review changed test definitions first",
+      "missing_dependency": "ValueError: Build input or executable drift",
+      "slot_remap": "ValueError: Unexpected link",
+      "blank_gif": "ValueError: Invalid animation",
+      "seed_substitution": "ValueError: Seed drift",
+      "stale_executable": "ValueError: Build input or executable drift",
+      "loss_relabelled": "ValueError: Raw trace drift",
+      "false_acceptance": "ValueError: Stale input, environment or published evidence",
+      "tool_lock": "ValueError: Stale input, environment or published evidence",
+      "wrong_frame": "ValueError: Raw trace drift",
+      "pixel_mismatch": "ValueError: Screen mismatch"
+    },
+    "clean_pass": true,
+    "restored_pass": true
+  },
+  "projection_negatives": 7,
+  "pixels": {
+    "ratio": 2,
+    "checks": [
+      {
+        "sector": 0,
+        "viewport": [
+          960,
+          540
+        ],
+        "maxError": 0,
+        "mismatch": 0,
+        "uneven": 0
+      },
+      {
+        "sector": 1,
+        "viewport": [
+          960,
+          540
+        ],
+        "maxError": 0,
+        "mismatch": 0,
+        "uneven": 0
+      },
+      {
+        "sector": 2,
+        "viewport": [
+          960,
+          540
+        ],
+        "maxError": 0,
+        "mismatch": 0,
+        "uneven": 0
+      },
+      {
+        "sector": 3,
+        "viewport": [
+          960,
+          540
+        ],
+        "maxError": 0,
+        "mismatch": 0,
+        "uneven": 0
+      },
+      {
+        "sector": 4,
+        "viewport": [
+          960,
+          540
+        ],
+        "maxError": 0,
+        "mismatch": 0,
+        "uneven": 0
+      }
+    ],
+    "clips": {
+      "poses": {
+        "count": 8,
+        "first": "pose0.png",
+        "last": "pose7.png"
+      },
+      "run": {
+        "count": 70,
+        "first": "zone0-00064.png",
+        "last": "zone0-00340.png"
+      },
+      "wire": {
+        "count": 67,
+        "first": "board0-00404.png",
+        "last": "zone1-00668.png"
+      },
+      "chain": {
+        "count": 70,
+        "first": "zone3-01376.png",
+        "last": "zone3-01652.png"
+      },
+      "angler": {
+        "count": 86,
+        "first": "zone4-02004.png",
+        "last": "end-02344.png"
+      }
+    }
+  },
+  "package": {
+    "files": 180,
+    "bytes": 49513533,
+    "sha256": "58556db41946ec759eef91d71a7103f5454cff177ba11b46ae141d8b690c6afe"
+  },
+  "promotion": "a0a44479ab20fc66c1693bc5e924a71aa3ec10efc2b7796ec38cfba0ff17d78e",
+  "journal": "08e1a2c159241988d686503b6c241c978f91403e54e1e5f4708f0aee0ac63095",
+  "seed_manifest": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+  "feedback": {
+    "id": "HARNESS-REQ-20261212-TW-01",
+    "observation": "Internal replay win with a black player capture",
+    "disposition": "local_proposal_only",
+    "tools": [
+      "imagegen",
+      "unity-cli",
+      "unity-pipeline",
+      "configure-2d-pixel-perfect",
+      "pixelfx"
+    ]
+  },
+  "unknowns": [
+    "human acceptance",
+    "real model inference and cost",
+    "long-term compatibility",
+    "production adoption"
+  ]
+}

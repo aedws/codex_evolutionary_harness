@@ -1,0 +1,305 @@
+{
+  "task": "TASK-20261212-FINISH-001",
+  "execution": "EXE-20261212-FINISH-001",
+  "scope": "GPT local CLI · pinned seed 0.7.0 · Windows · offline wiki",
+  "decision": "complete",
+  "version": "1.0",
+  "actor": "main",
+  "acceptance": "machine_verifiable",
+  "human_acceptance": "pending",
+  "outside": [
+    "human preferences and UX ratings",
+    "production identity federation, public releases and long-term service observation",
+    "external paid model evaluation"
+  ],
+  "gates": {
+    "cycle": {
+      "status": "pass",
+      "revisions": [
+        "03",
+        "04",
+        "05"
+      ],
+      "drift": "da797ef61214e8051cf742dbfc2b65e9ca62df9918c45b9854aee24ce4a8d976",
+      "jobs": [
+        {
+          "job": "TW-04",
+          "review": "1703ef7f4f65f80558ddba101b466cd6cc7f81e2c65e6a18fd0cfd9285c8ae33",
+          "notes": "린 황혼 원화, 타이틀 로고·입력, 꽃잎과 반사광 추가. 95c0105bbe8148ec90488bc9017cf944 단독 실행 보스 완주, 108건, 제목 12480픽셀 차이 0, 15프레임, 변형 8건. 실제 사용자 평가 미실시. 원화 추가 직후 이전 status 차단.",
+          "files": {
+            "Assets/Editor/TideSetup.cs": "8fb5cebb1a1ba993a96b19a34fd6e56e9ea50fbfbd01ebcdfe1593a8824c7f03",
+            "Assets/Resources/Sunset.png": "de0e3209d37da5a98ff8153108acfcce76beeed403359cb3b4d3fef7984c83a3",
+            "Assets/Resources/Sunset.png.meta": "18c3cc2b3eb0bd678212d8b4be7e585027785608af657a1b10e2ce0eeef3bca1",
+            "Assets/Tidewire/Display.cs": "88f54cf834d5e10a27d7bb749e49595300be7b44af01adacabf7de6cc5c82890",
+            "Assets/Tidewire/Frame.cs": "275c2d13bcabb5ab284a42912aeb9f2939f867e70f2569a94e1960a381a444a8",
+            "Assets/Tidewire/Replay.cs": "748b1fc563d7a76a013b580572ed52b3fff36136198108de343d4fadb3b48577",
+            "Assets/Tidewire/TideGame.cs": "cc211128997278153c23215d2d068024708a93c99ef1b625bcfb262d3f552790",
+            "Proof/build.json": "39e29db64ddcab4b5b73dc128c6c926d06aef30165ec568ee07e2a4bedc9f103",
+            "README.md": "879d7f9353b6c3f90ba62e1190517e82b4b0edb5d825c40a964e2839187dbf52",
+            "REPORT.ko.md": "8f0cb75f29110acba20020668c951b56d7c76c64f2323006ddcd8c9c1103e699",
+            "Tools/checks.py": "102ddee77af50a960b544381f08b1854af6fdfeea1a7b9d30b8281d7bc7d24a0",
+            "Tools/gifs.cjs": "cac823c563fadf264a6a76d1878fda456e652bbf1f720f1786b26bcb2af71a0c",
+            "Tools/guide.py": "5b36fe730e1626dd33cfcb65cc4789210b01cf115d3b92414264e5ad71bad71c",
+            "Tools/tide.py": "bf5a5043222c39b4933960ba0a18bd9f46593cbf11391a2f0c128b3b0cdfe885",
+            "Tools/wiki.html": "b827208c84f748811061dfaf1984384718720696f4ee60634e7b8f7eff959e4a"
+          }
+        },
+        {
+          "job": "TW-05",
+          "review": "2d3b1b3921354006a749bccca4648c559814a79a4f4031e77676652904dd5515",
+          "notes": "4구역과 보스전에 Storm 원화와 비, 달빛, 앵글러 예고를 적용하고 하단 경고 잘림을 고쳤습니다. 04 기록 거절 exit 1·2 보존. Windows 단독 완주 108건, 29대, 10400점. 6개 화면 차이 0. 달 주변 5760픽셀 중 각각 5724와 5741 일치. 두 구역의 비 20장씩 변화. JUMP 45장과 SURGE 18장의 글자 7행 통과 및 잘림 2건 거부. GIF 5개와 위키 HTML 변형 8건 통과. 통합 검증과 사람의 조작감 평가는 별도입니다.",
+          "files": {
+            "Assets/Editor/TideSetup.cs": "aa8e331b073cdc122d6cc151209db61046938de694ad65f3a98de2fe2c66b1a4",
+            "Assets/Resources/Storm.png": "bce671fde30ef32850b6f0fea9f5f6271628c0584f429c78d2671fa604ad719c",
+            "Assets/Resources/Storm.png.meta": "48702929db40611df85428d5a4872c76f23e7a8e7c88179a8494aaf11665f13c",
+            "Assets/Tidewire/Display.cs": "f8be2ea23cc62b6926896d2b4afe84758e471ef338830868f6ffccf85e468d05",
+            "Assets/Tidewire/Frame.cs": "3176025cf7e7d0577dc03458dd8f9f9af8f1d5d013f1c2b232009d3dbffc771a",
+            "Proof/History/TW-05-drift.json": "da797ef61214e8051cf742dbfc2b65e9ca62df9918c45b9854aee24ce4a8d976",
+            "Proof/build.json": "55abb5c56c88254c8c837b14b2a8f607aa87c9025b1f00b0d0151eb1e6f44ded",
+            "README.md": "2795ca5180596909e18aeba2623c71cba219e8f86dc20010329f5fb644ee3d8b",
+            "REPORT.ko.md": "6a90caaa9aedf743f6a2a515d9ba45c0774193be19a53bdd6bb35342d566c287",
+            "Tools/checks.py": "85a3e93ba90f525ea97879853412abb3bd1897da6c2d3aeed2557c8ed6ba2938",
+            "Tools/gifs.cjs": "e817c1c86cad8cf3a3f36692aefcab158e1ca064dd0da98954eb0f6f0ed6c28e",
+            "Tools/guide.py": "24718bc9b08fe813b92642df92a5ece0014ff8f642887fd078aaa9fb076be9e8",
+            "Tools/tide.py": "7e2b5990f0b856ab63913c6d18ab7702a93487f4fb5a0e901dac007f38715a7d",
+            "Tools/wiki.html": "e1eb4354e871f41af9d0764142a6012160f0c63b23b83976f830138420e7d448"
+          }
+        }
+      ],
+      "accelerated": 30
+    },
+    "transfer": {
+      "status": "pass",
+      "extracted": "Ran 161 tests in 24.208s",
+      "kit": {
+        "archive": "Harness-Local-1.0.zip",
+        "files": 93,
+        "sha256": "b8063177a6ec3a0f550a00b918670993cce29c5370923c61699c12057d98fa11",
+        "wiki": "Wiki/index.html",
+        "human": "pending"
+      },
+      "stages": 5,
+      "independent": "LanternGrid"
+    },
+    "recovery": {
+      "status": "pass",
+      "fresh_targets": [
+        "TW03",
+        "TW04",
+        "TW05",
+        "LG04",
+        "H03",
+        "H10"
+      ],
+      "blocked": 11,
+      "history_preserved": true,
+      "retry": 10
+    },
+    "authority": {
+      "status": "pass",
+      "scope": "local automated keys, distinct purposes, no attestation of human identity",
+      "pin": "a746920febfd5544bb9d12f7a4aff41977c7da9aae5d2ca0a099f20a7125ca72",
+      "signed": [
+        "TW03",
+        "TW04",
+        "TW05",
+        "LG04",
+        "H03",
+        "H10"
+      ],
+      "verifier": "859c9b2aa83211206f177dd4f664987f64f6ef6a493fe275edbf2292cb5a304f"
+    },
+    "wiki": {
+      "status": "pass",
+      "independent_agent": [
+        {
+          "job": "WALK-04",
+          "review": "728e490cc9be87df41344545e62b8b306e7de73133785f2877bc62b63df50bb2",
+          "notes": "세 위키의 로컬 href·src 549건에서 대상 누락 없음. 하네스 #agents·#TASK는 배정만 구체적이고 회신 조회·파일 대조 예시 없음. #delivery는 기록 보존과 재검사만 안내하며 복구 주제가 #TEST-FIELD로 연결되어 중단 대응 절차를 찾지 못함. Tidewire #wire·#DATA·#TEST-SIGNAL로 3초 잠금과 0.5초 뒤 2.5초 잔여, 재시험 확인. 등불지기 #product·#MOD로 자리바꿈 충돌 규칙과 되돌리기 확인, 교차만 재현한 기록은 불명. #REL·#trace는 로컬 검사와 미결 수락을 구분하나 최신성은 소스 재검사 필요. 코드·원장·사용자 판단·외부 링크 제외.",
+          "files": {
+            "Wiki/REPORT.ko.md": "1843bdb25ca72703e2aacf6c7e43678873ed9e649030fa48f78b889beb1b04e0",
+            "Wiki/index.html": "be4673c72323de7a495ea270a3baa3a088cb4192301dbbad1517814154967dbc",
+            "Wiki/objects.html": "9c4a2b598298dedb620ee41e5325b301025f03540ddf78de9a13d27510878f14"
+          }
+        },
+        {
+          "job": "WALK-05",
+          "review": "67b7290c889fb77b9149d83fdd3305bcf00eb7776be6d0594a0cc93bfc19ee1e",
+          "notes": "Wiki 정적 재검토. #TASK→#agents에서 query 배정, show의 returned.notes·evidence와 파일 SHA-256 대조 후 검토 확인. #topics→#RECOVER→#recovery에서 head 확인 후 실행 종료 시 recover·run, 같은 통과 버전 생성물 손상 시 repair, 이후 check 확인. 단 recovery.json restored 지문은 damaged와 같아 복원 후 지문 해석이 모호함. Tidewire #DATA·#wire·#TEST-SIGNAL에서 0.5초 간격의 두 번째 K는 2.5초 잠금, 3초 간격 재발동 확인. 등불지기 #MOD·#TEST-PATH와 validation.json swaps에 교차 충돌 3개 경로와 대기 키 확인. #REL·#trace·REPORT는 로컬 판정, 수락 미결, 최신성 별도 재검사를 구분. HTML 로컬 참조 610건과 보고서 로컬 8건의 누락 0. 코드·실행·외부 링크·실사용자 판단 제외.",
+          "files": {
+            "Wiki/REPORT.ko.md": "4e54f6079935009e667bf26e739111338c864f6becc2dc31d4157c7cc3805647",
+            "Wiki/index.html": "dd39235730e851997a648d036e3aa5a49ac3a8bc4f9817be0dfce169cb08f399",
+            "Wiki/objects.html": "cde5181229994a9c790883b6be1efc800d62f0df9e91d3e53cfe306cb56698eb"
+          }
+        },
+        {
+          "job": "WALK-06",
+          "review": "2c56e341d758ba1f4936a4758cc01be7a179c26631f3bf7d85115c5c9c746f7a",
+          "notes": "지문 모순 해소. recovery.json에서 objects.html과 projection.json 각각 original=restored, damaged=preserved_damaged, original≠damaged를 전체 지문으로 확인. index.html #recovery의 지시와 일치함. validation.json cycles의 04 page와 target이 복원 객체 지문 및 시작·재시도 snapshot과 일치하며 03·05와 다름. 04의 projection.json 원본 지문은 recovery.json 안에서만 확인 가능. 위키 세 파일 대조에 한정.",
+          "files": {
+            "Wiki/index.html": "8338767abb7d2c1291800b5177052bfb492cafb79e2bd7bb081bb213014852c6",
+            "Wiki/recovery.json": "fafece971f148a04ce0865e923005992ca8fb21c9ecacff54a703eab295247c5",
+            "Wiki/validation.json": "b13442bd86cd35940a162bcae91cee515209e481a3178ac362e4f2640e3d965b"
+          }
+        }
+      ],
+      "offline": {
+        "codex_evolutionary_harness": [
+          {
+            "width": 320,
+            "roles": 3,
+            "objects": 10,
+            "guides": 7,
+            "errors": []
+          },
+          {
+            "width": 390,
+            "roles": 3,
+            "objects": 10,
+            "guides": 7,
+            "errors": []
+          },
+          {
+            "width": 768,
+            "roles": 3,
+            "objects": 10,
+            "guides": 7,
+            "errors": []
+          },
+          {
+            "width": 1440,
+            "roles": 3,
+            "objects": 10,
+            "guides": 7,
+            "errors": []
+          }
+        ],
+        "Tidewire": [
+          {
+            "width": 320,
+            "roles": 3,
+            "objects": 8,
+            "guides": 6,
+            "errors": []
+          },
+          {
+            "width": 390,
+            "roles": 3,
+            "objects": 8,
+            "guides": 6,
+            "errors": []
+          },
+          {
+            "width": 768,
+            "roles": 3,
+            "objects": 8,
+            "guides": 6,
+            "errors": []
+          },
+          {
+            "width": 1440,
+            "roles": 3,
+            "objects": 8,
+            "guides": 6,
+            "errors": []
+          }
+        ],
+        "LanternGrid": [
+          {
+            "width": 320,
+            "roles": 3,
+            "objects": 8,
+            "guides": 7,
+            "errors": []
+          },
+          {
+            "width": 390,
+            "roles": 3,
+            "objects": 8,
+            "guides": 7,
+            "errors": []
+          },
+          {
+            "width": 768,
+            "roles": 3,
+            "objects": 8,
+            "guides": 7,
+            "errors": []
+          },
+          {
+            "width": 1440,
+            "roles": 3,
+            "objects": 8,
+            "guides": 7,
+            "errors": []
+          }
+        ]
+      },
+      "actual_user_study": false
+    },
+    "integrity": {
+      "status": "pass",
+      "tests": 161,
+      "mutation_refusals": 22,
+      "seed": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+      "files": 39,
+      "isolated": {
+        "receipt": "124e21a7619c4bf62ca7c672ad82d3042dcfcc98ff6128930bfcc36cca2bdf00",
+        "restored": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+        "journal_head": "a68448874881e65ecdac9eaa2501edec0ef6f7c86a7b16b3ba8b460fcbbd4791",
+        "invalid_receipt": "blocked",
+        "idempotent": true,
+        "project_adoption": false
+      }
+    }
+  },
+  "checks": {
+    "codex_evolutionary_harness": {
+      "status": "verified",
+      "seq": 6,
+      "snapshot": "e81efa70e35927ab37fe321b78c887e5dbc667a347d939e5b90723645771fd7e",
+      "results": {
+        "TEST-CORE": "verified",
+        "TEST-FIELD": "verified"
+      },
+      "agents": {
+        "AUDIT-01": "eca515c0d1b36e0a8cebe07140a3922a939c5a22f73a267dc70241889f868cbe",
+        "QUEUE-01": "8cf306f971d2c3c2c6da0672fa7700da5323980007c3e9f52e9362487a1b6076"
+      }
+    },
+    "Tidewire": {
+      "status": "verified",
+      "seq": 8,
+      "snapshot": "c96ac8e3eeba9462a220641042d0c4f07312e8a7e3445e10adf46ba4b1cab63d",
+      "results": {
+        "TEST-PLAY": "verified",
+        "TEST-SIGNAL": "verified"
+      },
+      "agents": {
+        "TW-05": "2d3b1b3921354006a749bccca4648c559814a79a4f4031e77676652904dd5515"
+      }
+    },
+    "LanternGrid": {
+      "status": "verified",
+      "seq": 4,
+      "snapshot": "d1cf123db9d6e30b7574ba60ec5119a148b02c906c8c86a8b3c5d50c9c2b91b2",
+      "results": {
+        "TEST-PATH": "verified",
+        "TEST-WEB": "verified"
+      },
+      "agents": {
+        "LG-01": "d9493dc44301a6b9aace6397713649d4c7c7ea75de26eafd28fc73727e69fdff"
+      }
+    }
+  },
+  "evidence": {
+    "criteria.json": "df1547164419a1cd219b14f5eb803044abd35fe74b683487010d1e8f5e92e84a",
+    "samples.json": "b13442bd86cd35940a162bcae91cee515209e481a3178ac362e4f2640e3d965b",
+    "revisions.json": "11af27353b5361aea2c32a82bf01f1dc2094af92dd43810414af831c699ace03",
+    "portable.json": "b44b08e5036f5b942af671486e166c22a451b950d043a0a57533e69ed729b76e",
+    "signatures.json": "4f51cfa8fe053f90ba158032ed4fb17185ff427e3af0e5e2f51cfa8d69de05ed",
+    "recovery.json": "fafece971f148a04ce0865e923005992ca8fb21c9ecacff54a703eab295247c5",
+    "recovery.initial.json": "9711c9a071be8256f0cc0ff0d23246c123e15d4935b50c80781383bb8b66721c"
+  },
+  "script": "021d1327964cf1681f6a7dc7e290edcb1964bcb9cb625b8dcfa55452bcebcaf7"
+}

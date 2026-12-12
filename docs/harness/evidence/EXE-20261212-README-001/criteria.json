@@ -1,0 +1,16 @@
+{
+  "task": "TASK-20261212-README-001",
+  "scope": "project",
+  "execution": "EXE-20261212-README-001",
+  "gates": [
+    "multiple real game iterations",
+    "verified rejection and recovery",
+    "README and wiki checked together in Lean",
+    "independent editorial review",
+    "source and clean staged extraction",
+    "portable kit replay",
+    "no promoted games, no unrelated files"
+  ],
+  "baseline": "980D55F6ABDBD7C7EBE9B294406D3356C44C35DF911350F43679ABB808F51B61",
+  "prior": "e58c50c60a95fc49203ebe7dba468087aae76b6c610c28d21fc2187aebc3fdce"
+}

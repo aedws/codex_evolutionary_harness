@@ -1,0 +1,111 @@
+{
+  "script": "8b60fb046e64f0bd41d0c54db51b561c3741c8dece8b8194e4283c2dbefc8f4f",
+  "draft": {
+    "mode": "draft",
+    "eligible_for_delivery": false,
+    "premise": "검사 통과를 가정한 초안입니다. 실행 결과와 인도 자격은 run과 check에서 판정합니다.",
+    "theorems": [
+      "NoContradictions",
+      "MatchesEvidence",
+      "PremisesFirst",
+      "AllCovered"
+    ],
+    "statements": [
+      {
+        "id": "human",
+        "text": "사람의 수락 여부는 별도로 확인합니다.",
+        "source": "운영 규칙 · human",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "distribution",
+        "text": "이 검사의 범위는 로컬 인도까지입니다.",
+        "source": "운영 규칙 · distribution",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "same-input-passed-damaged",
+        "text": "입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다.",
+        "source": "운영 규칙 · same-input-passed-damaged",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "abandoned-attempt",
+        "text": "작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다.",
+        "source": "운영 규칙 · abandoned-attempt",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "changed-input",
+        "text": "입력이 바뀌었다면 변경 내용을 검토한 뒤 run으로 다시 검사합니다.",
+        "source": "운영 규칙 · changed-input",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "tide",
+        "text": "Tidewire에서 검증 자료를 바꾼 14건을 차단했습니다.",
+        "source": "Wiki/validation.json → projects → Tidewire → blocked → $length",
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "lantern",
+        "text": "등불지기에서는 같은 방식으로 8건을 차단했습니다.",
+        "source": "Wiki/validation.json → projects → LanternGrid → blocked → $length",
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "combined",
+        "text": "두 게임에서 차단한 변경은 총 22건입니다.",
+        "source": "tide + lantern",
+        "after": [
+          "tide",
+          "lantern"
+        ],
+        "inline": true
+      },
+      {
+        "id": "fault",
+        "text": "중단과 손상에 관한 별도 시험에서 잘못된 처리 11건을 거부했습니다.",
+        "source": "Wiki/recovery.json → blocked → $length",
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      }
+    ],
+    "transcript": "'NoContradictions' does not depend on any axioms\n'MatchesEvidence' does not depend on any axioms\n'PremisesFirst' does not depend on any axioms\n'AllCovered' does not depend on any axioms"
+  },
+  "blocked": {
+    "contradictory_repair": "BLOCKED · Wiki claims ['repair2'] · Lean rejected the wiki · <stdin>:89:56: error: tactic 'decide' proved that the proposition\r\n  consistent page = true\r\nis false\r\n'NoContradictions' depends on axioms: [sorryAx]\r\n<stdin>:91:63: error: tactic 'decide' proved that the proposition\r\n  page.all (agrees facts) = true\r\nis false\r\n'MatchesEvidence' depends on axioms: [sorryAx]\r\n'PremisesFirst' does not depend on any axioms\r\n'AllCovered' does not depend on any axioms\r\n",
+    "unsupported_approval": "BLOCKED · Wiki claims ['human'] · Lean rejected the wiki · 'NoContradictions' does not depend on any axioms\r\n<stdin>:90:63: error: tactic 'decide' proved that the proposition\r\n  page.all (agrees facts) = true\r\nis false\r\n'MatchesEvidence' depends on axioms: [sorryAx]\r\n'PremisesFirst' does not depend on any axioms\r\n'AllCovered' does not depend on any axioms\r\n",
+    "omitted_scope": "BLOCKED · Wiki claims ['human', 'same-input-passed-damaged', 'abandoned-attempt', 'changed-input', 'tide', 'lantern', 'combined', 'fault'] · Lean rejected the wiki · 'NoContradictions' does not depend on any axioms\r\n'MatchesEvidence' does not depend on any axioms\r\n'PremisesFirst' does not depend on any axioms\r\n<stdin>:93:53: error: tactic 'decide' proved that the proposition\r\n  covered facts page = true\r\nis false\r\n'AllCovered' depends on axioms: [sorryAx]\r\n",
+    "premise_after_conclusion": "BLOCKED · Wiki claims ['human', 'distribution', 'same-input-passed-damaged', 'abandoned-attempt', 'changed-input', 'combined', 'tide', 'lantern', 'fault'] · Lean rejected the wiki · 'NoContradictions' does not depend on any axioms\r\n'MatchesEvidence' does not depend on any axioms\r\n<stdin>:92:59: error: tactic 'decide' proved that the proposition\r\n  follows facts [] page = true\r\nis false\r\n'PremisesFirst' depends on axioms: [sorryAx]\r\n'AllCovered' does not depend on any axioms\r\n",
+    "double_count": "BLOCKED · Wiki claims ['human', 'distribution', 'same-input-passed-damaged', 'abandoned-attempt', 'changed-input', 'tide', 'lantern', 'combined', 'fault'] · Lean rejected the wiki · 'NoContradictions' does not depend on any axioms\r\n'MatchesEvidence' does not depend on any axioms\r\n<stdin>:92:59: error: tactic 'decide' proved that the proposition\r\n  follows facts [] page = true\r\nis false\r\n'PremisesFirst' depends on axioms: [sorryAx]\r\n'AllCovered' does not depend on any axioms\r\n",
+    "22_plus_11": "BLOCKED · Wiki claims ['combined'] · Lean rejected the wiki · 'NoContradictions' does not depend on any axioms\r\n<stdin>:90:63: error: tactic 'decide' proved that the proposition\r\n  page.all (agrees facts) = true\r\nis false\r\n'MatchesEvidence' depends on axioms: [sorryAx]\r\n'PremisesFirst' does not depend on any axioms\r\n'AllCovered' does not depend on any axioms\r\n",
+    "changed_text": "BLOCKED · Formal text, order or data-claim mismatch. Expected [('human', '사람의 수락 여부는 별도로 확인합니다.'), ('distribution', '이 검사의 범위는 로컬 인도까지입니다.'), ('same-input-passed-damaged', '입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다.'), ('abandoned-attempt', '작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다.'), ('changed-input', '입력이 바뀌었다면 변경 내용을 검토한 뒤 run으로 다시 검사합니다.'), ('tide', 'Tidewire에서 검증 자료를 바꾼 14건을 차단했습니다.'), ('lantern', '등불지기에서는 같은 방식으로 8건을 차단했습니다.'), ('combined', '두 게임에서 차단한 변경은 총 22건입니다.'), ('fault', '중단과 손상에 관한 별도 시험에서 잘못된 처리 11건을 거부했습니다.')]\r\n",
+    "no_lean": "BLOCKED · Wiki claims ['human', 'distribution', 'same-input-passed-damaged', 'abandoned-attempt', 'changed-input', 'tide', 'lantern', 'combined', 'fault'] · Lean 4.22.0 required. Run install_lean.py or set HARNESS_LEAN\r\n"
+  },
+  "recovered": true,
+  "created_run": false
+}

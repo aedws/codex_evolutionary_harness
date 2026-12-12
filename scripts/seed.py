@@ -185,6 +185,22 @@ def archive(payload: dict[str, bytes], receipt: dict) -> bytes:
     return stream.getvalue()
 
 
+def with_delivery(payload: dict[str, bytes]) -> dict[str, bytes]:
+    """Attach an independently inventoried project contract outside the frozen receipt."""
+    extras = {}
+    for name in ("README.md", "delivery.py", "ui.json", "vstock.css"):
+        path = ROOT / "standards" / name
+        no_links(path)
+        extras[".delivery/" + name] = path.read_bytes()
+    extras[".delivery/files.json"] = encoded({name: sha(data) for name, data in extras.items()})
+    for name in ("records.py","agent.py","start.py","flow.py","views.py","README.md","audit.py","attest.py","wiki_lean.py","install_lean.py","Wiki.lean","manual.py"):
+        path = ROOT / ("standards" if name == "audit.py" else "ops") / name
+        no_links(path)
+        extras[".ops/" + name] = path.read_bytes()
+    extras[".ops/files.json"] = encoded({k:sha(v) for k,v in extras.items() if k.startswith(".ops/")})
+    return {**payload, **extras}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -192,18 +208,23 @@ def main(argv: list[str] | None = None) -> int:
     install = commands.add_parser("init", help="Copy seed files without overwriting existing files")
     install.add_argument("--target", type=Path, required=True)
     install.add_argument("--dry-run", action="store_true")
-    pack = commands.add_parser("pack", help="Create a reproducible seed-only ZIP")
+    pack = commands.add_parser("pack", help="Create a reproducible seed and UI contract ZIP")
     pack.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         manifest, payload, receipt = load_seed()
+        combined = with_delivery(payload)
         if args.command == "check":
             result = {"outcome": "checked", "version": manifest["distribution_version"],
-                      "files": len(payload), "manifest_sha256": receipt["manifest_sha256"]}
+                      "files": len(payload), "delivery_files": sum(k.startswith(".delivery/") for k in combined), "ops_files": sum(k.startswith(".ops/") for k in combined), "manifest_sha256": receipt["manifest_sha256"]}
         elif args.command == "init":
-            result = initialize(args.target, payload, receipt, args.dry_run)
+            result = initialize(args.target, combined, receipt, args.dry_run)
         else:
-            data = archive(payload, receipt)
+            # A seed ZIP has its own quick start. Reject it as unfinished project content.
+            page = ROOT / "standards" / "install.html"
+            no_links(page)
+            data = archive({**combined, "Wiki/index.html": page.read_bytes(),
+                            "Wiki/vstock.css": combined[".delivery/vstock.css"]}, receipt)
             path = Path(os.path.abspath(args.out.expanduser()))
             no_links(path)
             if path.exists():
@@ -213,6 +234,9 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 write_new(path, data)
                 result = {"outcome": "packed", "path": str(path), "sha256": sha(data)}
+        result["project_contract"] = {"ui": "vstock-1", "guide": ".ops/README.md", "agents": "python -B .ops/agent.py list", "verify": "python -B .ops/flow.py check",
+                                      "prepare": "python -B .delivery/delivery.py prepare",
+                                      "package": "python -B .delivery/delivery.py package Result.zip"}
         print(json.dumps(result, ensure_ascii=False))
         return 0
     except SeedError as exc:

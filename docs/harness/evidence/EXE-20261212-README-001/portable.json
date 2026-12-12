@@ -1,0 +1,49 @@
+{
+  "archive": {
+    "archive": "Harness-Local-1.2.zip",
+    "files": 102,
+    "sha256": "667ac6e2cf6f0389f03246896d51027351ff26a7ea0e9261446a34ecd18bc1e1",
+    "wiki": "Wiki/index.html",
+    "human": "pending"
+  },
+  "proof": "6aebcbd2b3110c7705a2e91aa06af8f5311ddcaeb52adc79f572ad8b8dec4f1b",
+  "snapshot": "8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12",
+  "extracted_suite": "Ran 194 tests in 72.703s",
+  "ask": [
+    "서브에이전트",
+    "승격",
+    "Vstock",
+    "동봉"
+  ],
+  "promotion": {
+    "receipt": "2141a1eda608d3a3222338879e5c1e3fcaa874fa188b98d58e644343caabe15e",
+    "restored": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+    "journal_head": "3ef8fc15990d1479b371d37ab2d54c7377f9385634a7889cad0ec28ae18c9f74",
+    "invalid_receipt": "blocked",
+    "idempotent": true,
+    "project_adoption": false
+  },
+  "status": {
+    "active": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+    "scope": "local_canary_only",
+    "events": 5
+  },
+  "rechecked_after_rollback": true,
+  "seed": {
+    "outcome": "checked",
+    "version": "0.7.0",
+    "files": 39,
+    "delivery_files": 5,
+    "ops_files": 13,
+    "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "project_contract": {
+      "ui": "vstock-1",
+      "guide": ".ops/README.md",
+      "agents": "python -B .ops/agent.py list",
+      "verify": "python -B .ops/flow.py check",
+      "prepare": "python -B .delivery/delivery.py prepare",
+      "package": "python -B .delivery/delivery.py package Result.zip"
+    }
+  },
+  "test_sha": "595b38bc9a5cc27e0aac84766fc57fdf768215fbf358d1a216ded5068f76acb5"
+}

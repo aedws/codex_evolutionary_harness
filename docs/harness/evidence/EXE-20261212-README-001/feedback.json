@@ -1,0 +1,75 @@
+{
+  "id": "HARNESS-REQ-20261212-README-01",
+  "schema_version": 1,
+  "scope": "project",
+  "origin": "codex_evolutionary_harness",
+  "execution": "EXE-20261212-README-001",
+  "status": "local_candidate",
+  "classification": "wiki coherence",
+  "base": {
+    "outcome": "checked",
+    "version": "0.7.0",
+    "files": 39,
+    "delivery_files": 5,
+    "ops_files": 13,
+    "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "project_contract": {
+      "ui": "vstock-1",
+      "guide": ".ops/README.md",
+      "agents": "python -B .ops/agent.py list",
+      "verify": "python -B .ops/flow.py check",
+      "prepare": "python -B .delivery/delivery.py prepare",
+      "package": "python -B .delivery/delivery.py package Result.zip"
+    }
+  },
+  "normalization_version": 1,
+  "canonical": [
+    "V01",
+    "V03",
+    "V05",
+    "X03",
+    "stale_readme_and_guide",
+    "unbound_release_instructions",
+    "project"
+  ],
+  "fingerprint": "aa5891edead8bb79f652c39ff28dad61a937bcf9086cad3199cf326b07d2e5a5",
+  "change": {
+    "ops/flow.py": "495c0a94d5b840cc4c6ab105e6f5bbd86bae54b3469ec85e29995364f4008190",
+    "ops/Wiki.lean": "25f80b895c77e879ed46e24166d00b126c32624a7c932853500aecc9ef40fb62",
+    "ops/wiki_lean.py": "d6acd778136582123b6f347e9d30668429d9d6781368b8829310be9646891b90",
+    "ops/README.md": "bb3804eb753dd9003cd083369e66ba17207b878b00d22bee2cd67e8ab01df8f9",
+    "ops/views.py": "0e24def7e57589100a34e4a03118af3a1f3021da14e06a7abddd6b6e1f0c9391",
+    "ops/manual.py": "73ecd3844a441f61962f8282135e58831ed38ec797545a213b0d0d0438693e7e",
+    "README.md": "7c12f7553aeebd11bbd4ce557f4f4ee9b1bf3b7d6cbbfa118a06e98811d371b9",
+    "scripts/example.py": "2363cdad11fd8ce5d504e0e99ec35fbe3d220b09afceede23553e32d73f0c47f",
+    "tests/test_manual.py": "c4fce124f35db0aedd9b3e599284a474f5f94d4522c4e8f1bb02d400c9b1c6fa",
+    "AGENTS.md": "42dbfacf44f52f33cdcbda7b40f3cac72d334e9dfa3ffd4eefda8d27c0e6acb0"
+  },
+  "change_digest": "b422386d4f5fe8f8f15167891ddc9d757b0b2b9534f625a173939f1b3f137980",
+  "observation": "Initial README referred to an older seed release for latest CLI features. A clean first run exposed ordering and evidence requirements. The first game contract did not survive a level change.",
+  "hypothesis": "Read version, counts, conditions and actual CLI commands from README. Bind the same facts in Lean, then replay the instructions from a clean index. Show the changed path when a handoff becomes stale.",
+  "counterexamples": [
+    "Different names for the same condition",
+    "Incorrect mapping of label to source",
+    "Unmarked prose",
+    "An incorrect runtime measurement"
+  ],
+  "refs": [
+    "example.json",
+    "proof.json",
+    "Work/agents.jsonl#DOC-PUBLISH"
+  ],
+  "baseline": "1.1 / 180 checks / wiki only",
+  "candidate": "1.2 / 194 checks / 20 README sentences and nine ordered commands",
+  "assumptions_to_remove": [
+    "Windows Lean toolchain",
+    "Static paragraph markers",
+    "Numeric or identifier-valued JSON observations"
+  ],
+  "complexity_budget": "One pinned external Lean runtime with no mathlib. No service, no modifications to the pinned seed.",
+  "compatibility": "New project extension only. Older projects require deliberate migration.",
+  "rollback": "Use the preserved H11 kit and restore its earlier policy and sources separately. Keep the historical ledger.",
+  "skill_review": "Unity pipeline and game verification used on the isolated game copy. No change to skills. The source of the workflow issue was the README and the CLI handoff check.",
+  "sharing_manifest": [],
+  "submission_receipts": []
+}

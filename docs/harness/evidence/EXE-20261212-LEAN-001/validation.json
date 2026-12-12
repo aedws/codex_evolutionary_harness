@@ -1,0 +1,44 @@
+{
+  "task": "TASK-20261212-LEAN-001",
+  "execution": "EXE-20261212-LEAN-001",
+  "scope": "local harness 1.1",
+  "verified": true,
+  "human_acceptance": "pending",
+  "snapshot": "e58c50c60a95fc49203ebe7dba468087aae76b6c610c28d21fc2187aebc3fdce",
+  "head": "05e7ac5ef14435af68405fb39c2bc8235f484817e254a3431236e76df02f6a83",
+  "proof": "217fa7da5f73c971bf1e0497041852bc8fca076bff0fc6433d8fe4d8e5e8b47c",
+  "reviews": {
+    "LEAN-READ": {
+      "review": "45de0c3bd1d73c0bcc189095850dd6256e11a547fbd8fc1c8a839de409485c43",
+      "notes": "관찰 ① index 85와 REPORT 7의 완성 판정 뒤에 REPORT 9·16~20의 포장 후 별도 시험이 섞임. project 59~87·281~284의 REL 검사는 회귀·게임 표본 두 개뿐임. ② index 63은 수동 편집에도 새 실행, 67은 repair. project 290은 통과 조건 누락. ③ project 457~469·492~502의 구조와 역할은 둘 다 TASK, 검사 안내는 복구, 씨앗 결정은 서명 복원으로 감. ④ index 42는 이후 대상 폴더라지만 73은 하네스 ops로 돌아옴. 시정 ① 로컬 회귀와 최종 ZIP을 분리하고 여섯 조건별 관측·근거·보류를 연결. ② 실패 안내는 단일 복구 분기로 연결하고 같은 버전 통과를 명시. ③ 구조→DATA, 검사→실행, 결정→씨앗 정책으로 연결. ④ 각 명령에 실행 폴더 명시. 세 문서 정적 대조만 수행."
+    },
+    "LEAN-COPY": {
+      "review": "d5655722c717aaaba56ba60e8faef2f39b8b0fc8a62dd019d416943a11bfc0d1",
+      "notes": "해소: REPORT 16~19·project 281에서 초안 가정과 실제 증명·ZIP·수락을 구분. index 71~83의 복구·실행 위치와 project 509~519의 안내 연결 보완. 선언·표시 9문장 순서, 14+8=22와 별도 11건 일치. 잔여: index 58~69는 start.py보다 draft를 먼저 소개하고 run에서 곧바로 package로 넘어감. README 9의 순서에 맞춰 신규 준비·등록 후 outline→draft→검토→plan→seal→run→check→proof→package→ZIP check로 통일, README 58~62에도 반영 권장. index 85의 비어 있는 새 경로는 아직 존재하지 않는 경로로 명시 권장. 네 문서 정적 대조만 수행."
+    },
+    "LEAN-FINAL": {
+      "review": "d57a152787d56bc58fdc37595807cd946cafbf135fc9e307e6543e95340ac62f",
+      "notes": "앞선 두 지적 해소. index 58~70 및 README 58~63에서 신규 등록 이후 초안 검토를 하고 run→check→proof를 거친 뒤 package와 ZIP check로 진행. REPORT 15~19 및 project REL 281과 일치함. index 86은 아직 존재하지 않는 복원 경로를 명시. README 61~62의 check 반복은 순서 모순 없음. 네 문서의 순서·복원 문구만 정적 대조."
+    }
+  },
+  "evidence": {
+    "criteria.json": "045adc5c6e935d8af7007541d4ae6e975cacaf14195ee93e35bfe85b83e974d1",
+    "field.json": "0e792e554227725457b7e52886445fe5e6e18ac62f9e485104d0728583d6e191",
+    "proof.json": "30082e8af0de8dba4c93b536ae92b5e3edaf37621f7ce0e7d921ef48cf8b9e1b",
+    "Wiki.lean": "217fa7da5f73c971bf1e0497041852bc8fca076bff0fc6433d8fe4d8e5e8b47c",
+    "browser.json": "bf670aa36fd7a41505375411b770329d069c8d7a0732b846b8b1d5a18ac67b77",
+    "portable.json": "419f3c3209b3f6cc6a495f97989fef48bd8a718b1f45dee17d444a6d38b00464",
+    "signatures.json": "e3fa03648f6dc6b85149c85fbe4c384ce8814f80b133b830e81132bdba4f613a"
+  },
+  "tests": 180,
+  "extracted": "Ran 180 tests in 63.786s",
+  "kit": "980d55f6abdbd7c7ebe9b294406d3356c44c35df911350f43679abb808f51b61",
+  "script": "c251cd4b44a1cec322892c86520459d97fc2a8f6d48497b822e248b1dfbacec7",
+  "outside": [
+    "arbitrary prose and natural language equivalence",
+    "semantic quality of source mapping",
+    "user comprehension",
+    "migration of prior game projects",
+    "production identity"
+  ]
+}

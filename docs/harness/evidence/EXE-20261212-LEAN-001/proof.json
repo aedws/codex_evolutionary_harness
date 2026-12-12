@@ -1,0 +1,209 @@
+{
+  "version": "4.22.0",
+  "commit": "ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05",
+  "theorems": [
+    "NoContradictions",
+    "MatchesEvidence",
+    "PremisesFirst",
+    "AllCovered"
+  ],
+  "transcript": "'NoContradictions' does not depend on any axioms\n'MatchesEvidence' does not depend on any axioms\n'PremisesFirst' does not depend on any axioms\n'AllCovered' does not depend on any axioms",
+  "sha256": "217fa7da5f73c971bf1e0497041852bc8fca076bff0fc6433d8fe4d8e5e8b47c",
+  "symbols": [
+    [
+      1,
+      "test/TEST-CORE"
+    ],
+    [
+      2,
+      "verified"
+    ],
+    [
+      3,
+      "test/TEST-FIELD"
+    ],
+    [
+      4,
+      "object/REQ"
+    ],
+    [
+      5,
+      "object/TASK"
+    ],
+    [
+      6,
+      "object/DEC"
+    ],
+    [
+      7,
+      "object/MOD"
+    ],
+    [
+      8,
+      "object/DATA"
+    ],
+    [
+      9,
+      "object/TEST-CORE"
+    ],
+    [
+      10,
+      "object/TEST-FIELD"
+    ],
+    [
+      11,
+      "object/REL"
+    ],
+    [
+      12,
+      "object/RECOVER"
+    ],
+    [
+      13,
+      "object/SIGN"
+    ],
+    [
+      14,
+      "human"
+    ],
+    [
+      15,
+      "pending"
+    ],
+    [
+      16,
+      "distribution"
+    ],
+    [
+      17,
+      "local"
+    ],
+    [
+      18,
+      "same-input-passed-damaged"
+    ],
+    [
+      19,
+      "repair"
+    ],
+    [
+      20,
+      "abandoned-attempt"
+    ],
+    [
+      21,
+      "recover"
+    ],
+    [
+      22,
+      "changed-input"
+    ],
+    [
+      23,
+      "run"
+    ],
+    [
+      24,
+      "tide"
+    ],
+    [
+      25,
+      "lantern"
+    ],
+    [
+      26,
+      "fault"
+    ],
+    [
+      27,
+      "combined"
+    ]
+  ],
+  "statements": [
+    {
+      "id": "human",
+      "text": "사람의 수락 여부는 별도로 확인합니다.",
+      "source": "운영 규칙 · human",
+      "after": [
+        "verified"
+      ],
+      "inline": true
+    },
+    {
+      "id": "distribution",
+      "text": "이 검사의 범위는 로컬 인도까지입니다.",
+      "source": "운영 규칙 · distribution",
+      "after": [
+        "verified"
+      ],
+      "inline": true
+    },
+    {
+      "id": "same-input-passed-damaged",
+      "text": "입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다.",
+      "source": "운영 규칙 · same-input-passed-damaged",
+      "after": [
+        "verified"
+      ],
+      "inline": true
+    },
+    {
+      "id": "abandoned-attempt",
+      "text": "작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다.",
+      "source": "운영 규칙 · abandoned-attempt",
+      "after": [
+        "verified"
+      ],
+      "inline": true
+    },
+    {
+      "id": "changed-input",
+      "text": "입력이 바뀌었다면 변경 내용을 검토한 뒤 run으로 다시 검사합니다.",
+      "source": "운영 규칙 · changed-input",
+      "after": [
+        "verified"
+      ],
+      "inline": true
+    },
+    {
+      "id": "tide",
+      "text": "Tidewire에서 검증 자료를 바꾼 14건을 차단했습니다.",
+      "source": "Wiki/validation.json → projects → Tidewire → blocked → $length",
+      "after": [
+        "test/TEST-FIELD"
+      ],
+      "inline": true
+    },
+    {
+      "id": "lantern",
+      "text": "등불지기에서는 같은 방식으로 8건을 차단했습니다.",
+      "source": "Wiki/validation.json → projects → LanternGrid → blocked → $length",
+      "after": [
+        "test/TEST-FIELD"
+      ],
+      "inline": true
+    },
+    {
+      "id": "combined",
+      "text": "두 게임에서 차단한 변경은 총 22건입니다.",
+      "source": "tide + lantern",
+      "after": [
+        "tide",
+        "lantern"
+      ],
+      "inline": true
+    },
+    {
+      "id": "fault",
+      "text": "중단과 손상에 관한 별도 시험에서 잘못된 처리 11건을 거부했습니다.",
+      "source": "Wiki/recovery.json → blocked → $length",
+      "after": [
+        "test/TEST-FIELD"
+      ],
+      "inline": true
+    }
+  ],
+  "object_count": 10,
+  "test_count": 2,
+  "snapshot": "e58c50c60a95fc49203ebe7dba468087aae76b6c610c28d21fc2187aebc3fdce"
+}

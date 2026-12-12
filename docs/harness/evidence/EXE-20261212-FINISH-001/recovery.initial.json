@@ -1,0 +1,96 @@
+{
+  "project": "TIDEWIRE-04",
+  "script": "b66b2150ed7307152fe07184cb1acb8cb69a498b07b5abe5236367d20b6dd8c0",
+  "blocked": [
+    {
+      "command": "check",
+      "reason": "BLOCKED · Object projection differs"
+    },
+    {
+      "command": "repair",
+      "reason": "BLOCKED · No matching verified head"
+    },
+    {
+      "command": "repair",
+      "reason": "BLOCKED · Reviewed handoff changed TW-04"
+    },
+    {
+      "command": "check",
+      "reason": "BLOCKED · Reviewed handoff changed TW-04"
+    },
+    {
+      "command": "repair",
+      "reason": "BLOCKED · No matching verified head"
+    },
+    {
+      "command": "check",
+      "reason": "BLOCKED · Verification stale"
+    },
+    {
+      "command": "recover",
+      "reason": "BLOCKED · Operation in progress: execution"
+    },
+    {
+      "command": "check",
+      "reason": "BLOCKED · Verification running"
+    },
+    {
+      "command": "recover",
+      "reason": "BLOCKED · Specify the exact interrupted head"
+    },
+    {
+      "command": "check",
+      "reason": "BLOCKED · Verification failed"
+    },
+    {
+      "command": "recover",
+      "reason": "BLOCKED · Specify the exact interrupted head"
+    }
+  ],
+  "original": [
+    "f29742ca352c2398d65af5f65943820a85ea27d1b16369575d3fae217753c1ca",
+    "f44beff1369286d15b7a3492af97c205b731410965ccedafface75d7d72a9e3d"
+  ],
+  "damaged": [
+    "06a2fad1872dfb30cc9a7853a4d6a600f126d5b0e3c9dcd0aaf1ec70b41f7d41",
+    "85554bb9dd4b57d6e5c850e0840dbac644cd5568d0e20a2000468b3a01a7532a"
+  ],
+  "restored": {
+    "objects.html": "06a2fad1872dfb30cc9a7853a4d6a600f126d5b0e3c9dcd0aaf1ec70b41f7d41",
+    "projection.json": "85554bb9dd4b57d6e5c850e0840dbac644cd5568d0e20a2000468b3a01a7532a"
+  },
+  "restored_bytes_match": true,
+  "history_prefix_retained": true,
+  "start": {
+    "status": "verified",
+    "seq": 6,
+    "snapshot": "03a999cc366696e7c42d744a598f3df7965fd6c8ec4ca30ae460d9db7401a4f1",
+    "results": {
+      "TEST-PLAY": "verified",
+      "TEST-SIGNAL": "verified"
+    },
+    "agents": {
+      "TW-04": "1703ef7f4f65f80558ddba101b466cd6cc7f81e2c65e6a18fd0cfd9285c8ae33"
+    }
+  },
+  "interrupted": {
+    "kind": "started",
+    "seq": 7,
+    "hash": "190a603cad1cc2fc1da112d7f0a362bc4bc73be2870736abb602b45c6b62afeb",
+    "time": "2026-12-12T02:17:44.013186+00:00"
+  },
+  "closed": "53dba00b4c56ee87db74381b8a556a9bc9f77740e06b60c5d857be98899a4aae",
+  "retry": {
+    "status": "verified",
+    "seq": 10,
+    "snapshot": "03a999cc366696e7c42d744a598f3df7965fd6c8ec4ca30ae460d9db7401a4f1",
+    "results": {
+      "TEST-PLAY": "verified",
+      "TEST-SIGNAL": "verified"
+    },
+    "agents": {
+      "TW-04": "1703ef7f4f65f80558ddba101b466cd6cc7f81e2c65e6a18fd0cfd9285c8ae33"
+    }
+  },
+  "retry_head": "3d31cb25e29173d52e711ab0a72ac006b42c9b5838fdd9fcf2cb3978d185d0ce"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "vstock-1",
+  "baseline": "Vstock",
+  "revision": "6d25fd509afa8af2b67d5d78ff0ccde52e6735b6",
+  "sources": {
+    "src/app/globals.css": "93dc16b7ed0ab89313ef98671d24987a7594b6e611f9eebc513af66128f11ba2",
+    "src/components/layout/TossHeader.tsx": "45ccdfc79d4ace4907e19fbf1519febee40628f158e514dd9d6a3ff701441fd3",
+    "src/components/layout/MobileBottomNav.tsx": "75133bbb69b254442ff2ff169f21c62835be062b988d3a216d651777e0686821",
+    "src/app/updates/page.tsx": "fc0ae7c7f24c417bc21202fb8fc65667151bf95ff1c8f67c1a6532c314086eac"
+  },
+  "layout": {
+    "header": 56,
+    "mobileNav": 64,
+    "mobileBelow": 768,
+    "body": 14,
+    "radius": [
+      12,
+      16
+    ]
+  },
+  "required": [
+    "summary-first",
+    "one-primary-action",
+    "details-on-demand",
+    "visible-focus",
+    "text-and-color",
+    "wiki-with-product"
+  ],
+  "acceptance": "human_pending"
+}

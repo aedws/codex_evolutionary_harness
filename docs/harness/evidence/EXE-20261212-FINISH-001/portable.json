@@ -1,0 +1,47 @@
+{
+  "archive": {
+    "archive": "Harness-Local-1.0.zip",
+    "files": 93,
+    "sha256": "b8063177a6ec3a0f550a00b918670993cce29c5370923c61699c12057d98fa11",
+    "wiki": "Wiki/index.html",
+    "human": "pending"
+  },
+  "extracted_suite": "Ran 161 tests in 24.208s",
+  "ask": [
+    "서브에이전트",
+    "승격",
+    "Vstock",
+    "동봉"
+  ],
+  "promotion": {
+    "receipt": "124e21a7619c4bf62ca7c672ad82d3042dcfcc98ff6128930bfcc36cca2bdf00",
+    "restored": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+    "journal_head": "a68448874881e65ecdac9eaa2501edec0ef6f7c86a7b16b3ba8b460fcbbd4791",
+    "invalid_receipt": "blocked",
+    "idempotent": true,
+    "project_adoption": false
+  },
+  "status": {
+    "active": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+    "scope": "local_canary_only",
+    "events": 5
+  },
+  "rechecked_after_rollback": true,
+  "seed": {
+    "outcome": "checked",
+    "version": "0.7.0",
+    "files": 39,
+    "delivery_files": 5,
+    "ops_files": 9,
+    "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "project_contract": {
+      "ui": "vstock-1",
+      "guide": ".ops/README.md",
+      "agents": "python -B .ops/agent.py list",
+      "verify": "python -B .ops/flow.py check",
+      "prepare": "python -B .delivery/delivery.py prepare",
+      "package": "python -B .delivery/delivery.py package Result.zip"
+    }
+  },
+  "test_sha": "8ff935ba8b77d1ac1b1920aa549e94e20e41a7e1815cea854e3e59e0b02fa216"
+}

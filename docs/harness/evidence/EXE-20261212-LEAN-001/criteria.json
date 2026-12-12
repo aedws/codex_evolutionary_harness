@@ -1,0 +1,15 @@
+{
+  "baseline": "B8063177A6EC3A0F550A00B918670993CCE29C5370923C61699C12057D98FA11",
+  "scope": "project",
+  "prior": "e81efa70e35927ab37fe321b78c887e5dbc667a347d939e5b90723645771fd7e",
+  "execution": "EXE-20261212-LEAN-001",
+  "checks": [
+    "real Lean proofs",
+    "refuse contradiction and invalid dependencies",
+    "match printed statements with formal conclusions",
+    "refuse missing proof and stale prose",
+    "independent review",
+    "fresh installation and archive replay"
+  ],
+  "task": "TASK-20261212-LEAN-001"
+}

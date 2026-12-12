@@ -1,0 +1,54 @@
+{
+  "scope": "clean Git index · sample workflow · no external model",
+  "checked": {
+    "status": "verified",
+    "seq": 10,
+    "snapshot": "8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12",
+    "results": {
+      "TEST-CORE": "verified",
+      "TEST-FIELD": "verified"
+    },
+    "agents": {
+      "AUDIT-01": "eca515c0d1b36e0a8cebe07140a3922a939c5a22f73a267dc70241889f868cbe",
+      "QUEUE-01": "8cf306f971d2c3c2c6da0672fa7700da5323980007c3e9f52e9362487a1b6076",
+      "DOC-PUBLISH": "4ec99aedc39dd1e92efa5bb900eb590347e2fa6d364822cb0e621d69c936a592"
+    }
+  },
+  "sha": "7c12f7553aeebd11bbd4ce557f4f4ee9b1bf3b7d6cbbfa118a06e98811d371b9",
+  "proof": "6aebcbd2b3110c7705a2e91aa06af8f5311ddcaeb52adc79f572ad8b8dec4f1b",
+  "theorems": [
+    "NoContradictions",
+    "MatchesEvidence",
+    "PremisesFirst",
+    "AllCovered"
+  ],
+  "statements": 20,
+  "example": {
+    "status": "verified",
+    "seq": 2,
+    "snapshot": "4bf1f96cd21f371f8a2b540568314f3fbd14778ff130b9ca5a56dac65749bc4a",
+    "results": {
+      "TEST": "verified"
+    },
+    "agents": {}
+  },
+  "steps": [
+    ".ops/flow.py outline",
+    ".ops/flow.py draft",
+    ".ops/flow.py plan",
+    ".ops/flow.py seal",
+    ".ops/flow.py run",
+    ".ops/flow.py check",
+    ".ops/flow.py proof",
+    ".delivery/delivery.py package",
+    ".delivery/delivery.py check"
+  ],
+  "repair_verified": true,
+  "zip": "a3b1b6c53d63efd1e4cb536eb870e2827653683579fd697c019b82d2cd93be17",
+  "rejected": [
+    "README drift",
+    "incorrect seed version",
+    "damaged projection"
+  ],
+  "script": "7fc9239278e6b5f88aae8bdfab9584526ec004a36818d0d227b53cbc79df9374"
+}

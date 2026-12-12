@@ -1,0 +1,358 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>하네스 1.2 · 프로젝트 탐색</title>
+<link rel="stylesheet" href="vstock.css"><style>
+header div,main{max-width:1150px;margin:auto;padding:0 20px}
+header div{display:flex;gap:14px;align-items:center;height:55px}header a{margin-left:auto}
+main{display:grid;grid-template-columns:210px minmax(0,1fr);gap:35px;padding-bottom:80px}
+aside{position:sticky;top:82px;align-self:start;max-height:calc(100vh - 98px);overflow:auto}
+aside a{display:block;padding:9px 10px;color:var(--foreground);border-radius:10px}
+aside a:hover,.row:hover{background:var(--surface-elevated);text-decoration:none}
+aside small{display:block;margin:15px 10px 4px}
+.mobile{display:none}h1,h2,h3,p,dl,dd{margin:0}h1{font-size:28px;line-height:1.38;letter-spacing:-.8px}
+h2{font-size:19px;margin-bottom:10px}h3{font-size:15px}
+.content{min-width:0}article{margin:14px 0}.hero{padding:28px 0 18px}
+.hero p,dd,.sub{color:#bec7d1;line-height:1.78}.hero p{margin:9px 0 16px;font-size:16px}
+.blue,summary,.status{color:var(--accent-text);font-weight:650}
+.cards,.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.cards a{background:var(--surface-elevated);padding:15px 17px;border-radius:14px;color:var(--foreground)}
+.cards b{display:block;font-size:17px;margin-top:4px}.cards small{color:#abb7c3}
+.row{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 4px;border-top:1px solid var(--border);color:var(--foreground)}
+.row small,.badge{white-space:nowrap;color:var(--accent-text);font-size:13px}
+dt{margin:15px 0 4px;font-weight:650}code{font:13px/1.7 Consolas,monospace;color:#b6caea;word-break:break-all}
+.crumb{margin:24px 0 15px;color:var(--muted)}.crumb a{padding:8px 0}
+.pane{scroll-margin-top:68px}
+@supports selector(:has(*)) {
+body:has(.pane:target,.pane :target) .home{display:none}
+.pane:not(:target):not(:has(:target)){display:none}
+}
+#roles,#home{scroll-margin-top:70px}
+.linkline{display:flex;gap:14px;flex-wrap:wrap}.pill{border-radius:10px;padding:10px 13px;background:var(--surface-elevated)}
+summary{padding:4px 0}.result{border-radius:12px;padding:14px;background:var(--surface-elevated);margin-top:12px}
+footer{margin-top:22px;color:var(--muted);font-size:13px}
+@media(max-width:767px){main{display:block;padding:0 14px 42px}header div{padding:0 14px}header small,aside{display:none}
+.mobile{display:flex}.mobile a{padding:12px 4px;font-size:13px}h1{font-size:23px}
+.cards{gap:7px;grid-template-columns:1fr 1fr}.cards a{padding:13px}.cards b{font-size:15px}
+.columns{grid-template-columns:1fr}.row{gap:7px}.row small{font-size:12px}}
+</style></head><body>
+<header><div><b>하네스 1.2</b><small>프로젝트 탐색</small><a href="index.html">사용 안내로  ↗</a></div></header>
+<main><aside><a href="#home">전체 보기</a><a href="#topics">주제별 안내</a><small>객체별 보기</small><a href="#kind-Requirement">요구사항   1</a><a href="#kind-Task">작업   1</a><a href="#kind-Decision">결정   1</a><a href="#kind-Module">모듈   4</a><a href="#kind-Test">검사   2</a><a href="#kind-Release">배포   1</a>
+<small>운영</small><a href="#logic">논리 검증</a><a href="#trace">실행 기록</a><a href="#roles">역할별 시작점</a></aside>
+<div class="content"><div class="home" id="home"><div class="hero">
+<span class="blue">필수 검사 2 / 2  ·  사람 수락 미결</span>
+<h1>어떤 근거로 이 결론을 내렸나요?</h1><p>위키의 주장을 고르면 그 주장을 뒷받침하는 검사와 담당자가 보입니다. 논리 검증에서 전제와 결론을 대조하세요.</p>
+<div class="linkline" id="roles"><a class="pill" href="#REQ">처음 시작  ›</a><a class="pill" href="#MOD">개발과 변경  ›</a><a class="pill" href="#TEST-CORE">검증과 복구  ›</a></div></div>
+<div class="cards"><a href="#kind-Requirement"><small>1개 항목</small><b>요구사항  ›</b></a><a href="#kind-Task"><small>1개 항목</small><b>작업  ›</b></a><a href="#kind-Decision"><small>1개 항목</small><b>결정  ›</b></a><a href="#kind-Module"><small>4개 항목</small><b>모듈  ›</b></a><a href="#kind-Test"><small>2개 항목</small><b>검사  ›</b></a><a href="#kind-Release"><small>1개 항목</small><b>배포  ›</b></a></div><article id="topics"><h2>무엇을 찾고 있나요?</h2><a class="row" href="#REQ"><b>처음 무엇을 하면 되나요?</b><small>시작  ›</small></a><a class="row" href="#MOD"><b>핵심 기능은 어떻게 쓰나요?</b><small>기능  ›</small></a><a class="row" href="#DATA"><b>어떤 데이터가 동작을 결정하나요?</b><small>데이터  ›</small></a><a class="row" href="#DATA"><b>변경할 때 어디부터 보나요?</b><small>구조  ›</small></a><a class="row" href="#TASK"><b>작업은 누가 맡나요?</b><small>역할  ›</small></a><a class="row" href="#TEST-CORE"><b>실행 방법과 증거는 어디에 있나요?</b><small>검사  ›</small></a><a class="row" href="#RECOVER"><b>실행이 멈추거나 문서가 손상됐다면?</b><small>복구  ›</small></a><a class="row" href="#DEC"><b>왜 이렇게 결정했나요?</b><small>결정  ›</small></a><a class="row" href="#REL"><b>어떤 범위까지 인도할 수 있나요?</b><small>배포  ›</small></a><a class="row" href="#SIGN"><b>서명과 버전을 어떻게 확인하나요?</b><small>버전 복원  ›</small></a><a class="row" href="#MOD"><b>위키의 모순은 어떻게 검사하나요?</b><small>Lean 검증  ›</small></a></article>
+<article id="kind-Requirement"><h2>요구사항</h2><a class="row" href="#REQ"><b>명령·질문·위키로 프로젝트 운영</b><small>검사 통과  ›</small></a></article><article id="kind-Task"><h2>작업</h2><a class="row" href="#TASK"><b>메인이 역할과 작업 범위 결정</b><small>검사 통과  ›</small></a></article><article id="kind-Decision"><h2>결정</h2><a class="row" href="#DEC"><b>승격 전 씨앗 유지</b><small>검사 통과  ›</small></a></article><article id="kind-Module"><h2>모듈</h2><a class="row" href="#MOD"><b>위키에서 객체로 탐색</b><small>검사 통과  ›</small></a><a class="row" href="#DATA"><b>실행 데이터로 상태 계산</b><small>검사 통과  ›</small></a><a class="row" href="#RECOVER"><b>실행 중단과 위키 손상 복구</b><small>검사 통과  ›</small></a><a class="row" href="#SIGN"><b>서명과 이전 버전 복원</b><small>검사 통과  ›</small></a></article><article id="kind-Test"><h2>검사</h2><a class="row" href="#TEST-CORE"><b>공통 회귀 검사와 실패 원인</b><small>검사 통과  ›</small></a><a class="row" href="#TEST-FIELD"><b>게임별 관측 자료와 변경 전후 비교</b><small>검사 통과  ›</small></a></article><article id="kind-Release"><h2>배포</h2><a class="row" href="#REL"><b>제품과 위키 동봉</b><small>검사 통과  ›</small></a></article><article id="logic"><h2>위키 논리 검증</h2>
+<p>Lean 4.22.0에서 네 정리를 확인했습니다. 객체 10개와 검사 2개의 관계, 아래 9개 문장을 다룹니다.</p>
+<p>같은 조건의 결론이 서로 맞고, 등록한 값과 일치합니다. 필요한 전제가 먼저 나오며 필수 항목이 모두 있습니다.</p>
+<details><summary>위키의 어떤 문장을 검사했나요?</summary><ol><li>사람의 수락 여부는 별도로 확인합니다.<br><small>운영 규칙 · human · 전제 verified</small></li><li>이 검사의 범위는 로컬 인도까지입니다.<br><small>운영 규칙 · distribution · 전제 verified</small></li><li>입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다.<br><small>운영 규칙 · same-input-passed-damaged · 전제 verified</small></li><li>작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다.<br><small>운영 규칙 · abandoned-attempt · 전제 verified</small></li><li>입력이 바뀌었다면 변경 내용을 검토한 뒤 run으로 다시 검사합니다.<br><small>운영 규칙 · changed-input · 전제 verified</small></li><li>Tidewire에서 검증 자료를 바꾼 14건을 차단했습니다.<br><small>Wiki/validation.json → projects → Tidewire → blocked → $length · 전제 test/TEST-FIELD</small></li><li>등불지기에서는 같은 방식으로 8건을 차단했습니다.<br><small>Wiki/validation.json → projects → LanternGrid → blocked → $length · 전제 test/TEST-FIELD</small></li><li>두 게임에서 차단한 변경은 총 22건입니다.<br><small>tide + lantern · 전제 tide, lantern</small></li><li>중단과 손상에 관한 별도 시험에서 잘못된 처리 11건을 거부했습니다.<br><small>Wiki/recovery.json → blocked → $length · 전제 test/TEST-FIELD</small></li></ol></details><details><summary>README와 함께 검증한 내용</summary><ul><li>이 문서는 로컬 CLI 1.2 기준입니다.</li><li>위키에서 탐색하는 객체 유형은 6가지입니다.</li><li>논리 검증에 쓰는 Lean 버전은 4.22.0입니다.</li><li>새 프로젝트의 씨앗 버전은 0.7.0입니다.</li><li>씨앗에는 계약 6이 적용됩니다.</li><li>설치할 때 원본 파일 39개의 지문을 대조합니다.</li><li>초안으로 인도할 수 없습니다.</li><li>이 검사의 범위는 로컬 인도까지입니다.</li><li>사람의 수락 여부는 별도로 확인합니다.</li><li>작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다.</li><li>입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다.</li><li>입력이 바뀌었다면 변경 내용을 검토한 뒤 run으로 다시 검사합니다.</li><li>Lean은 동일한 입력에 대해 정리 4개를 검사합니다.</li><li>하네스의 회귀 검사 대상은 테스트 모듈 15개입니다.</li><li>현재 버전의 필수 회귀 검사는 194건입니다.</li><li>방파제 첫 회차에서 지킨 항구는 3곳입니다.</li><li>두 번째 회차에서 지킨 항구는 4곳입니다.</li><li>레벨을 변경한 직후 기존 근거 사용을 거부한 검사는 5건입니다.</li><li>Tidewire의 변경 후 검사 합계는 119건입니다.</li><li>격리 시험이 끝나면 게임에 자동으로 적용되는 변경은 없습니다.</li></ul>
+<p>명령 순서 <code>outline → draft → plan → seal → run → check → proof → package → compare</code></p>
+<p>README SHA-256 <code>7c12f7553aeebd11bbd4ce557f4f4ee9b1bf3b7d6cbbfa118a06e98811d371b9</code></p></details>
+<details><summary>증명 코드와 실행 결과</summary>
+<p>대상 <code>8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12</code></p><p>증명 SHA-256 <code>6aebcbd2b3110c7705a2e91aa06af8f5311ddcaeb52adc79f572ad8b8dec4f1b</code></p>
+<p>관측 수치는 원래 값에 1,000,000을 더해 기호 번호와 구분합니다.</p><p>기호표 <code>1=test/TEST-CORE · 2=verified · 3=test/TEST-FIELD · 4=object/REQ · 5=object/TASK · 6=object/DEC · 7=object/MOD · 8=object/DATA · 9=object/TEST-CORE · 10=object/TEST-FIELD · 11=object/REL · 12=object/RECOVER · 13=object/SIGN · 14=human · 15=pending · 16=distribution · 17=local · 18=same-input-passed-damaged · 19=repair · 20=abandoned-attempt · 21=recover · 22=changed-input · 23=run · 24=tide · 25=lantern · 26=fault · 27=combined · 28=readme/edition · 29=1.2 · 30=readme/families · 31=readme/lean · 32=4.22.0 · 33=readme/seed · 34=0.7.0 · 35=readme/contract · 36=readme/files · 37=readme/draft · 38=없습니다 · 39=readme/theorems · 40=readme/modules · 41=readme/tests · 42=readme/first-ports · 43=readme/second-ports · 44=readme/rejections · 45=readme/unity · 46=readme/adoption · 47=cli/outline · 48=called · 49=cli/draft · 50=cli/plan · 51=cli/seal · 52=cli/run · 53=cli/check · 54=cli/proof · 55=cli/package · 56=cli/compare · 57=readme/human · 58=readme/distribution · 59=readme/same-input-passed-damaged · 60=readme/abandoned-attempt · 61=readme/changed-input</code></p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">&#x27;NoContradictions&#x27; does not depend on any axioms
+&#x27;MatchesEvidence&#x27; does not depend on any axioms
+&#x27;PremisesFirst&#x27; does not depend on any axioms
+&#x27;AllCovered&#x27; does not depend on any axioms</pre>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">/- Finite, closed-world checks for a single wiki snapshot. Indices are assigned
+   by the exporter. The only inserted terms are decimal numerals and lists. -/
+set_option maxRecDepth 8192
+set_option maxHeartbeats 4000000
+
+structure Rule where
+  subject : Nat
+  answer : Nat
+  needs : List Nat
+
+structure Statement where
+  label : Nat
+  subject : Nat
+  answer : Nat
+  cites : List Nat
+
+def agrees (rules : List Rule) (s : Statement) : Bool :=
+  rules.any (fun r =&gt; r.subject == s.subject &amp;&amp; r.answer == s.answer)
+
+def consistent (xs : List Statement) : Bool :=
+  xs.all fun a =&gt; xs.all fun b =&gt; a.subject != b.subject || a.answer == b.answer
+
+def justified (rules : List Rule) (past : List Statement) (s : Statement) : Bool :=
+  !past.any (fun p =&gt; p.label == s.label) &amp;&amp;
+  rules.any (fun r =&gt; r.subject == s.subject &amp;&amp;
+    s.cites.length == r.needs.length &amp;&amp;
+    s.cites.all (fun c =&gt; past.any (fun p =&gt; p.label == c &amp;&amp; r.needs.contains p.subject)) &amp;&amp;
+    r.needs.all (fun k =&gt; past.any (fun p =&gt; p.subject == k &amp;&amp; s.cites.contains p.label)))
+
+def follows (rules : List Rule) (past : List Statement) : List Statement → Bool
+  | [] =&gt; true
+  | s :: rest =&gt; justified rules past s &amp;&amp; follows rules (s :: past) rest
+
+def covered (rules : List Rule) (xs : List Statement) : Bool :=
+  !rules.isEmpty &amp;&amp; rules.all (fun r =&gt; xs.any (fun s =&gt; s.subject == r.subject))
+
+-- The tested finite instance follows. No solver, sorry, axioms or native evaluation.
+
+-- snapshot 8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12
+def facts : List Rule := [
+  ⟨1, 2, []⟩,
+  ⟨3, 2, []⟩,
+  ⟨4, 2, [1,3]⟩,
+  ⟨5, 2, [1,3]⟩,
+  ⟨6, 2, [1,3]⟩,
+  ⟨7, 2, [1,3]⟩,
+  ⟨8, 2, [1,3]⟩,
+  ⟨9, 2, [1]⟩,
+  ⟨10, 2, [3]⟩,
+  ⟨11, 2, [1,3]⟩,
+  ⟨12, 2, [1,3]⟩,
+  ⟨13, 2, [1]⟩,
+  ⟨2, 2, [1,3]⟩,
+  ⟨14, 15, [2]⟩,
+  ⟨16, 17, [2]⟩,
+  ⟨18, 19, [2]⟩,
+  ⟨20, 21, [2]⟩,
+  ⟨22, 23, [2]⟩,
+  ⟨24, 1000014, [3]⟩,
+  ⟨25, 1000008, [3]⟩,
+  ⟨26, 1000011, [3]⟩,
+  ⟨27, (1000000 + 14 + 8), [24,25]⟩,
+  ⟨28, 29, [2]⟩,
+  ⟨30, 1000006, [2]⟩,
+  ⟨31, 32, [2]⟩,
+  ⟨33, 34, [2]⟩,
+  ⟨35, 1000006, [2]⟩,
+  ⟨36, 1000039, [2]⟩,
+  ⟨37, 38, [2]⟩,
+  ⟨39, 1000004, [2]⟩,
+  ⟨40, 1000015, [2]⟩,
+  ⟨41, 1000194, [2]⟩,
+  ⟨42, 1000003, [2]⟩,
+  ⟨43, 1000004, [42]⟩,
+  ⟨44, 1000005, [43]⟩,
+  ⟨45, (1000000 + 108 + 11), [2]⟩,
+  ⟨46, 38, [2]⟩,
+  ⟨47, 48, [2]⟩,
+  ⟨49, 48, [47]⟩,
+  ⟨50, 48, [49]⟩,
+  ⟨51, 48, [50]⟩,
+  ⟨52, 48, [51]⟩,
+  ⟨53, 48, [52]⟩,
+  ⟨54, 48, [53]⟩,
+  ⟨55, 48, [54]⟩,
+  ⟨56, 48, [55]⟩
+]
+def page : List Statement := [
+  ⟨1, 1, 2, []⟩,
+  ⟨3, 3, 2, []⟩,
+  ⟨4, 4, 2, [1,3]⟩,
+  ⟨5, 5, 2, [1,3]⟩,
+  ⟨6, 6, 2, [1,3]⟩,
+  ⟨7, 7, 2, [1,3]⟩,
+  ⟨8, 8, 2, [1,3]⟩,
+  ⟨9, 9, 2, [1]⟩,
+  ⟨10, 10, 2, [3]⟩,
+  ⟨11, 11, 2, [1,3]⟩,
+  ⟨12, 12, 2, [1,3]⟩,
+  ⟨13, 13, 2, [1]⟩,
+  ⟨2, 2, 2, [1,3]⟩,
+  ⟨14, 14, 15, [2]⟩,
+  ⟨16, 16, 17, [2]⟩,
+  ⟨18, 18, 19, [2]⟩,
+  ⟨20, 20, 21, [2]⟩,
+  ⟨22, 22, 23, [2]⟩,
+  ⟨24, 24, 1000014, [3]⟩,
+  ⟨25, 25, 1000008, [3]⟩,
+  ⟨27, 27, 1000022, [24,25]⟩,
+  ⟨26, 26, 1000011, [3]⟩,
+  ⟨28, 28, 29, [2]⟩,
+  ⟨30, 30, 1000006, [2]⟩,
+  ⟨31, 31, 32, [2]⟩,
+  ⟨33, 33, 34, [2]⟩,
+  ⟨35, 35, 1000006, [2]⟩,
+  ⟨36, 36, 1000039, [2]⟩,
+  ⟨37, 37, 38, [2]⟩,
+  ⟨39, 39, 1000004, [2]⟩,
+  ⟨40, 40, 1000015, [2]⟩,
+  ⟨41, 41, 1000194, [2]⟩,
+  ⟨42, 42, 1000003, [2]⟩,
+  ⟨43, 43, 1000004, [42]⟩,
+  ⟨44, 44, 1000005, [43]⟩,
+  ⟨45, 45, 1000119, [2]⟩,
+  ⟨46, 46, 38, [2]⟩,
+  ⟨57, 14, 15, [2]⟩,
+  ⟨58, 16, 17, [2]⟩,
+  ⟨59, 18, 19, [2]⟩,
+  ⟨60, 20, 21, [2]⟩,
+  ⟨61, 22, 23, [2]⟩,
+  ⟨47, 47, 48, [2]⟩,
+  ⟨49, 49, 48, [47]⟩,
+  ⟨50, 50, 48, [49]⟩,
+  ⟨51, 51, 48, [50]⟩,
+  ⟨52, 52, 48, [51]⟩,
+  ⟨53, 53, 48, [52]⟩,
+  ⟨54, 54, 48, [53]⟩,
+  ⟨55, 55, 48, [54]⟩,
+  ⟨56, 56, 48, [55]⟩
+]
+theorem NoContradictions : consistent page = true := by decide
+#print axioms NoContradictions
+theorem MatchesEvidence : page.all (agrees facts) = true := by decide
+#print axioms MatchesEvidence
+theorem PremisesFirst : follows facts [] page = true := by decide
+#print axioms PremisesFirst
+theorem AllCovered : covered facts page = true := by decide
+#print axioms AllCovered
+</pre></details>
+<p>자유롭게 쓴 설명의 의미와 문장 흐름은 독자가 별도로 검토합니다. <code>python -B ops/flow.py proof</code>로 다시 검사할 수 있습니다.</p></article><article id="trace"><h2>실행 기록</h2><p>사건 10 · 2026-12-12T03:07:46.261481+00:00</p>
+<dl><dt>이번 범위</dt><dd>GPT 로컬 CLI 1.2 · 등록한 문장의 일관성과 실행 근거, 게임 세 편에서 보존한 관측 자료를 확인합니다.</dd><dt>남은 확인</dt><dd>조직 운영 권한, 실제 사용자의 체감과 장기 관찰은 이 로컬 기술 판정 범위 밖입니다.</dd></dl>
+<details><summary>근거와 검색 범위</summary><p>객체 10개 · 주제 11개 · 관계 14개.
+CLI는 이 프로젝트의 이름, 별칭, 목적과 판정 기준을 검색합니다. 파일 본문과 다른 프로젝트는 제외합니다.</p>
+<p>사용자 설명은 Work/project.json에서, 검사 결과는 Work/runs.jsonl에서 읽습니다. 표시는 이 실행 시점에 한정됩니다.</p>
+<code>8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12</code></details></article></div><div class="pane" id="REQ">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Requirement">요구사항</a>　/　REQ</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>명령·질문·위키로 프로젝트 운영</h1><p>어떤 기능을 왜 만들었는지, 누가 담당하고 무엇을 검사했는지 위키에서 확인합니다. 수정은 메인이 목적과 영향을 따져 담당자에게 맡깁니다.</p>
+<div class="linkline"><a href="#REQ-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#REQ-links">연결된 항목</a> <a href="index.html#start">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>처음이라면 사용 안내의 설치와 질문부터 읽으세요.</p>
+<dl><dt>담당</dt><dd>사용자 요구 · 메인 에이전트</dd><dt>판정 기준</dt><dd>다른 프로젝트에서도 같은 절차로 입력에서 근거까지 추적할 수 있어야 합니다.</dd><dt>확인할 수 없는 부분</dt><dd>이해도와 사용성은 관찰이 필요합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>G01~G17 · 사용자 요청과 게임 적용 사례</p><code>python -B ops/flow.py view REQ</code></details></article>
+<article id="REQ-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">공통 회귀 검사와 실패 원인</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>7c12f7553aeebd11</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>73ecd3844a441f61</code></p><p>ops/wiki_lean.py　<code>d6acd77813658212</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_agents.py　<code>6f54350bbe168bc3</code></p><p>tests/test_attest.py　<code>be1ca457c7d1ae33</code></p><p>tests/test_audit.py　<code>ddd6b10466c01d43</code></p><p>tests/test_flow.py　<code>5fb86cb056425fb1</code></p><p>tests/test_manual.py　<code>c4fce124f35db0ae</code></p><p>tests/test_recovery.py　<code>f923f94a283c4ec2</code></p><p>tests/test_wiki_lean.py　<code>6f9d082b3ccd9d7e</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 194</p>
+<code>7f112db75cbb2f20a466f0122f41bc378b92c38af7cf9b06aee5e81c1a23c73f</code></details></div><div class="result"><a href="#TEST-FIELD">게임별 관측 자료와 변경 전후 비교</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="lantern.gif">Wiki/lantern.gif</a>　<code>6fc6d3687a076233</code></p><p><a href="poses.gif">Wiki/poses.gif</a>　<code>3a87e48fe6f5e738</code></p><p><a href="recovery.json">Wiki/recovery.json</a>　<code>fafece971f148a04</code></p><p><a href="skyline.gif">Wiki/skyline.gif</a>　<code>292f2f89beafe540</code></p><p><a href="storm.gif">Wiki/storm.gif</a>　<code>13e164d76b76134b</code></p><p><a href="trials.json">Wiki/trials.json</a>　<code>0e789c91f782146d</code></p><p><a href="validation.json">Wiki/validation.json</a>　<code>b13442bd86cd3594</code></p><p><a href="wire.gif">Wiki/wire.gif</a>　<code>8aa2ca6f27482bc1</code></p><p>반환 코드 0 · SAMPLES_OK</p>
+<code>45927a1eb9ab3cb81394b36ad44b66c5ad555218a5c9c19026b62a5eb5ff8223</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 10 · 2026-12-12T03:07:46.261481+00:00 · project-v4-readme</p>
+대상 <code>8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12</code><br>정책 <code>2d2b6b591e3927feafd0079ca4e4ee478abb71bf6f02865fb716629bd05fdbdb</code><br>사건 <code>6d96c4092f27da68599fe9da64420edb077a0617d271e1aaff02f5ceec740211</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="REQ-links"><h2>연결된 항목</h2><a class="row" href="#TASK"><b>→  메인이 역할과 작업 범위 결정</b><small>구체화  ›</small></a><small>confirmed_by_user</small><a class="row" href="#DEC"><b>←  승격 전 씨앗 유지</b><small>결정 근거  ›</small></a><small>confirmed_by_user</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Requirement">요구사항 목록으로</a></div></div><div class="pane" id="TASK">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Task">작업</a>　/　TASK</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>메인이 역할과 작업 범위 결정</h1><p>변경은 쓰기 범위를 나누고 질문은 읽기 전용으로 배정합니다. 담당자가 근거를 반환하면 메인이 파일 지문을 대조하고 직접 검토합니다. 회신 뒤에도 필수 검사를 실행합니다.</p>
+<div class="linkline"><a href="#TASK-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#TASK-links">연결된 항목</a> <a href="index.html#agents">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>agent.py show 주문ID로 returned.notes와 returned.evidence를 보고, 실제 지문과 대조한 뒤 review 또는 reject합니다.</p>
+<dl><dt>담당</dt><dd>메인 에이전트 · GPT 서브 에이전트</dd><dt>판정 기준</dt><dd>중복 수신, 겹치는 작업, 다른 담당자의 회신과 변경된 근거를 거부합니다.</dd><dt>확인할 수 없는 부분</dt><dd>로컬 작업자 이름은 인증된 신원이 아닙니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Work/agents.jsonl · AUDIT-01, QUEUE-01</p><code>python -B ops/flow.py view TASK</code></details></article>
+<article id="TASK-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">공통 회귀 검사와 실패 원인</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>7c12f7553aeebd11</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>73ecd3844a441f61</code></p><p>ops/wiki_lean.py　<code>d6acd77813658212</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_agents.py　<code>6f54350bbe168bc3</code></p><p>tests/test_attest.py　<code>be1ca457c7d1ae33</code></p><p>tests/test_audit.py　<code>ddd6b10466c01d43</code></p><p>tests/test_flow.py　<code>5fb86cb056425fb1</code></p><p>tests/test_manual.py　<code>c4fce124f35db0ae</code></p><p>tests/test_recovery.py　<code>f923f94a283c4ec2</code></p><p>tests/test_wiki_lean.py　<code>6f9d082b3ccd9d7e</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 194</p>
+<code>7f112db75cbb2f20a466f0122f41bc378b92c38af7cf9b06aee5e81c1a23c73f</code></details></div><div class="result"><a href="#TEST-FIELD">게임별 관측 자료와 변경 전후 비교</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="lantern.gif">Wiki/lantern.gif</a>　<code>6fc6d3687a076233</code></p><p><a href="poses.gif">Wiki/poses.gif</a>　<code>3a87e48fe6f5e738</code></p><p><a href="recovery.json">Wiki/recovery.json</a>　<code>fafece971f148a04</code></p><p><a href="skyline.gif">Wiki/skyline.gif</a>　<code>292f2f89beafe540</code></p><p><a href="storm.gif">Wiki/storm.gif</a>　<code>13e164d76b76134b</code></p><p><a href="trials.json">Wiki/trials.json</a>　<code>0e789c91f782146d</code></p><p><a href="validation.json">Wiki/validation.json</a>　<code>b13442bd86cd3594</code></p><p><a href="wire.gif">Wiki/wire.gif</a>　<code>8aa2ca6f27482bc1</code></p><p>반환 코드 0 · SAMPLES_OK</p>
+<code>45927a1eb9ab3cb81394b36ad44b66c5ad555218a5c9c19026b62a5eb5ff8223</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 10 · 2026-12-12T03:07:46.261481+00:00 · project-v4-readme</p>
+대상 <code>8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12</code><br>정책 <code>2d2b6b591e3927feafd0079ca4e4ee478abb71bf6f02865fb716629bd05fdbdb</code><br>사건 <code>6d96c4092f27da68599fe9da64420edb077a0617d271e1aaff02f5ceec740211</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="TASK-links"><h2>연결된 항목</h2><a class="row" href="#REQ"><b>←  명령·질문·위키로 프로젝트 운영</b><small>구체화  ›</small></a><small>confirmed_by_user</small><a class="row" href="#MOD"><b>→  위키에서 객체로 탐색</b><small>구현 경로  ›</small></a><small>confirmed_by_code</small><a class="row" href="#REL"><b>→  제품과 위키 동봉</b><small>인도 단위  ›</small></a><small>confirmed_by_code</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Task">작업 목록으로</a></div></div><div class="pane" id="DEC">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Decision">결정</a>　/　DEC</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>승격 전 씨앗 유지</h1><p>게임에 설치한 원본은 0.7.0으로 유지합니다. 공통 UI와 실행 도구는 별도 확장입니다. 검증 중인 후보는 격리된 디렉터리에서 선택하고 원복합니다.</p>
+<div class="linkline"><a href="#DEC-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#DEC-links">연결된 항목</a> <a href="index.html#seed">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>python -B promotion/channel.py status로 선택된 격리 버전을 확인하세요.</p>
+<dl><dt>담당</dt><dd>메인 에이전트</dd><dt>판정 기준</dt><dd>원본 39개 파일 일치와 프로젝트 미채택을 유지합니다.</dd><dt>확인할 수 없는 부분</dt><dd>운영 배포나 조직 승인은 수행하지 않았습니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>사용자 지시와 seed-manifest.json · promotion/README.md</p><code>python -B ops/flow.py view DEC</code></details></article>
+<article id="DEC-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">공통 회귀 검사와 실패 원인</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>7c12f7553aeebd11</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>73ecd3844a441f61</code></p><p>ops/wiki_lean.py　<code>d6acd77813658212</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_agents.py　<code>6f54350bbe168bc3</code></p><p>tests/test_attest.py　<code>be1ca457c7d1ae33</code></p><p>tests/test_audit.py　<code>ddd6b10466c01d43</code></p><p>tests/test_flow.py　<code>5fb86cb056425fb1</code></p><p>tests/test_manual.py　<code>c4fce124f35db0ae</code></p><p>tests/test_recovery.py　<code>f923f94a283c4ec2</code></p><p>tests/test_wiki_lean.py　<code>6f9d082b3ccd9d7e</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 194</p>
+<code>7f112db75cbb2f20a466f0122f41bc378b92c38af7cf9b06aee5e81c1a23c73f</code></details></div><div class="result"><a href="#TEST-FIELD">게임별 관측 자료와 변경 전후 비교</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="lantern.gif">Wiki/lantern.gif</a>　<code>6fc6d3687a076233</code></p><p><a href="poses.gif">Wiki/poses.gif</a>　<code>3a87e48fe6f5e738</code></p><p><a href="recovery.json">Wiki/recovery.json</a>　<code>fafece971f148a04</code></p><p><a href="skyline.gif">Wiki/skyline.gif</a>　<code>292f2f89beafe540</code></p><p><a href="storm.gif">Wiki/storm.gif</a>　<code>13e164d76b76134b</code></p><p><a href="trials.json">Wiki/trials.json</a>　<code>0e789c91f782146d</code></p><p><a href="validation.json">Wiki/validation.json</a>　<code>b13442bd86cd3594</code></p><p><a href="wire.gif">Wiki/wire.gif</a>　<code>8aa2ca6f27482bc1</code></p><p>반환 코드 0 · SAMPLES_OK</p>
+<code>45927a1eb9ab3cb81394b36ad44b66c5ad555218a5c9c19026b62a5eb5ff8223</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 10 · 2026-12-12T03:07:46.261481+00:00 · project-v4-readme</p>
+대상 <code>8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12</code><br>정책 <code>2d2b6b591e3927feafd0079ca4e4ee478abb71bf6f02865fb716629bd05fdbdb</code><br>사건 <code>6d96c4092f27da68599fe9da64420edb077a0617d271e1aaff02f5ceec740211</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="DEC-links"><h2>연결된 항목</h2><a class="row" href="#REQ"><b>→  명령·질문·위키로 프로젝트 운영</b><small>결정 근거  ›</small></a><small>confirmed_by_user</small><a class="row" href="#DATA"><b>→  실행 데이터로 상태 계산</b><small>적용 대상  ›</small></a><small>confirmed_by_code</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Decision">결정 목록으로</a></div></div><div class="pane" id="MOD">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　MOD</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>위키에서 객체로 탐색</h1><p>Vstock 기준의 위키에서 요구, 결정, 검사와 관계를 따라갑니다. Lean은 등록된 문장과 검사 결과를 대조하고, 독자는 빠진 설명이나 어색한 연결을 점검합니다.</p>
+<div class="linkline"><a href="#MOD-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#MOD-links">연결된 항목</a> <a href="index.html#logic">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>논리 검증에서 문장과 전제를 보고, 변경할 때 draft 명령을 실행하세요.</p>
+<dl><dt>담당</dt><dd>위키 작성자와 생성기</dd><dt>판정 기준</dt><dd>역할별 진입점에서 양방향 관계와 검사 근거를 거쳐 원래 문맥으로 복귀할 수 있어야 합니다.</dd><dt>확인할 수 없는 부분</dt><dd>검색은 이 프로젝트에 등록된 이름과 별칭, 설명으로 한정됩니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>ops/views.py · ops/wiki_lean.py · ops/Wiki.lean</p><code>python -B ops/flow.py view MOD</code></details></article>
+<article id="MOD-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">공통 회귀 검사와 실패 원인</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>7c12f7553aeebd11</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>73ecd3844a441f61</code></p><p>ops/wiki_lean.py　<code>d6acd77813658212</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_agents.py　<code>6f54350bbe168bc3</code></p><p>tests/test_attest.py　<code>be1ca457c7d1ae33</code></p><p>tests/test_audit.py　<code>ddd6b10466c01d43</code></p><p>tests/test_flow.py　<code>5fb86cb056425fb1</code></p><p>tests/test_manual.py　<code>c4fce124f35db0ae</code></p><p>tests/test_recovery.py　<code>f923f94a283c4ec2</code></p><p>tests/test_wiki_lean.py　<code>6f9d082b3ccd9d7e</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 194</p>
+<code>7f112db75cbb2f20a466f0122f41bc378b92c38af7cf9b06aee5e81c1a23c73f</code></details></div><div class="result"><a href="#TEST-FIELD">게임별 관측 자료와 변경 전후 비교</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="lantern.gif">Wiki/lantern.gif</a>　<code>6fc6d3687a076233</code></p><p><a href="poses.gif">Wiki/poses.gif</a>　<code>3a87e48fe6f5e738</code></p><p><a href="recovery.json">Wiki/recovery.json</a>　<code>fafece971f148a04</code></p><p><a href="skyline.gif">Wiki/skyline.gif</a>　<code>292f2f89beafe540</code></p><p><a href="storm.gif">Wiki/storm.gif</a>　<code>13e164d76b76134b</code></p><p><a href="trials.json">Wiki/trials.json</a>　<code>0e789c91f782146d</code></p><p><a href="validation.json">Wiki/validation.json</a>　<code>b13442bd86cd3594</code></p><p><a href="wire.gif">Wiki/wire.gif</a>　<code>8aa2ca6f27482bc1</code></p><p>반환 코드 0 · SAMPLES_OK</p>
+<code>45927a1eb9ab3cb81394b36ad44b66c5ad555218a5c9c19026b62a5eb5ff8223</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 10 · 2026-12-12T03:07:46.261481+00:00 · project-v4-readme</p>
+대상 <code>8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12</code><br>정책 <code>2d2b6b591e3927feafd0079ca4e4ee478abb71bf6f02865fb716629bd05fdbdb</code><br>사건 <code>6d96c4092f27da68599fe9da64420edb077a0617d271e1aaff02f5ceec740211</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="MOD-links"><h2>연결된 항목</h2><a class="row" href="#TASK"><b>←  메인이 역할과 작업 범위 결정</b><small>구현 경로  ›</small></a><small>confirmed_by_code</small><a class="row" href="#DATA"><b>←  실행 데이터로 상태 계산</b><small>입력 제공  ›</small></a><small>confirmed_by_code</small><a class="row" href="#TEST-CORE"><b>→  공통 회귀 검사와 실패 원인</b><small>검사 대상  ›</small></a><small>confirmed_by_test</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><div class="pane" id="DATA">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　DATA</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>실행 데이터로 상태 계산</h1><p>작업 주문, 관계, 입력 버전, 검사 정의와 실제 실행 결과를 분리합니다. 최신 시도가 실패하면 이전 통과 기록이 남아 있어도 현재 상태는 실패입니다.</p>
+<div class="linkline"><a href="#DATA-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#DATA-links">연결된 항목</a> <a href="index.html#views">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>flow.py status로 확인한 뒤 변경된 소스와 근거를 대조하세요.</p>
+<dl><dt>담당</dt><dd>메인 검증기</dd><dt>판정 기준</dt><dd>관련 입력이나 승인 규칙의 변경, 새로운 실패와 기록 충돌을 통과로 표시할 수 없습니다.</dd><dt>확인할 수 없는 부분</dt><dd>로컬 관리자가 모든 지문과 원장을 동시에 새로 쓰는 공격은 막지 못합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>ops/flow.py · ops/records.py · Work/runs.jsonl</p><code>python -B ops/flow.py view DATA</code></details></article>
+<article id="DATA-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">공통 회귀 검사와 실패 원인</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>7c12f7553aeebd11</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>73ecd3844a441f61</code></p><p>ops/wiki_lean.py　<code>d6acd77813658212</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_agents.py　<code>6f54350bbe168bc3</code></p><p>tests/test_attest.py　<code>be1ca457c7d1ae33</code></p><p>tests/test_audit.py　<code>ddd6b10466c01d43</code></p><p>tests/test_flow.py　<code>5fb86cb056425fb1</code></p><p>tests/test_manual.py　<code>c4fce124f35db0ae</code></p><p>tests/test_recovery.py　<code>f923f94a283c4ec2</code></p><p>tests/test_wiki_lean.py　<code>6f9d082b3ccd9d7e</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 194</p>
+<code>7f112db75cbb2f20a466f0122f41bc378b92c38af7cf9b06aee5e81c1a23c73f</code></details></div><div class="result"><a href="#TEST-FIELD">게임별 관측 자료와 변경 전후 비교</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="lantern.gif">Wiki/lantern.gif</a>　<code>6fc6d3687a076233</code></p><p><a href="poses.gif">Wiki/poses.gif</a>　<code>3a87e48fe6f5e738</code></p><p><a href="recovery.json">Wiki/recovery.json</a>　<code>fafece971f148a04</code></p><p><a href="skyline.gif">Wiki/skyline.gif</a>　<code>292f2f89beafe540</code></p><p><a href="storm.gif">Wiki/storm.gif</a>　<code>13e164d76b76134b</code></p><p><a href="trials.json">Wiki/trials.json</a>　<code>0e789c91f782146d</code></p><p><a href="validation.json">Wiki/validation.json</a>　<code>b13442bd86cd3594</code></p><p><a href="wire.gif">Wiki/wire.gif</a>　<code>8aa2ca6f27482bc1</code></p><p>반환 코드 0 · SAMPLES_OK</p>
+<code>45927a1eb9ab3cb81394b36ad44b66c5ad555218a5c9c19026b62a5eb5ff8223</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 10 · 2026-12-12T03:07:46.261481+00:00 · project-v4-readme</p>
+대상 <code>8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12</code><br>정책 <code>2d2b6b591e3927feafd0079ca4e4ee478abb71bf6f02865fb716629bd05fdbdb</code><br>사건 <code>6d96c4092f27da68599fe9da64420edb077a0617d271e1aaff02f5ceec740211</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="DATA-links"><h2>연결된 항목</h2><a class="row" href="#DEC"><b>←  승격 전 씨앗 유지</b><small>적용 대상  ›</small></a><small>confirmed_by_code</small><a class="row" href="#MOD"><b>→  위키에서 객체로 탐색</b><small>입력 제공  ›</small></a><small>confirmed_by_code</small><a class="row" href="#TEST-FIELD"><b>→  게임별 관측 자료와 변경 전후 비교</b><small>검사 대상  ›</small></a><small>confirmed_by_test</small><a class="row" href="#RECOVER"><b>←  실행 중단과 위키 손상 복구</b><small>대상  ›</small></a><small>confirmed_by_code</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><div class="pane" id="TEST-CORE">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Test">검사</a>　/　TEST-CORE</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>공통 회귀 검사와 실패 원인</h1><p>194건의 실행 결과를 확인합니다. 실패를 보고한 검사에서 원인을 찾고 누락된 검사도 함께 살펴보세요.</p>
+<div class="linkline"><a href="#TEST-CORE-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#TEST-CORE-links">연결된 항목</a> <a href="index.html#delivery">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>Work/suite.py에서 실패 사례를 확인하고 원인을 수정한 뒤 필수 검사를 다시 실행하세요.</p>
+<dl><dt>담당</dt><dd>하네스 검증 담당</dd><dt>판정 기준</dt><dd>15개 모듈에서 194건이 누락이나 건너뛰기 없이 통과합니다.</dd><dt>확인할 수 없는 부분</dt><dd>실제 외부 CLI 모델의 성공률과 비용을 측정하지 않았습니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Work/suite.py와 tests 폴더의 명시된 모듈</p><code>python -B ops/flow.py view TEST-CORE</code></details></article>
+<article id="TEST-CORE-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">공통 회귀 검사와 실패 원인</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>7c12f7553aeebd11</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>73ecd3844a441f61</code></p><p>ops/wiki_lean.py　<code>d6acd77813658212</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_agents.py　<code>6f54350bbe168bc3</code></p><p>tests/test_attest.py　<code>be1ca457c7d1ae33</code></p><p>tests/test_audit.py　<code>ddd6b10466c01d43</code></p><p>tests/test_flow.py　<code>5fb86cb056425fb1</code></p><p>tests/test_manual.py　<code>c4fce124f35db0ae</code></p><p>tests/test_recovery.py　<code>f923f94a283c4ec2</code></p><p>tests/test_wiki_lean.py　<code>6f9d082b3ccd9d7e</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 194</p>
+<code>7f112db75cbb2f20a466f0122f41bc378b92c38af7cf9b06aee5e81c1a23c73f</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 10 · 2026-12-12T03:07:46.261481+00:00 · project-v4-readme</p>
+대상 <code>8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12</code><br>정책 <code>2d2b6b591e3927feafd0079ca4e4ee478abb71bf6f02865fb716629bd05fdbdb</code><br>사건 <code>6d96c4092f27da68599fe9da64420edb077a0617d271e1aaff02f5ceec740211</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="TEST-CORE-links"><h2>연결된 항목</h2><a class="row" href="#MOD"><b>←  위키에서 객체로 탐색</b><small>검사 대상  ›</small></a><small>confirmed_by_test</small><a class="row" href="#REL"><b>←  제품과 위키 동봉</b><small>필수 검사  ›</small></a><small>confirmed_by_test</small><a class="row" href="#RECOVER"><b>←  실행 중단과 위키 손상 복구</b><small>검사  ›</small></a><small>confirmed_by_test</small><a class="row" href="#SIGN"><b>←  서명과 이전 버전 복원</b><small>검사  ›</small></a><small>confirmed_by_test</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Test">검사 목록으로</a></div></div><div class="pane" id="TEST-FIELD">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Test">검사</a>　/　TEST-FIELD</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>게임별 관측 자료와 변경 전후 비교</h1><p>Tidewire와 등불지기의 기존 자료, 방파제의 두 변경판과 재실행, Tidewire의 편집 이력 검사를 확인합니다.</p>
+<div class="linkline"><a href="#TEST-FIELD-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#TEST-FIELD-links">연결된 항목</a> <a href="index.html#game">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>사용 안내의 게임 사례를 열고 프로젝트별 위키에서 세부 관측을 확인하세요.</p>
+<dl><dt>담당</dt><dd>메인 에이전트 · 게임 담당 두 명</dd><dt>판정 기준</dt><dd>원본 씨앗, 게임 검사, 변경 차단과 재검증 기록이 맞아야 합니다.</dd><dt>확인할 수 없는 부분</dt><dd>서로 다른 시점에 게임 세 편을 확인했습니다. 변경 차단 22건은 1.0의 두 게임에 한정됩니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>Work/samples.py · Wiki/validation.json</p><code>python -B ops/flow.py view TEST-FIELD</code></details></article>
+<article id="TEST-FIELD-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-FIELD">게임별 관측 자료와 변경 전후 비교</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="lantern.gif">Wiki/lantern.gif</a>　<code>6fc6d3687a076233</code></p><p><a href="poses.gif">Wiki/poses.gif</a>　<code>3a87e48fe6f5e738</code></p><p><a href="recovery.json">Wiki/recovery.json</a>　<code>fafece971f148a04</code></p><p><a href="skyline.gif">Wiki/skyline.gif</a>　<code>292f2f89beafe540</code></p><p><a href="storm.gif">Wiki/storm.gif</a>　<code>13e164d76b76134b</code></p><p><a href="trials.json">Wiki/trials.json</a>　<code>0e789c91f782146d</code></p><p><a href="validation.json">Wiki/validation.json</a>　<code>b13442bd86cd3594</code></p><p><a href="wire.gif">Wiki/wire.gif</a>　<code>8aa2ca6f27482bc1</code></p><p>반환 코드 0 · SAMPLES_OK</p>
+<code>45927a1eb9ab3cb81394b36ad44b66c5ad555218a5c9c19026b62a5eb5ff8223</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 10 · 2026-12-12T03:07:46.261481+00:00 · project-v4-readme</p>
+대상 <code>8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12</code><br>정책 <code>2d2b6b591e3927feafd0079ca4e4ee478abb71bf6f02865fb716629bd05fdbdb</code><br>사건 <code>6d96c4092f27da68599fe9da64420edb077a0617d271e1aaff02f5ceec740211</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="TEST-FIELD-links"><h2>연결된 항목</h2><a class="row" href="#DATA"><b>←  실행 데이터로 상태 계산</b><small>검사 대상  ›</small></a><small>confirmed_by_test</small><a class="row" href="#REL"><b>←  제품과 위키 동봉</b><small>필수 검사  ›</small></a><small>confirmed_by_test</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Test">검사 목록으로</a></div></div><div class="pane" id="REL">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Release">배포</a>　/　REL</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>제품과 위키 동봉</h1><p>제품 Build와 사용 설명, 객체 탐색, 증거를 담은 Wiki를 한 ZIP으로 묶습니다. 생성한 객체 페이지와 원본이 달라지면 전달을 중단합니다.</p>
+<div class="linkline"><a href="#REL-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#REL-links">연결된 항목</a> <a href="index.html#delivery">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>이 하네스는 scripts/kit.py, 설치한 프로젝트는 .delivery/delivery.py에서 ZIP을 확인하세요.</p>
+<dl><dt>담당</dt><dd>메인 에이전트</dd><dt>판정 기준</dt><dd>검사와 Lean 증명을 마친 뒤 package와 check가 압축 파일을 다시 대조합니다. 이 객체의 검사 통과는 ZIP 생성의 선행 조건입니다.</dd><dt>확인할 수 없는 부분</dt><dd>로컬에서 준비한 묶음입니다. 공개·설치 승인과 장기 운영은 별도입니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>scripts/kit.py · standards/delivery.py</p><code>python -B ops/flow.py view REL</code></details></article>
+<article id="REL-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">공통 회귀 검사와 실패 원인</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>7c12f7553aeebd11</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>73ecd3844a441f61</code></p><p>ops/wiki_lean.py　<code>d6acd77813658212</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_agents.py　<code>6f54350bbe168bc3</code></p><p>tests/test_attest.py　<code>be1ca457c7d1ae33</code></p><p>tests/test_audit.py　<code>ddd6b10466c01d43</code></p><p>tests/test_flow.py　<code>5fb86cb056425fb1</code></p><p>tests/test_manual.py　<code>c4fce124f35db0ae</code></p><p>tests/test_recovery.py　<code>f923f94a283c4ec2</code></p><p>tests/test_wiki_lean.py　<code>6f9d082b3ccd9d7e</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 194</p>
+<code>7f112db75cbb2f20a466f0122f41bc378b92c38af7cf9b06aee5e81c1a23c73f</code></details></div><div class="result"><a href="#TEST-FIELD">게임별 관측 자료와 변경 전후 비교</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="lantern.gif">Wiki/lantern.gif</a>　<code>6fc6d3687a076233</code></p><p><a href="poses.gif">Wiki/poses.gif</a>　<code>3a87e48fe6f5e738</code></p><p><a href="recovery.json">Wiki/recovery.json</a>　<code>fafece971f148a04</code></p><p><a href="skyline.gif">Wiki/skyline.gif</a>　<code>292f2f89beafe540</code></p><p><a href="storm.gif">Wiki/storm.gif</a>　<code>13e164d76b76134b</code></p><p><a href="trials.json">Wiki/trials.json</a>　<code>0e789c91f782146d</code></p><p><a href="validation.json">Wiki/validation.json</a>　<code>b13442bd86cd3594</code></p><p><a href="wire.gif">Wiki/wire.gif</a>　<code>8aa2ca6f27482bc1</code></p><p>반환 코드 0 · SAMPLES_OK</p>
+<code>45927a1eb9ab3cb81394b36ad44b66c5ad555218a5c9c19026b62a5eb5ff8223</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 10 · 2026-12-12T03:07:46.261481+00:00 · project-v4-readme</p>
+대상 <code>8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12</code><br>정책 <code>2d2b6b591e3927feafd0079ca4e4ee478abb71bf6f02865fb716629bd05fdbdb</code><br>사건 <code>6d96c4092f27da68599fe9da64420edb077a0617d271e1aaff02f5ceec740211</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="REL-links"><h2>연결된 항목</h2><a class="row" href="#TASK"><b>←  메인이 역할과 작업 범위 결정</b><small>인도 단위  ›</small></a><small>confirmed_by_code</small><a class="row" href="#TEST-CORE"><b>→  공통 회귀 검사와 실패 원인</b><small>필수 검사  ›</small></a><small>confirmed_by_test</small><a class="row" href="#TEST-FIELD"><b>→  게임별 관측 자료와 변경 전후 비교</b><small>필수 검사  ›</small></a><small>confirmed_by_test</small><a class="row" href="#SIGN"><b>←  서명과 이전 버전 복원</b><small>보호  ›</small></a><small>confirmed_by_code</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Release">배포 목록으로</a></div></div><div class="pane" id="RECOVER">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　RECOVER</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>실행 중단과 위키 손상 복구</h1><p>입력이 그대로이고 마지막 검사가 통과한 경우에만 생성 문서를 repair로 복원합니다. 작업이 중단됐다면 프로세스가 종료됐는지 먼저 확인하세요.</p>
+<div class="linkline"><a href="#RECOVER-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#RECOVER-links">연결된 항목</a> <a href="index.html#recovery">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>사용 안내의 복구 절차에서 현재 증상에 맞는 분기를 확인하세요. 복구 뒤 check를 실행하세요.</p>
+<dl><dt>담당</dt><dd>메인 검증기</dd><dt>판정 기준</dt><dd>실행 중인 작업이나 다른 지문의 복구 요청은 차단합니다. 손상본을 보존하고 이전 사건을 덮어쓰지 않습니다.</dd><dt>확인할 수 없는 부분</dt><dd>로컬 관리자가 모든 지문과 원장을 동시에 새로 쓰는 공격은 막지 못합니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>ops/flow.py · ops/records.py · Wiki/recovery.json</p><code>python -B ops/flow.py view RECOVER</code></details></article>
+<article id="RECOVER-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">공통 회귀 검사와 실패 원인</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>7c12f7553aeebd11</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>73ecd3844a441f61</code></p><p>ops/wiki_lean.py　<code>d6acd77813658212</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_agents.py　<code>6f54350bbe168bc3</code></p><p>tests/test_attest.py　<code>be1ca457c7d1ae33</code></p><p>tests/test_audit.py　<code>ddd6b10466c01d43</code></p><p>tests/test_flow.py　<code>5fb86cb056425fb1</code></p><p>tests/test_manual.py　<code>c4fce124f35db0ae</code></p><p>tests/test_recovery.py　<code>f923f94a283c4ec2</code></p><p>tests/test_wiki_lean.py　<code>6f9d082b3ccd9d7e</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 194</p>
+<code>7f112db75cbb2f20a466f0122f41bc378b92c38af7cf9b06aee5e81c1a23c73f</code></details></div><div class="result"><a href="#TEST-FIELD">게임별 관측 자료와 변경 전후 비교</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p><a href="lantern.gif">Wiki/lantern.gif</a>　<code>6fc6d3687a076233</code></p><p><a href="poses.gif">Wiki/poses.gif</a>　<code>3a87e48fe6f5e738</code></p><p><a href="recovery.json">Wiki/recovery.json</a>　<code>fafece971f148a04</code></p><p><a href="skyline.gif">Wiki/skyline.gif</a>　<code>292f2f89beafe540</code></p><p><a href="storm.gif">Wiki/storm.gif</a>　<code>13e164d76b76134b</code></p><p><a href="trials.json">Wiki/trials.json</a>　<code>0e789c91f782146d</code></p><p><a href="validation.json">Wiki/validation.json</a>　<code>b13442bd86cd3594</code></p><p><a href="wire.gif">Wiki/wire.gif</a>　<code>8aa2ca6f27482bc1</code></p><p>반환 코드 0 · SAMPLES_OK</p>
+<code>45927a1eb9ab3cb81394b36ad44b66c5ad555218a5c9c19026b62a5eb5ff8223</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 10 · 2026-12-12T03:07:46.261481+00:00 · project-v4-readme</p>
+대상 <code>8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12</code><br>정책 <code>2d2b6b591e3927feafd0079ca4e4ee478abb71bf6f02865fb716629bd05fdbdb</code><br>사건 <code>6d96c4092f27da68599fe9da64420edb077a0617d271e1aaff02f5ceec740211</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="RECOVER-links"><h2>연결된 항목</h2><a class="row" href="#TEST-CORE"><b>→  공통 회귀 검사와 실패 원인</b><small>검사  ›</small></a><small>confirmed_by_test</small><a class="row" href="#DATA"><b>→  실행 데이터로 상태 계산</b><small>대상  ›</small></a><small>confirmed_by_code</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><div class="pane" id="SIGN">
+<div class="crumb"><a href="#home">전체</a>　/　<a href="#kind-Module">모듈</a>　/　SIGN</div>
+<div class="hero"><div class="status">검사 통과  ·  사람 수락 미결</div>
+<h1>서명과 이전 버전 복원</h1><p>빌드와 검토에 다른 키와 서명 용도를 씁니다. 외부에서 고정한 공개키 목록과 기대 프로젝트, 버전, ZIP이 맞을 때만 새 위치에 풀 수 있습니다.</p>
+<div class="linkline"><a href="#SIGN-proof">검사 근거</a> <a href="#logic">논리 검증</a> <a href="#SIGN-links">연결된 항목</a> <a href="index.html#release">사용 안내</a></div></div>
+<article><h2>다음 행동</h2><p>사용 안내의 서명 확인 절차에서 검증한 뒤 새 폴더를 선택하세요.</p>
+<dl><dt>담당</dt><dd>위키 작성자와 생성기</dd><dt>판정 기준</dt><dd>키가 같거나, 잘못된 역할이거나, 보관본의 지문 또는 예상 버전이 다르면 거부합니다.</dd><dt>확인할 수 없는 부분</dt><dd>로컬 시험 키는 조직의 실제 신원과 사용자 수락을 입증하지 않습니다.</dd></dl>
+<details><summary>설명의 출처와 명령</summary><p>ops/attest.py · tests/test_attest.py</p><code>python -B ops/flow.py view SIGN</code></details></article>
+<article id="SIGN-proof"><h2>검사 근거</h2><p>해당 버전의 필수 검사가 모두 통과했습니다.</p><div class="result"><a href="#TEST-CORE">공통 회귀 검사와 실패 원인</a> · 검사 통과
+<details><summary>입력 파일과 판정 기록</summary><p>README.md　<code>7c12f7553aeebd11</code></p><p>ops/Wiki.lean　<code>25f80b895c77e879</code></p><p>ops/manual.py　<code>73ecd3844a441f61</code></p><p>ops/wiki_lean.py　<code>d6acd77813658212</code></p><p>seed-manifest.json　<code>143c68a99a823f83</code></p><p>tests/test_agents.py　<code>6f54350bbe168bc3</code></p><p>tests/test_attest.py　<code>be1ca457c7d1ae33</code></p><p>tests/test_audit.py　<code>ddd6b10466c01d43</code></p><p>tests/test_flow.py　<code>5fb86cb056425fb1</code></p><p>tests/test_manual.py　<code>c4fce124f35db0ae</code></p><p>tests/test_recovery.py　<code>f923f94a283c4ec2</code></p><p>tests/test_wiki_lean.py　<code>6f9d082b3ccd9d7e</code></p><p>반환 코드 0 · HARNESS_SUITE_OK 194</p>
+<code>7f112db75cbb2f20a466f0122f41bc378b92c38af7cf9b06aee5e81c1a23c73f</code></details></div><details><summary>검사 시점과 규칙</summary><p>사건 10 · 2026-12-12T03:07:46.261481+00:00 · project-v4-readme</p>
+대상 <code>8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12</code><br>정책 <code>2d2b6b591e3927feafd0079ca4e4ee478abb71bf6f02865fb716629bd05fdbdb</code><br>사건 <code>6d96c4092f27da68599fe9da64420edb077a0617d271e1aaff02f5ceec740211</code>
+<p>모든 자료는 로컬 범위입니다. 제품 공개와 사람 수락은 별도로 확인합니다.</p></details></article>
+<article id="SIGN-links"><h2>연결된 항목</h2><a class="row" href="#REL"><b>→  제품과 위키 동봉</b><small>보호  ›</small></a><small>confirmed_by_code</small><a class="row" href="#TEST-CORE"><b>→  공통 회귀 검사와 실패 원인</b><small>검사  ›</small></a><small>confirmed_by_test</small></article><div class="linkline"><a href="#topics">주제 목록으로</a><a href="#kind-Module">모듈 목록으로</a></div></div><footer>실행 당시의 기록입니다. 최신 상태는 CLI의 check로 확인하세요.</footer></div></main>
+<nav class="mobile"><a href="#home">전체</a><a href="#topics">주제</a><a href="#kind-Module">모듈</a><a href="#kind-Test">검사</a><a href="#trace">기록</a></nav></body></html>

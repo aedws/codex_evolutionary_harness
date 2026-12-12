@@ -1,107 +1,216 @@
-# Evolutionary Harness — reusable contract seed
+# Codex Evolutionary Harness
 
-<!-- SEED-USAGE:START — keep this usage block immediately after the title. -->
-## 씨앗 사용법 — 여기서 시작
+GPT 메인 에이전트가 작업을 나누고, 실제 검사 결과와 위키를 같은 버전으로 관리하는 **로컬 CLI 개발 하네스**입니다. 게임에서 수문을 한 개 더 만들었다면 테스트는 새 수문을 조작해야 하고, 안내문과 실행 기록에도 바뀐 수가 나타나야 합니다. 등록된 검사나 문장이 실제 입력과 달라지면 인도용 ZIP 생성을 중단합니다.
 
-**현재 씨앗: v0.7.0 / contract 6.** 아래 순서로 설치한 뒤 대상 프로젝트에서 bootstrap을 요청한다. 내려받기만으로 자기개선·승격·Canary가 자동 실행되지는 않는다.
+<!-- lean:edition -->
+이 문서는 로컬 CLI 1.2 기준입니다.
 
-### 1. 고정 버전 내려받기
+처음 읽는다면 **저장소 확인 → 프로젝트 설치 → 첫 변경 → 검증과 인도** 순서로 진행하세요. 제품 없이 절차만 시험하려면 1절의 설치 후 2절의 수문 예제로 시작하세요. 이미 설치한 프로젝트의 문제를 조사할 때는 아래의 복구 안내부터 보세요.
 
-비공개 저장소 접근 권한과 인증된 Git, Python 3.10 이상이 필요하다. 아래는 PowerShell 예시다. 두 경로를 자신의 환경에 맞게 바꾸고, 배포 원본은 대상 프로젝트 밖의 **새 디렉터리**에 둔다. 기존 checkout이나 프로젝트 위에 전체 저장소를 복사하지 않는다.
+## 하네스는 무엇을 맡는가
+
+사용자는 원하는 동작을 설명하고, 현재 상태를 질문하고, 위키에서 근거를 찾습니다. 메인은 요청을 검사 가능한 조건으로 바꾸고 담당자와 변경 범위를 정합니다. 각 담당자는 구현 또는 조사를 마친 뒤 파일과 답변을 제출합니다. 메인은 파일 지문을 다시 대조하고 검사를 실행합니다.
+
+| 알고 싶은 것 | 읽거나 실행할 곳 | 어느 기록을 믿는가 |
+|---|---|---|
+| 왜 이 기능이 필요한가 | `Wiki/objects.html`의 요구사항과 결정 | 사용자 요청, 검토한 결정 |
+| 누가 무엇을 바꾸는가 | `.ops/agent.py list`, `show 작업ID` | `Work/agents.jsonl`의 배정·회신·검토 |
+| 무엇을 검사하는가 | `Work/project.json`, `flow.py plan` | 원본, 등록한 의존성, 검사기와 검토한 정책 |
+| 어느 버전이 통과했는가 | `flow.py check`, `proof` | `Work/runs.jsonl`, 파일 지문, Lean 증명 |
+| 어떤 파일을 전달하는가 | `.delivery/delivery.py check Result.zip` | 제품과 위키의 파일별 지문 |
+
+<!-- lean:families -->
+위키에서 탐색하는 객체 유형은 6가지입니다.
+
+**View to OOP**에서는 요구사항, 작업, 결정, 모듈, 검사, 배포를 따라가며 목적과 다음 행동을 읽습니다. **Set up to DOP**에서는 입력과 사건을 순서대로 계산해 상태를 정합니다. 설명문에 ‘완료’라고 써도 실행 기록은 달라지지 않습니다.
+
+## 1. 저장소에서 시작하기
+
+Windows x64, PowerShell, Git, Python 3.12를 기준으로 설명합니다. 외부 모델과 게임 엔진은 각 프로젝트에서 준비합니다. 서명에는 OpenSSH의 `ssh-keygen`이 필요합니다.
+
+<!-- lean:lean -->
+논리 검증에 쓰는 Lean 버전은 4.22.0입니다.
+
+아래 명령은 저장소의 기본 브랜치를 받습니다. 재현할 때는 출력된 커밋을 보관하고 같은 커밋을 선택하세요. 씨앗 태그만 받으면 이 문서에서 설명하는 최신 로컬 확장이 빠질 수 있습니다.
 
 ```powershell
-$SeedSource = "C:/tools/evolutionary-harness-v0.7.0"
-$ProjectPath = "C:/projects/my-project"
-git clone --branch v0.7.0 --depth 1 https://github.com/aedws/codex_evolutionary_harness.git "$SeedSource"
-if ($LASTEXITCODE -ne 0) { throw "씨앗 다운로드 실패: 다음 단계로 진행하지 마세요." }
-python "$SeedSource/scripts/seed.py" check
-if ($LASTEXITCODE -ne 0) { throw "씨앗 무결성 검사 실패" }
-python "$SeedSource/scripts/check_contracts.py"
-if ($LASTEXITCODE -ne 0) { throw "씨앗 계약 구조 검사 실패" }
+git clone https://github.com/aedws/codex_evolutionary_harness.git
+Set-Location codex_evolutionary_harness
+git rev-parse HEAD
+py -3.12 -B scripts/seed.py check
+py -3.12 -B scripts/check_contracts.py
+py -3.12 -B ops/install_lean.py
+py -3.12 -B ops/flow.py check
+py -3.12 -B ops/flow.py proof
 ```
 
-### 2. 대상 프로젝트에 설치
+설치기는 공식 Windows ZIP의 지문을 확인하고 사용자 폴더의 `.toolchains`에 설치합니다. 경로를 직접 지정할 때는 `HARNESS_LEAN`에 해당 `lean.exe`의 절대 경로를 설정하세요. 오프라인에서는 설치기에 `--archive lean-4.22.0-windows.zip`을 붙입니다.
 
-같은 터미널에서 먼저 예상 파일을 확인한다.
+`check`는 마지막 실행과 현재 입력을 대조합니다. 파이썬 세부 버전이나 플랫폼이 달라져 `stale`이 나오면 먼저 차이를 검토한 뒤 `py -3.12 -B ops/flow.py run`으로 새 실행을 남기세요. 복제한 저장소에서 위키는 `Wiki/index.html`에 있습니다. 하네스 ZIP을 풀었다면 `Build`에서 명령을 실행하고 옆의 `Wiki`를 여세요.
+
+## 2. 새 프로젝트에 설치하기
+
+### 수문 예제로 먼저 실행하려면
+
+하네스 폴더에서 다음 명령을 실행하면 새 폴더에 수문 판정 함수와 세 가지 검사 사례, 위키와 작업 계약이 만들어집니다. 이 예제는 6절에 나오는 브라우저 게임과 별도로 실행하는 작은 Python 프로그램입니다. 기존 폴더는 덮어쓰지 않습니다. 이 경로를 선택했다면 3절까지의 준비를 마친 상태입니다. 예제 파일을 검토하고 4절에서 계속하세요.
 
 ```powershell
-python "$SeedSource/scripts/seed.py" init --target "$ProjectPath" --dry-run
-if ($LASTEXITCODE -ne 0) { throw "설치 사전 점검 실패: 충돌 또는 대상 경로를 확인하세요." }
+py -3.12 -B scripts/example.py ../PortDemo
+Set-Location ../PortDemo
 ```
 
-예상 경로가 맞으면 설치한다.
+### 내 프로젝트로 시작하려면
+
+<!-- lean:seed -->
+새 프로젝트의 씨앗 버전은 0.7.0입니다.
+<!-- lean:contract -->
+씨앗에는 계약 6이 적용됩니다.
+<!-- lean:files -->
+설치할 때 원본 파일 39개의 지문을 대조합니다.
+
+씨앗은 프로젝트의 기본 규칙과 실행 원장을 제공합니다. 여기에 `.ops`가 작업 배정과 위키 검증을, `.delivery`가 Vstock 화면 기준과 ZIP 대조를 추가합니다. 기존 프로젝트에 다른 버전을 덮어쓰지 않습니다.
 
 ```powershell
-python "$SeedSource/scripts/seed.py" init --target "$ProjectPath"
-if ($LASTEXITCODE -ne 0) { throw "설치 실패: 기록된 부분 상태와 오류를 확인하세요." }
+py -3.12 -B scripts/seed.py init --target ../MyGame --dry-run
+py -3.12 -B scripts/seed.py init --target ../MyGame
+Set-Location ../MyGame
+py -3.12 -B .delivery/delivery.py prepare
 ```
 
-기존 `AGENTS.md` 등과 겹치면 설치는 중단된다. 이 경우 빈 임시 경로에 설치한 뒤 [기존 프로젝트 통합 절차](docs/REUSE.md#2-기존-프로젝트)를 따른다. 동일 원본·영수증·파일이면 재실행은 no-op이며, 작업으로 파일이 바뀌었다면 재설치 대신 [업데이트·복구 절차](docs/REUSE.md)를 사용한다.
+이제부터는 **대상 프로젝트 폴더**에서 실행합니다. 하네스 저장소의 `ops`와 설치된 프로젝트의 `.ops`를 구분하세요. 프로젝트의 `AGENTS.md`와 `BOOTSTRAP_PROMPT.md`를 에이전트에게 읽히고 다음처럼 요청하세요.
 
-### 3. AI에게 첫 bootstrap 요청
+> 기존 파일과 위키를 확인하고 bootstrap을 진행해 줘. 사용자는 첫 플레이에서 무엇을 해야 하는지 알 수 있어야 해. 검사할 입력, 성공 조건, 근거를 먼저 정하고 불확실한 권한과 목표만 질문해 줘.
 
-**대상 프로젝트 폴더**를 작업 공간으로 열고 아래 요청을 보낸다. 씨앗 파일이 존재하는 것만으로 자동 시작되지는 않는다.
+설치가 끝나도 프로젝트의 초기 설정은 남아 있습니다. 기존 위키와 소유권을 확인하고 제품의 실제 정책과 접근 범위를 정하세요. 씨앗의 `harness.py`는 작업별 정책과 실행 기록을 관리합니다. `bootstrap.py --binding`은 준비한 바인딩 파일로 초기 설정을 검사합니다. 로컬 객체 위키가 생성됐다고 서버 계정이나 역할별 권한이 검증된 것은 아닙니다. [초기 설정](seed/docs/harness/bootstrap/README.md)과 [씨앗 실행 코어](seed/docs/harness/runtime/README.md)에 형식과 명령이 있습니다.
 
-```text
-이 프로젝트의 AGENTS.md와 BOOTSTRAP_PROMPT.md를 읽고 bootstrap을 수행해라.
-기존 코드·문서·테스트·데이터·지침을 조사하고, 목표·원본 권위·필수 검사·수락 조건을 정리해라.
-확인된 사실만 Project Overlay에 반영하고 Task/Execution/Evidence/Event/checkpoint를 연결해라.
-역할·문서 범위·열람/수정/승인/실행 권한은 오너에게 먼저 인터뷰하고 확정 전에는 설정하지 마라.
-wiki_template.py와 docs/harness/wiki/README.md를 사용해 Newgame식 종합 대문·주제 9개·남은 작업 상세를 기본으로 작성하고 표현 검사를 필수 검사로 등록해라.
-V01/V03와 bootstrap 계약을 적용해 큰 문서 → 주제 → 작은 문서 계층과 오너가 선택한 접근 모드를 구성해라. 오프라인 단일 작업 공간은 명시적 선택에 따라 로그인을 생략할 수 있다.
-bootstrap.py의 필수 위키·근거·검사 Gate를 통과하기 전에는 셋업 완료로 보고하지 마라.
-불명확한 목표나 권한 충돌은 필요한 항목만 인터뷰해라.
-첫 실제 작업과 필요한 검증을 제시하되, 제품 구현·외부 쓰기는 해당 작업의 승인 범위에 따라 진행해라.
+## 3. 첫 변경을 맡기고 검사 등록하기
+
+예를 들어 ‘마지막 항구에 수문을 하나 추가하고, 실패한 뒤 다시 도전할 수 있게 해 줘’라고 요청합니다. 메인은 게임 구현과 규칙 조사를 나누고 쓰기 경로가 겹치지 않게 지정합니다. 질문 담당은 읽기 전용으로 근거를 조사합니다.
+
+아래 예시는 Q-1을 배정하는 명령입니다. 실제 조사할 질문과 사용하지 않은 작업 ID를 넣으세요.
+
+```powershell
+py -3.12 -B .ops/agent.py assign Q-1 --worker rules --role "규칙 조사" --mode query --request "침수 후에 무엇이 초기화되는가?" --criteria "근거와 예외"
+py -3.12 -B .ops/agent.py list
+py -3.12 -B .ops/agent.py show Q-1
 ```
 
-이후 실제 작업마다 근거를 기록하고 종료 시 오류·마찰·스킬 사용의 개선 후보를 검토한다. upstream 제출은 기본 비활성이고 제출·공유·merge·release·adopt 권한은 각각 확인한다. 제품별 빌드·테스트·배포 설정은 bootstrap에서 출처와 함께 연결해야 한다.
+`assign`은 원장에 주문을 등록합니다. 메인이 네이티브 도구로 실제 에이전트를 호출하고, 수신자는 `receive`, `return` 순서로 회신합니다. 메인이 지문과 내용을 대조한 뒤 `review` 또는 `reject`를 기록합니다. 별도 CLI의 `launch`와 네이티브 호출을 중복 실행하지 마세요. 외부 모델 호출 성능은 기본 회귀 평가에 포함되지 않습니다.
 
-### 4. 최소 실행 코어 시작
+제품은 `Build`, 사용 설명은 `Wiki/index.html`에 둡니다. `prepare`가 만든 `REPLACE_BEFORE_DELIVERY`를 실제 사용법으로 교체하세요. `human`과 `distribution` 문장, 스타일시트와 `objects.html` 링크는 유지하세요. 검사기는 실제 입력을 재현하고 예상 결과와 다르면 실패해야 합니다. 다음은 검사기와 근거 파일을 이미 만든 프로젝트의 예시입니다.
 
-bootstrap에서 실제 검사 명령과 입력 파일을 확정한 뒤 [로컬 코어 사용법](seed/docs/harness/runtime/README.md)에 따라 policy/task 파일을 준비하고 `python harness.py init`, `task`, `run`, `status`, `view`를 사용한다. `.harness` 원장이 실제 검사 관측을 보존하며, 기존 수동 기록을 자동 이관하지 않는다. 예제의 빈 권한·ID를 사실로 채우기 전에는 실행을 시작하지 않는다.
+```powershell
+py -3.12 -B .ops/start.py PORT 방파제 "모든 수문을 닫으면 항구가 안전하다" Tools/check.py PORT_OK Wiki/results.json
+```
 
-### 5. 최종 목표 달성 여부
+`start.py`는 처음에만 사용합니다. 이후에는 `Work/project.json`의 입력 경로, 필수 검사, 근거 파일, 관계와 `required_jobs`를 갱신하세요. `PORT_OK`는 검사기의 실제 성공 문구로 바꾸세요. [배정과 검사 예시](ops/README.md)에 명령별 인수와 위키 선언 예시가 있습니다.
 
-**현재 씨앗만 설치해서 최종형 하네스가 완성되지는 않는다.** 공통 계약에 더해 로컬 원장·검사 실행·상태 판정·Task View·로컬 후보·원장 복원 경로가 제공된다. 실제 프로젝트 바인딩, OS/인간 신원의 권한 경계, 독립 평가와 외부 승격·Canary 실행 및 효과 관측은 추가로 필요하다.
+## 4. 설명을 검증하고 위키와 함께 인도하기
 
-[범용 프로젝트 적용 범위·V2/V3/V4 도달 조건](docs/ADOPTION.md)에서 제공 기능, 프로젝트가 채울 내용, 아직 검증하지 못한 부분을 확인한다. 사용 순서는 **설치 → bootstrap → 첫 실제 작업의 증거 연결 → 로컬 피드백 → 승인된 상향 개선 → 검증된 재적용**이다.
-<!-- SEED-USAGE:END -->
+위키에서는 질문을 먼저 적고, 독자가 판단에 사용할 조건과 관측값을 제시한 다음 결론을 설명합니다. `logic.sources`는 관측값을 검증한 JSON 경로에 연결합니다. `logic.steps`는 결론에 필요한 전제를 지정합니다. 화면에 보이는 문장과 `data-claim` 식별자가 맞아야 합니다.
 
-## 목표와 설계
+<!-- lean:draft -->
+초안으로 인도할 수 없습니다.
 
-**View to OOP, Set up to DOP.** 사람은 객체와 목적을 다루고, 시스템은 데이터와 증거를 다룬다.
+각 줄이 성공한 뒤 다음으로 넘어갑니다. `draft` 뒤에는 독립 독자가 문맥을 검토합니다. `plan` 결과에서 검사기와 의존성, 정책을 확인하고 `검토한지문` 부분을 출력된 digest로 바꾸세요. 승인한 검사기는 현재 계정 권한으로 실행됩니다.
 
-모든 프로젝트가 공통 코어에서 시작하고 Overlay로 특화한다. 실제 실패·마찰·검증에서 얻은 개선은 Project → Domain → Universal Core로 평가·승격하고, 상위 변경은 호환성 검증·Canary·Rollback을 통해 다시 전파한다.
+<!-- lean:workflow -->
+```powershell
+py -3.12 -B .ops/flow.py outline
+py -3.12 -B .ops/flow.py draft
+py -3.12 -B .ops/flow.py plan
+py -3.12 -B .ops/flow.py seal 검토한지문
+py -3.12 -B .ops/flow.py run
+py -3.12 -B .ops/flow.py check
+py -3.12 -B .ops/flow.py proof
+py -3.12 -B .delivery/delivery.py package Result.zip
+py -3.12 -B .delivery/delivery.py check Result.zip
+```
 
-현재 배포물은 **v0.7.0 계약 씨앗**이다. [기본 위키 생성기](seed/docs/harness/wiki/README.md)가 Newgame식 대문·주제·작업 상세를 제공한다. 최소 로컬 기록·검사·판정 코어를 포함한다. 전체 위키 상태/HTTP 통합, OS/인간 신원의 권한 강제, 자동 승격·Canary controller는 아직 구현하지 않았다. V2/V3/V4는 목표 능력이며 배포 버전과 다르다.
+`run`은 입력 지문을 기록하고 실제 검사와 Lean 증명을 수행합니다. `check`는 현재 입력과 생성된 문서를 다시 대조합니다. `proof`는 증명 결과와 적용 범위를 보여 줍니다. `Result.zip`에는 제품과 설명, 객체 페이지, 파일 목록이 함께 들어갑니다. 변경된 결과에는 새 ZIP 이름을 지정하세요.
 
-## 먼저 읽기
+<!-- lean:distribution -->
+이 검사의 범위는 로컬 인도까지입니다.
+<!-- lean:human -->
+사람의 수락 여부는 별도로 확인합니다.
 
-1. [사용자가 확정한 목표와 17개 원칙](docs/requirements/HARNESS-GOALS.md)
-2. [상위 아키텍처 RFC-0002](docs/rfcs/RFC-0002-hierarchical-evolutionary-architecture.md)
-3. [재사용되는 최소 계약](seed/docs/harness/contract.md)
-4. [가져오기·업데이트·되돌리기](docs/REUSE.md)
-5. [하위 CLI 설계 제안 RFC-0001](docs/rfcs/RFC-0001-evolutionary-harness-cli.md)
-6. [자가피드백 공통 계약 RFC-0003](docs/rfcs/RFC-0003-feedback-common-contract.md)와 [17개 목표 연결표](seed/docs/harness/contracts/coverage.json)
+## 5. 질문과 복구
 
-오류 개선·스킬 사용/추가/수정/제거는 작업 종료 시 한 번 검토한다. 일반화 근거가 있으면 로컬 후보를 만들고, 승인된 제출 → 범위별 평가 → 새 씨앗 릴리스 → 프로젝트의 명시적 적용 → 효과 재관측으로 연결한다. 초기 설정은 외부 제출 권한이 없는 local-only다. 자세한 계약은 필요한 항목만 읽는다.
+```powershell
+py -3.12 -B .ops/flow.py ask "검사"
+py -3.12 -B .ops/flow.py view MOD
+py -3.12 -B .ops/flow.py head
+```
 
-[일곱 핵심 계약 재감사 RFC-0004](docs/rfcs/RFC-0004-seven-area-assurance-audit.md)는 전체 위키 탐색, View 생성 계보, 계층 조합, 일반화, Canary, 역할 강제, 신뢰 유지 비용 비교의 세부 의무를 보완한다. contract 6에는 기존 7영역·21개 계획 시나리오, D01–D08 판정 조합, 16개 lifecycle gate, 최소 로컬 코어가 포함된다. [전체 판정/실행 설계 RFC-0005](docs/rfcs/RFC-0005-end-to-end-decision-system.md)를 참고한다.
+`ask`는 등록한 이름, 별칭과 설명을 검색합니다. 근거가 부족하면 메인에게 조사 작업을 요청하세요. `head`는 마지막 사건의 종류와 지문을 보여 줍니다. 아래 명령의 `지문`에는 그 사건의 전체 hash를 사용합니다.
 
-## 배포 경계
+프로세스가 살아 있으면 기다리세요. 이미 종료됐다면 실행 기록과 원본의 상태에 따라 다음 중 하나를 선택합니다.
 
-- `seed/`: 새 프로젝트로 복사하는 공통 계약과 빈 기록. 프로젝트 경험·감사 이력·계정 정보 없음.
-- `seed/harness.py`: 설치 후 프로젝트에서 사용하는 최소 로컬 코어. 실제 강제 범위는 자체 검사 진입점이며 OS sandbox나 인간 인증이 아님.
-- `scripts/seed.py`: 씨앗 검증·충돌 없는 복사·ZIP 생성용 작은 유틸리티. RFC의 `eh` CLI가 아님.
-- `scripts/check_contracts.py`: 17개 목표·31개 조항·16개 lifecycle 의존성·링크·안전한 배포 기본값 검사. 전체 운영 검증이나 자동 피드백 실행기가 아님.
-- `docs/requirements`, `docs/rfcs`: 목표와 설계.
-- `docs/harness`: 이 하네스 자체를 개발한 기록. **다른 프로젝트로 복사하지 않음.**
-- `.local/`, `dist/`: 로컬 실행 영수증·배포 산출물. Git 제외.
+<!-- lean:abandoned-attempt -->
+작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다.
+<!-- lean:same-input-passed-damaged -->
+입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다.
+<!-- lean:changed-input -->
+입력이 바뀌었다면 변경 내용을 검토한 뒤 run으로 다시 검사합니다.
 
-GitHub 저장소는 비공개로 운영한다. 재사용은 태그와 파일 해시로 버전을 고정하며, 기존 태그를 이동시키지 않는다. 공개 라이선스를 임의로 부여하지 않는다.
+`py -3.12 -B .ops/flow.py` 뒤에 `recover 지문` 또는 `repair 지문`을 붙입니다. `recover` 뒤에는 `run`으로 새 시도를 시작합니다. 두 경로 모두 `check`로 최종 확인하세요. 원장 자체가 손상되면 자동 복원을 중단하고 보존본을 확인합니다. 서명한 배포본은 신뢰하는 외부 공개키 지문과 버전을 확인한 뒤 별도 명령 `py -3.12 -B .ops/attest.py restore`로 아직 존재하지 않는 폴더에 복원하세요. 파일·서명 폴더·공개키·지문·프로젝트 ID·버전·목적지의 순서는 [서명과 복원 예시](ops/README.md)에서 확인할 수 있습니다.
 
-배포 원본 검사는 `python scripts/seed.py check`, `python scripts/check_contracts.py`, `python -m unittest discover -s tests -v`로 실행한다. 실제 프로젝트에서 설정·기록을 채운 뒤에는 빈 배포 원본 전용 검사를 프로젝트 검증기로 사용하지 않는다.
+## 6. 이 README와 하네스 자체의 검증
 
-고정된 [bootstrap 완료 검사](seed/docs/harness/bootstrap/README.md)는 v0.5.0에서 추가됐다. 기존 원장 engine은 변경하지 않으며, v0.4.0 프로젝트는 새 검사 파일과 로컬 binding을 명시적으로 추가 적용한다. 9개 분류/6개 객체/역할 경로의 누락은 bootstrap_partial이다.
+<!-- lean:theorems -->
+Lean은 동일한 입력에 대해 정리 4개를 검사합니다.
 
-Owner interview is mandatory before wiki role/access setup. The seed has no fixed roles or accounts. Confirm project roles, document scope and read/edit/approve/execute boundaries, then bind the approved tree and authenticated adapter under bootstrap-wiki-2. Interview pending or untested access enforcement blocks completion.
+| 검사 | 실패하는 예 |
+|---|---|
+| 결론의 일관성 | README와 위키가 같은 조건에 다른 복구 명령을 지정한다 |
+| 근거와의 일치 | 설명에 적은 파일 수나 테스트 수가 원본과 다르다 |
+| 전제의 순서 | 실행하기 전에 그 결과를 검증했다고 적는다 |
+| 필수 항목의 포함 | 선언한 근거나 인도 절차 일부가 빠진다 |
+
+README의 표시 문장에서 핵심 값과 명령 순서를 읽고, 위키와 같은 Lean 입력에 넣습니다. 등록되지 않은 문장도 파일 지문에 포함됩니다. 자유 서술의 정확성, 용어의 일관성, 서로 다른 이름으로 표현한 같은 조건과 실제 사용자의 이해도는 독립 검토가 필요합니다. `Wiki/objects.html`의 **논리 검증**에서 검증 대상과 코드를 확인하세요.
+
+<!-- lean:modules -->
+하네스의 회귀 검사 대상은 테스트 모듈 15개입니다.
+<!-- lean:tests -->
+현재 버전의 필수 회귀 검사는 194건입니다.
+
+`Work/suite.py`는 회귀 검사를, `Work/samples.py`는 보존한 게임 관측 자료를 확인합니다. 게임 엔진을 새로 실행하는 단계는 각 게임의 개발 환경에서 따로 수행합니다.
+
+### 게임 변경으로 확인한 사례
+
+<!-- lean:first-ports -->
+방파제 첫 회차에서 지킨 항구는 3곳입니다.
+<!-- lean:second-ports -->
+두 번째 회차에서 지킨 항구는 4곳입니다.
+<!-- lean:rejections -->
+레벨을 변경한 직후 기존 근거 사용을 거부한 검사는 5건입니다.
+
+두 번째 회차에는 새 항구와 함께 힌트와 되돌리기가 추가됐습니다. 하네스는 변경된 파일을 가리키는 이전 검토를 거부했습니다. 새 검토 뒤 같은 조작을 브라우저에서 다시 재현했습니다.
+
+<!-- lean:unity -->
+Tidewire의 변경 후 검사 합계는 119건입니다.
+
+회로 편집을 취소하고 다시 적용할 때 화면과 상태가 함께 바뀌는지 확인했습니다. 실행마다 바뀌는 ID는 위키 문장에 복사하지 말고 검사가 확인하는 JSON 파일에 기록하세요. 다른 경로로 프로젝트를 복제할 때는 기존 원장을 보존하고 새 경로에 맞는 실행 기록을 만드세요.
+
+### 직접 검사하기
+
+다음 명령은 **하네스 저장소로 돌아와서** 실행합니다.
+
+```powershell
+py -3.12 -B ops/flow.py draft
+py -3.12 -B ops/flow.py run
+py -3.12 -B ops/flow.py proof
+py -3.12 -B scripts/kit.py Reviewed.zip
+py -3.12 -B scripts/kit.py Reviewed.zip --check
+```
+
+`Reviewed.zip`은 새 파일명으로 바꾸세요. 입력이 달라졌을 때 기존 ZIP과 비교하면 대조가 실패합니다. 검사기나 설명이 바뀌면 먼저 검토 주문과 정책을 갱신합니다. `scripts/kit.py`는 하네스 도구와 위키를 담습니다. `scripts/seed.py pack --out Seed.zip`은 새 프로젝트를 시작할 파일만 묶습니다.
+
+## 7. 개선 후보와 승격
+
+반복된 실패와 수동 우회는 근거를 남기고 개선 후보로 정리합니다. `py -3.12 -B promotion/channel.py exercise`는 후보 선택, 잘못된 영수증 거부, 재검사와 원복을 격리된 채널에서 시험합니다.
+
+<!-- lean:adoption -->
+격리 시험이 끝나면 게임에 자동으로 적용되는 변경은 없습니다.
+
+[승격 절차](promotion/README.md)와 [인도 기준](standards/README.md)을 참고하세요. 상위 범위의 적용, 운영 배포, 사용자 수락에는 각각 해당 범위의 근거와 권한이 필요합니다.

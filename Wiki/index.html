@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하네스 1.2 · 위키 작성과 검증</title>
+<link rel="stylesheet" href="vstock.css">
+<style>
+header div,main{max-width:1020px;padding:0 20px;margin:auto}
+header div{height:55px;display:flex;align-items:center;gap:16px}
+header b{font-size:17px}header a{margin-left:auto}
+main{display:grid;grid-template-columns:170px minmax(0,1fr);gap:32px;padding-bottom:60px}
+aside{align-self:start;position:sticky;top:86px}
+aside a{display:block;color:var(--foreground);padding:12px 0;font-weight:600}
+.mobile{display:none}h1,h2,p,dl,dd{margin:0}
+.hero{margin:36px 0 26px}
+h1{font-size:30px;letter-spacing:-1px}h2{font-size:21px;margin-bottom:10px}
+.hero p{margin:8px 0 18px;font-size:16px;color:#c9cfd6}
+article{margin:18px 0}
+dt{font-weight:700;margin-top:16px}dd,details p{color:#bdc6d2;margin-top:5px}
+code{color:var(--accent-text);font:13px/1.6 Consolas,monospace}
+summary{font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid div{background:var(--surface-elevated);border-radius:14px;padding:16px}
+.grid b{display:block;font-size:22px}
+.grid small{color:#b2bdc8}
+img{border-radius:12px;width:100%;height:auto;margin:12px 0 0;image-rendering:pixelated}
+.tag{color:var(--accent-text);font-weight:700}.hero a+a{margin-left:12px}
+@media(max-width:767px){main{display:block;padding:0 14px}header div{padding:0 14px;gap:12px}
+.mobile{display:flex}.mobile a{padding:12px 6px;font-weight:600}aside{display:none}
+h1{font-size:24px}.hero{margin:22px 0}.grid{gap:6px}.grid div{padding:11px}.grid b{font-size:17px}h2{font-size:19px}}
+</style></head><body>
+<header><div><b>하네스 위키</b><small>씨앗 0.7.0</small><a href="objects.html">객체로 탐색</a></div></header>
+<main><aside><small>프로젝트 운영</small><a href="#start">설치와 질문</a><a href="#agents">에이전트 배정</a><a href="#views">객체와 근거</a><a href="#logic">위키 논리 검증</a><a href="#delivery">검사와 동봉</a><a href="#recovery">중단과 손상 복구</a><a href="#release">버전 복원</a><a href="#game">게임 사례</a><a href="#limits">확인 범위</a></aside>
+<div><div class="hero">
+<h1>어떤 근거로 이 결론을 내렸나요?</h1>
+<p>하네스 1.2은 README, 위키 문장과 실행 기록을 함께 검사합니다. 아래의 복구 절차와 두 게임의 집계에서 어떤 전제와 결론을 확인했는지 볼 수 있습니다.</p>
+<a class="primary" href="objects.html#logic">Lean 검증 결과 보기</a><a href="REPORT.ko.md">1.2 변경 보고서</a></div>
+<article id="start"><h2>설치와 질문</h2><p>압축을 푼 뒤 Build 폴더에서 명령을 실행합니다. 소스 작업본에서는 하네스 루트가 기준입니다. Windows, Python 3.12, Lean 4.22.0, OpenSSH 환경에서 검사했습니다. 이 문서의 명령에서 ops는 하네스 도구, .ops는 프로젝트에 설치한 도구입니다.</p>
+<dl><dt>처음 한 번 준비하기</dt><dd>Lean이 없으면 <code>python -B ops/install_lean.py</code>를 실행하세요. Windows용 공식 도구를 내려받아 지문을 대조하고 사용자 폴더에 설치합니다. 이미 준비한 경우 HARNESS_LEAN에 해당 lean.exe의 절대 경로를 설정해도 됩니다.</dd>
+<dt>하네스 상태와 근거 확인</dt><dd><code>python -B ops/flow.py check</code></dd>
+<dt>운영 방법 질문</dt><dd><code>python -B scripts/kit.py --ask "위키 동봉"</code></dd>
+<dt>새 프로젝트에 설치</dt><dd><code>python -B scripts/seed.py init --target ../MyProject --dry-run</code></dd>
+<dd>경로와 충돌을 확인하고 --dry-run을 빼서 설치합니다. 이후 명령은 대상 프로젝트에서 실행합니다.</dd></dl>
+<details id="seed"><summary>씨앗과 설치 범위</summary><p>씨앗 39개 파일과 영수증을 보존하고 .delivery와 .ops를 별도로 붙입니다. AGENTS.md와 .ops/README.md에서 초기 설정과 검증 절차를 확인합니다. 기존 프로젝트의 파일을 자동 교체하지 않습니다.</p></details></article>
+<article id="agents"><h2>메인과 서브 에이전트</h2>
+<p>메인은 요청을 질문과 변경으로 나눕니다. 질문 담당은 근거를 찾아 답하고, 개발 담당은 지정한 경로에서 작업합니다. 검토가 끝나도 필수 검사는 별도로 실행합니다.</p>
+<dl><dt>현재 주문 확인</dt><dd><code>python -B .ops/agent.py list</code></dd>
+<dt>질문 담당 배정 예시</dt><dd><code>python -B .ops/agent.py assign Q-1 --worker rules --role "동작 조사" --mode query --request "두 번째 대시에서 무엇이 달라지나요?" --criteria "출처와 한계"</code></dd></dl>
+<dl><dt>회신 내용과 근거 대조</dt><dd><code>python -B .ops/agent.py show Q-1</code></dd>
+<dd>state가 returned이면 returned.notes에서 답을 확인합니다. returned.evidence의 상대경로와 SHA-256을 실제 파일에 대조합니다. 예를 들어 PowerShell에서 <code>Get-FileHash -Algorithm SHA256 -LiteralPath 'Tools/check.py'</code>를 사용합니다. 이어서 revision에 나온 현재 지문을 사용합니다.</dd>
+<dd><code>python -B .ops/agent.py review Q-1 --revision 회신지문 --notes "근거와 대조한 내용"</code></dd>
+<dd>내용이 다르면 reject를 사용하고 새 주문을 생성하세요. review는 파일을 다시 대조합니다. 이 단계에서 사용자의 승인을 대신하지 않습니다.</dd></dl>
+<details><summary>수신부터 회신까지</summary><p>메인이 Codex의 에이전트 도구로 역할을 전달합니다. 담당자는 receive로 수신하고 return으로 답변과 근거 파일을 보냅니다. 메인은 review 또는 reject로 검토를 기록합니다. 각 단계에는 직전 지문이 필요합니다. 같은 작업을 다시 보낼 때는 중복 실행을 막습니다. 실제 명령과 별도 CLI 호출 방식은 .ops/README.md에 있습니다.</p></details></article>
+<article id="views"><h2>위키에서 동작과 근거 찾기</h2>
+<p><a href="objects.html#home">프로젝트 탐색</a>에서 요구사항, 작업, 결정, 모듈, 검사, 배포를 오갈 수 있습니다. 각 항목은 목적, 담당, 기준, 다음 행동, 연결된 항목과 실행 시점을 보여 줍니다.</p>
+<details><summary>View to OOP와 Set up to DOP</summary><p>사람이 작성한 설명은 Work/project.json에서 읽습니다. 실행 시점의 입력과 결과는 Work/runs.jsonl에 남습니다. 검사 결과와 입력이 맞을 때만 객체에 통과로 표시합니다. 근거가 바뀌면 check가 중단됩니다. 스냅샷은 자동으로 새로 고쳐지지 않습니다.</p></details></article>
+<article id="logic"><h2>위키를 쓸 때 모순 찾기</h2>
+<p>처음 설치한 프로젝트라면 prepare로 위키를 준비하세요. start.py는 실제 검사기와 근거 파일을 만든 뒤 사용합니다. 예제의 경로와 성공 문구는 프로젝트의 실제 값으로 바꾸세요. 이미 Work/project.json이 있으면 작성 단계부터 진행하세요.</p>
+<dl><dt>시작 안내 만들기</dt><dd><code>python -B .delivery/delivery.py prepare</code></dd>
+<dt>검사 대상 등록</dt><dd><code>python -B .ops/start.py GAME 게임 "입력에 따라 이동" Tools/check.py GAME_OK Proof/run.json</code></dd>
+<dd>실제 파일과 성공 문구를 지정합니다. Work/project.json에 입력, 의존성, 관계와 검사 기준을 보완합니다. 검토한 검사기만 seal로 고정합니다.</dd></dl>
+<p>먼저 독자가 해결할 질문을 하나 정합니다. 판단에 필요한 조건과 관측값을 먼저 보여 주고, 그 값으로부터 결론이 나오는 이유를 적습니다. 예를 들어 두 게임의 차단 건수는 서로 다른 시험을 합한 값입니다. <a href="#counts">집계 문장 보기</a></p>
+<dl><dt>1. 전제와 결론을 등록하세요</dt><dd>Work/project.json의 logic에 출처와 전제 순서를 적고, Wiki/index.html에서 각 문장을 data-claim으로 연결합니다. <a href="objects.html#logic">검사 문장·근거·증명 코드</a>에서 이번 버전의 예시를 볼 수 있습니다.</dd>
+<dt>2. 초안에서 Lean을 실행하세요</dt><dd>설치한 프로젝트 루트에서 <code>python -B .ops/flow.py draft</code>를 실행합니다. 초안은 검사 통과를 가정합니다. 다른 결론, 빠진 전제, 순서 오류가 있으면 원문과 선언을 함께 바로잡으세요.</dd>
+<dt>3. 문단을 이어 읽으세요</dt><dd>새로 읽는 사람이 앞 문단만으로 다음 행동을 선택할 수 있어야 합니다. 대상 버전, 단위, 예외가 바뀌는 지점을 밝히고 같은 지시가 두 곳에 있으면 한쪽에서 원문으로 연결하세요.</dd>
+<dt>4. 실제 검사로 확정하세요</dt><dd>아래 절차로 검사한 뒤 <code>python -B .ops/flow.py proof</code>로 다시 확인합니다. 위키 본문을 고치면 검토한 지문이 바뀝니다.</dd></dl>
+<p>Lean은 등록된 조건과 결론 사이의 모순을 검사합니다. 자유 서술의 의미와 원자료의 정확성은 별도로 검토합니다.</p></article>
+<article id="delivery"><h2>검사와 위키 동봉</h2>
+<p>Vstock의 공통 색과 탐색 기준을 사용합니다. 제품은 Build에, 사용자가 알아야 할 동작과 근거는 Wiki에 둡니다.</p>
+<dl><dt>문장 검토와 실행</dt><dd><code>python -B .ops/flow.py outline</code></dd><dd><code>python -B .ops/flow.py draft</code></dd><dd>문장과 근거를 독립적으로 검토한 후 다음 명령을 실행하세요.</dd><dd><code>python -B .ops/flow.py plan</code></dd><dd><code>python -B .ops/flow.py seal 검토한지문</code></dd><dd><code>python -B .ops/flow.py run</code></dd><dd><code>python -B .ops/flow.py check</code></dd><dd><code>python -B .ops/flow.py proof</code></dd>
+<dt>로컬 ZIP</dt><dd><code>python -B .delivery/delivery.py package Result.zip</code></dd><dd><code>python -B .delivery/delivery.py check Result.zip</code></dd></dl>
+<p>이 두 문장이 뜻하는 범위를 확인하세요.</p><p data-claim="human">사람의 수락 여부는 별도로 확인합니다.</p><p data-claim="distribution">이 검사의 범위는 로컬 인도까지입니다.</p>
+<p>검사가 멈추면 <a href="#recovery">증상별 복구 순서</a>를 먼저 확인하세요. 하네스 ZIP은 Reviewed.zip 자리에 실제 생성한 이름을 넣고 하네스 폴더에서 <code>python -B scripts/kit.py Reviewed.zip --check</code>로 확인합니다.</p></article>
+<article id="recovery"><h2>실행 중단과 문서 손상 복구</h2>
+<p><code>python -B .ops/flow.py head</code>로 최근 사건의 kind와 hash를 확인하세요. 아래의 지문 자리에는 해당 hash 전체를 넣습니다.</p>
+<p data-claim="same-input-passed-damaged">입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다.</p>
+<p><code>python -B .ops/flow.py repair 지문</code>은 손상본을 Work/recovery에 보관한 뒤 Wiki/objects.html과 Work/projection.json을 다시 만듭니다.</p>
+<p data-claim="abandoned-attempt">작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다.</p>
+<p>프로세스가 아직 실행 중이면 기다리세요. 중단을 확인했을 때만 <code>python -B .ops/flow.py recover 지문</code>을 실행하고 다시 검사합니다.</p>
+<p data-claim="changed-input">입력이 바뀌었다면 변경 내용을 검토한 뒤 run으로 다시 검사합니다.</p>
+<p>원본과 관련 근거를 먼저 정리하세요. 위키 본문이나 정책을 변경했다면 <a href="#delivery">검토와 실행</a> 절차로 돌아갑니다. 원장 자체가 손상됐으면 중단하고 보관본을 확인하세요.</p>
+<p>복구 후 <code>python -B .ops/flow.py check</code>로 확인합니다. 두 게임의 개발 폴더에서는 각각 tide.cmd status와 lantern.cmd status를 실행하세요.</p>
+<details><summary>복구 실험</summary><p>실제 4차 게임 작업 복사본에서 중단 처리, 손상본 보존과 복원, 변경 감지를 확인했습니다. 원본(original)과 복원본(restored)이 같고 손상본(damaged)과 보존본(preserved_damaged)이 같은지 파일별로 확인하세요. <a href="recovery.json">관측 기록 보기</a></p></details></article>
+<article id="release"><h2>서명 확인과 이전 버전 복원</h2>
+<p>여기부터는 하네스 폴더에서 실행합니다. 신뢰하는 경로에서 배포본의 프로젝트 ID, 버전과 공개키 목록의 SHA-256을 확인하세요. ZIP 내부에서 읽은 지문만 신뢰하지 마세요.</p>
+<dl><dt>검증하기</dt><dd><code>python -B ops/attest.py verify 파일.zip 서명폴더 public.json 신뢰지문 프로젝트ID 버전</code></dd>
+<dt>이전 버전 열기</dt><dd>해당 버전의 보관본과 서명 폴더를 선택합니다. verify 대신 restore를 쓰고 마지막 인수로 아직 존재하지 않는 경로를 지정하세요. 경로가 이미 존재하면 중단합니다. 파일을 비교한 뒤 이전 폴더를 계속 보존하세요.</dd></dl>
+<details><summary>증명 범위</summary><p>빌드와 검토 용도의 서로 다른 서명을 검증합니다. 이번 로컬 시험에는 자동 생성한 임시 키를 사용했습니다. 서로 다른 사람의 승인이나 정식 운영 배포는 이 서명의 범위 밖입니다.</p></details></article>
+<article id="game"><h2>게임을 바꾸면 어떤 기록이 달라지나요?</h2>
+<p>방파제에서 항구와 힌트를 추가한 뒤 이전 판정이 무효가 되는 것을 확인했습니다. Tidewire에서 회로 편집 취소와 다시 실행을 추가하고 입력과 화면이 함께 바뀌는지 확인했습니다. <a href="trials.json">변경 전후 기록</a>과 <a href="objects.html#logic">README 검증 결과</a>에서 근거를 볼 수 있습니다.</p><h3>1.0에서 확인한 두 게임</h3>
+<p>Tidewire에서 새 제목 원화와 후반부 장면을 두 차례로 나눠 변경했습니다. 아래 영상은 Unity가 그린 프레임입니다. 각 게임 ZIP 안의 Wiki/index.html에서 게임별 전체 설명과 객체 근거를 확인할 수 있습니다.</p>
+<div id="counts"><p data-claim="tide">Tidewire에서 검증 자료를 바꾼 14건을 차단했습니다.</p>
+<p data-claim="lantern">등불지기에서는 같은 방식으로 8건을 차단했습니다.</p>
+<p data-claim="combined">두 게임에서 차단한 변경은 총 22건입니다.</p>
+<p data-claim="fault">중단과 손상에 관한 별도 시험에서 잘못된 처리 11건을 거부했습니다.</p></div>
+<img src="skyline.gif" width="480" height="270" alt="황혼 부두 제목과 첫 구역">
+<details><summary>후반 구역과 보스전</summary><img src="storm.gif" width="480" height="270" alt="후반부 전투의 화면 기록"></details>
+<details><summary>시험 신호의 분기와 보호막</summary><img src="wire.gif" width="960" height="540" alt="강화 회로 실험실과 포트 재연결"></details>
+<details><summary>린의 동작 확인</summary><img src="poses.gif" width="480" height="270" alt="린의 8개 동작과 픽셀 기준선"></details>
+<dl><dt>독립 프로젝트 · 등불지기</dt><dd>새 씨앗으로 시작한 웹 퍼즐입니다. 여우가 금빛 조각을 모아 다섯 등대를 켜는 동안 충돌과 복구, 작은 화면의 조작을 확인했습니다.</dd></dl>
+<img src="lantern.gif" width="448" height="320" alt="등불지기의 실제 플레이 기록"></article>
+<article id="limits"><h2>증명된 범위와 남은 과제</h2>
+<p>게임마다 검사를 실행하고 파일이 달라질 때의 차단을 확인했습니다. 이전 1.0의 게임 실행 기록을 보존했습니다. 1.2에서는 README의 핵심 설명과 명령 순서까지 검사합니다. 객체에 표시된 사람 수락은 별도의 사용자 평가입니다.</p>
+<details><summary>근거와 추가 검증</summary><p>실제 모델 간 성능 비교는 이번 목표에서 제외했습니다. 외부 CLI 모델 호출은 대역 검사만 수행했습니다. 조직 인증, 장기 관찰과 실제 배포 환경의 복구는 미확인입니다.</p>
+<p><a href="validation.json">게임별 버전과 관측 기록</a> · <a href="objects.html#kind-Test">검사 목록</a> · <a href="REPORT.ko.md">위키 검증 변경 보고서</a></p></details></article>
+</div></main><nav class="mobile"><a href="#start">설치</a><a href="#agents">배정</a><a href="#logic">논리</a><a href="#game">사례</a><a href="#limits">범위</a></nav></body></html>

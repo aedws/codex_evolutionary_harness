@@ -1,0 +1,13 @@
+{
+  "files": 63,
+  "archive": "Harness-1.0-with-games.zip",
+  "bytes": 84848850,
+  "sha256": "59ed3ccb4f22a706460fa3f421af1bdf8ef15e7831a2a446cd542372eb5beec0",
+  "index": "5e594a5429a65f0e1ee97fd785e620954b9c969f1863d945c19f4ea7cbf6e72a",
+  "verified": [
+    "H10",
+    "TW05",
+    "LG04"
+  ],
+  "harness_restored": "e81efa70e35927ab37fe321b78c887e5dbc667a347d939e5b90723645771fd7e"
+}

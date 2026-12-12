@@ -1,0 +1,268 @@
+{
+  "scope": "local samples only, no human acceptance or external release",
+  "projects": {
+    "Tidewire": {
+      "run": "e7fecbc6d9b14489b6017fc6870e6bf0",
+      "observed": {
+        "tests": 108,
+        "score": 10400,
+        "kills": 29,
+        "frames": 559,
+        "signals": [
+          "왼쪽 버튼이나 J · Space · K · L로 신호를 보내세요.",
+          "공격 1회   ·   지상   ·   체력 8     →     추적탄 ×1",
+          "공격 2회   ·   지상   ·   체력 8     →     추적탄 ×1",
+          "공격 3회   ·   지상   ·   체력 8     →     부채꼴 ×2",
+          "대시 1회   ·   지상   ·   체력 8     →     충격파 ×1   +   보호막 ×1",
+          "대시 2회   ·   지상   ·   체력 8     →     충격파 ×1",
+          "대시 2회   ·   지상   ·   체력 8     →     충격파 ×1",
+          "대시 3회   ·   지상   ·   체력 8     →     충격파 ×1   +   보호막 ×1",
+          "점프 1회   ·   공중   ·   체력 8     →     연결된 효과 없음"
+        ],
+        "result": "Won"
+      },
+      "seed": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+      "verification": "passed",
+      "acceptance": "human_pending",
+      "head": "8725da3191f915514819fb28b849687721b83f66238bf2e4a69f169cf23f4e80",
+      "flow": {
+        "status": "verified",
+        "seq": 4,
+        "snapshot": "27ef45f44278004b6818f3a604e4789dc30d9316cfecc42a924865416d95f89a",
+        "results": {
+          "TEST-PLAY": "verified",
+          "TEST-SIGNAL": "verified"
+        },
+        "agents": {
+          "TW-03": "dec4fd4e09910a3d0ce1f7e9eec0f59b68dc8438996fe889c7aaa83f0b841beb",
+          "QUERY-01": "2f3b07386b4ef69aed658b19148e898f84b38bf57c9035e269692f34b782301a"
+        }
+      },
+      "archive": {
+        "name": "Tidewire-Windows.zip",
+        "sha256": "0bb3af37652bdb897e73246b8a622e965c4ac1323bb9ca7806ebc5c56492eb2b",
+        "entries": 184
+      },
+      "blocked": [
+        "blank_gif",
+        "changed_report",
+        "changed_standard",
+        "changed_styles",
+        "checker_noop",
+        "false_acceptance",
+        "loss_relabelled",
+        "missing_dependency",
+        "pixel_mismatch",
+        "seed_substitution",
+        "slot_remap",
+        "stale_executable",
+        "tool_lock",
+        "wrong_frame"
+      ],
+      "wiki_views": [
+        {
+          "width": 320,
+          "roles": 3,
+          "objects": 8,
+          "errors": []
+        },
+        {
+          "width": 390,
+          "roles": 3,
+          "objects": 8,
+          "errors": []
+        },
+        {
+          "width": 768,
+          "roles": 3,
+          "objects": 8,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "roles": 3,
+          "objects": 8,
+          "errors": []
+        }
+      ],
+      "media": {
+        "wire.gif": "8aa2ca6f27482bc1e1bae675a0385c422f309c1dcc47534882279a0a656f472e",
+        "poses.gif": "3a87e48fe6f5e738b29090139eca8a9b260f9e10809615c5eacbdf4c2c07bada"
+      },
+      "checks": {
+        "Proof/receipt.json": "c5b6133c21232abea194d6cee21f108c8c76d26abd2366e3e845a5f8c69409c5",
+        "Work/agents.jsonl": "14bd958fe7e4a970ba1b654e6df1f4c2f2abb3afabfaf1280923f56d118a1975",
+        "Work/runs.jsonl": "dd238ced53fcb5affd0719aed94d7e1d61d2283636e9957914af71988536c19d",
+        "Work/project.json": "9174018aea0e163ddb261c1c738783e71383414b3a6808029690cd9fd347d171",
+        "Work/policy.json": "d537b2e7b143e498c679f4d3b606f31126f68fd5fa71f696a3801d4077f09353",
+        "Work/projection.json": "256e87cd163b59389cbe57ccfc4c6334ce45e9c9397d4e1f6d8ef143e52e8b47",
+        "Wiki/objects.html": "7dc91dd00ac50eec3e88563b691e17ab86325e4db86c408b858eb4702007e371"
+      },
+      "handoffs": [
+        {
+          "job": "TW-03",
+          "kind": "assigned",
+          "seq": 1,
+          "hash": "38d7a862b8ef000ad305ffd19b2a1e571df29d1b25288568f2016e3581f6d7da"
+        },
+        {
+          "job": "TW-03",
+          "kind": "received",
+          "seq": 2,
+          "hash": "7c89f2871a362eb4c0e216620c38ab875fa8a1541ada90c7686afd6e023d6ad7"
+        },
+        {
+          "job": "TW-03",
+          "kind": "returned",
+          "seq": 3,
+          "hash": "400ee46f7b91e64de65004e57812ed369d01f8640520a4e68c434607079a1e8f"
+        },
+        {
+          "job": "TW-03",
+          "kind": "reviewed",
+          "seq": 4,
+          "hash": "dec4fd4e09910a3d0ce1f7e9eec0f59b68dc8438996fe889c7aaa83f0b841beb"
+        },
+        {
+          "job": "QUERY-01",
+          "kind": "assigned",
+          "seq": 5,
+          "hash": "21b4de4a622193f941c10206c8d48b4f99cec109c7f28006a67a37c1be62bb52"
+        },
+        {
+          "job": "QUERY-01",
+          "kind": "received",
+          "seq": 6,
+          "hash": "a695df44041177e9540ac5029ff88a9323501eff47b390415abad855aceed3ee"
+        },
+        {
+          "job": "QUERY-01",
+          "kind": "returned",
+          "seq": 7,
+          "hash": "4d837cfb64aba95a582fdc27a5b8e66e7cc08135332e287764a9492db7f8e606"
+        },
+        {
+          "job": "QUERY-01",
+          "kind": "reviewed",
+          "seq": 8,
+          "hash": "2f3b07386b4ef69aed658b19148e898f84b38bf57c9035e269692f34b782301a"
+        }
+      ]
+    },
+    "LanternGrid": {
+      "run": "3ea3098d454246a7bc3acc181bfe8d4c",
+      "observed": {
+        "stages": 5,
+        "recoveries": 3,
+        "frames": 80,
+        "controls": [
+          "invalid",
+          "help",
+          "undo",
+          "wait-restart",
+          "full-restart",
+          "touch-pad",
+          "touch-canvas",
+          "touch-undo"
+        ]
+      },
+      "seed": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+      "verification": "passed",
+      "acceptance": "human_pending",
+      "head": "5d19dc1dd468a40faffed3791a6e1b1f071c3c751f888883673f122bff07c054",
+      "flow": {
+        "status": "verified",
+        "seq": 2,
+        "snapshot": "28e3beaf4b2c9f15b89d18427e76213072066afb8d6ea0bc32c92d6d9febe8e0",
+        "results": {
+          "TEST-PATH": "verified",
+          "TEST-WEB": "verified"
+        },
+        "agents": {
+          "LG-01": "d9493dc44301a6b9aace6397713649d4c7c7ea75de26eafd28fc73727e69fdff"
+        }
+      },
+      "archive": {
+        "name": "LanternGrid.zip",
+        "sha256": "f426b87c7ec7b725e68e31053fc6ddae3dd0015be1b25d5d8993a7467ec7c9e7",
+        "entries": 13
+      },
+      "blocked": [
+        ".delivery/ui.json",
+        "Build/game.js",
+        "Build/levels.js",
+        "Proof/play.json",
+        "Proof\\Runs\\3ea3098d454246a7bc3acc181bfe8d4c\\frame-002.png",
+        "Tools/sim.cjs",
+        "Wiki/index.html",
+        "Wiki/play.gif"
+      ],
+      "wiki_views": [
+        {
+          "width": 320,
+          "roles": 3,
+          "objects": 8,
+          "errors": []
+        },
+        {
+          "width": 390,
+          "roles": 3,
+          "objects": 8,
+          "errors": []
+        },
+        {
+          "width": 768,
+          "roles": 3,
+          "objects": 8,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "roles": 3,
+          "objects": 8,
+          "errors": []
+        }
+      ],
+      "media": {
+        "lantern.gif": "6fc6d3687a07623397e5c5b740e07a89c3305b3f9368e585470cbfcdb11bbfae"
+      },
+      "checks": {
+        "Proof/receipt.json": "0c0c718aa16da9b338859da3d090616789bd5b377a0b312edfedcf22d9523f22",
+        "Work/agents.jsonl": "3b68b31c8f0af6d4a91b6044da23225ac2e1272db4596a1253be58517a3b73d9",
+        "Work/runs.jsonl": "f5284a3f8abb0e73f049591de20b99dbd461a0aa6312a15915b6ea3c2dd3a8bf",
+        "Work/project.json": "11703948134a9711ed73496e723dc87ff8ad299c8d77c1f0ca954d6d4d012c93",
+        "Work/policy.json": "3c050ac5c976c1b4068a5dfd1e487a2cf8bb26853bd961abb86ac66f223c7a4f",
+        "Work/projection.json": "392f0c5739fe44f792f88508686f7f7eaa52c92bc286462e83bd0a7636bcb3f4",
+        "Wiki/objects.html": "4fc13c3f970e02c0ac400e3745bd8d195ff8c1c050d025142f42ec6272efd7f5"
+      },
+      "handoffs": [
+        {
+          "job": "LG-01",
+          "kind": "assigned",
+          "seq": 1,
+          "hash": "9708a7c09848528ec163f4c9e808038473fa9ece27b4a878e890497fb04605a3"
+        },
+        {
+          "job": "LG-01",
+          "kind": "received",
+          "seq": 2,
+          "hash": "b3f99e9685546c23d7a5519f9e0ac212fbb221eed29b5336e72bbbbf08eac8eb"
+        },
+        {
+          "job": "LG-01",
+          "kind": "returned",
+          "seq": 3,
+          "hash": "d29719cbc39595e42853310b358a5317c1cd9eaadb3df52273690237d384d2c1"
+        },
+        {
+          "job": "LG-01",
+          "kind": "reviewed",
+          "seq": 4,
+          "hash": "d9493dc44301a6b9aace6397713649d4c7c7ea75de26eafd28fc73727e69fdff"
+        }
+      ]
+    }
+  },
+  "collector": "5cfc4f5d0f574483b9616b0ce2ad03657d6953b29afbd261768cb9eee9bd0375",
+  "browser": "e4f2e9befc37fb8d8cf1c3741bdea62e3e9a41387bdbb707690a3f901084d2d9"
+}

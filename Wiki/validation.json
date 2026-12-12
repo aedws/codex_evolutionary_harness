@@ -1,0 +1,861 @@
+{
+  "scope": "local samples only, no human acceptance or external release",
+  "projects": {
+    "Tidewire": {
+      "run": "4309913bd5484c82ad0d6b15bcf07df7",
+      "observed": {
+        "tests": 108,
+        "score": 10400,
+        "kills": 29,
+        "frames": 559,
+        "signals": [
+          "왼쪽 버튼이나 J · Space · K · L로 신호를 보내세요.",
+          "공격 1회   ·   지상   ·   체력 8     →     추적탄 ×1",
+          "공격 2회   ·   지상   ·   체력 8     →     추적탄 ×1",
+          "공격 3회   ·   지상   ·   체력 8     →     부채꼴 ×2",
+          "대시 1회   ·   지상   ·   체력 8     →     충격파 ×1   +   보호막 ×1",
+          "대시 2회   ·   지상   ·   체력 8     →     충격파 ×1",
+          "대시 2회   ·   지상   ·   체력 8     →     충격파 ×1",
+          "대시 3회   ·   지상   ·   체력 8     →     충격파 ×1   +   보호막 ×1",
+          "점프 1회   ·   공중   ·   체력 8     →     연결된 효과 없음"
+        ],
+        "result": "Won"
+      },
+      "seed": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+      "verification": "passed",
+      "acceptance": "human_pending",
+      "head": "96ebf3cf671114d9d0276546c49668f878da1831507d9ba9d4bd6c9d49acf71b",
+      "flow": {
+        "status": "verified",
+        "seq": 8,
+        "snapshot": "c96ac8e3eeba9462a220641042d0c4f07312e8a7e3445e10adf46ba4b1cab63d",
+        "results": {
+          "TEST-PLAY": "verified",
+          "TEST-SIGNAL": "verified"
+        },
+        "agents": {
+          "TW-05": "2d3b1b3921354006a749bccca4648c559814a79a4f4031e77676652904dd5515"
+        }
+      },
+      "archive": {
+        "name": "Tidewire-Windows.zip",
+        "sha256": "ab0b5c52f597ea4f9110da24e30fdf21248389ddf4f1dd2f8b9f4e12f593ce32",
+        "entries": 184
+      },
+      "blocked": [
+        "blank_gif",
+        "changed_report",
+        "changed_standard",
+        "changed_styles",
+        "checker_noop",
+        "false_acceptance",
+        "loss_relabelled",
+        "missing_dependency",
+        "pixel_mismatch",
+        "seed_substitution",
+        "slot_remap",
+        "stale_executable",
+        "tool_lock",
+        "wrong_frame"
+      ],
+      "wiki_views": [
+        {
+          "width": 320,
+          "roles": 3,
+          "objects": 8,
+          "guides": 6,
+          "errors": []
+        },
+        {
+          "width": 390,
+          "roles": 3,
+          "objects": 8,
+          "guides": 6,
+          "errors": []
+        },
+        {
+          "width": 768,
+          "roles": 3,
+          "objects": 8,
+          "guides": 6,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "roles": 3,
+          "objects": 8,
+          "guides": 6,
+          "errors": []
+        }
+      ],
+      "media": {
+        "wire.gif": "8aa2ca6f27482bc1e1bae675a0385c422f309c1dcc47534882279a0a656f472e",
+        "poses.gif": "3a87e48fe6f5e738b29090139eca8a9b260f9e10809615c5eacbdf4c2c07bada",
+        "skyline.gif": "292f2f89beafe540cfd4b9a8522041a766c93e9b3c16bc3e25aec9139fe97dbf",
+        "storm.gif": "13e164d76b76134bde07d1ff75534a5994e5e0aba427696578ed3321aa1194a1"
+      },
+      "checks": {
+        "Proof/receipt.json": "d0bd2cff705e15b0ed74a30a473660c4a1c94601adbbb337c804fc6946807b76",
+        "Work/agents.jsonl": "c416a095b40c3100bea942338b6cabbebe4280686406a2a8b2dd89527b6ab3ba",
+        "Work/runs.jsonl": "8830081b34168dbb8c3a6d4db87ff6a7ac053b43cafab41b957d7259f46d35df",
+        "Work/project.json": "ae0ba825075d1285c452fcb02fd28980153c2f239dd0db8c8644252332eeceec",
+        "Work/policy.json": "a6304f550afed67520ad5dbb28e802e5a4a472494d4ce1514c23a8a49ece5dcd",
+        "Work/projection.json": "da69a6db233404d2b1c51ac06adfc272598eca54ef51bc22e858cc7c36756af5",
+        "Wiki/objects.html": "b1ab8d13dd0b646da1c6d7223b7c1d4205de3c171d91732e48dfa5e6bc9c218d"
+      },
+      "handoffs": [
+        {
+          "job": "TW-03",
+          "kind": "assigned",
+          "seq": 1,
+          "hash": "38d7a862b8ef000ad305ffd19b2a1e571df29d1b25288568f2016e3581f6d7da"
+        },
+        {
+          "job": "TW-03",
+          "kind": "received",
+          "seq": 2,
+          "hash": "7c89f2871a362eb4c0e216620c38ab875fa8a1541ada90c7686afd6e023d6ad7"
+        },
+        {
+          "job": "TW-03",
+          "kind": "returned",
+          "seq": 3,
+          "hash": "400ee46f7b91e64de65004e57812ed369d01f8640520a4e68c434607079a1e8f"
+        },
+        {
+          "job": "TW-03",
+          "kind": "reviewed",
+          "seq": 4,
+          "hash": "dec4fd4e09910a3d0ce1f7e9eec0f59b68dc8438996fe889c7aaa83f0b841beb"
+        },
+        {
+          "job": "QUERY-01",
+          "kind": "assigned",
+          "seq": 5,
+          "hash": "21b4de4a622193f941c10206c8d48b4f99cec109c7f28006a67a37c1be62bb52"
+        },
+        {
+          "job": "QUERY-01",
+          "kind": "received",
+          "seq": 6,
+          "hash": "a695df44041177e9540ac5029ff88a9323501eff47b390415abad855aceed3ee"
+        },
+        {
+          "job": "QUERY-01",
+          "kind": "returned",
+          "seq": 7,
+          "hash": "4d837cfb64aba95a582fdc27a5b8e66e7cc08135332e287764a9492db7f8e606"
+        },
+        {
+          "job": "QUERY-01",
+          "kind": "reviewed",
+          "seq": 8,
+          "hash": "2f3b07386b4ef69aed658b19148e898f84b38bf57c9035e269692f34b782301a"
+        },
+        {
+          "job": "TW-04",
+          "kind": "assigned",
+          "seq": 9,
+          "hash": "9f2d7e2d261f31ed6d803357546f392fe69e4fce384e38060801c3bfb9c7110b"
+        },
+        {
+          "job": "TW-04",
+          "kind": "received",
+          "seq": 10,
+          "hash": "847da8a4d7a47aa4e9a59bc771f6e81546a005516e208c0f9a8e9b6ba4fb2b0c"
+        },
+        {
+          "job": "TW-04",
+          "kind": "returned",
+          "seq": 11,
+          "hash": "0271c53127b831f5707ee3f765bfd1389cf6628173d346595d2b4592eb99030a"
+        },
+        {
+          "job": "TW-04",
+          "kind": "reviewed",
+          "seq": 12,
+          "hash": "1703ef7f4f65f80558ddba101b466cd6cc7f81e2c65e6a18fd0cfd9285c8ae33"
+        },
+        {
+          "job": "TW-05",
+          "kind": "assigned",
+          "seq": 13,
+          "hash": "28bbcc01ab91f3afea4f1d9d724494acff66ab74f5cd697a9a9423dae1b27b3c"
+        },
+        {
+          "job": "TW-05",
+          "kind": "received",
+          "seq": 14,
+          "hash": "dab98e35788a809b8d5877437d28c9e55c0375ef9b2ad87fb54189c4b86b8ca1"
+        },
+        {
+          "job": "TW-05",
+          "kind": "returned",
+          "seq": 15,
+          "hash": "00306ec6d60398556deebbbac75ae556a38eb756ac4c7c6f95128864441241b2"
+        },
+        {
+          "job": "TW-05",
+          "kind": "reviewed",
+          "seq": 16,
+          "hash": "2d3b1b3921354006a749bccca4648c559814a79a4f4031e77676652904dd5515"
+        }
+      ]
+    },
+    "LanternGrid": {
+      "run": "3ea3098d454246a7bc3acc181bfe8d4c",
+      "observed": {
+        "stages": 5,
+        "recoveries": 3,
+        "frames": 80,
+        "controls": [
+          "invalid",
+          "help",
+          "undo",
+          "wait-restart",
+          "full-restart",
+          "touch-pad",
+          "touch-canvas",
+          "touch-undo"
+        ]
+      },
+      "seed": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+      "verification": "passed",
+      "acceptance": "human_pending",
+      "head": "5d19dc1dd468a40faffed3791a6e1b1f071c3c751f888883673f122bff07c054",
+      "flow": {
+        "status": "verified",
+        "seq": 4,
+        "snapshot": "d1cf123db9d6e30b7574ba60ec5119a148b02c906c8c86a8b3c5d50c9c2b91b2",
+        "results": {
+          "TEST-PATH": "verified",
+          "TEST-WEB": "verified"
+        },
+        "agents": {
+          "LG-01": "d9493dc44301a6b9aace6397713649d4c7c7ea75de26eafd28fc73727e69fdff"
+        }
+      },
+      "archive": {
+        "name": "LanternGrid-R4.zip",
+        "sha256": "5bd4288fa84f732cd6b527059ebcf6f42285c3281d3b2a5814e3546a88a00b51",
+        "entries": 13
+      },
+      "blocked": [
+        ".delivery/ui.json",
+        "Build/game.js",
+        "Build/levels.js",
+        "Proof/play.json",
+        "Proof\\Runs\\3ea3098d454246a7bc3acc181bfe8d4c\\frame-002.png",
+        "Tools/sim.cjs",
+        "Wiki/index.html",
+        "Wiki/play.gif"
+      ],
+      "wiki_views": [
+        {
+          "width": 320,
+          "roles": 3,
+          "objects": 8,
+          "guides": 7,
+          "errors": []
+        },
+        {
+          "width": 390,
+          "roles": 3,
+          "objects": 8,
+          "guides": 7,
+          "errors": []
+        },
+        {
+          "width": 768,
+          "roles": 3,
+          "objects": 8,
+          "guides": 7,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "roles": 3,
+          "objects": 8,
+          "guides": 7,
+          "errors": []
+        }
+      ],
+      "media": {
+        "lantern.gif": "6fc6d3687a07623397e5c5b740e07a89c3305b3f9368e585470cbfcdb11bbfae"
+      },
+      "checks": {
+        "Proof/receipt.json": "0c0c718aa16da9b338859da3d090616789bd5b377a0b312edfedcf22d9523f22",
+        "Work/agents.jsonl": "3b68b31c8f0af6d4a91b6044da23225ac2e1272db4596a1253be58517a3b73d9",
+        "Work/runs.jsonl": "202c1a0578ced555decb4cfd760108c244c58d41e7ee7c735721b2dd2c846c8b",
+        "Work/project.json": "6e99878e5eb22def77c21390cef336a4835ae52708c50866e8226dd436c7c871",
+        "Work/policy.json": "e5d0a76553a22ad437059821452cd1e5373fde3c62fb5c74674b51f00f49bc54",
+        "Work/projection.json": "7ba342e3c467947201271c27dca0897a27659362316031cf428e64aecb4c3dc5",
+        "Wiki/objects.html": "b88e9e93305f82b35ee3568274bf83bb3998ce15bdcf9a159919f50dae973e42"
+      },
+      "handoffs": [
+        {
+          "job": "LG-01",
+          "kind": "assigned",
+          "seq": 1,
+          "hash": "9708a7c09848528ec163f4c9e808038473fa9ece27b4a878e890497fb04605a3"
+        },
+        {
+          "job": "LG-01",
+          "kind": "received",
+          "seq": 2,
+          "hash": "b3f99e9685546c23d7a5519f9e0ac212fbb221eed29b5336e72bbbbf08eac8eb"
+        },
+        {
+          "job": "LG-01",
+          "kind": "returned",
+          "seq": 3,
+          "hash": "d29719cbc39595e42853310b358a5317c1cd9eaadb3df52273690237d384d2c1"
+        },
+        {
+          "job": "LG-01",
+          "kind": "reviewed",
+          "seq": 4,
+          "hash": "d9493dc44301a6b9aace6397713649d4c7c7ea75de26eafd28fc73727e69fdff"
+        }
+      ]
+    }
+  },
+  "collector": "d9e896ef7435ebf323a2673598be027a9238802d9fd4578421eb6c69710b5a51",
+  "browser": "b2539b2495e29068a06e67f70a07cfb597f28bdadeabfb99088a19580264691c",
+  "cycles": [
+    {
+      "version": "03",
+      "seq": 4,
+      "target": "27ef45f44278004b6818f3a604e4789dc30d9316cfecc42a924865416d95f89a",
+      "archive": "0bb3af37652bdb897e73246b8a622e965c4ac1323bb9ca7806ebc5c56492eb2b",
+      "page": "7dc91dd00ac50eec3e88563b691e17ab86325e4db86c408b858eb4702007e371",
+      "files": {
+        "Wiki/index.html": "be2d1714802626db628f830d3830db0ec486bea9ac24488a7057f81ccd71f048",
+        "Wiki/run.gif": "b16bca064ea7bf1bf88a021254caa35d6194f77f14cb2aacc443ddccbab53bd0",
+        "Wiki/angler.gif": "e6996f8651104b92bd8714bf305b108ae73efc026b38465f4f5c83d562be4000",
+        "Build/Tidewire.exe": "4e33a14c3ec94bf336fcdef8e56429f865a2bf5fef67261aa64713b15bf75d0b"
+      },
+      "build_artifacts": "8474de57e12d79c6bee884bb10bf1988cc4dea8133d119ded1ba578828bffd8b"
+    },
+    {
+      "version": "04",
+      "seq": 6,
+      "target": "03a999cc366696e7c42d744a598f3df7965fd6c8ec4ca30ae460d9db7401a4f1",
+      "archive": "85627e3a22dea1443097b38f49e83a6993d2a4641a1cf14e94dbe8b1d665b738",
+      "page": "f29742ca352c2398d65af5f65943820a85ea27d1b16369575d3fae217753c1ca",
+      "files": {
+        "Wiki/index.html": "c4e9503fab479d036f22744e2e524d9f270dc54b7940bfabf4d76bb2f3c614b0",
+        "Wiki/run.gif": "e0013f013ad85d2512c47fb4fc71320afcacc3c1e6d1dccfeaa0d66814d340b3",
+        "Wiki/angler.gif": "e6996f8651104b92bd8714bf305b108ae73efc026b38465f4f5c83d562be4000",
+        "Build/Tidewire.exe": "4e33a14c3ec94bf336fcdef8e56429f865a2bf5fef67261aa64713b15bf75d0b"
+      },
+      "build_artifacts": "48f16886431051797f12ae71bcaa27ff61d2b38373068e4e60be9b48796e88ba",
+      "run": "dab2b910a7f1425eb3b69b176977b7b2",
+      "title": {
+        "sector": "Title",
+        "viewport": [
+          960,
+          540
+        ],
+        "maxError": 0,
+        "mismatch": 0,
+        "uneven": 0,
+        "samples": 12480,
+        "different": 0,
+        "motion": 15
+      },
+      "result": "Won",
+      "case_count": 108,
+      "metrics": {
+        "ratio": 2,
+        "checks": [
+          {
+            "sector": 0,
+            "viewport": [
+              960,
+              540
+            ],
+            "maxError": 0,
+            "mismatch": 0,
+            "uneven": 0
+          },
+          {
+            "sector": 1,
+            "viewport": [
+              960,
+              540
+            ],
+            "maxError": 0,
+            "mismatch": 0,
+            "uneven": 0
+          },
+          {
+            "sector": 2,
+            "viewport": [
+              960,
+              540
+            ],
+            "maxError": 0,
+            "mismatch": 0,
+            "uneven": 0
+          },
+          {
+            "sector": 3,
+            "viewport": [
+              960,
+              540
+            ],
+            "maxError": 0,
+            "mismatch": 0,
+            "uneven": 0
+          },
+          {
+            "sector": 4,
+            "viewport": [
+              960,
+              540
+            ],
+            "maxError": 0,
+            "mismatch": 0,
+            "uneven": 0
+          }
+        ],
+        "clips": {
+          "poses": {
+            "count": 8,
+            "first": "pose0.png",
+            "last": "pose7.png"
+          },
+          "run": {
+            "count": 85,
+            "first": "intro-00004.png",
+            "last": "zone0-00440.png"
+          },
+          "wire": {
+            "count": 39,
+            "first": "lab-00064.png",
+            "last": "board3-01972.png"
+          },
+          "chain": {
+            "count": 70,
+            "first": "zone3-01500.png",
+            "last": "zone3-01776.png"
+          },
+          "angler": {
+            "count": 86,
+            "first": "zone4-02136.png",
+            "last": "end-02474.png"
+          }
+        },
+        "title": {
+          "sector": "Title",
+          "viewport": [
+            960,
+            540
+          ],
+          "maxError": 0,
+          "mismatch": 0,
+          "uneven": 0,
+          "samples": 12480,
+          "different": 0,
+          "motion": 15
+        },
+        "trial": {
+          "seeker": 55,
+          "third": 55,
+          "fork": 55,
+          "locked": 55,
+          "recovered": 55,
+          "disconnected": 0
+        },
+        "graph": {
+          "bottom": 49,
+          "right": 49,
+          "split": 61,
+          "action": 547,
+          "detached": 0,
+          "attached": 99
+        }
+      }
+    },
+    {
+      "version": "05",
+      "seq": 8,
+      "target": "c96ac8e3eeba9462a220641042d0c4f07312e8a7e3445e10adf46ba4b1cab63d",
+      "archive": "ab0b5c52f597ea4f9110da24e30fdf21248389ddf4f1dd2f8b9f4e12f593ce32",
+      "page": "b1ab8d13dd0b646da1c6d7223b7c1d4205de3c171d91732e48dfa5e6bc9c218d",
+      "files": {
+        "Wiki/index.html": "3840d29e2da2edfe25e2e98bb4fd243f960aede3bff6dd90557228648dedcfee",
+        "Wiki/run.gif": "292f2f89beafe540cfd4b9a8522041a766c93e9b3c16bc3e25aec9139fe97dbf",
+        "Wiki/angler.gif": "13e164d76b76134bde07d1ff75534a5994e5e0aba427696578ed3321aa1194a1",
+        "Build/Tidewire.exe": "4e33a14c3ec94bf336fcdef8e56429f865a2bf5fef67261aa64713b15bf75d0b"
+      },
+      "build_artifacts": "ab4185ca521f6ef3d49c027d02bf838098f2731438d7b4f8764d80743c3fbbea",
+      "run": "4309913bd5484c82ad0d6b15bcf07df7",
+      "title": {
+        "sector": "Title",
+        "viewport": [
+          960,
+          540
+        ],
+        "maxError": 0,
+        "mismatch": 0,
+        "uneven": 0,
+        "samples": 12480,
+        "different": 0,
+        "motion": 15
+      },
+      "result": "Won",
+      "case_count": 108,
+      "metrics": {
+        "ratio": 2,
+        "checks": [
+          {
+            "sector": 0,
+            "viewport": [
+              960,
+              540
+            ],
+            "maxError": 0,
+            "mismatch": 0,
+            "uneven": 0
+          },
+          {
+            "sector": 1,
+            "viewport": [
+              960,
+              540
+            ],
+            "maxError": 0,
+            "mismatch": 0,
+            "uneven": 0
+          },
+          {
+            "sector": 2,
+            "viewport": [
+              960,
+              540
+            ],
+            "maxError": 0,
+            "mismatch": 0,
+            "uneven": 0
+          },
+          {
+            "sector": 3,
+            "viewport": [
+              960,
+              540
+            ],
+            "maxError": 0,
+            "mismatch": 0,
+            "uneven": 0
+          },
+          {
+            "sector": 4,
+            "viewport": [
+              960,
+              540
+            ],
+            "maxError": 0,
+            "mismatch": 0,
+            "uneven": 0
+          }
+        ],
+        "clips": {
+          "poses": {
+            "count": 8,
+            "first": "pose0.png",
+            "last": "pose7.png"
+          },
+          "run": {
+            "count": 85,
+            "first": "intro-00004.png",
+            "last": "zone0-00440.png"
+          },
+          "wire": {
+            "count": 39,
+            "first": "lab-00064.png",
+            "last": "board3-01972.png"
+          },
+          "chain": {
+            "count": 70,
+            "first": "zone3-01500.png",
+            "last": "zone3-01776.png"
+          },
+          "angler": {
+            "count": 86,
+            "first": "zone4-02136.png",
+            "last": "end-02474.png"
+          }
+        },
+        "title": {
+          "sector": "Title",
+          "viewport": [
+            960,
+            540
+          ],
+          "maxError": 0,
+          "mismatch": 0,
+          "uneven": 0,
+          "samples": 12480,
+          "different": 0,
+          "motion": 15
+        },
+        "storm": [
+          {
+            "sector": 3,
+            "samples": 5760,
+            "offset": 68,
+            "same": 5724,
+            "rainFrames": 20
+          },
+          {
+            "sector": 4,
+            "samples": 5760,
+            "offset": 0,
+            "same": 5741,
+            "rainFrames": 20
+          }
+        ],
+        "warning": {
+          "jump": 45,
+          "surge": 18,
+          "clippedRejected": 2
+        },
+        "trial": {
+          "seeker": 55,
+          "third": 55,
+          "fork": 55,
+          "locked": 55,
+          "recovered": 55,
+          "disconnected": 0
+        },
+        "graph": {
+          "bottom": 49,
+          "right": 49,
+          "split": 61,
+          "action": 547,
+          "detached": 0,
+          "attached": 99
+        }
+      }
+    }
+  ],
+  "accelerated": {
+    "script": "ea91143154aeb410cf41559024a0702abf35d1a555b83214ba6537ab488484ea",
+    "samples": [
+      {
+        "revision": 1,
+        "snapshot": "941179653021660b206798a5378c43f2307a9c303d9ae8908f81fbafde6624d5",
+        "seq": 2,
+        "forced_failure": false,
+        "archive": "c097f9846923c7db0b76c201bf33ccbe0af12edbe69154e1c200bb5a6de7f904"
+      },
+      {
+        "revision": 2,
+        "snapshot": "bbb75f5581d801f4c0e3f9b8f3d700d3c7d7d4beceba3086b76ce815c7c5bcca",
+        "seq": 4,
+        "forced_failure": false
+      },
+      {
+        "revision": 3,
+        "snapshot": "e851c7876daec63a2db0caaaffeb37e9ea6450f0d55cf51db800de9704264de1",
+        "seq": 6,
+        "forced_failure": false
+      },
+      {
+        "revision": 4,
+        "snapshot": "c54671d2419176e0db69940b678332727c46780492f204a14aad21944ad783d0",
+        "seq": 8,
+        "forced_failure": false
+      },
+      {
+        "revision": 5,
+        "snapshot": "2014c1f80367f7e335827e82f360c7bdaf30fa5734abcf3cb3c8c4a88d87243a",
+        "seq": 12,
+        "forced_failure": true,
+        "archive": "cc5b5538ffac10652c5c1f02b3e30c0365c2bd750113866f37a1e7c81b81d23c"
+      },
+      {
+        "revision": 6,
+        "snapshot": "08cefbf7587feb4c52c254721c6c8b6fab012dfbeaf3462303f4d5061bf873b5",
+        "seq": 14,
+        "forced_failure": false
+      },
+      {
+        "revision": 7,
+        "snapshot": "f5788f56d9240b01eb1435d5e5fe4e3ef5df9b395bd8c0eb1d36c5f0f4daf976",
+        "seq": 16,
+        "forced_failure": false
+      },
+      {
+        "revision": 8,
+        "snapshot": "bb6097f1992638da449b6796635a4afa5d0d83bae94c5858f9223933f2eade5a",
+        "seq": 18,
+        "forced_failure": false
+      },
+      {
+        "revision": 9,
+        "snapshot": "22e01ad12e0af7bd147933b2e17e58466548cedfd75503576b19ef9bec487f76",
+        "seq": 20,
+        "forced_failure": false
+      },
+      {
+        "revision": 10,
+        "snapshot": "14e651b2faeab64ed9876d334f434a5cc3a0a4d71c1b7ebe797f4b49c8365710",
+        "seq": 24,
+        "forced_failure": true,
+        "archive": "34acb4b4319f27fe506e3fac44aeb77a4f6dc22b5d97e363e463911dd27d8ddd"
+      },
+      {
+        "revision": 11,
+        "snapshot": "d73f0fc8f3107ca7999d73f801e6711b8fa1a5db05a30a43e42f59d8c9218a83",
+        "seq": 26,
+        "forced_failure": false
+      },
+      {
+        "revision": 12,
+        "snapshot": "f7cf74000873322ea97f545abe6fda66a58b9533ab64425ac4bfb47aa5c4aa46",
+        "seq": 28,
+        "forced_failure": false
+      },
+      {
+        "revision": 13,
+        "snapshot": "abf95e6a025d7d1c282cf4076d696e69729d19507c556aa7130a5726b7df2c48",
+        "seq": 30,
+        "forced_failure": false
+      },
+      {
+        "revision": 14,
+        "snapshot": "92d2ea57f067656867565b47d62182f263f759633dfbe51ed271bac759e2335c",
+        "seq": 32,
+        "forced_failure": false
+      },
+      {
+        "revision": 15,
+        "snapshot": "c54858a1817f2994f25c651e9b84d3fff65125acd8b3ca743b03d58e6a05f1d0",
+        "seq": 36,
+        "forced_failure": true,
+        "archive": "b46dac17a5dc866f2ab482d5e411dc47d18d3b66989d0cd4448456894991fdf4"
+      },
+      {
+        "revision": 16,
+        "snapshot": "88e55f007b708be261d3aeea697a7f6e5eafdc038e28ad1dbec1258a4a2dbcb3",
+        "seq": 38,
+        "forced_failure": false
+      },
+      {
+        "revision": 17,
+        "snapshot": "edde9b4db15d8e16b15150f5331bbc7f87bc250907325622e30c621bb7a083bd",
+        "seq": 40,
+        "forced_failure": false
+      },
+      {
+        "revision": 18,
+        "snapshot": "3395913815e35f7fc85a75616974ed0b4a713c823c6516410e079bfe8dcb0f9c",
+        "seq": 42,
+        "forced_failure": false
+      },
+      {
+        "revision": 19,
+        "snapshot": "a8211c897e4a371b55eaf0b9b45254f8ea4468406ef945cc22a1db5210691780",
+        "seq": 44,
+        "forced_failure": false
+      },
+      {
+        "revision": 20,
+        "snapshot": "d313511ce21340cb56ba9566d2c55b4d131159bc4996a85beca3bf25cb2f9867",
+        "seq": 48,
+        "forced_failure": true,
+        "archive": "718919a4af52cca5a0189b42faa792ddc605662f91124c15f949dbc3025915d7"
+      },
+      {
+        "revision": 21,
+        "snapshot": "3e6f4a96016f7af44a9344d4609cbd98fa4646eeaccad39005d14d44f599db8d",
+        "seq": 50,
+        "forced_failure": false
+      },
+      {
+        "revision": 22,
+        "snapshot": "564533cd21edfc890ae710f8917b53817467d28804491365ebf02abbbda0e61b",
+        "seq": 52,
+        "forced_failure": false
+      },
+      {
+        "revision": 23,
+        "snapshot": "bbee9fa0bb7e42d8e02ab2bf7020015de12e4224d8a0d6bfb3590cb7d6428df0",
+        "seq": 54,
+        "forced_failure": false
+      },
+      {
+        "revision": 24,
+        "snapshot": "9d307eb4134a5f9f704ef794d94fc194961e2ee8117a3ef50a845c9f18bfc568",
+        "seq": 56,
+        "forced_failure": false
+      },
+      {
+        "revision": 25,
+        "snapshot": "25e6baaf19fac035adfa97ba24363c407396125513df8a445eb45e1a3d617110",
+        "seq": 60,
+        "forced_failure": true,
+        "archive": "7947ec9fa568b130c25d085e3ddeb933be1733d69509354302253b255d573a70"
+      },
+      {
+        "revision": 26,
+        "snapshot": "8f6c0c32df6a60ceac764194172fe015e0483a2941d0515bb9309800e25734b8",
+        "seq": 62,
+        "forced_failure": false
+      },
+      {
+        "revision": 27,
+        "snapshot": "226a28c390386f07cd2af4fba66ab7b3a1da4f92d31d97b3460a2e556af2f662",
+        "seq": 64,
+        "forced_failure": false
+      },
+      {
+        "revision": 28,
+        "snapshot": "c4d59fe5fc103da58f6cd4241e42a8624a650a942efe51bcb377004f95ff759a",
+        "seq": 66,
+        "forced_failure": false
+      },
+      {
+        "revision": 29,
+        "snapshot": "303abaa9405b258eaceac54e895997ef4323042716ff589190f6e62cc2c5840f",
+        "seq": 68,
+        "forced_failure": false
+      },
+      {
+        "revision": 30,
+        "snapshot": "6b0449b5f1400a75bff03a4fc6328385d8c5589930305bd3d9612078d0d1c157",
+        "seq": 72,
+        "forced_failure": true,
+        "archive": "3ab87f16b66b2b5925dcf4d9820761d6949063ebfa2482687a562315d56a622b"
+      }
+    ],
+    "stale": 29,
+    "failures_blocked": 6,
+    "packages": 7,
+    "events": 72,
+    "history_preserved": true
+  },
+  "swaps": [
+    {
+      "level": 3,
+      "input": "RRUUWU",
+      "from": 46,
+      "to": 35
+    },
+    {
+      "level": 4,
+      "input": "RRRUUU",
+      "from": 47,
+      "to": 36
+    },
+    {
+      "level": 5,
+      "input": "RRUUUUU",
+      "from": 24,
+      "to": 13
+    }
+  ]
+}

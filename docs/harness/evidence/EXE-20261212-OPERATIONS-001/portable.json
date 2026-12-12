@@ -1,0 +1,47 @@
+{
+  "archive": {
+    "archive": "Harness-GPT.zip",
+    "files": 87,
+    "sha256": "a031d5dda3b8d1006ed3d261df753970e9099cc445d2166b03929347e2b70f51",
+    "wiki": "Wiki/index.html",
+    "human": "pending"
+  },
+  "extracted_suite": "Ran 141 tests in 20.795s",
+  "ask": [
+    "서브에이전트",
+    "승격",
+    "Vstock",
+    "동봉"
+  ],
+  "promotion": {
+    "receipt": "9c931d26560cf1c34ea489adfd1a9ae5079ec0628f0cba7af4290120261c092d",
+    "restored": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+    "journal_head": "7f27c8c5ca54d2ba18764a8baec160ee1c2317807f69168eb54aa95bde799804",
+    "invalid_receipt": "blocked",
+    "idempotent": true,
+    "project_adoption": false
+  },
+  "status": {
+    "active": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+    "scope": "local_canary_only",
+    "events": 5
+  },
+  "rechecked_after_rollback": true,
+  "seed": {
+    "outcome": "checked",
+    "version": "0.7.0",
+    "files": 39,
+    "delivery_files": 5,
+    "ops_files": 8,
+    "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "project_contract": {
+      "ui": "vstock-1",
+      "guide": ".ops/README.md",
+      "agents": "python -B .ops/agent.py list",
+      "verify": "python -B .ops/flow.py check",
+      "prepare": "python -B .delivery/delivery.py prepare",
+      "package": "python -B .delivery/delivery.py package Result.zip"
+    }
+  },
+  "test_sha": "bb07ea73ba3e8def2fc6029a1b161b2f504c7e44b1c238c12b5d47bf9cebfb76"
+}

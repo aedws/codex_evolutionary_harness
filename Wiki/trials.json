@@ -1,0 +1,128 @@
+{
+  "scope": "Retained local game runs and repeat validation with the current extension",
+  "games": [
+    {
+      "label": "BW-01",
+      "seq": 2,
+      "target": "34883caf938f35492aeed81b3ee7cbb095f922b942bda2b97093283cb8077cb6",
+      "head": "8a23558773bec2fca1fc5d085b61e78af37c00261b5f003981b8ee970e0bc831",
+      "proof": "0da2ab16fe4d25a86c7a461f558a9f1e34eaa2ce531411d342666972285be068",
+      "page": "5c5df47d652cb4b0b8d9a7f7abb6e962c70fe382e5f13f5435cc0ef1aa421986",
+      "inline": 7,
+      "zip": "172bff6b236a265869b81c26d5567770d07d7b73edbe2d8c4bfb79f98f2aeb7d",
+      "observations": {
+        "ports": 3,
+        "lost": 1,
+        "screens": [
+          320,
+          390,
+          768,
+          1140
+        ]
+      },
+      "reads": "6afc5443254392b6ed004be3e309bc40c09817357532426e1bd9fd19b14530a1"
+    },
+    {
+      "label": "BW-02",
+      "seq": 4,
+      "target": "8072734374b3f2e02d4cf20e717164d1bedca150ecbf553774fa19f08792c6ef",
+      "head": "d979750ae41c73776520a736b3b204c12e3a8ca8233d2ef8909c23fc1d8a8bd8",
+      "proof": "aa9be1295ef3ed5deeee390fd08aa5cd02a432bfd408a4c42efed437ee8df4c1",
+      "page": "586ccf27176d9ceb25fcb144649db8520f8c8fd4677018096d74f6c204d60d69",
+      "inline": 12,
+      "zip": "cf9d3d76ba957174fb596002b138b2619815b52a455e0a6dfa9d2bc2179fd62c",
+      "observations": {
+        "ports": 4,
+        "lost": 1,
+        "screens": [
+          320,
+          390,
+          768,
+          1140
+        ],
+        "hint": 2,
+        "total": 3,
+        "undo": 2,
+        "layouts": 16
+      },
+      "reads": "3b661c3a29501f10d7061430ea4d5a2888cb0d631c367118c1088a5d99f90351"
+    },
+    {
+      "label": "TW-06",
+      "seq": 10,
+      "target": "aa6c729d9feabaf1dce500908632af67d90926fa98cbfd5dce8d870103ed1a44",
+      "head": "43da12f42488caf658a535317dd3c91024c1c1fb58f9ade7a7b95a6b5d8cb5aa",
+      "proof": "681d6e1e765982e5560dd782193db851cf0ced876a4cb84d20569ea23d190513",
+      "page": "17a3843b222ba9c75e5f3f68ae63f3d0e5800bd130c6ccceac77de25dc986eb5",
+      "inline": 5,
+      "zip": "c2acddb8d204d2ba56ea55a3753dd31f87278273d9306f02833d81e39113094d",
+      "observations": {
+        "base": 108,
+        "history": 11,
+        "total": 119,
+        "score": 10400,
+        "won": true
+      },
+      "reads": "52fa6769cc32860d7da0fa80e331a5dcce4738712a04fbd1df7c80e66447644a"
+    }
+  ],
+  "repeat": {
+    "label": "BW-replay",
+    "seq": 6,
+    "target": "758537ba9b14f2a85eac96df035e3af1c789fb6ec7fed85c5be3d127affa0499",
+    "head": "564cd31014a84aa6e7b34d6f8d632abf0be9d75886c7654ced3bfe5731f81d89",
+    "proof": "823fdb7dfca3ad1972866707cde6c6c443b479996996a37fb74f160beb63074c",
+    "page": "e73b2d36029e92393c01318dd5438616e9b13fe0d41ff866b0a0de21b85f729c",
+    "inline": 12,
+    "zip": "2b9c908074274119aac06175e73709e4e9a62fd064251158d2562106ac313e5a",
+    "observations": {
+      "ports": 4,
+      "lost": 1,
+      "screens": [
+        320,
+        390,
+        768,
+        1140
+      ],
+      "hint": 2,
+      "total": 3,
+      "undo": 2,
+      "layouts": 16
+    },
+    "reads": "3b661c3a29501f10d7061430ea4d5a2888cb0d631c367118c1088a5d99f90351"
+  },
+  "blocked": [
+    {
+      "tool": "Tools/check.py",
+      "exit": 1
+    },
+    {
+      "tool": ".ops/flow.py",
+      "exit": 1
+    },
+    {
+      "tool": ".ops/flow.py",
+      "exit": 1
+    },
+    {
+      "tool": ".ops/flow.py",
+      "exit": 1
+    },
+    {
+      "tool": ".delivery/delivery.py",
+      "exit": 1
+    }
+  ],
+  "restored": true,
+  "collector": "a33ee94a7759b465d88a15a683547455020e951f766d56137a714da8e02ba38c",
+  "engine": {
+    "agent.py": "0b0e631913c803fd6a914342a7073a4a82cb74deed797cb8d637ff22a82ae2bc",
+    "views.py": "0e24def7e57589100a34e4a03118af3a1f3021da14e06a7abddd6b6e1f0c9391",
+    "audit.py": "dfdbefe74b06952ae1ab69274ccf9df98b466980e31e22138653c97d2c55d995",
+    "wiki_lean.py": "d6acd778136582123b6f347e9d30668429d9d6781368b8829310be9646891b90",
+    "manual.py": "73ecd3844a441f61962f8282135e58831ed38ec797545a213b0d0d0438693e7e",
+    "records.py": "fb754db2955be867ec588261a195ffe4cdd0469bf9e8f824084d10248a88ee1a",
+    "flow.py": "495c0a94d5b840cc4c6ab105e6f5bbd86bae54b3469ec85e29995364f4008190",
+    "Wiki.lean": "25f80b895c77e879ed46e24166d00b126c32624a7c932853500aecc9ef40fb62"
+  }
+}

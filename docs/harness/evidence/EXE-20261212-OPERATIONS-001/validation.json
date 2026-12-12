@@ -1,0 +1,121 @@
+{
+  "id": "EVD-20261212-OPERATIONS-001",
+  "task": "TASK-20261212-OPERATIONS-001",
+  "execution": "EXE-20261212-OPERATIONS-001",
+  "observed_at": "2026-12-12T02:06:40.857753+00:00",
+  "state": "local_verified",
+  "harness_completion": "open",
+  "acceptance": "human_pending",
+  "snapshot": "9591905da517f0989a98b983919a57a4c52c63bb28f2fee67feea3fbcad4262c",
+  "sources": {
+    "Work/project.json": "2009186f7b80b57ec5eda2d0aa9bfb3c181e2faace2d6c3d01486524d7fb36f1",
+    "Work/runs.jsonl": "2e32e1f43c16e2857f496fee3728a6cf4e21efcfe3910872b83dbf293fac3117",
+    "Work/agents.jsonl": "a48fadfc829cc5c5d70ef3dd71b731a36cdc180b040085357acd789d7536b3b1",
+    "Work/policy.json": "0eb6992e63d616758036f6086c3d4045231a001b2c7c3508e3ec58d8bb67038c",
+    "Work/projection.json": "4f916164a04a0445d23bf89ef058dc5768e3231f3ea726734a9829e0c9260bae",
+    "Wiki/index.html": "be4673c72323de7a495ea270a3baa3a088cb4192301dbbad1517814154967dbc",
+    "Wiki/objects.html": "9c4a2b598298dedb620ee41e5325b301025f03540ddf78de9a13d27510878f14",
+    "Wiki/REPORT.ko.md": "1843bdb25ca72703e2aacf6c7e43678873ed9e649030fa48f78b889beb1b04e0",
+    "../AGENTS.md": "7cf8bd44c1d3d8e1021e1412d6751f5ace14eb9765dd407249297b115425166a",
+    "../research/object_walk.cjs": "e4f2e9befc37fb8d8cf1c3741bdea62e3e9a41387bdbb707690a3f901084d2d9",
+    "../LanternGrid/lantern.cmd": "07f57361d9282b35cd2711e60ac7b3f94cedd7bd1d364790f9dd6754a124cf9b",
+    "../LanternGrid/Work/lantern.py": "77a582f70e676920299fe102bd5f16be7a4010ec41ae8e552dbf427228e9c3c0",
+    "../LanternGrid/OPERATIONS.ko.md": "1b15edb9aea7b4f52df7472d318eeb459825ee20fbcdf45e40b5136398cdad54"
+  },
+  "event_head": "55a4ec55a46368c1d1ff092b2af1f724d1a548ae5090927e5c647cb7001fd1f0",
+  "suite": {
+    "TEST-CORE": {
+      "code": 0,
+      "evidence": {
+        "seed-manifest.json": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+        "tests/test_agents.py": "6f54350bbe168bc329a9437c709ac0d00b7d98918fd570b9fefcd8be9a42a422",
+        "tests/test_audit.py": "ddd6b10466c01d431bec553630af3474b14a6dc46ca6df94f1f1c0a1ee2b3292",
+        "tests/test_flow.py": "0ad29c8638699212579d0dcaf5404c929b98db0bc1c59322a36a18151755f8ea"
+      },
+      "log": "0363a1429513f7c6f4a5d112bc7ada62ad39c1181d2ed511d2b80e5887eabab0",
+      "marker": "HARNESS_SUITE_OK 141",
+      "output": ".............................................................................................................................................\r\n----------------------------------------------------------------------\r\nRan 141 tests in 21.111s\r\n\r\nOK\r\nHARNESS_SUITE_OK 141\r\n"
+    },
+    "TEST-FIELD": {
+      "code": 0,
+      "evidence": {
+        "Wiki/lantern.gif": "6fc6d3687a07623397e5c5b740e07a89c3305b3f9368e585470cbfcdb11bbfae",
+        "Wiki/poses.gif": "3a87e48fe6f5e738b29090139eca8a9b260f9e10809615c5eacbdf4c2c07bada",
+        "Wiki/validation.json": "e638a841641397bf72c2e5477190847f104c38198fddeab7f189a00fa088ef01",
+        "Wiki/wire.gif": "8aa2ca6f27482bc1e1bae675a0385c422f309c1dcc47534882279a0a656f472e"
+      },
+      "log": "e66e155ae4119f34a51668f844774e4a326ccfb88108ee4e4ee2b9e90cfb1939",
+      "marker": "SAMPLES_OK",
+      "output": "SAMPLES_OK two recorded projects, 22 mutation cases\r\n"
+    }
+  },
+  "journeys": [
+    {
+      "width": 320,
+      "roles": 3,
+      "objects": 8,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "roles": 3,
+      "objects": 8,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "roles": 3,
+      "objects": 8,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "roles": 3,
+      "objects": 8,
+      "errors": []
+    }
+  ],
+  "artifacts": {
+    "portable.json": "53b0bf32c22415ba640a75362a71642d33135d9c5024bee1c5709da22a50d11a",
+    "samples.json": "e638a841641397bf72c2e5477190847f104c38198fddeab7f189a00fa088ef01"
+  },
+  "workers": [
+    "tidewire",
+    "arcade",
+    "integrity"
+  ],
+  "reviewed": 5,
+  "cancelled": 1,
+  "transport": "native GPT subagents",
+  "cli_model_transport": "test double only",
+  "comparative_evaluation": "excluded by current direction",
+  "adoption": false,
+  "feedback": {
+    "id": "HARNESS-REQ-20261212-OPERATIONS-01",
+    "scope": "project",
+    "normalization_version": 1,
+    "status": "local_candidate",
+    "canonical": [
+      "V01",
+      "V03",
+      "F01",
+      "F02",
+      "query_and_change_handoff",
+      "unbound_static_views",
+      "project"
+    ],
+    "fingerprint": "763bd4db5403a4699b772acef304ab500c6ff70e484e765278c1971b3ef0439c",
+    "original": "Static descriptions were insufficient for object navigation and provenance.",
+    "observed": "Two independent workloads used the same projection. A later README addition changed reviewed LG-01 evidence and correctly blocked status. The original bytes were restored and operating guidance stored separately.",
+    "changes": "Views with test and relation lineage, event replay, controlled handoff, wiki and receipt readback.",
+    "next": "Test repeated reassignments after delivery and asymmetric actor authority before any broader adoption.",
+    "skill_review": "Unity references used by game worker. No global skill changes. Reuse the existing display feedback candidate.",
+    "rollback": "Use the prior versioned kit and matching receipts outside current working files. Preserve attempt history."
+  },
+  "open": [
+    "identity and external attestation",
+    "human experience",
+    "long-term compatibility and production rollback",
+    "HTTP role binding for online delivery"
+  ]
+}

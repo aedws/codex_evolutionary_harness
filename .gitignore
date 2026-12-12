@@ -9,3 +9,8 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
+# Local result bundles and per-machine operation locks
+/Harness-*.zip
+/Work/*.lck
+/Work/recovery/
+/Work/repairs.jsonl

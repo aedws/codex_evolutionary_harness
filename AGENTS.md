@@ -77,3 +77,15 @@ Do not automatically rewrite/delete historical evidence, disable event/audit his
 
 ## Completion Report
 Report only: changed; verified; unverified/stale; blocked/conflicts; evidence created; events recorded; external actions; harness friction/improvement candidates; next allowed action.
+
+## 위키 작성과 Lean 검증
+
+- 위키를 작성하거나 수정할 때 내부 모순은 Lean 4로 검증한다. 요구사항, 조건별 동작, 수치, 예외와 수락 범위를 먼저 확인한다. 같은 조건을 다른 이름으로 나눠 충돌을 숨기지 않는다. 버전이나 대상이 다르면 그 차이를 본문에 적는다.
+- Work/project.json의 logic에 검증할 사실·전제·결론을 선언하고 Wiki/index.html의 data-claim 문장과 일치시킨다. 결론에 필요한 관측과 전제를 먼저 보여 준다. 핵심 수치나 의사결정을 검증 밖의 자유 서술로만 남기지 않는다.
+- 하네스 루트에서는 `python -B ops/flow.py`, 설치한 프로젝트에서는 `python -B .ops/flow.py`에 명령을 붙인다. 작성 중 outline과 draft를 실행한다. 초안은 인도 근거가 될 수 없다. 변경된 본문과 규칙을 검토한 뒤 plan, seal, run, check, proof 순서로 검사한다. Lean 부재, 증명 실패, 문장 불일치, 오래된 근거가 있으면 게시와 인도를 중단한다. sorry, 별도 공리, 검사 대역이나 수동 통과 문구로 대체하지 않는다.
+- 별도 독자가 질문에서 결론까지 읽고 지시 대상, 생략된 전제, 단위, 예외, 중복과 모순을 찾는다. 독립 에이전트를 사용할 수 있으면 질문 담당으로 배정한다. 설명을 고칠 때 관련 문단을 통합하고 이전 지시는 제거하거나 해당 버전에 한정한다. 근거를 찾지 못한 결론은 미확인으로 적는다. 이 검토와 Lean의 유한 명제 검사를 구분한다.
+- 실제 증명 결과와 한계는 생성한 Wiki/objects.html의 논리 검증에 포함한다. 생성물과 원장은 직접 고치지 않는다. 원본 씨앗 0.7.0은 보존한다.
+
+## README와 인도 검증
+
+README 변경 시 새 사용자에게 보이는 수치와 절차를 기준으로 삼는다. 핵심 사실에는 lean 표식을 유지하고 ops/manual.py에서 실제 출처, 위키와 공유하는 조건, 명령의 전제를 함께 갱신한다. 새 주장도 등록한다. 전체 문서를 별도 독자에게 검토시키고 최신 검토 주문을 Work/project.json에 연결한다. scripts/example.py로 새 폴더에서 README의 명령을 재현한다. Git에 올리기 전에 인덱스의 파일을 빈 폴더로 내보내 check와 proof를 다시 실행한다. 개인 경로, 실행 잠금, 외부 프로젝트와 게임 빌드는 배포 범위에서 제외한다.

@@ -1520,5 +1520,526 @@
     "tags": [
       "core-presentation"
     ]
+  },
+  {
+    "id": "TASK-20261212-TIDEWIRE-001",
+    "type": "task",
+    "name": "Pre-promotion seed validation on a new Unity game",
+    "schema_version": 1,
+    "source_refs": [
+      "user:2026-12-12:game-seed"
+    ],
+    "relation_refs": [
+      "REL-20261212-TIDEWIRE-001"
+    ],
+    "unknowns": [
+      "human acceptance",
+      "real model inference and cost",
+      "long-term compatibility",
+      "production adoption"
+    ],
+    "tags": [
+      "game",
+      "local"
+    ]
+  },
+  {
+    "id": "EXE-20261212-TIDEWIRE-001",
+    "type": "execution",
+    "name": "Tidewire end-to-end checks and isolated promotion",
+    "schema_version": 1,
+    "source_refs": [
+      "promotion/README.md"
+    ],
+    "relation_refs": [],
+    "unknowns": [
+      "human acceptance",
+      "real model inference and cost",
+      "long-term compatibility",
+      "production adoption"
+    ],
+    "tags": [
+      "game",
+      "local"
+    ]
+  },
+  {
+    "id": "EVD-20261212-TIDEWIRE-001",
+    "type": "evidence",
+    "name": "Player, wiki, negative tests and isolated rollback",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-TIDEWIRE-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-TIDEWIRE-001/exercise.json",
+      "docs/harness/evidence/EXE-20261212-TIDEWIRE-001/journal.jsonl"
+    ],
+    "relation_refs": [
+      "REL-20261212-TIDEWIRE-001"
+    ],
+    "unknowns": [
+      "human acceptance",
+      "real model inference and cost",
+      "long-term compatibility",
+      "production adoption"
+    ],
+    "tags": [
+      "game",
+      "local"
+    ]
+  },
+  {
+    "id": "TASK-20261212-DELIVERY-001",
+    "type": "task",
+    "name": "Apply the Vstock UI contract and pair products with their evidence wiki",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-DELIVERY-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-DELIVERY-001/portable.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-DELIVERY-001"
+    ],
+    "unknowns": [
+      "human acceptance",
+      "multi-project transfer",
+      "live model timing and cost",
+      "production adoption",
+      "long-term rollback"
+    ],
+    "tags": [
+      "project",
+      "delivery",
+      "vstock"
+    ]
+  },
+  {
+    "id": "EXE-20261212-DELIVERY-001",
+    "type": "execution",
+    "name": "Validate the editable Unity graph, portable CLI and pre-promotion boundary",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-DELIVERY-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-DELIVERY-001/portable.json"
+    ],
+    "relation_refs": [],
+    "unknowns": [
+      "human acceptance",
+      "multi-project transfer",
+      "live model timing and cost",
+      "production adoption",
+      "long-term rollback"
+    ],
+    "tags": [
+      "project",
+      "delivery",
+      "vstock"
+    ]
+  },
+  {
+    "id": "EVD-20261212-DELIVERY-001",
+    "type": "evidence",
+    "name": "Readback, reference UI, 90 tests, 14 isolated mutations and packaged rollback",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-DELIVERY-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-DELIVERY-001/portable.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-DELIVERY-001"
+    ],
+    "unknowns": [
+      "human acceptance",
+      "multi-project transfer",
+      "live model timing and cost",
+      "production adoption",
+      "long-term rollback"
+    ],
+    "tags": [
+      "project",
+      "delivery",
+      "vstock"
+    ]
+  },
+  {
+    "id": "TASK-20261212-OPERATIONS-001",
+    "type": "task",
+    "name": "GPT main-agent operations with independent game validation",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-OPERATIONS-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-OPERATIONS-001/samples.json",
+      "docs/harness/evidence/EXE-20261212-OPERATIONS-001/portable.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-OPERATIONS-001"
+    ],
+    "unknowns": [
+      "identity and external attestation",
+      "human experience",
+      "long-term compatibility and production rollback",
+      "HTTP role binding for online delivery"
+    ],
+    "tags": [
+      "project",
+      "oop",
+      "dop",
+      "agents"
+    ]
+  },
+  {
+    "id": "EXE-20261212-OPERATIONS-001",
+    "type": "execution",
+    "name": "Bind project views to action records and replay both projects",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-OPERATIONS-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-OPERATIONS-001/samples.json",
+      "docs/harness/evidence/EXE-20261212-OPERATIONS-001/portable.json"
+    ],
+    "relation_refs": [],
+    "unknowns": [
+      "identity and external attestation",
+      "human experience",
+      "long-term compatibility and production rollback",
+      "HTTP role binding for online delivery"
+    ],
+    "tags": [
+      "project",
+      "oop",
+      "dop",
+      "agents"
+    ]
+  },
+  {
+    "id": "EVD-20261212-OPERATIONS-001",
+    "type": "evidence",
+    "name": "141 checks, five reviewed handoffs and portable rollback",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-OPERATIONS-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-OPERATIONS-001/samples.json",
+      "docs/harness/evidence/EXE-20261212-OPERATIONS-001/portable.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-OPERATIONS-001"
+    ],
+    "unknowns": [
+      "identity and external attestation",
+      "human experience",
+      "long-term compatibility and production rollback",
+      "HTTP role binding for online delivery"
+    ],
+    "tags": [
+      "project",
+      "oop",
+      "dop",
+      "agents"
+    ]
+  },
+  {
+    "id": "TASK-20261212-FINISH-001",
+    "type": "task",
+    "name": "Complete the GPT local harness against explicit gates",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-FINISH-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/samples.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/signatures.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/recovery.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/revisions.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/portal.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/bundle.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/feedback.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-FINISH-001"
+    ],
+    "unknowns": [
+      "human preferences and UX ratings",
+      "production identity federation, public releases and long-term service observation",
+      "external paid model evaluation"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "recovery",
+      "local-only"
+    ]
+  },
+  {
+    "id": "EXE-20261212-FINISH-001",
+    "type": "execution",
+    "name": "Two game iterations, failure recovery, signed restoration and independent wiki review",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-FINISH-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/samples.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/signatures.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/recovery.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/revisions.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/portal.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/bundle.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/feedback.json"
+    ],
+    "relation_refs": [],
+    "unknowns": [
+      "human preferences and UX ratings",
+      "production identity federation, public releases and long-term service observation",
+      "external paid model evaluation"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "recovery",
+      "local-only"
+    ]
+  },
+  {
+    "id": "EVD-20261212-FINISH-001",
+    "type": "evidence",
+    "name": "Six gates passed for the local Windows 1.0 scope",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-FINISH-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/samples.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/signatures.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/recovery.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/revisions.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/portal.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/bundle.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/feedback.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-FINISH-001"
+    ],
+    "unknowns": [
+      "human preferences and UX ratings",
+      "production identity federation, public releases and long-term service observation",
+      "external paid model evaluation"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "recovery",
+      "local-only"
+    ]
+  },
+  {
+    "id": "TASK-20261212-LEAN-001",
+    "type": "task",
+    "name": "Require Lean evidence for wiki claims",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-LEAN-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/field.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/Wiki.lean",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/signatures.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-LEAN-001"
+    ],
+    "unknowns": [
+      "arbitrary prose and natural language equivalence",
+      "semantic quality of source mapping",
+      "user comprehension",
+      "migration of prior game projects",
+      "production identity"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "lean",
+      "local-only"
+    ]
+  },
+  {
+    "id": "EXE-20261212-LEAN-001",
+    "type": "execution",
+    "name": "Bind wiki text to checked facts and ordered premises",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-LEAN-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/field.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/Wiki.lean",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/signatures.json"
+    ],
+    "relation_refs": [],
+    "unknowns": [
+      "arbitrary prose and natural language equivalence",
+      "semantic quality of source mapping",
+      "user comprehension",
+      "migration of prior game projects",
+      "production identity"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "lean",
+      "local-only"
+    ]
+  },
+  {
+    "id": "EVD-20261212-LEAN-001",
+    "type": "evidence",
+    "name": "Lean proof, independent reading, portable replay and negative cases",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-LEAN-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/field.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/Wiki.lean",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/signatures.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-LEAN-001"
+    ],
+    "unknowns": [
+      "arbitrary prose and natural language equivalence",
+      "semantic quality of source mapping",
+      "user comprehension",
+      "migration of prior game projects",
+      "production identity"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "lean",
+      "local-only"
+    ]
+  },
+  {
+    "id": "TASK-20261212-README-001",
+    "type": "task",
+    "name": "Require a runnable README and a shared Lean proof",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-README-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-README-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-README-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-README-001/example.json",
+      "docs/harness/evidence/EXE-20261212-README-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-README-001/Readme.lean",
+      "docs/harness/evidence/EXE-20261212-README-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-README-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-README-001/signatures.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-README-001"
+    ],
+    "unknowns": [
+      "arbitrary prose and natural language equivalence",
+      "semantic quality of source mapping",
+      "user comprehension",
+      "migration of prior game projects",
+      "production identity"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "lean",
+      "local-only"
+    ]
+  },
+  {
+    "id": "EXE-20261212-README-001",
+    "type": "execution",
+    "name": "Retest game changes, shared claims and clean setup",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-README-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-README-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-README-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-README-001/example.json",
+      "docs/harness/evidence/EXE-20261212-README-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-README-001/Readme.lean",
+      "docs/harness/evidence/EXE-20261212-README-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-README-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-README-001/signatures.json"
+    ],
+    "relation_refs": [],
+    "unknowns": [
+      "arbitrary prose and natural language equivalence",
+      "semantic quality of source mapping",
+      "user comprehension",
+      "migration of prior game projects",
+      "production identity"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "lean",
+      "local-only"
+    ]
+  },
+  {
+    "id": "EVD-20261212-README-001",
+    "type": "evidence",
+    "name": "Lean proof, independent reading, portable replay and negative cases",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-README-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-README-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-README-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-README-001/example.json",
+      "docs/harness/evidence/EXE-20261212-README-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-README-001/Readme.lean",
+      "docs/harness/evidence/EXE-20261212-README-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-README-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-README-001/signatures.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-README-001"
+    ],
+    "unknowns": [
+      "arbitrary prose and natural language equivalence",
+      "semantic quality of source mapping",
+      "user comprehension",
+      "migration of prior game projects",
+      "production identity"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "lean",
+      "local-only"
+    ]
   }
 ]

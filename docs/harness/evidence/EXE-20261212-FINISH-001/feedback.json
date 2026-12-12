@@ -1,0 +1,60 @@
+{
+  "id": "HARNESS-REQ-20261212-FINISH-01",
+  "schema_version": 1,
+  "origin": "codex_evolutionary_harness",
+  "execution": "EXE-20261212-FINISH-001",
+  "scope": "project",
+  "status": "local_candidate",
+  "classification": "evidence integrity",
+  "base": {
+    "version": "0.7.0",
+    "manifest": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449"
+  },
+  "normalization_version": 1,
+  "canonical": [
+    "V03",
+    "V05",
+    "X04",
+    "X05",
+    "recovery_evidence_role_mismatch",
+    "generated_view_or_interrupted_execution",
+    "project"
+  ],
+  "fingerprint": "f457b32e8199bdcf7f3b265188b30a729e56a9229e9d59e8bc2e09baf7fbea90",
+  "change": {
+    "contract": "Preserve displaced artifacts and compare by role against a separately retained revision. Close only the unlocked, interrupted head as a failure.",
+    "code": {
+      "ops/flow.py": "ef6ec4406f135496010231a37f5ed4f3fae47394a366f3de01c307b3b5971dc7",
+      "ops/records.py": "fb754db2955be867ec588261a195ffe4cdd0469bf9e8f824084d10248a88ee1a",
+      "Work/samples.py": "bd322bb81c7b263171699b510cfe398cbc4d66a65e2c4671a6e080aa57b728bf",
+      "tests/test_recovery.py": "f923f94a283c4ec27eecd523c456b77f9c13f9610c6e5930a3e993e853c138d2"
+    }
+  },
+  "change_digest": "4a8f9e81f7a44e63dfb40b349c4d3a4651bfc3c683c857ec9dbf25211d9556d3",
+  "observation": "WALK-05 detected that recovery.initial.json mislabeled preserved damaged bytes as restored. The first local test had compared the files correctly but exposed only a boolean for the equality.",
+  "hypothesis": "Named byte pairs plus a current receipt prevent stale projection claims and permit independent review.",
+  "counterexamples": [
+    "Changed sources must be rerun.",
+    "No repair of a signed package or a corrupt ledger from its generated views."
+  ],
+  "refs": [
+    "recovery.initial.json",
+    "recovery.json",
+    "validation.json",
+    "Work/agents.jsonl#WALK-06"
+  ],
+  "baseline": "141 tests. No physical interruption recovery evidence in the previous kit.",
+  "candidate": "161 tests, fresh extraction, 11 refusal cases and recovery against the retained TW04 archive and projection.",
+  "complexity_budget": "Local extension only. One OS lock per critical operation. No additional service or seed file.",
+  "assumptions_to_remove": [
+    "Windows filesystem behavior",
+    "Availability of OpenSSH and separately pinned keys",
+    "Local desktop wiki"
+  ],
+  "compatibility": "Preserve 0.7.0 files, separate extension policy and revision-specific evidence. No in-place upgrades.",
+  "rollback": "Verify and restore H03 into a new directory. Keep journals and policy with their original revision.",
+  "skill_review": "Game work used built-in image generation, Unity build and capture guidance, and pixel camera references. The fault was in this project’s reporting script. No change to skills or external caches.",
+  "next": "Require cross-environment evidence before any scope expansion.",
+  "sharing_manifest": [],
+  "submission_receipts": []
+}

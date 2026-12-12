@@ -1,0 +1,46 @@
+{
+  "task": "TASK-20261212-README-001",
+  "execution": "EXE-20261212-README-001",
+  "scope": "local harness 1.2",
+  "verified": true,
+  "decision": "development_complete",
+  "games": "0e789c91f782146dbbd71ad201891da9283995589e52dc2825921ec0204d54a4",
+  "human_acceptance": "pending",
+  "snapshot": "8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12",
+  "head": "6d96c4092f27da68599fe9da64420edb077a0617d271e1aaff02f5ceec740211",
+  "proof": "6aebcbd2b3110c7705a2e91aa06af8f5311ddcaeb52adc79f572ad8b8dec4f1b",
+  "reviews": {
+    "DOC-READ": {
+      "review": "f730c939f44da8e9f7840f7e6012791dcd54094cb292e307d12876bca7569611",
+      "notes": "README 정적 검토. 3행 수문 수 불일치가 항상 차단된다는 설명은 160행 자유 서술 한계보다 강함. 실제 검사·선언에 연결했을 때로 한정. 80~84행 신규 설치에는 Q-1이 없으므로 배정 후 ID 조회. 86~96행 prepare의 REPLACE_BEFORE_DELIVERY를 교체하고 기본 human·distribution 문장과 객체 링크 유지 명시. 126행 ask 복구는 기본 객체에 일치하지 않아 ask 검사로 교체. 135~146행 recovery 후 run→check 명시, flow.py와 별도 .ops/attest.py restore 명령 분리, 반복 표는 세 판정문과 통합. 170~175행 재실행 후 기존 ZIP 이름 재사용 시 대조 실패하므로 새 이름으로 생성·확인. 실행은 하지 않았고 테스트 수·버전 제외."
+    },
+    "DOC-FINAL": {
+      "review": "f2b2f5e342510bac7ec27aa1202cd825bdba08f02ccb1ed15b3bcd2cb99ba52c",
+      "notes": "이전 README 지적은 해소. example.py가 검사기·세 사례·위키·선언을 만들어 4절 진입 가능. 표시 문장 20개·절차 9개, 15개 모듈·194건과 선언 일치. 남은 혼동: project 7·263의 세 게임과 268의 실제 프로젝트 두 개가 모순. 22건은 1.0의 두 게임만임. index 57~60의 신규 설치 직후 start.py 예시는 검사기·근거를 먼저 만들어야 실행 가능. index 72 kit.py --check는 README 203에서 만든 Reviewed.zip 이름이 빠짐. README 156의 attest.py restore 뒤에 필요한 인수는 위키 85~86 또는 .ops/README.md로 안내 권장. 예제 방파제는 6절 브라우저 게임과 별도임을 한 줄로 명시 권장. 다섯 파일 정적 대조만 수행."
+    },
+    "DOC-PUBLISH": {
+      "review": "4ec99aedc39dd1e92efa5bb900eb590347e2fa6d364822cb0e621d69c936a592",
+      "notes": "지적한 다섯 사항 모두 반영. project 268·REPORT 36에서 게임 세 편과 1.0 두 게임 22건을 구분. index 57의 start.py 선행 파일과 72의 실제 ZIP 이름 확인. README 156에서 restore 인수 순서와 예시 연결, 55에서 example.py의 수문 예제와 6절 브라우저 게임 구분. 지정한 다섯 파일의 수정 문구만 대조함."
+    }
+  },
+  "evidence": {
+    "criteria.json": "cfd290e8a50499ebb837768798f1700dbea3723f828f2faf8029433331def315",
+    "example.json": "4102f0a0c684adf5340fe8f8f52a15c8139cfe22158c6e563d46aa392749c8a3",
+    "proof.json": "17292dc12a206e9740036ce86e17b6540186cd2b8cf4088027a12c3f1666d256",
+    "Readme.lean": "6aebcbd2b3110c7705a2e91aa06af8f5311ddcaeb52adc79f572ad8b8dec4f1b",
+    "browser.json": "f658be0af928d9ca11e6cdd63b669ab82199ae202c9b0ce3104150d9785cece4",
+    "portable.json": "2eee604288f331a00c5c117d60ff443b86b9e7853c9faac4dc21853ebbfe695c",
+    "signatures.json": "2464f05cfe8e62ca73ec0facb3885d167e59a1fa6d53ec937c826095d568b67f"
+  },
+  "tests": 194,
+  "extracted": "Ran 194 tests in 72.703s",
+  "kit": "667ac6e2cf6f0389f03246896d51027351ff26a7ea0e9261446a34ecd18bc1e1",
+  "script": "4621fa79b47bc2bb18d1c4255ac55a8d2a43a1d8e98e3306f6aeb79d5bd8eeda",
+  "outside": [
+    "arbitrary prose and natural language equivalence",
+    "semantic quality of source mapping",
+    "user comprehension",
+    "migration of prior game projects",
+    "production identity"
+  ]
+}

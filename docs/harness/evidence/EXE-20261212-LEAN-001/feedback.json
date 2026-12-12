@@ -1,0 +1,73 @@
+{
+  "id": "HARNESS-REQ-20261212-LEAN-01",
+  "schema_version": 1,
+  "scope": "project",
+  "origin": "codex_evolutionary_harness",
+  "execution": "EXE-20261212-LEAN-001",
+  "status": "local_candidate",
+  "classification": "wiki coherence",
+  "base": {
+    "outcome": "checked",
+    "version": "0.7.0",
+    "files": 39,
+    "delivery_files": 5,
+    "ops_files": 12,
+    "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "project_contract": {
+      "ui": "vstock-1",
+      "guide": ".ops/README.md",
+      "agents": "python -B .ops/agent.py list",
+      "verify": "python -B .ops/flow.py check",
+      "prepare": "python -B .delivery/delivery.py prepare",
+      "package": "python -B .delivery/delivery.py package Result.zip"
+    }
+  },
+  "normalization_version": 1,
+  "canonical": [
+    "V01",
+    "V03",
+    "V05",
+    "X03",
+    "unbound_wiki_claims",
+    "opposite_actions_or_missing_premise",
+    "project"
+  ],
+  "fingerprint": "d5e73cbcf4fab1132c20a0dc4c3520dbe9f4e3f461a189e569901fd7b3ae2671",
+  "change": {
+    "ops/flow.py": "7f09f038f563d2ba7abcd9fbeb22981577fb5724fa7017bbbebf74076d104d47",
+    "ops/Wiki.lean": "25f80b895c77e879ed46e24166d00b126c32624a7c932853500aecc9ef40fb62",
+    "ops/wiki_lean.py": "005db16e55109ec9b25aadd358d44aab9784c7e8c78f2a1880de5ab19390c4e0",
+    "ops/README.md": "bb3804eb753dd9003cd083369e66ba17207b878b00d22bee2cd67e8ab01df8f9",
+    "ops/views.py": "3a7c3ad5c1b2c0abd7992bc9d9e2910762ae5980f8fb7d875b4d7eb7ab7109ed",
+    "ops/start.py": "1683a3f5b56d48522d8fc82b865082fcda344c505dc818456bb6fff8278bff5b",
+    "tests/test_wiki_lean.py": "6f9d082b3ccd9d7e5f2d9ba4b0db2aab9b63193cb3936aa241d9be511b7bc598",
+    "AGENTS.md": "eb060ffb2634b87250bbbda947b1c7b8c50264fd4d0c238dc6a151d3c9c7d8f9"
+  },
+  "change_digest": "7392c073b1f0138c403b13c8919f24e8b2f1360266ab68c4e2f8db42bd9efa26",
+  "observation": "An instruction to rerun after manual edits was ambiguous with repair under the same input. An independent reader also identified ordering gaps before evidence delivery.",
+  "hypothesis": "Bind conditional advice and numeric claims to named premises. Audit their displayed text and the surrounding prose separately.",
+  "counterexamples": [
+    "Different names for the same condition",
+    "Incorrect mapping of label to source",
+    "Unmarked prose",
+    "An incorrect runtime measurement"
+  ],
+  "refs": [
+    "field.json",
+    "proof.json",
+    "Work/agents.jsonl#LEAN-FINAL"
+  ],
+  "baseline": "1.0 / 161 checks / no Lean proof",
+  "candidate": "1.1 / 180 checks / 8 CLI negatives and replay",
+  "assumptions_to_remove": [
+    "Windows Lean toolchain",
+    "Static paragraph markers",
+    "Numeric or identifier-valued JSON observations"
+  ],
+  "complexity_budget": "One pinned external Lean runtime with no mathlib. No service, no modifications to the pinned seed.",
+  "compatibility": "New project extension only. Older projects require deliberate migration.",
+  "rollback": "Use the preserved H10 kit and restore its earlier policy and sources separately. Keep the historical ledger.",
+  "skill_review": "no-ai-slop applied to hierarchy and progressive disclosure of the wiki. Text coherence is assessed separately. No skill edits.",
+  "sharing_manifest": [],
+  "submission_receipts": []
+}

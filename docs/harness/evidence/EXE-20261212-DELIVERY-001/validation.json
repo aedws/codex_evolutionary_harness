@@ -1,0 +1,526 @@
+{
+  "id": "EVD-20261212-DELIVERY-001",
+  "task": "TASK-20261212-DELIVERY-001",
+  "execution": "EXE-20261212-DELIVERY-001",
+  "observed_at": "2026-12-12T01:34:37.599558+00:00",
+  "snapshot": "4d4bda0638a835dbc923cde4df950f4d905dabd679496234652d550158887aef",
+  "inputs": {
+    "harness/scripts/kit.py": "b552858302d567bb7788e115701080c9226b221c41bdbb9970d288d109806d90",
+    "harness/scripts/seed.py": "1ba2a74fa762907c5c7e73769f5abd3fd2d2255f4920ae8bb5a40b708c11ad94",
+    "harness/scripts/check_contracts.py": "85598ad12a40e0c2d5aa99473c02818476084d88cb5a411f000fab92e2197197",
+    "harness/seed-manifest.json": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "harness/Wiki/index.html": "10906d20b0d928f1c0c1dbb1dd2d93609b4e785f7bd038e185ba008cb83c77f6",
+    "harness/tests/test_bootstrap.py": "63ed06f0a76a10fdf0250ae0902fb1f7318c04e6cec597747b57c4a7fadd260e",
+    "harness/tests/test_contracts.py": "fea04be0d5f20107e04bd45debf1307aea877f2800264525a74c4fc6b9f914e1",
+    "harness/tests/test_runtime_cli.py": "f28771eb6bb1666a35e97c2a36ed17d9af7a6ec0421823162e9cab77cf1ae36b",
+    "harness/tests/test_runtime.py": "0c48412b8dd74d9e9e4c3e212583bda6d48df3abc447ca8ed6164856d7c559ca",
+    "harness/tests/test_seed.py": "f58ea1797ce6f7a5d699b37aaa7ff8e2cab74d2f8c0854afc143c358e500bf81",
+    "harness/tests/test_wiki_core.py": "d39d69b04255fd0e2a61e82810f6c4add95056d0835e10d3c7f1374eceb07ead",
+    "harness/tests/test_wiki_template.py": "426f97f5c7e9823caeaeb45c9f978aef7577e77b6ce5b2e64b1b43abab8a7ee1",
+    "harness/tests/test_delivery.py": "9ac331a3ae29cc32f1e0659970c1f73073334d71ccc2c3d053138c843b42d948",
+    "harness/standards/delivery.py": "e794b86898ec1a4fecb045526b2b8afcbf2ded815eb75d91e787434d1c3e0631",
+    "harness/standards/install.html": "8defdeb00da024755d4c26a2822ca4345aff0c743f57218b4fe9dfbc29a6b97f",
+    "harness/standards/README.md": "eacd8e506ec83bc5b3b481392cb24542c7e9cac4ec0b98e945bfdb1eea9d120c",
+    "harness/standards/ui.json": "05e2bbb740655df54a26c0d23576552d563d4df37b497f4ada9ae5924544143f",
+    "harness/standards/vstock.css": "d770585b48b346d7ba76394594406bc8ed0835d17cc1f4181e278f86b06a5de9",
+    "harness/promotion/channel.py": "34ad20eab84510c43c5d2d64f2669617bfe776de67cbb593ec804fb761b02be4",
+    "harness/promotion/probe.py": "6b9cb435f8b904c371d80a082204b9f1c54e7947dcf041b1d7d58a09f3831b62",
+    "harness/promotion/variant.py": "72bb1166f45fc56ad38972a93a674f8eee9878d9ee853a653fb18678c586beee",
+    "game/Proof/build.json": "c4608b0297a2fe1dc70e6a794172a155cd0c74f661f20f40a9c08be3a5ea1b26",
+    "game/Proof/receipt.json": "e00e056f6ec15a73240d5598dcd89b13f16853368b888c77fd59e255b18972b5",
+    "game/Proof/pixels.json": "ca7238b0cbfb205c6885716a8b95acced7014913dabf5bb9e086ef29f366036f",
+    "game/Proof/game.json": "842907ec434e4d6a2bd0f481336de9a9381de5fe6248f86a6e42df1fc1d938b7",
+    "game/Proof/negative.json": "e46f4d5be5d66fa1bf0d61019a45b4539a23f443a3c3c1dca2d421d1d5afd9e0",
+    "game/Proof/delivery.json": "aeaa192972eb6757618d663b5b1669fd082f0ad57718b7bc7bad762da341fc90",
+    "game/Wiki/index.html": "2b80b91752e46db67f261e9229b6740225eb14f23e3f92fd19b2b9643b5d901b",
+    "game/Wiki/vstock.css": "d770585b48b346d7ba76394594406bc8ed0835d17cc1f4181e278f86b06a5de9",
+    "game/Wiki/wire.gif": "68cd7455257437a912cfbd321564ab99cefd39336eecce7366d8300152b3d35d",
+    "game/Wiki/poses.gif": "3a87e48fe6f5e738b29090139eca8a9b260f9e10809615c5eacbdf4c2c07bada",
+    "game/REPORT.ko.md": "097aed00486ee1c2767d24de5104d538e2f174e0bb012ecf34ed8d3ddac3a262",
+    "game/Tools/tide.py": "5aae7b5f27af1ba01ba53329b55885126a77bbbb291338851cb36b8a2788510d",
+    "game/Assets/Resources/Rin.png": "d093bd60d8bbfeedb3d7aef506b6703cbcefe9b24838b6b0a2ddf43aa3e92816",
+    "research/vstock_reference.cjs": "7dcf923b881009aa58311cf40e4d214ff14d11a38d4deb8978119e573ddda431",
+    "research/kit_browser.cjs": "1df2cfd85a677240964b3ac3c27738205e9400711077ecdf32f273876c7868a2",
+    "research/tide_browser.cjs": "0ff7ef3c290e7c776fa316e9e84a9e35ddc0ec5731961d885b62ddd95b7a1c90",
+    "research/test_tide_evidence.py": "98d5d8b23c12618f5c4edca0730d36c8c050acb1e191c46f08adc8ced2a6e1bc",
+    "research/kit_proof.py": "df6608b53f2254cee58d596b8667308faad9e3b64c35cd7000a13b4de99a6d63",
+    "research/output/vstock-real-1180.png": "96e84c399d56bd1ef787c20917818308f2d948f0ab3b9d1a56ad64719ac84c03",
+    "research/output/vstock-real-390.png": "7431b71f9fb332925a7dfb3fb1fe146d83365040cffd1120c5a5a53dae7613c6",
+    "research/output/kit-validation.txt": "792afecd48fc894e3730c1cf2fe4e9509ce059529b2fcb6d7acb44c77741bff8",
+    "research/output/game-status.txt": "5821250349e29607c4c0c7420455abae0a9a2ebc58d6fdad0b34073cc428a00f",
+    "research/output/gemini-4-brief.json": "23ec633417d5fa401fb784db91ba3e02d3102c000b54d7b734fcff4abf9b4967",
+    "research/output/gpt-6.3-brief.json": "84d75f4eea2d7454bde0ce2f2d72d161b211b240262b2aba0845c4306d2c65e2",
+    "newmisson/scripts/ui/prep_graph_ui.gd": "781f62e7b69e3015a6269242d4fd76c4995cc3f21e8fa02a916df94e1ac4a8c1",
+    "newmisson/scripts/autoload/code_graph_vm.gd": "8b5e8e49fd995370613fb284250a86fe22072445185726e9bbb6b61290d3cc17",
+    "newmisson/data/nodes_catalog.gd": "01af94ed87799af2854ab908688c2068bad14760ea5d99b319d34d6a4c117549"
+  },
+  "project_verification": {
+    "task_id": "TIDEWIRE-ARCADE-02",
+    "verification": "passed",
+    "acceptance": "human_pending",
+    "event_head": "a8ccff9ac48c34b4f2306b8bd14645163f1051986e3f850e6e44c373d18825fb",
+    "evidence_event_sequences": [
+      7,
+      8
+    ]
+  },
+  "human": "pending",
+  "harness_completion": "open",
+  "seed": {
+    "outcome": "checked",
+    "version": "0.7.0",
+    "files": 39,
+    "delivery_files": 5,
+    "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "project_contract": {
+      "ui": "vstock-1",
+      "guide": ".delivery/README.md",
+      "prepare": "python -B .delivery/delivery.py prepare",
+      "package": "python -B .delivery/delivery.py package Result.zip"
+    }
+  },
+  "structure": {
+    "result": "pass",
+    "goals": 17,
+    "clauses": 31,
+    "links": 36,
+    "review_areas": 7,
+    "planned_review_scenarios": 21,
+    "lifecycle_gates": 16,
+    "scope": "structural coverage and safe distribution defaults; not runtime goal verification"
+  },
+  "local_suite": {
+    "tests": 90,
+    "report": "Ran 90 tests in 13.326s",
+    "modules": [
+      "bootstrap",
+      "contracts",
+      "runtime_cli",
+      "runtime",
+      "seed",
+      "wiki_core",
+      "wiki_template",
+      "delivery"
+    ],
+    "result": "passed"
+  },
+  "ui": {
+    "id": "vstock-1",
+    "baseline": "Vstock",
+    "revision": "6d25fd509afa8af2b67d5d78ff0ccde52e6735b6",
+    "sources": {
+      "src/app/globals.css": "93dc16b7ed0ab89313ef98671d24987a7594b6e611f9eebc513af66128f11ba2",
+      "src/components/layout/TossHeader.tsx": "45ccdfc79d4ace4907e19fbf1519febee40628f158e514dd9d6a3ff701441fd3",
+      "src/components/layout/MobileBottomNav.tsx": "75133bbb69b254442ff2ff169f21c62835be062b988d3a216d651777e0686821",
+      "src/app/updates/page.tsx": "fc0ae7c7f24c417bc21202fb8fc65667151bf95ff1c8f67c1a6532c314086eac"
+    },
+    "layout": {
+      "header": 56,
+      "mobileNav": 64,
+      "mobileBelow": 768,
+      "body": 14,
+      "radius": [
+        12,
+        16
+      ]
+    },
+    "required": [
+      "summary-first",
+      "one-primary-action",
+      "details-on-demand",
+      "visible-focus",
+      "text-and-color",
+      "wiki-with-product"
+    ],
+    "acceptance": "human_pending"
+  },
+  "game": {
+    "token": "9c94ead42b2b46a4afb019c91b70cd44",
+    "trace": {
+      "result": "Won",
+      "version": "6000.3.15f1",
+      "player": "Rin",
+      "pipeline": "UniversalRenderPipelineAsset",
+      "score": 10400,
+      "kills": 29,
+      "retries": 0,
+      "steps": 2406,
+      "ratio": 2,
+      "width": 960,
+      "height": 540,
+      "frames": 542,
+      "caseCount": 97,
+      "actions": [
+        235,
+        17,
+        9,
+        15
+      ],
+      "activations": [
+        63,
+        11,
+        3,
+        3
+      ],
+      "visits": [
+        74,
+        1859,
+        473,
+        0,
+        0,
+        0
+      ],
+      "links": [
+        "Attack > Third > Fan",
+        "Jump > Each > Seeker",
+        "Dash > Each > Nova",
+        "Bomb > Each > Echo"
+      ]
+    },
+    "seconds": 10.56,
+    "pixels": {
+      "ratio": 2,
+      "checks": [
+        {
+          "sector": 0,
+          "viewport": [
+            960,
+            540
+          ],
+          "maxError": 0,
+          "mismatch": 0,
+          "uneven": 0
+        },
+        {
+          "sector": 1,
+          "viewport": [
+            960,
+            540
+          ],
+          "maxError": 0,
+          "mismatch": 0,
+          "uneven": 0
+        },
+        {
+          "sector": 2,
+          "viewport": [
+            960,
+            540
+          ],
+          "maxError": 0,
+          "mismatch": 0,
+          "uneven": 0
+        },
+        {
+          "sector": 3,
+          "viewport": [
+            960,
+            540
+          ],
+          "maxError": 0,
+          "mismatch": 0,
+          "uneven": 0
+        },
+        {
+          "sector": 4,
+          "viewport": [
+            960,
+            540
+          ],
+          "maxError": 0,
+          "mismatch": 0,
+          "uneven": 0
+        }
+      ],
+      "clips": {
+        "poses": {
+          "count": 8,
+          "first": "pose0.png",
+          "last": "pose7.png"
+        },
+        "run": {
+          "count": 70,
+          "first": "zone0-00096.png",
+          "last": "zone0-00372.png"
+        },
+        "wire": {
+          "count": 30,
+          "first": "lab-00064.png",
+          "last": "board3-01904.png"
+        },
+        "chain": {
+          "count": 70,
+          "first": "zone3-01432.png",
+          "last": "zone3-01708.png"
+        },
+        "angler": {
+          "count": 86,
+          "first": "zone4-02068.png",
+          "last": "end-02406.png"
+        }
+      },
+      "graph": {
+        "bottom": 49,
+        "right": 49,
+        "split": 61,
+        "action": 547,
+        "detached": 0,
+        "attached": 99
+      }
+    },
+    "html_negative": 7,
+    "mutations": {
+      "run": "9c94ead42b2b46a4afb019c91b70cd44",
+      "observed": 14,
+      "blocked": {
+        "changed_standard": "ValueError: Delivery tool drift",
+        "changed_report": "ValueError: Report drift",
+        "changed_styles": "ValueError: Vstock drift",
+        "checker_noop": "ValueError: Review changed test definitions first",
+        "missing_dependency": "ValueError: Build input or executable drift",
+        "slot_remap": "ValueError: Unexpected link",
+        "blank_gif": "ValueError: Invalid animation",
+        "seed_substitution": "ValueError: Seed drift",
+        "stale_executable": "ValueError: Build input or executable drift",
+        "loss_relabelled": "ValueError: Raw trace drift",
+        "false_acceptance": "ValueError: Stale input, environment or published evidence",
+        "tool_lock": "ValueError: Stale input, environment or published evidence",
+        "wrong_frame": "ValueError: Raw trace drift",
+        "pixel_mismatch": "ValueError: Screen mismatch"
+      },
+      "clean_pass": true,
+      "restored_pass": true
+    },
+    "package": {
+      "archive": "Tidewire-Windows.zip",
+      "files": 183,
+      "sha256": "d2583f0f431e1e823350df4845152eba0d898285100ba91633f912f123018263",
+      "wiki": "Wiki/index.html",
+      "human": "pending"
+    }
+  },
+  "browsers": {
+    "harness": [
+      {
+        "width": 320,
+        "links": true,
+        "header": 56,
+        "nav": 64,
+        "images": [
+          960,
+          480
+        ],
+        "background": "rgb(16, 18, 20)",
+        "primary": "rgb(31, 111, 224)",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "links": true,
+        "header": 56,
+        "nav": 64,
+        "images": [
+          960,
+          480
+        ],
+        "background": "rgb(16, 18, 20)",
+        "primary": "rgb(31, 111, 224)",
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "links": true,
+        "header": 56,
+        "nav": 0,
+        "images": [
+          960,
+          480
+        ],
+        "background": "rgb(16, 18, 20)",
+        "primary": "rgb(31, 111, 224)",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "links": true,
+        "header": 56,
+        "nav": 0,
+        "images": [
+          960,
+          480
+        ],
+        "background": "rgb(16, 18, 20)",
+        "primary": "rgb(31, 111, 224)",
+        "overflow": false
+      }
+    ],
+    "game": [
+      {
+        "width": 1440,
+        "images": [
+          [
+            480,
+            270
+          ],
+          [
+            960,
+            540
+          ],
+          [
+            480,
+            270
+          ],
+          [
+            480,
+            270
+          ],
+          [
+            480,
+            270
+          ]
+        ],
+        "links": true,
+        "background": "rgb(16, 18, 20)",
+        "header": 56,
+        "nav": 0,
+        "primary": "rgb(31, 111, 224)",
+        "articles": true
+      },
+      {
+        "width": 768,
+        "images": [
+          [
+            480,
+            270
+          ],
+          [
+            960,
+            540
+          ],
+          [
+            480,
+            270
+          ],
+          [
+            480,
+            270
+          ],
+          [
+            480,
+            270
+          ]
+        ],
+        "links": true,
+        "background": "rgb(16, 18, 20)",
+        "header": 56,
+        "nav": 0,
+        "primary": "rgb(31, 111, 224)",
+        "articles": true
+      },
+      {
+        "width": 390,
+        "images": [
+          [
+            480,
+            270
+          ],
+          [
+            960,
+            540
+          ],
+          [
+            480,
+            270
+          ],
+          [
+            480,
+            270
+          ],
+          [
+            480,
+            270
+          ]
+        ],
+        "links": true,
+        "background": "rgb(16, 18, 20)",
+        "header": 56,
+        "nav": 64,
+        "primary": "rgb(31, 111, 224)",
+        "articles": true
+      },
+      {
+        "width": 320,
+        "images": [
+          [
+            480,
+            270
+          ],
+          [
+            960,
+            540
+          ],
+          [
+            480,
+            270
+          ],
+          [
+            480,
+            270
+          ],
+          [
+            480,
+            270
+          ]
+        ],
+        "links": true,
+        "background": "rgb(16, 18, 20)",
+        "header": 56,
+        "nav": 64,
+        "primary": "rgb(31, 111, 224)",
+        "articles": true
+      }
+    ]
+  },
+  "isolated_prior_experiment": {
+    "current": {
+      "active": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
+      "scope": "local_canary_only",
+      "events": 6
+    },
+    "receipt": "92726afb43f8aa34dcd6865c34fd37d127cd7fb42c4f890802c8e338a7715391",
+    "project_adoption": false
+  },
+  "model_briefs": [
+    "gemini-4",
+    "gpt-6.3"
+  ],
+  "live_model_trials": 0,
+  "feedback": {
+    "id": "HARNESS-REQ-20261212-DELIVERY-01",
+    "status": "local_candidate",
+    "scope": "project",
+    "normalization_version": 1,
+    "normalized": [
+      "F01",
+      "F02",
+      "rendered_graph_clipping_not_detected_by_route_win",
+      "project",
+      "canvas_editor"
+    ],
+    "fingerprint": "0524395f610a9a6beca7f3a57df2c7467976a55e628ff7c87decc1fcd5b1c6cc",
+    "game_run": "9c94ead42b2b46a4afb019c91b70cd44",
+    "base": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "observation": "The route won while displayed graph endpoints were clipped. Uploaded references were inspected locally.",
+    "remedy": "Check visible ports and a wire transition alongside interaction and product-wiki readback.",
+    "next": "Replicate in another independently authored project before considering a domain change.",
+    "rollback": "Use the archived project version with its corresponding wiki. Do not mix receipts.",
+    "skills": "Image generation and Unity workflow used. No skill installation or upstream change requested."
+  },
+  "open": [
+    "human acceptance",
+    "multi-project transfer",
+    "live model timing and cost",
+    "production adoption",
+    "long-term rollback"
+  ]
+}

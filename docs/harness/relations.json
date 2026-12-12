@@ -471,5 +471,107 @@
     ],
     "observed_at": "2026-09-14T00:20:46.111357+00:00",
     "applicable_snapshot": "seed-manifest.json digest in validation"
+  },
+  {
+    "relation_id": "REL-20261212-TIDEWIRE-001",
+    "from": "TASK-20261212-TIDEWIRE-001",
+    "to": "EVD-20261212-TIDEWIRE-001",
+    "type": "supported_by",
+    "basis": "confirmed_by_runtime",
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-TIDEWIRE-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-TIDEWIRE-001/exercise.json",
+      "docs/harness/evidence/EXE-20261212-TIDEWIRE-001/journal.jsonl"
+    ],
+    "observed_at": "2026-12-12T01:08:25.580668+00:00",
+    "applicable_snapshot": "efe2e06322c187e81bf967c9737a1fad464d759a508c48f64a0bdacae221eb14"
+  },
+  {
+    "relation_id": "REL-20261212-DELIVERY-001",
+    "from": "TASK-20261212-DELIVERY-001",
+    "to": "EVD-20261212-DELIVERY-001",
+    "type": "supported_by",
+    "basis": "confirmed_by_runtime",
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-DELIVERY-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-DELIVERY-001/portable.json"
+    ],
+    "observed_at": "2026-12-12T01:35:48.574623+00:00",
+    "applicable_snapshot": "4d4bda0638a835dbc923cde4df950f4d905dabd679496234652d550158887aef"
+  },
+  {
+    "relation_id": "REL-20261212-OPERATIONS-001",
+    "from": "TASK-20261212-OPERATIONS-001",
+    "to": "EVD-20261212-OPERATIONS-001",
+    "type": "supported_by",
+    "basis": "confirmed_by_runtime",
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-OPERATIONS-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-OPERATIONS-001/samples.json",
+      "docs/harness/evidence/EXE-20261212-OPERATIONS-001/portable.json"
+    ],
+    "observed_at": "2026-12-12T02:06:40.857753+00:00",
+    "applicable_snapshot": "9591905da517f0989a98b983919a57a4c52c63bb28f2fee67feea3fbcad4262c"
+  },
+  {
+    "relation_id": "REL-20261212-FINISH-001",
+    "from": "TASK-20261212-FINISH-001",
+    "to": "EVD-20261212-FINISH-001",
+    "type": "supported_by",
+    "basis": "confirmed_by_runtime",
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-FINISH-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/samples.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/signatures.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/recovery.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/revisions.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/portal.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/bundle.json",
+      "docs/harness/evidence/EXE-20261212-FINISH-001/feedback.json"
+    ],
+    "observed_at": "2026-12-12T02:34:02.517509+00:00",
+    "applicable_snapshot": "e81efa70e35927ab37fe321b78c887e5dbc667a347d939e5b90723645771fd7e"
+  },
+  {
+    "relation_id": "REL-20261212-LEAN-001",
+    "from": "TASK-20261212-LEAN-001",
+    "to": "EVD-20261212-LEAN-001",
+    "type": "supported_by",
+    "basis": "confirmed_by_runtime",
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-LEAN-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/field.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/Wiki.lean",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-LEAN-001/signatures.json"
+    ],
+    "observed_at": "2026-12-12T02:51:18.224808+00:00",
+    "applicable_snapshot": "e58c50c60a95fc49203ebe7dba468087aae76b6c610c28d21fc2187aebc3fdce"
+  },
+  {
+    "relation_id": "REL-20261212-README-001",
+    "from": "TASK-20261212-README-001",
+    "to": "EVD-20261212-README-001",
+    "type": "supported_by",
+    "basis": "confirmed_by_runtime",
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-README-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-README-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-README-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-README-001/example.json",
+      "docs/harness/evidence/EXE-20261212-README-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-README-001/Readme.lean",
+      "docs/harness/evidence/EXE-20261212-README-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-README-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-README-001/signatures.json"
+    ],
+    "observed_at": "2026-12-12T03:09:50.650837+00:00",
+    "applicable_snapshot": "8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12"
   }
 ]

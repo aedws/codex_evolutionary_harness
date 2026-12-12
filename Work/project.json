@@ -1,0 +1,662 @@
+{
+  "kind": "harness",
+  "id": "HARNESS-LOCAL-1-2",
+  "title": "하네스 1.2",
+  "headline": "어떤 근거로 이 결론을 내렸나요?",
+  "purpose": "위키의 주장을 고르면 그 주장을 뒷받침하는 검사와 담당자가 보입니다. 논리 검증에서 전제와 결론을 대조하세요.",
+  "boundary": "GPT 로컬 CLI 1.2 · 등록한 문장의 일관성과 실행 근거, 게임 세 편에서 보존한 관측 자료를 확인합니다.",
+  "limit": "조직 운영 권한, 실제 사용자의 체감과 장기 관찰은 이 로컬 기술 판정 범위 밖입니다.",
+  "guide": "#agents",
+  "required_jobs": [
+    "AUDIT-01",
+    "QUEUE-01",
+    "DOC-PUBLISH"
+  ],
+  "policy_files": [
+    "tests/test_bootstrap.py",
+    "tests/test_contracts.py",
+    "tests/test_runtime_cli.py",
+    "tests/test_runtime.py",
+    "tests/test_seed.py",
+    "tests/test_wiki_core.py",
+    "tests/test_wiki_template.py",
+    "tests/test_delivery.py",
+    "tests/test_agents.py",
+    "tests/test_audit.py",
+    "tests/test_flow.py",
+    "scripts/check_contracts.py",
+    "scripts/seed.py",
+    "scripts/kit.py",
+    "standards/delivery.py",
+    "standards/audit.py",
+    "ops/start.py",
+    "tests/test_recovery.py",
+    "tests/test_attest.py",
+    "ops/attest.py",
+    "tests/test_wiki_lean.py",
+    "ops/install_lean.py",
+    "README.md",
+    "tests/test_manual.py"
+  ],
+  "inputs": [
+    "seed",
+    "seed-manifest.json",
+    "Wiki",
+    "standards",
+    "ops",
+    "promotion",
+    "scripts",
+    "tests/test_bootstrap.py",
+    "tests/test_contracts.py",
+    "tests/test_runtime_cli.py",
+    "tests/test_runtime.py",
+    "tests/test_seed.py",
+    "tests/test_wiki_core.py",
+    "tests/test_wiki_template.py",
+    "tests/test_delivery.py",
+    "tests/test_agents.py",
+    "tests/test_audit.py",
+    "tests/test_flow.py",
+    "tests/test_recovery.py",
+    "tests/test_attest.py",
+    "tests/test_wiki_lean.py",
+    "README.md",
+    "tests/test_manual.py"
+  ],
+  "command": "python -B ops/flow.py",
+  "checks": {
+    "TEST-CORE": {
+      "file": "Work/suite.py",
+      "marker": "HARNESS_SUITE_OK 194",
+      "evidence": [
+        "tests/test_flow.py",
+        "tests/test_agents.py",
+        "tests/test_audit.py",
+        "seed-manifest.json",
+        "tests/test_recovery.py",
+        "tests/test_attest.py",
+        "tests/test_wiki_lean.py",
+        "ops/Wiki.lean",
+        "ops/wiki_lean.py",
+        "README.md",
+        "tests/test_manual.py",
+        "ops/manual.py"
+      ],
+      "timeout": 300
+    },
+    "TEST-FIELD": {
+      "file": "Work/samples.py",
+      "marker": "SAMPLES_OK",
+      "evidence": [
+        "Wiki/validation.json",
+        "Wiki/wire.gif",
+        "Wiki/lantern.gif",
+        "Wiki/poses.gif",
+        "Wiki/recovery.json",
+        "Wiki/skyline.gif",
+        "Wiki/storm.gif",
+        "Wiki/trials.json"
+      ],
+      "timeout": 25
+    }
+  },
+  "objects": [
+    {
+      "id": "REQ",
+      "type": "Requirement",
+      "title": "명령·질문·위키로 프로젝트 운영",
+      "purpose": "어떤 기능을 왜 만들었는지, 누가 담당하고 무엇을 검사했는지 위키에서 확인합니다. 수정은 메인이 목적과 영향을 따져 담당자에게 맡깁니다.",
+      "owner": "사용자 요구 · 메인 에이전트",
+      "source": "G01~G17 · 사용자 요청과 게임 적용 사례",
+      "criteria": "다른 프로젝트에서도 같은 절차로 입력에서 근거까지 추적할 수 있어야 합니다.",
+      "next": "처음이라면 사용 안내의 설치와 질문부터 읽으세요.",
+      "limit": "이해도와 사용성은 관찰이 필요합니다.",
+      "aliases": [
+        "하네스",
+        "목적",
+        "시작",
+        "목표",
+        "요구"
+      ],
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ]
+    },
+    {
+      "id": "TASK",
+      "type": "Task",
+      "title": "메인이 역할과 작업 범위 결정",
+      "purpose": "변경은 쓰기 범위를 나누고 질문은 읽기 전용으로 배정합니다. 담당자가 근거를 반환하면 메인이 파일 지문을 대조하고 직접 검토합니다. 회신 뒤에도 필수 검사를 실행합니다.",
+      "owner": "메인 에이전트 · GPT 서브 에이전트",
+      "source": "Work/agents.jsonl · AUDIT-01, QUEUE-01",
+      "criteria": "중복 수신, 겹치는 작업, 다른 담당자의 회신과 변경된 근거를 거부합니다.",
+      "next": "agent.py show 주문ID로 returned.notes와 returned.evidence를 보고, 실제 지문과 대조한 뒤 review 또는 reject합니다.",
+      "limit": "로컬 작업자 이름은 인증된 신원이 아닙니다.",
+      "aliases": [
+        "서브에이전트",
+        "에이전트",
+        "메인",
+        "질문",
+        "역할",
+        "담당",
+        "배정",
+        "병렬",
+        "위임",
+        "회신",
+        "인계",
+        "반납",
+        "조회"
+      ],
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ]
+    },
+    {
+      "id": "DEC",
+      "type": "Decision",
+      "title": "승격 전 씨앗 유지",
+      "purpose": "게임에 설치한 원본은 0.7.0으로 유지합니다. 공통 UI와 실행 도구는 별도 확장입니다. 검증 중인 후보는 격리된 디렉터리에서 선택하고 원복합니다.",
+      "owner": "메인 에이전트",
+      "source": "사용자 지시와 seed-manifest.json · promotion/README.md",
+      "criteria": "원본 39개 파일 일치와 프로젝트 미채택을 유지합니다.",
+      "next": "python -B promotion/channel.py status로 선택된 격리 버전을 확인하세요.",
+      "limit": "운영 배포나 조직 승인은 수행하지 않았습니다.",
+      "aliases": [
+        "승격",
+        "복귀",
+        "원복",
+        "결정",
+        "버전",
+        "씨앗",
+        "롤백"
+      ],
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ]
+    },
+    {
+      "id": "MOD",
+      "type": "Module",
+      "title": "위키에서 객체로 탐색",
+      "purpose": "Vstock 기준의 위키에서 요구, 결정, 검사와 관계를 따라갑니다. Lean은 등록된 문장과 검사 결과를 대조하고, 독자는 빠진 설명이나 어색한 연결을 점검합니다.",
+      "owner": "위키 작성자와 생성기",
+      "source": "ops/views.py · ops/wiki_lean.py · ops/Wiki.lean",
+      "criteria": "역할별 진입점에서 양방향 관계와 검사 근거를 거쳐 원래 문맥으로 복귀할 수 있어야 합니다.",
+      "next": "논리 검증에서 문장과 전제를 보고, 변경할 때 draft 명령을 실행하세요.",
+      "limit": "검색은 이 프로젝트에 등록된 이름과 별칭, 설명으로 한정됩니다.",
+      "aliases": [
+        "위키",
+        "객체",
+        "탐색",
+        "view",
+        "oop",
+        "UI",
+        "Vstock",
+        "화면",
+        "Lean",
+        "논리",
+        "모순",
+        "증명",
+        "위키 작성",
+        "README"
+      ],
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ]
+    },
+    {
+      "id": "DATA",
+      "type": "Module",
+      "title": "실행 데이터로 상태 계산",
+      "purpose": "작업 주문, 관계, 입력 버전, 검사 정의와 실제 실행 결과를 분리합니다. 최신 시도가 실패하면 이전 통과 기록이 남아 있어도 현재 상태는 실패입니다.",
+      "owner": "메인 검증기",
+      "source": "ops/flow.py · ops/records.py · Work/runs.jsonl",
+      "criteria": "관련 입력이나 승인 규칙의 변경, 새로운 실패와 기록 충돌을 통과로 표시할 수 없습니다.",
+      "next": "flow.py status로 확인한 뒤 변경된 소스와 근거를 대조하세요.",
+      "limit": "로컬 관리자가 모든 지문과 원장을 동시에 새로 쓰는 공격은 막지 못합니다.",
+      "aliases": [
+        "dop",
+        "set",
+        "증거",
+        "데이터",
+        "사건",
+        "실행",
+        "기록",
+        "근거",
+        "규칙"
+      ],
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ]
+    },
+    {
+      "id": "TEST-CORE",
+      "type": "Test",
+      "title": "공통 회귀 검사와 실패 원인",
+      "purpose": "194건의 실행 결과를 확인합니다. 실패를 보고한 검사에서 원인을 찾고 누락된 검사도 함께 살펴보세요.",
+      "owner": "하네스 검증 담당",
+      "source": "Work/suite.py와 tests 폴더의 명시된 모듈",
+      "criteria": "15개 모듈에서 194건이 누락이나 건너뛰기 없이 통과합니다.",
+      "next": "Work/suite.py에서 실패 사례를 확인하고 원인을 수정한 뒤 필수 검사를 다시 실행하세요.",
+      "limit": "실제 외부 CLI 모델의 성공률과 비용을 측정하지 않았습니다.",
+      "aliases": [
+        "실패",
+        "검사",
+        "회귀",
+        "검증",
+        "복구",
+        "미흡"
+      ],
+      "tests": [
+        "TEST-CORE"
+      ]
+    },
+    {
+      "id": "TEST-FIELD",
+      "type": "Test",
+      "title": "게임별 관측 자료와 변경 전후 비교",
+      "purpose": "Tidewire와 등불지기의 기존 자료, 방파제의 두 변경판과 재실행, Tidewire의 편집 이력 검사를 확인합니다.",
+      "owner": "메인 에이전트 · 게임 담당 두 명",
+      "source": "Work/samples.py · Wiki/validation.json",
+      "criteria": "원본 씨앗, 게임 검사, 변경 차단과 재검증 기록이 맞아야 합니다.",
+      "next": "사용 안내의 게임 사례를 열고 프로젝트별 위키에서 세부 관측을 확인하세요.",
+      "limit": "서로 다른 시점에 게임 세 편을 확인했습니다. 변경 차단 22건은 1.0의 두 게임에 한정됩니다.",
+      "aliases": [
+        "게임",
+        "독립",
+        "도트",
+        "등불지기",
+        "Tidewire",
+        "플레이",
+        "비교",
+        "진척"
+      ],
+      "tests": [
+        "TEST-FIELD"
+      ]
+    },
+    {
+      "id": "REL",
+      "type": "Release",
+      "title": "제품과 위키 동봉",
+      "purpose": "제품 Build와 사용 설명, 객체 탐색, 증거를 담은 Wiki를 한 ZIP으로 묶습니다. 생성한 객체 페이지와 원본이 달라지면 전달을 중단합니다.",
+      "owner": "메인 에이전트",
+      "source": "scripts/kit.py · standards/delivery.py",
+      "criteria": "검사와 Lean 증명을 마친 뒤 package와 check가 압축 파일을 다시 대조합니다. 이 객체의 검사 통과는 ZIP 생성의 선행 조건입니다.",
+      "next": "이 하네스는 scripts/kit.py, 설치한 프로젝트는 .delivery/delivery.py에서 ZIP을 확인하세요.",
+      "limit": "로컬에서 준비한 묶음입니다. 공개·설치 승인과 장기 운영은 별도입니다.",
+      "aliases": [
+        "동봉",
+        "패키지",
+        "배포",
+        "인도",
+        "결과물",
+        "압축",
+        "zip"
+      ],
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ]
+    },
+    {
+      "id": "RECOVER",
+      "type": "Module",
+      "title": "실행 중단과 위키 손상 복구",
+      "purpose": "입력이 그대로이고 마지막 검사가 통과한 경우에만 생성 문서를 repair로 복원합니다. 작업이 중단됐다면 프로세스가 종료됐는지 먼저 확인하세요.",
+      "owner": "메인 검증기",
+      "source": "ops/flow.py · ops/records.py · Wiki/recovery.json",
+      "criteria": "실행 중인 작업이나 다른 지문의 복구 요청은 차단합니다. 손상본을 보존하고 이전 사건을 덮어쓰지 않습니다.",
+      "next": "사용 안내의 복구 절차에서 현재 증상에 맞는 분기를 확인하세요. 복구 뒤 check를 실행하세요.",
+      "limit": "로컬 관리자가 모든 지문과 원장을 동시에 새로 쓰는 공격은 막지 못합니다.",
+      "aliases": [
+        "복구",
+        "중단",
+        "수동",
+        "편집",
+        "손상",
+        "오류",
+        "잠금",
+        "영수증",
+        "repair",
+        "recover"
+      ],
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ]
+    },
+    {
+      "id": "SIGN",
+      "type": "Module",
+      "title": "서명과 이전 버전 복원",
+      "purpose": "빌드와 검토에 다른 키와 서명 용도를 씁니다. 외부에서 고정한 공개키 목록과 기대 프로젝트, 버전, ZIP이 맞을 때만 새 위치에 풀 수 있습니다.",
+      "owner": "위키 작성자와 생성기",
+      "source": "ops/attest.py · tests/test_attest.py",
+      "criteria": "키가 같거나, 잘못된 역할이거나, 보관본의 지문 또는 예상 버전이 다르면 거부합니다.",
+      "next": "사용 안내의 서명 확인 절차에서 검증한 뒤 새 폴더를 선택하세요.",
+      "limit": "로컬 시험 키는 조직의 실제 신원과 사용자 수락을 입증하지 않습니다.",
+      "aliases": [
+        "서명",
+        "이전",
+        "버전",
+        "복원",
+        "신뢰",
+        "승인자",
+        "인증",
+        "키",
+        "롤백"
+      ],
+      "tests": [
+        "TEST-CORE"
+      ]
+    }
+  ],
+  "version": 1,
+  "relations": [
+    [
+      "REQ",
+      "구체화",
+      "TASK",
+      "confirmed_by_user"
+    ],
+    [
+      "DEC",
+      "결정 근거",
+      "REQ",
+      "confirmed_by_user"
+    ],
+    [
+      "TASK",
+      "구현 경로",
+      "MOD",
+      "confirmed_by_code"
+    ],
+    [
+      "DEC",
+      "적용 대상",
+      "DATA",
+      "confirmed_by_code"
+    ],
+    [
+      "DATA",
+      "입력 제공",
+      "MOD",
+      "confirmed_by_code"
+    ],
+    [
+      "MOD",
+      "검사 대상",
+      "TEST-CORE",
+      "confirmed_by_test"
+    ],
+    [
+      "DATA",
+      "검사 대상",
+      "TEST-FIELD",
+      "confirmed_by_test"
+    ],
+    [
+      "TASK",
+      "인도 단위",
+      "REL",
+      "confirmed_by_code"
+    ],
+    [
+      "REL",
+      "필수 검사",
+      "TEST-CORE",
+      "confirmed_by_test"
+    ],
+    [
+      "REL",
+      "필수 검사",
+      "TEST-FIELD",
+      "confirmed_by_test"
+    ],
+    [
+      "RECOVER",
+      "검사",
+      "TEST-CORE",
+      "confirmed_by_test"
+    ],
+    [
+      "RECOVER",
+      "대상",
+      "DATA",
+      "confirmed_by_code"
+    ],
+    [
+      "SIGN",
+      "보호",
+      "REL",
+      "confirmed_by_code"
+    ],
+    [
+      "SIGN",
+      "검사",
+      "TEST-CORE",
+      "confirmed_by_test"
+    ]
+  ],
+  "roles": [
+    [
+      "처음 시작",
+      "REQ"
+    ],
+    [
+      "개발과 변경",
+      "MOD"
+    ],
+    [
+      "검증과 복구",
+      "TEST-CORE"
+    ]
+  ],
+  "topics": [
+    [
+      "처음 무엇을 하면 되나요?",
+      "시작",
+      "REQ"
+    ],
+    [
+      "핵심 기능은 어떻게 쓰나요?",
+      "기능",
+      "MOD"
+    ],
+    [
+      "어떤 데이터가 동작을 결정하나요?",
+      "데이터",
+      "DATA"
+    ],
+    [
+      "변경할 때 어디부터 보나요?",
+      "구조",
+      "DATA"
+    ],
+    [
+      "작업은 누가 맡나요?",
+      "역할",
+      "TASK"
+    ],
+    [
+      "실행 방법과 증거는 어디에 있나요?",
+      "검사",
+      "TEST-CORE"
+    ],
+    [
+      "실행이 멈추거나 문서가 손상됐다면?",
+      "복구",
+      "RECOVER"
+    ],
+    [
+      "왜 이렇게 결정했나요?",
+      "결정",
+      "DEC"
+    ],
+    [
+      "어떤 범위까지 인도할 수 있나요?",
+      "배포",
+      "REL"
+    ],
+    [
+      "서명과 버전을 어떻게 확인하나요?",
+      "버전 복원",
+      "SIGN"
+    ],
+    [
+      "위키의 모순은 어떻게 검사하나요?",
+      "Lean 검증",
+      "MOD"
+    ]
+  ],
+  "guides": {
+    "REQ": "#start",
+    "TASK": "#agents",
+    "MOD": "#logic",
+    "DEC": "#seed",
+    "DATA": "#views",
+    "TEST-CORE": "#delivery",
+    "TEST-FIELD": "#game",
+    "REL": "#delivery",
+    "RECOVER": "#recovery",
+    "SIGN": "#release"
+  },
+  "logic": {
+    "sources": [
+      {
+        "id": "tide",
+        "test": "TEST-FIELD",
+        "file": "Wiki/validation.json",
+        "path": [
+          "projects",
+          "Tidewire",
+          "blocked",
+          "$length"
+        ],
+        "label": "Tidewire에서 검증 자료를 바꾼 {value}건을 차단했습니다."
+      },
+      {
+        "id": "lantern",
+        "test": "TEST-FIELD",
+        "file": "Wiki/validation.json",
+        "path": [
+          "projects",
+          "LanternGrid",
+          "blocked",
+          "$length"
+        ],
+        "label": "등불지기에서는 같은 방식으로 {value}건을 차단했습니다."
+      },
+      {
+        "id": "fault",
+        "test": "TEST-FIELD",
+        "file": "Wiki/recovery.json",
+        "path": [
+          "blocked",
+          "$length"
+        ],
+        "label": "중단과 손상에 관한 별도 시험에서 잘못된 처리 {value}건을 거부했습니다."
+      }
+    ],
+    "sums": [
+      {
+        "id": "combined",
+        "terms": [
+          "tide",
+          "lantern"
+        ],
+        "label": "두 게임에서 차단한 변경은 총 {value}건입니다."
+      }
+    ],
+    "steps": [
+      {
+        "id": "human",
+        "subject": "human",
+        "value": "pending",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "distribution",
+        "subject": "distribution",
+        "value": "local",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "same-input-passed-damaged",
+        "subject": "same-input-passed-damaged",
+        "value": "repair",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "abandoned-attempt",
+        "subject": "abandoned-attempt",
+        "value": "recover",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "changed-input",
+        "subject": "changed-input",
+        "value": "run",
+        "after": [
+          "verified"
+        ],
+        "inline": true
+      },
+      {
+        "id": "tide",
+        "subject": "tide",
+        "value": 14,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "lantern",
+        "subject": "lantern",
+        "value": 8,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "combined",
+        "subject": "combined",
+        "value": 22,
+        "after": [
+          "tide",
+          "lantern"
+        ],
+        "inline": true
+      },
+      {
+        "id": "fault",
+        "subject": "fault",
+        "value": 11,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      }
+    ]
+  }
+}

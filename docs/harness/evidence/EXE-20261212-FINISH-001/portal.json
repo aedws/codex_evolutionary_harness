@@ -1,0 +1,26 @@
+[
+  {
+    "width": 320,
+    "links": 22,
+    "preview": 480,
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "links": 22,
+    "preview": 480,
+    "overflow": false
+  },
+  {
+    "width": 768,
+    "links": 22,
+    "preview": 480,
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    "links": 22,
+    "preview": 480,
+    "overflow": false
+  }
+]

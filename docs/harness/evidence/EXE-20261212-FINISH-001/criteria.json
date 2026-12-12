@@ -1,0 +1,21 @@
+{
+  "task": "TASK-20261212-FINISH-001",
+  "execution": "EXE-20261212-FINISH-001",
+  "scope": "GPT local CLI · pinned seed 0.7.0 · Windows · offline wiki",
+  "prior": "9591905da517f0989a98b983919a57a4c52c63bb28f2fee67feea3fbcad4262c",
+  "decision": "complete iff every named gate has observed passing evidence, otherwise report failed gates",
+  "gates": {
+    "cycle": "Two successive real changes to Tidewire after rev 03, different builds, game input, wiki, GIF and archive. Prior claims rejected. Both revisions complete a real Unity run.",
+    "transfer": "LanternGrid independent seed and game still verify. Checked source distribution and fresh extraction pass the same named suite without skips.",
+    "recovery": "Interrupted run releases its lock, active/wrong recovery refused, exact abandoned run closed as failure then retried. Damaged object page and receipt preserved and restored, stale sources refused. Prior and current verified archives restored into separate empty directories.",
+    "authority": "Actual cryptographic attestations and external public trust pins for local evidence. Distinct signing purposes. Reject altered bytes, untrusted key, wrong scope and unintended rollback. Never conflate self-assessment with human approval.",
+    "wiki": "Independent first-reader questions, offline role and evidence journeys in 4 widths on each project, command examples, operating and recovery guidance.",
+    "integrity": "All baseline checks and new regression tests, isolated candidate selection and rollback, actual audit/receipt/ledger readback, no game promotion."
+  },
+  "outside": [
+    "human preferences and UX ratings",
+    "production identity federation, public releases and long-term service observation",
+    "external paid model evaluation"
+  ],
+  "authority": "User delegated final technical determination to main agent. No operator acceptance implied."
+}
