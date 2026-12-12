@@ -19,6 +19,14 @@ def inspect():
         extra=root/"Tools/extra.py"
         extra.write_text("from pathlib import Path\nif not Path('Build/port.py').read_bytes(): raise ValueError('No source')\nprint('EXTRA_OK')\n","utf8")
         plan["checks"]["EXTRA"]=dict(file=second["source"],marker="EXTRA_OK",timeout=60,evidence=["Wiki/results.json"])
+        from records import identity
+        extra_card=dict(inputs=["원본 모듈과 추가 검사기"],outputs=["모듈이 존재할 때 EXTRA_OK 신호"],
+                        effects=["모듈 파일을 읽어 확인하며 내용을 바꾸지 않습니다."],
+                        conditions=["주 검사와 함께 실행합니다."],exceptions=["원본이 없거나 비면 거절합니다."],
+                        recovery=["모듈 원본을 대조한 뒤 새 검토와 검사를 진행하세요."],
+                        unknown=["파일이 있다는 사실만으로 의미가 올바른지 판단할 수 없습니다."])
+        plan["features"]["EXTRA"]=extra_card
+        plan["feature_index"]["EXTRA"]=dict(role="Test",checks=["EXTRA"],card=identity(extra_card))
         spec.write_bytes((json.dumps(plan,ensure_ascii=False,indent=2)+"\n").encode())
         flow(root,"bootstrap","exercise")
         fixture_review(root)

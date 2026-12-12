@@ -1,0 +1,83 @@
+{
+  "installation": "056a070ca429629c71ba9929eba404cef2c709745c34d117ef6e13e2a2c346ac",
+  "interface": "199ca923ad5661ef3188cfc91d93dbbdcf15d0f26b59e73cad1426ee2a3d0334",
+  "projection": "0490f9a1dfd0c0fb3afd3ee64a220cbfdfdcc36a729f1a7d22f8adede606c345",
+  "studies": {
+    "segments": {
+      "hashes": {
+        "frozen.json": "a110d2a8f34dfa4abe309a2a98f6c01745e79a95578c0cec60129b99d0fcfd71",
+        "contract.json": "e2281bcf72d0df40c4fb9bbe4ef6e55f794f595bc1abd2ea13140ca4325bc170",
+        "proposal.json": "d82806af51cbec6b5d81250a75b923f1e9a7899bc055aa691da791b0ed8d148d",
+        "design.json": "2fd27502e40cdf2428165483870af2c203a65e5b5a909b843028912356cab69a",
+        "blind.json": "cfc9120838fa262d4b779160b54c4853a9e338546344a5e40e01872f062a2300",
+        "thin.json": "f25b5dfeec8ebf3da07db187159bb2eab552ddc073ea9f6c59beee58b6f20975",
+        "First.py": "c17a9c2bef92a9197d1e9f0f30b609031b0d94424c5d8332e07fcda45625c7e2",
+        "Swap.py": "1dcbf2ebacf8ab02bdd47956e336c4b68707674e71e8d92c23b4cc6fb9ef6a24",
+        "Next.py": "7e63e8659d1deaf7ce1e66330b22c0f9e166d04a234ef53073e921c5ff26c156",
+        "observe.py": "96954a8f4e457644616ab638d6ad86974328d428b3b106c31f19cc360059c860",
+        "raw.json": "1594804d1946528314ca1b47c6d9b295819ca37ac032414abc2a5118773ef25e",
+        "before.json": "184f6fae013c4e0f81295015feaae1ef382c0b1b49b95e78c91729b7677028be",
+        "after.json": "b68948f09feaacf0fc79cf2ac8e4ec2d43a1ac53ad0440a30ecf248b23b7733c"
+      },
+      "programs": {
+        "original": "First.py",
+        "substitute": "Swap.py",
+        "extended": "Next.py"
+      }
+    },
+    "sequence": {
+      "hashes": {
+        "contract.json": "160476098108d325add1f87893f7aa7cca1112d8bfe555dd5861873e54afdabb",
+        "thin.json": "2cad364cf465a6ad883956cd0736f19f38d258ab651178f2f079f78b12cfca0c",
+        "proposal.json": "ddc84ac3158db2f605d3715b92f728f0f0990723d5d96e2a3205f0bac1d6a8a6",
+        "design.json": "1631610d677b31908f66abf11b24d0b1c86b92760d3ea7fb7512c1fc4940abcc",
+        "blind.json": "e78a4b5347ace4ca7b556092a4b253373c8a3ec95963954c79143b2205cf39b8",
+        "frozen.json": "fe85d610afe0bbed4c259270123d687ef75f550dac87061a523315646441ba90",
+        "First.py": "acb5fb356231185cf2e9f0449bbefc07c21ad27a818a121e4e5c5dd362b8117c",
+        "Swap.py": "917277aa16a393f670b1ff50f74d44bab51e0a3ac2da61349620b36965c8ace8",
+        "Next.py": "c6508128cc8e3cc19d0d8d82cf6195b26ac8cd89c11f8814d84248bd65f5b41b",
+        "observe.py": "f0db7eb3c2e8c35957d87b703a47d766858e773293ece4b1023464b210176154",
+        "raw.json": "1adc5083ad15ea8446e442a4e57d87a78b714d28e7a11eaafc5676509091f92b",
+        "before.json": "4667b9cfb3f605e871b041ce27fd184a9c36c951b9360d9f50eac688fa5333e9",
+        "after.json": "52042e28e663baf115452209eb7b33140b7e81ba515251ad510d8be8096baa2a"
+      },
+      "programs": {
+        "original": "First.py",
+        "substitute": "Swap.py",
+        "extended": "Next.py"
+      }
+    }
+  },
+  "integrated": {
+    "segments": {
+      "hashes": {
+        "stale/Work/project.json": "b8808c6571bc942a28069d96b634dd78034f8f363c9613d2ba76585f29a7aa9f",
+        "stale/Work/runs.jsonl": "03363a8cb90c02649c938477a82cd49ce34a9674acbb1033d797089a84525ed5",
+        "stale/Build/audio.py": "c17a9c2bef92a9197d1e9f0f30b609031b0d94424c5d8332e07fcda45625c7e2",
+        "stale/Tools/check.py": "c3b95d501a2bbfc2e485ebb2f57e851ecaa35bbce718bcca1233d2e50584f196",
+        "stale/Wiki/cases.json": "93db36701610554e5c49be968dcd8ec1441bd2cc825ead491ec43b506d7d4bc1",
+        "stale/source.lean": "7114149a96a5f05b7e83937c02a7b45599707f58a795e19c60b3fd95420dfb9d",
+        "stale/proof.json": "5b508270acd5a9f9e42188c39b058151b2576d4d18e73e57a3a01ad1c6bc4f8e",
+        "stale/ready.json": "b5126253e74336310cba470df2cfcee31d60536a3f3638f1adf5b0d4c29eac81",
+        "stale/explore.json": "c09ba42bbf9ce63b0fd7e29dff2f39620a02b2f617000fdfa4eca80afcbf3cfc",
+        "failed/Work/project.json": "b8808c6571bc942a28069d96b634dd78034f8f363c9613d2ba76585f29a7aa9f",
+        "failed/Work/runs.jsonl": "0285c31c0a13b7647016d45b8733c828257761c66b5a8efd11cc328573e1ef89",
+        "failed/Build/audio.py": "ab60a998931241f21fbb31d3d06affab5e2ca644b195e9ba08c80ffffbe7c1b3",
+        "failed/Tools/check.py": "c3b95d501a2bbfc2e485ebb2f57e851ecaa35bbce718bcca1233d2e50584f196",
+        "failed/Wiki/cases.json": "93db36701610554e5c49be968dcd8ec1441bd2cc825ead491ec43b506d7d4bc1",
+        "failed/explore.json": "65084a760d12dbfdd89d4f1fc7446fc16a79958e8c5f75d59350c65b5ee3054d",
+        "expanded/Work/project.json": "f2a350475f93a37eb900aaa76efdcc204ec56df1c17835194d4a469d504fc28b",
+        "expanded/Work/runs.jsonl": "81d47ef4ed0559543c1de9f9a7268b5a4035523c6366a8269f49e4d1b7e7f854",
+        "expanded/Build/audio.py": "7e63e8659d1deaf7ce1e66330b22c0f9e166d04a234ef53073e921c5ff26c156",
+        "expanded/Tools/check.py": "c3b95d501a2bbfc2e485ebb2f57e851ecaa35bbce718bcca1233d2e50584f196",
+        "expanded/Wiki/cases.json": "c8a714c23847ee204d0b60bd7045cc96a96824af821c924145d7f09010c8f375",
+        "expanded/source.lean": "3e5cba8ee6932c4e6dfcc7761a6fd353fcabb5c908a3ce4e61416f577d63701a",
+        "expanded/proof.json": "a0116dfd0ab0d0a4386c684f85da8691632c80f558f7e8c1f35ebb7675a54c4b",
+        "expanded/ready.json": "47fdbbfb88e950a495dc7fcc0a0fc4969ef0d0bdd1dde4ee5239adae28fa8fee"
+      },
+      "source": "Build/audio.py",
+      "samples": "Wiki/cases.json",
+      "checker": "Tools/check.py"
+    }
+  }
+}

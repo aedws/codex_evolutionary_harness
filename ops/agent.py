@@ -1,7 +1,7 @@
 """GPT project work orders. Native subagents and the optional Codex command share one journal."""
 import argparse
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import subprocess
 import sys
 sys.dont_write_bytecode = True
@@ -9,11 +9,57 @@ from records import append, identity, key, read, require, safe, sha
 
 TRANSITIONS = {"assigned":{"received", "cancelled"}, "received":{"returned","failed","cancelled"},
                "returned":{"reviewed","rejected"}, "failed":set(),"cancelled":set(),"reviewed":set(),"rejected":set()}
+OPEN = {"assigned","received","returned"}
+TRANSPORTS = {"native","codex-exec"}
+
+
+class Orders(dict):
+    """Keep the journal location out of serialized events and CLI output."""
+    def __init__(self, root):
+        super().__init__()
+        self.root = root.resolve()
+
+
+def worker_id(value):
+    # IDs are ASCII. A different spelling is not evidence of a second person.
+    name = key(value).casefold().replace("-", "").replace("_", "")
+    require(name != "main", "Invalid worker")
+    return name
+
+
+def location(root, name):
+    path = safe(root, name)
+    require(not any(PureWindowsPath(part).is_reserved() for part in name.split("/")), "Reserved path")
+    actual = path.resolve().relative_to(root.resolve()).as_posix()
+    require(actual.casefold()==name.casefold(), "Path alias " + name)
+    if path.is_file():
+        require(path.stat().st_nlink==1, "Linked file " + name)
+    return path
+
+
+def distinct(scope):
+    paths = [p.casefold() for p in scope]
+    require(not any(overlap(x,y) for i,x in enumerate(paths) for y in paths[:i]), "Duplicate or nested scope")
+
+
+def available(items, order):
+    def normalized(text):
+        return " ".join(text.casefold().split())
+    for name, item in items.items():
+        require(name.casefold()!=order["job"].casefold(), "Conflicting assignment ID")
+        if item["state"] not in OPEN:
+            continue
+        prior = item["order"]
+        require(not any(overlap(a.casefold(),b.casefold()) for a in prior["scope"] for b in order["scope"]),
+                "Overlapping work. Resolve the earlier assignment first.")
+        if prior["mode"]==order["mode"]=="query" and worker_id(prior["worker"])==worker_id(order["worker"]):
+            require(any(normalized(prior[k])!=normalized(order[k]) for k in ("request","criteria")),
+                    "Duplicate active query")
 
 
 def jobs(root):
     events = read(root,"agents")
-    result = {}
+    result = Orders(root)
     for e in events:
         body = e["data"]
         name = key(body["job"])
@@ -21,12 +67,24 @@ def jobs(root):
         item = result.get(name)
         if item is None:
             require(state=="assigned" and body["family"]=="gpt", "Unassigned job")
+            require(body["assigned_by"]=="main" and body["mode"] in ("query","change") and
+                    (body["mode"]=="change")==bool(body["scope"]), "Invalid order")
+            worker_id(body["worker"])
+            distinct(body["scope"])
+            available(result,body)
             item = result[name] = {"order":body}
         else:
             require(state in TRANSITIONS[item["state"]], "Invalid handoff")
             require(body["assignment"]==identity(item["order"]), "Stale assignment")
             if state in ("received","returned","failed"):
                 require(body.get("worker")==item["order"]["worker"], "Wrong worker")
+                if state=="received":
+                    require(body.get("transport") in TRANSPORTS, "Invalid transport")
+                else:
+                    claimed=item["received"]["transport"]
+                    require(body.get("transport",claimed)==claimed, "Transport changed")
+            else:
+                require(body.get("reviewer")=="main" and body.get("notes","").strip(), "Main review required")
         item.update(state=state, revision=e["hash"], seq=e["seq"])
         item[state] = body
     return result,len(events)
@@ -36,30 +94,56 @@ def overlap(a,b):
     return a==b or a.startswith(b+"/") or b.startswith(a+"/")
 
 
+def independent(items, writers, readers):
+    """Validate selected work against all recorded writers and the current evidence."""
+    require(isinstance(items, Orders), "Complete project journal required")
+    require(isinstance(writers,(tuple,list)) and isinstance(readers,(tuple,list)) and readers,
+            "A separate reader is required")
+    names = [*writers,*readers]
+    require(len({key(n).casefold() for n in names})==len(names) and all(n in items for n in names),
+            "Duplicate or missing assignment")
+    contributors = {worker_id(item["order"]["worker"]) for item in items.values()
+                    if item["order"]["mode"]=="change" and
+                    not (item["state"]=="cancelled" and "received" not in item)}
+    for name in names:
+        item=items[name]
+        order=item["order"]
+        mode="change" if name in writers else "query"
+        require(item["state"]=="reviewed" and order["mode"]==mode, "Missing reviewed " + mode)
+        if mode=="query":
+            require(worker_id(order["worker"]) not in contributors, "A separate reader must not implement changes")
+        pins=item["returned"]["evidence"]
+        require(pins==evidence(items.root,pins), "Changed worker evidence")
+        if mode=="change":
+            require(all(any(p==s or p.startswith(s+"/") for s in order["scope"]) for p in pins),
+                    "Returned file outside the assignment")
+    require(items==jobs(items.root)[0], "Assignment journal changed during review")
+    return True
+
+
 def assign(root, job, worker, role, mode, request, scope, criteria, timeout=900):
     items, rev = jobs(root)
     require(mode in ("query","change") and mode and role.strip() and request.strip() and criteria.strip()
-            and 1<=timeout<=3600 and worker!="main", "Invalid order")
+            and 1<=timeout<=3600, "Invalid order")
+    worker_id(worker)
     require((mode=="change")==bool(scope), "Queries are read-only. Changes require explicit paths.")
+    distinct(scope)
     for path in scope:
-        safe(root,path)
+        location(root,path)
         require(path.split("/")[0].lower() not in {".ops","work","seed",".harness",".git",".delivery"}, "Reserved scope")
     order = dict(job=key(job), family="gpt", worker=key(worker), role=role, mode=mode, request=request,
                  scope=sorted(set(scope)), criteria=criteria, timeout=timeout, assigned_by="main")
     if job in items:
         require(items[job]["order"]==order, "Conflicting assignment ID")
         return items[job]
-    for item in items.values():
-        if item["state"] in ("assigned","received","returned"):
-            require(not any(overlap(a.casefold(),b.casefold()) for a in item["order"]["scope"] for b in scope),
-                    "Overlapping work. Resolve the earlier assignment first.")
+    available(items,order)
     append(root,"agents","assigned",order,rev)
     return jobs(root)[0][job]
 
 
 def evidence(root, files):
-    require(files and len(set(files))==len(files), "Specify distinct evidence files")
-    return {n:sha(safe(root,n)) for n in sorted(files)}
+    require(files and len({f.casefold() for f in files})==len(files), "Specify distinct evidence files")
+    return {n:sha(location(root,n)) for n in sorted(files)}
 
 
 def move(root, job, state, actor, revision, *, notes="", files=(), transport="native"):
@@ -76,9 +160,13 @@ def move(root, job, state, actor, revision, *, notes="", files=(), transport="na
             require(pins==evidence(root,pins), "Changed worker evidence")
     else:
         require(actor==order["worker"], "Wrong worker")
+        require(transport in TRANSPORTS and (state=="received" or item["received"]["transport"]==transport),
+                "Transport changed")
         data["worker"]=actor
+        data["transport"]=transport
         if state=="received":
-            data["transport"]=transport
+            for path in order["scope"]:
+                location(root,path)
         if state=="returned":
             require(notes.strip(), "Missing observation")
             if order["mode"]=="change":
@@ -111,9 +199,10 @@ def launch(root, job, revision, model, runner=subprocess.run):
         require(isinstance(reply,dict) and isinstance(reply.get("notes"),str)
                 and isinstance(reply.get("files"),list) and reply["files"]
                 and all(isinstance(n,str) and n for n in reply["files"]),"Malformed response")
-        return move(root,job,"returned",order["worker"],started["hash"],notes=reply["notes"],files=reply["files"])
+        return move(root,job,"returned",order["worker"],started["hash"],notes=reply["notes"],files=reply["files"],
+                    transport="codex-exec")
     except Exception as exc:
-        move(root,job,"failed",order["worker"],started["hash"],notes=type(exc).__name__)
+        move(root,job,"failed",order["worker"],started["hash"],notes=type(exc).__name__,transport="codex-exec")
         raise
 
 

@@ -146,7 +146,7 @@
     },
     {
       "document": "README.md",
-      "review": "마지막 검사 뒤 파일이 달라졌다면 무엇이 바뀌었는지 보여 주고 새 검사가 끝날 때까지 인도를 보류합니다."
+      "review": "마지막 검사 뒤 검토에 등록한 파일이 달라졌다면 무엇이 바뀌었는지 보여 주고 새 검사가 끝날 때까지 인도를 보류합니다."
     },
     {
       "document": "README.md",
@@ -258,7 +258,7 @@
     },
     {
       "document": "README.md",
-      "review": "[3.5 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.5.zip) · [시연 코드](journey/names.py) · [내 프로젝트에 연결하기](ops/README.md)"
+      "review": "[3.5 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.5-final.zip) · [시연 코드](journey/names.py) · [내 프로젝트에 연결하기](ops/README.md)"
     },
     {
       "document": "README.md",
@@ -1250,6 +1250,38 @@
     },
     {
       "document": "README.md",
+      "review": "기존 프로젝트에 기능 설명이 빠져 있다면"
+    },
+    {
+      "document": "README.md",
+      "review": "먼저 설치한 폴더에서 py -3.12 -B .ops/context.py query로 읽기 작업에 필요한 지침을 확인하세요."
+    },
+    {
+      "document": "README.md",
+      "review": "같은 대상과 범위에서 이미 받은 답을 다시 활용할 때는 출처와 유효 기간을 확인합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "외부 작업을 새로 시작하거나 사람의 수락이 필요할 때는 그 작업에 맞는 별도 근거가 필요합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "현재 도구로 이전 형식의 계획을 열면 py -3.12 -B .ops/start.py --features로 원본을 바꾸지 않고 부족한 설명을 볼 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "기능별로 입력과 출력, 조건과 부작용, 예외, 복구 방법, 아직 모르는 부분을 채웁니다."
+    },
+    {
+      "document": "README.md",
+      "review": "초안은 사람이 실제 동작과 대조해야 합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "[이관 절차와 검토 순서](ops/README.md)에 따라 원본을 보관하고 독립 검토와 검사를 다시 진행하세요."
+    },
+    {
+      "document": "README.md",
       "review": "명령이 위키에 남기까지"
     },
     {
@@ -1454,7 +1486,7 @@
     },
     {
       "document": "Wiki/index.html",
-      "review": "마지막 검사 뒤 파일이 달라졌다면 무엇이 바뀌었는지 보여 주고 새 검사가 끝날 때까지 인도를 보류합니다."
+      "review": "마지막 검사 뒤 검토에 등록한 파일이 달라졌다면 무엇이 바뀌었는지 보여 주고 새 검사가 끝날 때까지 인도를 보류합니다."
     },
     {
       "document": "Wiki/index.html",
@@ -2006,7 +2038,7 @@
     },
     {
       "document": "Wiki/index.html",
-      "review": "구현을 열지 않고 얼마나 판단할 수 있나요?"
+      "review": "이전 3.5 후보에서 무엇을 확인했나요?"
     },
     {
       "document": "Wiki/index.html",
@@ -2063,6 +2095,82 @@
     {
       "document": "Wiki/index.html",
       "review": "예측과 실행의 대조 기록"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "같은 검사기로 처음 보는 요구도 판단할 수 있나요?"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이전 후보에서 사용한 대여 사례는 회귀 검사로 남겼습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이번에는 답을 보기 전에 기준과 질문을 정했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "구현을 보지 않은 독자에게 일부 조건을 뺀 설명을 먼저 주고, 전체 조건으로 다시 답을 받았습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "신호 구간 과제에서 계약으로 판단한 질문은 17개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "신호 구간 과제에서 조건을 빼자 미결로 남은 답은 4개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "신호 구간 과제에서 기본판과 교체판, 확장판에서 기록한 실행은 51건입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "책의 이동 이력 과제에서 계약으로 판단한 질문은 10개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "책의 이동 이력 과제에서 조건을 빼자 미결로 남은 답은 3개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "책의 이동 이력 과제에서 기본판과 교체판, 확장판에서 기록한 실행은 30건입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "전체 계약을 읽은 두 독자의 원답은 질문에 지정한 판의 실행 결과와 일치했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "새 기능을 지원하지 않는 기본판과 교체판에서는 해당 요청이 거절됐습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "빠진 조건을 독자가 도움 없이 모두 찾아낸다는 뜻은 아닙니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "신호 과제에서는 검토가 만료되거나 검사가 실패해도 질문하고 설계할 수 있었습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "제안에는 참고할 자료의 경로가 남지만 승인과 검사 결과는 이어받지 않습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "새 기능의 검토와 실행은 별도 사본에서 마쳤습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "책의 이동 이력 과제는 계약과 실행만 비교했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "승격을 검토할 때는 새 판의 검사 기록과 사람이 직접 답한 이해 비용을 별도로 확인합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "두 과제의 질문과 독자 원답, 실행 기록"
     }
   ]
 }

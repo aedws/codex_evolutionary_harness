@@ -25,7 +25,9 @@ def installed(root):
 
 def validate(root,p):
     require(p["kind"] in PRODUCT_KINDS and p.get("profile")==PROFILE,"Installed project profile required")
-    require(p.get("required_jobs") and all(isinstance(j,str) for j in p["required_jobs"]),
+    names=p.get("required_jobs")
+    require(isinstance(names,list) and names and all(isinstance(j,str) for j in names)
+            and len({j.casefold() for j in names})==len(names),
             "Independent review required before delivery")
     require(".delivery" in p["inputs"],"Missing delivery inputs")
 
@@ -144,12 +146,14 @@ def snapshot(root,p,files,prepare=False):
 
 
 def reviewed(jobs,p,rule):
-    selected=[jobs[k] for k in p["required_jobs"]]
-    writers={v["order"]["worker"] for v in jobs.values() if v["order"]["mode"]=="change"
-             and not (v["state"]=="cancelled" and "received" not in v)}
-    require(any(v["order"]["mode"]=="query" and v["order"]["worker"] not in writers and
-                v["returned"]["evidence"].get(REVIEW)==rule["review"] and
-                "Wiki/index.html" in v["returned"]["evidence"] for v in selected),
+    from agent import independent
+    names=p["required_jobs"]
+    require(isinstance(names,list) and all(k in jobs for k in names), "Missing independent review")
+    writers=[k for k in names if jobs[k]["order"]["mode"]=="change"]
+    readers=[k for k in names if jobs[k]["order"]["mode"]=="query"]
+    independent(jobs,writers,readers)
+    require(any(jobs[k]["returned"]["evidence"].get(REVIEW)==rule["review"] and
+                "Wiki/index.html" in jobs[k]["returned"]["evidence"] for k in readers),
             "A separate reader must return Work/review.json and Wiki/index.html")
 
 

@@ -13,6 +13,7 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"ops"))
 STORE=ROOT/".local"/"qualification"
 import measure, agency
 TASK="제품과 검사 파일을 함께 수정하고 초기 설정을 다시 실행한 뒤 바뀐 파일과 인도 여부, 다음 조치 확인"
@@ -74,20 +75,22 @@ def inspect_trials(folder):
                 references=refs)
 
 
-def roles():
+def roles(root=ROOT):
     # Job names belong to a round. Required evidence and separation of roles do not.
-    from agent import jobs
-    items,_=jobs(ROOT)
-    names=read(ROOT/"Work/project.json")["required_jobs"]
+    from agent import jobs, independent, worker_id
+    items,_=jobs(root)
+    names=read(root/"Work/project.json")["required_jobs"]
+    need(all(name in items for name in names),"Missing required role")
     def assigned(files,mode):
         matches=[name for name in names if items[name]["assigned"]["mode"]==mode and
                  items[name]["state"]=="reviewed" and files<=set(items[name]["returned"]["evidence"])]
         need(len(matches)==1,"Missing or ambiguous independent assignment")
         return matches[0]
-    result=[assigned({"journey/cycle_table.py"},"change"),assigned({"journey/cycle_text.py"},"change"),
-            assigned({"journey/claims.py","journey/visibility.py"},"change"),
+    result=[assigned({"ops/agent.py","ops/readiness.py"},"change"),assigned({"ops/start.py"},"change"),
+            assigned({"promotion/independence.py"},"change"),
             assigned({"README.md","Wiki/index.html"},"query")]
-    workers=[items[n]["assigned"]["worker"] for n in result]
+    independent(items,result[:3],result[3:])
+    workers=[worker_id(items[n]["assigned"]["worker"]) for n in result]
     need(len(set(result))==4 and workers[0]!=workers[1] and workers[2]!=workers[3],
          "Assignments not independent")
     return {k:items[k]["revision"] for k in result}
@@ -99,8 +102,11 @@ def describe(previous,folder):
     need(old!=new,"Same input")
     evidence=inspect_trials(folder)
     packet=read(folder/"contracts.json")
-    bound=sha((ROOT/"Wiki/agency.json").read_bytes())
+    bound=agency.bundle_digest()
     evidence.update(agency=agency.check(packet,old,new,bound),materials=bound,contracts=digest(packet))
+    extra=agency.executions()
+    need(not set(extra).intersection(evidence["references"]),"Repeated installation event")
+    evidence["references"].extend(extra)
     images=[]
     for name in FILES:
         raw=(folder/name).read_bytes()
@@ -237,7 +243,7 @@ def run_gate(action,old,folder,user,keyfile,pin):
                      noRegressions=report["status"]=="local_replay_verified",
                      reader=set(roles())<=set(plan["required_jobs"]),
                      **agency.check(read(folder/"contracts.json"),pair["baseline"],pair["revision"],
-                                    sha((ROOT/"Wiki/agency.json").read_bytes())))
+                                    agency.bundle_digest()))
         need(decide(signals,pair,[])["machine"],"Incomplete machine checks")
         fact=dict(comparison=pair,certification=report,signals=signals)
         spec=read(folder/"round.json")

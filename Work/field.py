@@ -32,7 +32,7 @@ need(r["head"]["hash"]==s["product_run"] and r["snapshot"]==s["snapshot"])
 need(s["requirements"]==["cost","dependencies","interactions","metrics"] and s["adopted"] is False)
 need(s["human"]=="pending" and s["prior_failures"]==6 and s["restored"]==digest("Demo/Wiki/objects.html"))
 need(s["cost"]["before"]>s["cost"]["after"]>0)
-need(s["installation"]=="c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c" and load("installation.json")["sha256"]=="bc718a22480dfead241ae2aa0324b95e4f114c047e65a4b92fee73a42487eb95" and s["markers"]==236)
+need(s["installation"]=="c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c" and load("installation.json")["sha256"]=="056a070ca429629c71ba9929eba404cef2c709745c34d117ef6e13e2a2c346ac" and s["markers"]==236)
 need(t["samples"]["DADAZZ"][-2]==t["samples"]["DWSAZZ"][-2] and
      t["samples"]["DADAZZ"][-1]!=t["samples"]["DWSAZZ"][-1])
 def run(args,cwd="."):
@@ -103,7 +103,12 @@ proof=subprocess.run([lean,"promotion/Eligibility.lean"],check=True,stdout=subpr
                      timeout=60,encoding="utf8")
 theorems=("passRequiresAll","passRequiresDirect","noAutoAdopt","noBypass","observationLimit","changedVeto","journalCannotCertifyDelivery")
 need(proof.stdout.splitlines()==[f"'{name}' does not depend on any axioms" for name in theorems] and "sorry" not in program)
-need(run(["promotion/agency.py"]).strip()=="AGENCY_OK 24")
+need(run(["promotion/legacy35.py"]).strip()=="AGENCY_OK 24")
+agency=json.loads(run(["promotion/agency.py"]))
+roles=json.loads(run(["promotion/independence.py"]))
+controls=json.loads(run(["promotion/regress.py"]))
+need(roles["partitions"]==15 and roles["overlaps_blocked"]==4 and roles["controls"]>=28)
+need(controls["synthetic"] and controls["rejected"]>=14 and controls["registered"]==len(agency)>0)
 need(gate["machine_blocked"]==52)
 need(digest("Wiki/agency.json")=="6388bd7fe334cad80a88dc1a07b5208b610c7a4b7df833fe04440355a1bba093")
 from cli import contract as feature_contract

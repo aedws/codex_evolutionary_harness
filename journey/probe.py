@@ -52,7 +52,8 @@ def inspect_card(result,baseline,plan,key):
         return
     for k in ("snapshot","scope","verification","human","bootstrap","review","installation"):
         require(result[k]==baseline[k],"Node differs from source "+k)
-    node=result["node"]
+    node=dict(result["node"])
+    if "lookup" in node:node["UNKNOWN"]=node["lookup"]["unknown"]
     source=next(x for x in plan["objects"] if x["id"]==key)
     require(node["id"]==key and node["guarantee"]==source["criteria"] and
             source["limit"] in node["UNKNOWN"] and result["check"]==FLOW+"check" and

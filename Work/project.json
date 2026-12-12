@@ -44,11 +44,10 @@
     "Work/suite.py"
   ],
   "required_jobs": [
-    "TAB35",
-    "TEXT35",
-    "DESIGN35",
-    "DOC35",
-    "READ35B"
+    "FROLES",
+    "FFEATURE",
+    "FAUDIT",
+    "FREAD2"
   ],
   "command": "py -3.12 -B ops/flow.py",
   "guide": "#start",
@@ -106,7 +105,13 @@
         "promotion/receipts.py",
         "promotion/measure.py",
         "promotion/agency.py",
-        "Wiki/agency.json"
+        "Wiki/agency.json",
+        "promotion/legacy35.py",
+        "promotion/regress.py",
+        "promotion/independence.py",
+        "promotion/studies.json",
+        "Wiki/studies.json",
+        "ops/context.py"
       ]
     }
   },
@@ -1069,6 +1074,72 @@
         "label": "격리 사본에서 인계 기능을 검사한 명령은 {value}개입니다.",
         "file": "Wiki/agency.json",
         "test": "TEST-FIELD"
+      },
+      {
+        "id": "segmentquestions",
+        "path": [
+          "observed",
+          0,
+          "questions"
+        ],
+        "label": "신호 구간 과제에서 계약으로 판단한 질문은 {value}개입니다.",
+        "file": "Wiki/studies.json",
+        "test": "TEST-FIELD"
+      },
+      {
+        "id": "segmentunresolved",
+        "path": [
+          "observed",
+          0,
+          "unresolved"
+        ],
+        "label": "신호 구간 과제에서 조건을 빼자 미결로 남은 답은 {value}개입니다.",
+        "file": "Wiki/studies.json",
+        "test": "TEST-FIELD"
+      },
+      {
+        "id": "segmentobservations",
+        "path": [
+          "observed",
+          0,
+          "observations"
+        ],
+        "label": "신호 구간 과제에서 기본판과 교체판, 확장판에서 기록한 실행은 {value}건입니다.",
+        "file": "Wiki/studies.json",
+        "test": "TEST-FIELD"
+      },
+      {
+        "id": "sequencequestions",
+        "path": [
+          "observed",
+          1,
+          "questions"
+        ],
+        "label": "책의 이동 이력 과제에서 계약으로 판단한 질문은 {value}개입니다.",
+        "file": "Wiki/studies.json",
+        "test": "TEST-FIELD"
+      },
+      {
+        "id": "sequenceunresolved",
+        "path": [
+          "observed",
+          1,
+          "unresolved"
+        ],
+        "label": "책의 이동 이력 과제에서 조건을 빼자 미결로 남은 답은 {value}개입니다.",
+        "file": "Wiki/studies.json",
+        "test": "TEST-FIELD"
+      },
+      {
+        "id": "sequenceobservations",
+        "path": [
+          "observed",
+          1,
+          "observations"
+        ],
+        "label": "책의 이동 이력 과제에서 기본판과 교체판, 확장판에서 기록한 실행은 {value}건입니다.",
+        "file": "Wiki/studies.json",
+        "test": "TEST-FIELD"
       }
     ],
     "sums": [],
@@ -1311,6 +1382,60 @@
         "id": "handchecks",
         "subject": "handchecks",
         "value": 14,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "segmentquestions",
+        "subject": "segmentquestions",
+        "value": 17,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "segmentunresolved",
+        "subject": "segmentunresolved",
+        "value": 4,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "segmentobservations",
+        "subject": "segmentobservations",
+        "value": 51,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "sequencequestions",
+        "subject": "sequencequestions",
+        "value": 10,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "sequenceunresolved",
+        "subject": "sequenceunresolved",
+        "value": 3,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "sequenceobservations",
+        "subject": "sequenceobservations",
+        "value": 30,
         "inline": true,
         "after": [
           "test/TEST-FIELD"
@@ -1850,6 +1975,187 @@
       "unknown": [
         "로컬 기록만으로 응답자의 외부 신원과 다른 사용자의 이해도를 확정할 수 없습니다."
       ]
+    }
+  },
+  "feature_index": {
+    "REQ": {
+      "role": "Requirement",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "12ed7e81d57ba31b6c340824086d222639efe2b5533415222ed086c3bf8184ad"
+    },
+    "TASK": {
+      "role": "Task",
+      "checks": [
+        "TEST-CORE"
+      ],
+      "card": "643f7c38723f94c483775f4df6f4ed8818bb1698fdac996497c9f41b6ec0b80d"
+    },
+    "DEC": {
+      "role": "Decision",
+      "checks": [
+        "TEST-FIELD"
+      ],
+      "card": "6e04718e5ad639f1864bdfba1245f08b83cf737874eddce35666e3c8965a2695"
+    },
+    "MOD": {
+      "role": "Module",
+      "checks": [
+        "TEST-FIELD"
+      ],
+      "card": "a6f00d8dfa59654cf68a7685a96c0ace94bb20b0d8a9fa32534805993e33efec"
+    },
+    "TEST-CORE": {
+      "role": "Test",
+      "checks": [
+        "TEST-CORE"
+      ],
+      "card": "79b4817f393a1b755f1911574f0a9c4136537ae20066677232cfc726ad62b4f1"
+    },
+    "TEST-FIELD": {
+      "role": "Test",
+      "checks": [
+        "TEST-FIELD"
+      ],
+      "card": "4169f38507cd14fa1b108e7a5353f9cee73c31bbaf22cff57112b9c65bb64af2"
+    },
+    "REL": {
+      "role": "Release",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "9efa608b3f3283d99f23c7cdc5fd7c8c8374e1e22fdacc9ada6d323be9e785a1"
+    },
+    "V21": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "6363a8ce37c03430b477ec349536acac3fbf01d723831d0f420f7f4d6d3c4926"
+    },
+    "V22": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "1f562d7f6defc663cec973c3e2026828be407b97658c3b7f1873d68dd0f3a87d"
+    },
+    "V23": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "ef7faf608e7620bfce83405ad51549cb7e977c519328b5fc8c7884aaa2bf8e8d"
+    },
+    "V24": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "2ba64a535c73416925907fbd54c3b756cd80c745170c53ac45d5b6cda9400f43"
+    },
+    "V25": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "b6df64c4c9f197ae802d0dd087e53d0b6a00578e8342c6b7c7c1850b56b5a7b7"
+    },
+    "V26": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "995b587ae9f8e74d725f5c2395021baf178aa272b69588b628ae1526656d01ad"
+    },
+    "V26R": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "e6a3dbeff241c207fd3c824720bfdcaf3e78c4583ac9af902090bc52f883939f"
+    },
+    "V30": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "df1a1ad523a94c66c26da7604267e3e1dff58a11129f56d8e0b6afbc0d5a0fcf"
+    },
+    "BASIS": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "c7f58ec24c98da38a0cc439c46b667dfe07588a93132dba648f675105a450997"
+    },
+    "NAMES": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "3bcbd2fc2a1725e99e2de75d7d560b2eafd37a92dd5210da8ff81210ac0fb859"
+    },
+    "HISTORY": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "b2433c264967f7d86551c44e30d9bd52ec2ae425ccfa3f931ba28205a34b48a0"
+    },
+    "OBSERVE": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "da81ab968a9acbb43539a5187d53ebda4f09845e324160477dcde750202ef58d"
+    },
+    "CLAIMS": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "bd8550122fb5a4273dcd91ec91174ec6cf12cdc113ef17898344cf4156d7722a"
+    },
+    "TOOLS": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "2675dc065f62343b7e4ae85258cfbca2fcf496c94cf3d6d75b2d9fe194c385e5"
+    },
+    "CHANGES": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "3224b5d0373df9cc4b72e8e11a86914a423c4e33237369e2ef69d6dc56052523"
+    },
+    "ROUNDS": {
+      "role": "Module",
+      "checks": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "card": "2b5472864e35bc6d544585f26b22e31ca0aea3aa4dcf21ba58fe51198d825202"
     }
   }
 }

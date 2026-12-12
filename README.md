@@ -16,7 +16,7 @@ Codex Evolutionary Harness는 코딩 에이전트의 작업을 관리하고, 개
 
 **View to OOP**　사람은 목적에 맞는 기능을 고르고 관계를 따라가며 이해할 깊이를 선택합니다. 노드를 펼치면 입력과 결과, 다른 기능과 함께 쓸 조건, 예외와 미확인 영역을 볼 수 있습니다.
 
-**Set up to DOP**　하네스는 원본 파일과 실행 기록, 검사 결과로 상태를 다시 계산합니다. 마지막 검사 뒤 파일이 달라졌다면 무엇이 바뀌었는지 보여 주고 새 검사가 끝날 때까지 인도를 보류합니다.
+**Set up to DOP**　하네스는 원본 파일과 실행 기록, 검사 결과로 상태를 다시 계산합니다. 마지막 검사 뒤 검토에 등록한 파일이 달라졌다면 무엇이 바뀌었는지 보여 주고 새 검사가 끝날 때까지 인도를 보류합니다.
 
 [설계 문서 5절](https://github.com/aedws/codex_evolutionary_harness/blob/6b978ebd7d0be205634b5609e18f0b95f86f9dde/docs/rfcs/RFC-0002-hierarchical-evolutionary-architecture.md#5-검증-가능한-블랙박스) · [원본 계약 7절](https://github.com/aedws/codex_evolutionary_harness/blob/6b978ebd7d0be205634b5609e18f0b95f86f9dde/seed/docs/harness/contract.md#7-verifiable-black-boxes)
 
@@ -53,7 +53,7 @@ Codex Evolutionary Harness는 코딩 에이전트의 작업을 관리하고, 개
 
 ![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.5](assets/cover.png)
 
-[3.5 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.5.zip)　·　[시연 코드](journey/names.py)　·　[내 프로젝트에 연결하기](ops/README.md)
+[3.5 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.5-final.zip)　·　[시연 코드](journey/names.py)　·　[내 프로젝트에 연결하기](ops/README.md)
 
 ### AI에게 간단한 수정을 부탁했습니다.
 
@@ -352,6 +352,15 @@ py -3.12 -B journey/transfer.py ../MyProject ../FreshTrial
 ```
 
 새 폴더에서 원본과 초안을 확인하고 `bootstrap exercise`와 새 독립 검토를 진행하세요. 이전 위치의 실행이나 사람의 수락은 승계하지 않습니다.
+
+</details>
+
+<details>
+<summary><strong>기존 프로젝트에 기능 설명이 빠져 있다면</strong></summary>
+
+먼저 설치한 폴더에서 `py -3.12 -B .ops/context.py query`로 읽기 작업에 필요한 지침을 확인하세요. 같은 대상과 범위에서 이미 받은 답을 다시 활용할 때는 출처와 유효 기간을 확인합니다. 외부 작업을 새로 시작하거나 사람의 수락이 필요할 때는 그 작업에 맞는 별도 근거가 필요합니다.
+
+현재 도구로 이전 형식의 계획을 열면 `py -3.12 -B .ops/start.py --features`로 원본을 바꾸지 않고 부족한 설명을 볼 수 있습니다. 기능별로 입력과 출력, 조건과 부작용, 예외, 복구 방법, 아직 모르는 부분을 채웁니다. 초안은 사람이 실제 동작과 대조해야 합니다. [이관 절차와 검토 순서](ops/README.md)에 따라 원본을 보관하고 독립 검토와 검사를 다시 진행하세요.
 
 </details>
 

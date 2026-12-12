@@ -9,14 +9,14 @@
   "edition": "2.0",
   "instructions": {
     ".delivery/README.md": "2ae2c9956a54bc242573c483e5883f7c658486b9d38833591c0d198fb39ae9c7",
-    ".ops/README.md": "08b1a69e899f3f7fb9a571953e19bd818a0aecdef30b4c0d1c46f1657108825d",
+    ".ops/README.md": "58d2f5f4b8f2cca6b66beb6de32f6d081beb47f83f6e77b43154a5d132852de2",
     "AGENTS.md": "63236e16525da865f41bdf82fcc32589248c4ba427c00e5248d1f592798e2978",
     "BOOTSTRAP_PROMPT.md": "46f0ef719c0781b2695312d01368f28e51dee2bb2ae37eb385f31229613de788"
   },
   "ops": {
-    "files": 19,
-    "index_sha256": "2a2441d40cf5732d622492f670f39b29a875bbee2de5a899b5b393f06692b05d",
-    "sha256": "827256675082a21f68ec94f3ddc9642b3f7527aad7ae29e9fa38096f26a02cfc",
+    "files": 20,
+    "index_sha256": "4193932508a3016463c9eafa6fec4344803be0f81fd332ae2e2cd57a8a92f3c4",
+    "sha256": "58f7f4775641697301aca808c4732ea1c90b8a7067d844331e03333fb37989c5",
     "version": "2.0"
   },
   "seed": {
@@ -28,5 +28,5 @@
     "version": "0.7.0"
   },
   "seed_version": "0.7.0",
-  "sha256": "bc718a22480dfead241ae2aa0324b95e4f114c047e65a4b92fee73a42487eb95"
+  "sha256": "056a070ca429629c71ba9929eba404cef2c709745c34d117ef6e13e2a2c346ac"
 }

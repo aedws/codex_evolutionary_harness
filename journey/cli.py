@@ -13,7 +13,7 @@ from identity import inventory
 from records import safe, read, exclusive, identity, key as valid_key
 
 VERSION = "3.5"
-PIN = "bc718a22480dfead241ae2aa0324b95e4f114c047e65a4b92fee73a42487eb95"
+PIN = "056a070ca429629c71ba9929eba404cef2c709745c34d117ef6e13e2a2c346ac"
 FLOW = "py -3.12 -B .ops/flow.py "
 STAGES = ("installation", "bootstrap", "review", "verification")
 REPAIR = {
@@ -79,6 +79,13 @@ def contract(plan, key):
                 recovery=REPAIR)
     features = plan.get("features", {})
     require(isinstance(features, dict) and features.keys() <= nodes.keys(), "Unknown feature anchor")
+    if "feature_index" in plan or "features" in plan:
+        from flow import validate_features
+        try:validate_features(plan)
+        except (ValueError,KeyError,TypeError):
+            card["feature_status"]="unverified"
+            card["UNKNOWN"].append("기능 계약을 확인하지 못했습니다. 공통 조회 정보만 표시합니다.")
+            return card
     if key in features:
         feature = features[key]
         require(isinstance(feature, dict) and set(feature) == set(FEATURE_FIELDS)
@@ -89,6 +96,9 @@ def contract(plan, key):
         card["feature"] = feature
         card.update(feature)
         card["UNKNOWN"].extend(feature["unknown"])
+    else:
+        card["feature_status"]="unverified"
+        card["UNKNOWN"].append("미등록 기능 계약 · 조회 및 설계만 가능")
     return card
 
 
@@ -98,7 +108,7 @@ def blocked_inputs(root):
     from readiness import scope
     installed(root)
     access = scope(root)
-    plan = load_plan(root)
+    plan = load_plan(root,draft=True)
     paths = list(plan["inputs"]) + list(plan["policy_files"]) + ["Work/project.json", "Work/access.json"]
     if access == "owner_recorded":
         paths.append("Work/owner.json")

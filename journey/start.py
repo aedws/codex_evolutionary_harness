@@ -11,9 +11,9 @@ sys.path.insert(0, str(ROOT/"ops"))
 from records import safe, key
 from identity import inventory
 
-PIN = "bc718a22480dfead241ae2aa0324b95e4f114c047e65a4b92fee73a42487eb95"
+PIN = "056a070ca429629c71ba9929eba404cef2c709745c34d117ef6e13e2a2c346ac"
 LOCAL = {
-    "journey/cli.py":"00877604a6067892428cc9c759e029a2cee181fdc6fd9a06d76961140c68d68e",
+    "journey/cli.py":"199ca923ad5661ef3188cfc91d93dbbdcf15d0f26b59e73cad1426ee2a3d0334",
     "journey/now.py":"0490f9a1dfd0c0fb3afd3ee64a220cbfdfdcc36a729f1a7d22f8adede606c345",
     "journey/desk.py":"006a49c239ebf5718c0f58e2c2949530ec117dd64f93bf2ec3a2e09ded42f560",
     "journey/panel.html":"2301cb0dcd5965c6102414e03d786dd139e32b7a21119af212b564f216582f22",
@@ -63,7 +63,7 @@ def inspect(root,tool=ROOT,bundle="Tools/portcli/cli.py"):
         if inventory(root)["sha256"]!=PIN:
             return info
         data=entry(root,".ops/flow.py")
-        if sha256(data).hexdigest()!="a1db7c6fbf4158ee7d240c71e579df1571ecc5ce2496bb62ce4ffefd8bfa5e14":
+        if sha256(data).hexdigest()!="9dbce9cae5ed6e663f734ba3f665481a0667e1a880d77fc11bf6c1c2c6807e00":
             return info
         verbs=choices(data,"cmd")
         if "ready" not in verbs:

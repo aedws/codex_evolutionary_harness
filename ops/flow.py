@@ -57,8 +57,59 @@ def files(root,names):
     return result
 
 
-def load_plan(root):
-    plan=json.loads(safe(root,"Work/project.json").read_bytes())
+FIELDS=("inputs","outputs","conditions","effects","exceptions","recovery","unknown")
+
+
+def validate_features(plan):
+    import re, unicodedata
+    ids={o["id"]:o for o in plan["objects"]}
+    features=plan.get("features")
+    index=plan.get("feature_index")
+    help_text=" · .ops/start.py --features 로 초안을 확인하고 누락을 보완한 뒤 새 검토를 받으세요."
+    require(isinstance(features,dict) and set(features)==set(ids),"One feature contract per node required"+help_text)
+    require(isinstance(index,dict) and set(index)==set(ids),"Missing feature binding"+help_text)
+    def norm(text):
+        require(isinstance(text,str) and text.isprintable(),"Invalid contract text")
+        return "".join(c for c in unicodedata.normalize("NFKC",text).casefold() if c.isalnum())
+    empty={"","todo","tbd","fixme","placeholder","na","미작성","작성예정","추후작성","입력하세요","예시","복사"}
+    seen=set()
+    raw=set()
+    labels=sorted({name.casefold() for n in ids.values() for name in [n["id"],n["title"]]},key=len,reverse=True)
+    for k,obj in ids.items():
+        card=features[k]
+        require(isinstance(card,dict) and set(card)==set(FIELDS),"Incomplete contract "+k+help_text)
+        text=[]
+        for key_name in FIELDS:
+            values=card[key_name]
+            require(isinstance(values,list) and values and all(norm(t) not in empty for t in values),
+                    "Empty feature "+k+" · "+key_name)
+            require(len({norm(t) for t in values})==len(values),"Repeated entry "+k+" · "+key_name)
+            text.append(" ".join(values))
+        # Node labels, punctuation and serial numbers alone cannot justify distinct contracts.
+        def shape(row):
+            value=unicodedata.normalize("NFKC",row).casefold()
+            for name in labels:
+                value=re.sub(r"(?<![a-z0-9_])"+re.escape(name.casefold())+r"(?![a-z0-9_])","",value)
+            return re.sub(r"[\W\d_]+","",value)
+        copies=tuple(map(norm,text))
+        require(copies not in raw, "Copied contract "+k)
+        raw.add(copies)
+        pattern=tuple(map(shape,text))
+        require(len(set(pattern))>=4 and pattern not in seen and any(len(v)>2 for v in pattern),
+                "Repeated or indistinguishable feature "+k)
+        seen.add(pattern)
+        require(index[k]==dict(role=obj["type"],checks=sorted(obj["tests"]),card=identity(card)),
+                "Feature binding differs "+k+" · 검토한 뒤 --reindex로 계약을 다시 연결하세요.")
+
+
+def unique_fields(pairs):
+    obj=dict(pairs)
+    require(len(obj)==len(pairs),"Duplicate key in project contract")
+    return obj
+
+
+def load_plan(root,*,draft=False):
+    plan=json.loads(safe(root,"Work/project.json").read_bytes(),object_pairs_hook=unique_fields)
     require(plan["version"]==1 and plan["kind"] in (*readiness.PRODUCT_KINDS,"harness"),"Unknown contract")
     key(plan["id"])
     if readiness.installed(root):readiness.validate(root,plan)
@@ -74,14 +125,6 @@ def load_plan(root):
         require(k not in ids and obj["type"] in TYPES and isinstance(obj["aliases"],list),"Invalid object")
         ids[k]=obj
     require({o["type"] for o in ids.values()}==set(TYPES),"Six object families required")
-    if "features" in plan:
-        fields={"inputs","outputs","conditions","effects","exceptions","recovery","unknown"}
-        features=plan["features"]
-        require(isinstance(features,dict) and set(features)==set(ids),"One feature contract per node required")
-        for spec in features.values():
-            require(isinstance(spec,dict) and set(spec)==fields and all(
-                isinstance(rows,list) and rows and all(isinstance(row,str) and row.strip() and
-                row.isprintable() for row in rows) for rows in spec.values()),"Incomplete feature contract")
     test_ids={k for k,v in ids.items() if v["type"]=="Test"}
     checks=plan["checks"]
     require(test_ids==set(checks) and all(x["tests"] and set(x["tests"])<=test_ids for x in ids.values()),
@@ -106,10 +149,12 @@ def load_plan(root):
     require(plan["inputs"] and "Wiki" in plan["inputs"] and
             (plan["kind"]=="harness" or "Build" in plan["inputs"]), "Incomplete input inventory")
     nodes.validate(plan)
+    if not draft:validate_features(plan)
     return plan
 
 
 def contract(root,plan):
+    validate_features(plan)
     modules=[Path(x.__file__) for x in (agent,readiness,views,nodes,audit,wiki_lean,wiki_lean.manual,sys.modules["records"])]+[Path(__file__),wiki_lean.MODEL,nodes.STYLE,nodes.CONTROLS]
     rule={"rule":VERSION,"project":identity(plan),"prose":wiki_lean.outline(wiki(root)),"engine":{p.name:sha(p) for p in modules},
             "verifiers":files(root,[c["file"] for c in plan["checks"].values()]+plan["policy_files"])}
@@ -369,7 +414,7 @@ def ready(root):
         gate="bootstrap"
         require(safe(root,"Work/project.json").is_file(),
                 "프로젝트 설정 전입니다. py -3.12 -B .delivery/delivery.py prepare 후 py -3.12 -B .ops/start.py --help 로 입력을 확인하세요.")
-        p=load_plan(root)
+        p=load_plan(root,draft=True)
         report[gate]=readiness.original(root,p)["state"]
         gate="review"
         target(root,p,contract(root,p))
@@ -402,17 +447,17 @@ def cli():
         return
     if a.cmd=="bootstrap":
         require(a.args in ([],["--exercise"],["exercise"]),"Use bootstrap [exercise]")
-        print(json.dumps(readiness.bootstrap(root,load_plan(root),files,bool(a.args)),ensure_ascii=False,indent=2))
+        print(json.dumps(readiness.bootstrap(root,load_plan(root,draft=True),files,bool(a.args)),ensure_ascii=False,indent=2))
         return
     if a.cmd=="draft":
-        p=load_plan(root)
+        p=load_plan(root,draft=True)
         print(json.dumps(wiki_lean.draft(p,wiki(root),files(root,["Wiki"]+(["README.md"] if p["kind"]=="harness" else [])),root),ensure_ascii=False,indent=2))
         return
     if a.cmd=="outline":
         prose=wiki_lean.outline(wiki(root))
-        if load_plan(root)["kind"]=="harness":prose["README.md"]=sha(safe(root,"README.md"))
+        if load_plan(root,draft=True)["kind"]=="harness":prose["README.md"]=sha(safe(root,"README.md"))
         print(json.dumps({"prose":prose,"inline":wiki_lean.displayed(wiki(root)),
-               "logic":load_plan(root).get("logic")},ensure_ascii=False,indent=2))
+               "logic":load_plan(root,draft=True).get("logic")},ensure_ascii=False,indent=2))
         return
     if a.cmd=="proof":
         proof=verify(root)["logic"]

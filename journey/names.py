@@ -99,7 +99,7 @@ def create(out):
     head=flow(root,"head")["hash"]
     flow(root,"repair",head)
     need(wiki.read_bytes()==saved and digest(root/SOURCE)==pair["after"]["sha"],"Wrong recovery scope")
-    record=dict(request=REQUEST,question=node["intent"],answer=node["guarantee"],unknown=node["UNKNOWN"][0],
+    record=dict(request=REQUEST,question=node["intent"],answer=node["guarantee"],unknown=node["lookup"]["unknown"][0] if "lookup" in node else node["UNKNOWN"][0],
                 coverage=view["coverage"],map=digest(wiki),snapshot=state["snapshot"],head=head,
                 proof=proof["sha256"],repair="objects.html",mode="synthetic review",human=detail["human"],
                 now=ask("now").strip(),**pair)
