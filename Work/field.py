@@ -39,6 +39,14 @@ def run(args,cwd="."):
     p=subprocess.run([sys.executable,"-B","-X","utf8",*args],cwd=cwd,capture_output=True,encoding="utf8",timeout=90)
     need(p.returncode==0)
     return p.stdout
+for key,want in {"DZ":("sail",4,2),"DADAZ":("sail",1,1),"DWAZ":("safe",1,0),"Z":("sail",4,2)}.items():
+    end=t["samples"][key][-1]
+    need((end["state"],end["fuel"],len(end["buoys"]))==want)
+need(digest("assets/change.gif")=="8b19c9138f3ffcf294ae39fae5ee3e68c2848c67e22fcd270aa43d22c946d7a1")
+need(digest("assets/change.png")=="6b93cd55c710053f34625a3f24888efb440805ee65001d2a7d2df30244a8c791")
+story=run(["journey/compare.py"])
+need(story.count("PORT_OK")==2 and "ValueError: Recorded result differs" in story and
+     story.count("blocked")==2 and story.count("eligible_local")==2)
 result=run(["demo.py"])
 need(r["head"]["hash"] in result and "pending" in result and "D A D A Z" in result)
 need(json.loads(run(["scripts/seed.py","check"]))["installation"]==load("installation.json"))

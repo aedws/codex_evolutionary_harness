@@ -1,0 +1,101 @@
+{
+  "initial": {
+    "command": "py -3.12 -B Tools/check.py",
+    "source": "7aed29bf302b2bc9e7e99f74a118ca0651a28884d5ae4020e6c702c0d6c0999d",
+    "checker": "259b18483a3a915d1ddd149796ed27e922733efeb47c8e8401ece86352179be2",
+    "cases": "2422ea8bd86df9e50732874cf1e400f803f2a53925c5dd2ccef06c86aca11e12",
+    "result": "PORT_OK",
+    "exit": 0
+  },
+  "first": {
+    "review": "298a7a79835736a57b15200c697fe5b3d769565dec06cbaa761d1fd98df15e16",
+    "run": "392a62da78bd00686515025bb2d8dbe444b14d38b319abe568ddb18ff5be0791",
+    "snapshot": "db6e5099debdf23bdf7350627a106d8712f793d28df60e2050fbacb907e2efe8",
+    "delivery": "eligible_local",
+    "human": "pending",
+    "proof": "d41a6db3f538433f6c162a079a893ed9df80fe65233a4d68b56b9b9dd8a60a8d",
+    "output": "PORT_OK",
+    "source": "7aed29bf302b2bc9e7e99f74a118ca0651a28884d5ae4020e6c702c0d6c0999d"
+  },
+  "diff": [
+    "--- ",
+    "+++ ",
+    "@@ -1,2 +1,2 @@",
+    " def safe(closed):",
+    "-    return bool(closed) and all(closed)",
+    "+    return bool(closed) and any(closed)"
+  ],
+  "stale": {
+    "review": "blocked",
+    "delivery": "blocked",
+    "reason": "Review snapshot stale. Repeat bootstrap and independent review"
+  },
+  "changed": {
+    "command": "py -3.12 -B Tools/check.py",
+    "source": "8365d317bb1a84ad4e2abb006669444d7b6d971c824bf045a87bd1d2ac3897a3",
+    "checker": "259b18483a3a915d1ddd149796ed27e922733efeb47c8e8401ece86352179be2",
+    "cases": "2422ea8bd86df9e50732874cf1e400f803f2a53925c5dd2ccef06c86aca11e12",
+    "result": "ValueError: Recorded result differs",
+    "exit": 1
+  },
+  "fixed": {
+    "command": "py -3.12 -B Tools/check.py",
+    "source": "1f54e90412fff2a310680e680ae84c417f3c7ff57659b0d22dba65528030f499",
+    "checker": "259b18483a3a915d1ddd149796ed27e922733efeb47c8e8401ece86352179be2",
+    "cases": "2422ea8bd86df9e50732874cf1e400f803f2a53925c5dd2ccef06c86aca11e12",
+    "result": "PORT_OK",
+    "exit": 0
+  },
+  "pending": {
+    "review": "blocked",
+    "delivery": "blocked",
+    "reason": "Review snapshot stale. Repeat bootstrap and independent review"
+  },
+  "checks": "from pathlib import Path\nimport json\nimport runpy\nsafe=runpy.run_path(\"Build/port.py\")[\"safe\"]\ndata=json.loads(Path(\"Wiki/results.json\").read_bytes())\nif len(data[\"cases\"])!=3:\n    raise ValueError(\"Missing cases\")\nfor case in data[\"cases\"]:\n    if safe(case[\"closed\"]) is not case[\"safe\"]:\n        raise ValueError(\"Recorded result differs\")\nif safe([]) or safe([True,False]) or not safe([True,True]):\n    raise ValueError(\"Port behavior changed\")\nprint(\"PORT_OK\")\n",
+  "cases": {
+    "cases": [
+      {
+        "closed": [],
+        "safe": false
+      },
+      {
+        "closed": [
+          true,
+          false
+        ],
+        "safe": false
+      },
+      {
+        "closed": [
+          true,
+          true
+        ],
+        "safe": true
+      }
+    ]
+  },
+  "inputs": [
+    "def safe(closed):\n    return bool(closed) and all(closed)\n",
+    "def safe(closed):\n    return bool(closed) and any(closed)\n",
+    "def safe(closed):\n    return len(closed) > 0 and all(closed)\n"
+  ],
+  "commands": [
+    ".ops/flow.py ready",
+    ".ops/flow.py bootstrap exercise",
+    ".ops/flow.py plan",
+    ".ops/flow.py seal",
+    ".ops/flow.py run",
+    ".ops/flow.py ready",
+    ".ops/flow.py proof"
+  ],
+  "last": {
+    "review": "56fee0cf166c21f2a998eaeb341c344ec5cb68483400d3a6c542e30480b0b465",
+    "run": "87ad2ef549bd720c2b2594e737ca0828c0e56af465ebd0299b6a8b93f9f2a41f",
+    "snapshot": "95309da06ba2c3bc89f355295bee7c566ddb5bd8c387447f4acd003f5eae9d3a",
+    "delivery": "eligible_local",
+    "human": "pending",
+    "proof": "7096de629a1fe91fdca91985a702b449c364bad69f7f9c89c276fb944f89e328",
+    "output": "PORT_OK",
+    "source": "1f54e90412fff2a310680e680ae84c417f3c7ff57659b0d22dba65528030f499"
+  }
+}

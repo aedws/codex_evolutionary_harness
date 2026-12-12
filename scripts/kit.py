@@ -63,6 +63,7 @@ PUBLIC_FILES = (
     'seed-manifest.json',
     'standards/README.md',
     'standards/audit.py',
+    'standards/manual.py',
     'standards/common.css',
     'standards/delivery.py',
     'standards/install.html',
@@ -92,7 +93,7 @@ OPTIONAL = (
     "Work/projection.json", "Work/runs.jsonl", "Work/agents.jsonl", "Work/field.py",
     "journey/evidence/2.5/verified.json", "journey/panel.html", "journey/reference.json",
 )
-WIKI_FILES = ("index.html", "objects.html", "common.css", "summary.json")
+WIKI_FILES = ("index.html", "objects.html", "common.css", "summary.json", "observations.json")
 PUBLIC_TYPES = {".py", ".md", ".html", ".css", ".json", ".txt", ".js", ".svg",
                 ".webp", ".png", ".jpg", ".jpeg", ".gif", ".ogg", ".wav", ".mp3", ".pdf"}
 

@@ -195,7 +195,8 @@ def with_delivery(payload: dict[str, bytes]) -> dict[str, bytes]:
         extras[".delivery/" + name] = path.read_bytes()
     extras[".delivery/files.json"] = encoded({name: sha(data) for name, data in extras.items()})
     for name in ("records.py","agent.py","start.py","flow.py","views.py","README.md","audit.py","attest.py","wiki_lean.py","install_lean.py","Wiki.lean","manual.py","nodes.py","node-map.css","node-map.js","atlas.py","identity.py","readiness.py"):
-        path = ROOT / ("standards" if name == "audit.py" else "ops") / name
+        # The installation carries the reviewed project contract, independently of the public front page.
+        path = ROOT / ("standards" if name in ("audit.py", "manual.py") else "ops") / name
         no_links(path)
         extras[".ops/" + name] = path.read_bytes()
     extras[".ops/files.json"] = encoded({k:sha(v) for k,v in extras.items() if k.startswith(".ops/")})

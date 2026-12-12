@@ -4,7 +4,7 @@
   "kind": "harness",
   "node_view": "object-map-v1",
   "title": "하네스 3.0",
-  "headline": "한 수를 되돌리면 무엇이 달라지나요?",
+  "headline": "검사를 마친 뒤 코드가 바뀌어도 인도할 수 있을까요?",
   "purpose": "요청을 계약에 연결하고 실제 입력과 출력, 근거를 검증합니다.",
   "boundary": "단일 로컬 CLI · 공개 사본은 원본의 실행 권한을 이전하지 않습니다.",
   "limit": "사람의 수락·사용률·임의 의존성 자동 발견은 미확인입니다.",
@@ -44,7 +44,7 @@
     "Work/suite.py"
   ],
   "required_jobs": [
-    "READ-EDGE"
+    "READ-STORY"
   ],
   "command": "py -3.12 -B ops/flow.py",
   "guide": "#start",
@@ -73,7 +73,11 @@
         "Demo/record.json",
         "demo.py",
         "assets/walk.gif",
-        "journey/cli.py"
+        "journey/cli.py",
+        "Wiki/observations.json",
+        "assets/change.gif",
+        "assets/change.png",
+        "journey/compare.py"
       ]
     }
   },
@@ -82,11 +86,11 @@
       "id": "REQ",
       "type": "Requirement",
       "title": "첫 실행",
-      "purpose": "연료가 없어도 되돌릴 수 있나요?",
+      "purpose": "검사를 마친 뒤 코드가 바뀌어도 인도할 수 있을까요?",
       "source": "README.md",
-      "criteria": "입력·복원·예외가 한 화면에 표시됩니다.",
+      "criteria": "같은 입력으로 검사하고 새 검토가 필요한 이유를 확인합니다.",
       "owner": "GPT 메인",
-      "next": "py -3.12 -B demo.py",
+      "next": "py -3.12 -B journey/compare.py",
       "limit": "실제 이해도는 미측정입니다.",
       "tests": [
         "TEST-CORE",
@@ -117,12 +121,12 @@
       "id": "DEC",
       "type": "Decision",
       "title": "미지 영역",
-      "purpose": "표시만으로 복구를 예측할 수 있나요?",
-      "source": "Demo/Wiki/trace.json",
-      "criteria": "입항·이력·연료를 별도로 대조합니다.",
+      "purpose": "검토받은 코드와 현재 코드가 같은가요?",
+      "source": "Wiki/observations.json",
+      "criteria": "지난 검사와 현재 파일의 지문을 대조합니다.",
       "owner": "GPT 메인",
-      "next": "DADAZZ와 DWSAZZ를 비교하세요.",
-      "limit": "이력 누락은 UNKNOWN입니다.",
+      "next": "py -3.12 -B journey/compare.py",
+      "limit": "기록 밖의 변경과 검토자의 신원은 미확인입니다.",
       "tests": [
         "TEST-FIELD"
       ],
@@ -133,18 +137,18 @@
     {
       "id": "MOD",
       "type": "Module",
-      "title": "한 수 되돌리기",
-      "purpose": "어떤 상태가 돌아오나요?",
-      "source": "Demo/Build/rescue.py",
-      "criteria": "입항 전 기록이 있으면 위치·부표·연료를 복원합니다.",
+      "title": "검사와 인도 판단",
+      "purpose": "코드가 바뀐 뒤 무엇을 다시 확인하나요?",
+      "source": "journey/compare.py",
+      "criteria": "변경을 감지하고 수정본의 독립 검토와 검사를 구분합니다.",
       "owner": "GPT 메인",
-      "next": "py -3.12 -B demo.py --wiki",
-      "limit": "입항 후와 이력 없음에서는 유지합니다.",
+      "next": "py -3.12 -B journey/compare.py",
+      "limit": "공개 재실행은 당시의 검토 권한을 이전하지 않습니다.",
       "tests": [
         "TEST-FIELD"
       ],
       "aliases": [
-        "한 수 되돌리기"
+        "수문 코드"
       ]
     },
     {
@@ -167,12 +171,12 @@
     {
       "id": "TEST-FIELD",
       "type": "Test",
-      "title": "독립 프로젝트",
-      "purpose": "변경 전후와 입력 이력은 어떻게 확인하나요?",
+      "title": "실행 기록 대조",
+      "purpose": "같은 검사를 양쪽에서 실행했나요?",
       "source": "Work/field.py",
       "criteria": "실제 제품 검사와 예제 파일을 대조합니다.",
       "owner": "GPT 메인",
-      "next": "py -3.12 -B demo.py --check",
+      "next": "py -3.12 -B journey/compare.py",
       "limit": "다른 입력의 성공은 보장하지 않습니다.",
       "tests": [
         "TEST-FIELD"
@@ -329,11 +333,11 @@
       "id": "V30",
       "type": "Module",
       "title": "3.0 · 독립 재현",
-      "purpose": "실제 입력과 복원 기록을 대조합니다.",
-      "source": "demo.py",
+      "purpose": "실제 변경과 검사 기록을 대조합니다.",
+      "source": "journey/compare.py",
       "criteria": "필수 정보와 복구 경로를 유지합니다.",
       "owner": "GPT 메인",
-      "next": "py -3.12 -B demo.py",
+      "next": "py -3.12 -B journey/compare.py",
       "limit": "과거 검토 자료는 내부에서 보존합니다.",
       "tests": [
         "TEST-CORE",
@@ -461,12 +465,12 @@
     ]
   ],
   "guides": {
-    "REQ": "#start",
+    "REQ": "#compare",
     "TASK": "#flow",
-    "DEC": "#flow",
-    "MOD": "#flow",
+    "DEC": "#compare",
+    "MOD": "#compare",
     "TEST-CORE": "#flow",
-    "TEST-FIELD": "#flow",
+    "TEST-FIELD": "#compare",
     "REL": "#flow",
     "V21": "#flow",
     "V22": "#flow",
@@ -475,7 +479,7 @@
     "V25": "#flow",
     "V26": "#flow",
     "V26R": "#flow",
-    "V30": "#flow",
+    "V30": "#compare",
     "BASIS": "#boundary"
   },
   "roles": [
@@ -494,7 +498,7 @@
   ],
   "topics": [
     [
-      "연료가 없어도 되돌릴 수 있나요?",
+      "검사를 마친 뒤 코드가 바뀌어도 인도할 수 있을까요?",
       "첫 실행",
       "REQ"
     ],
@@ -504,13 +508,13 @@
       "TASK"
     ],
     [
-      "표시만으로 복구를 예측할 수 있나요?",
+      "검토받은 코드와 현재 코드가 같은가요?",
       "미지 영역",
       "DEC"
     ],
     [
-      "어떤 상태가 돌아오나요?",
-      "한 수 되돌리기",
+      "코드가 바뀐 뒤 무엇을 다시 확인하나요?",
+      "검사와 인도 판단",
       "MOD"
     ],
     [
@@ -519,8 +523,8 @@
       "TEST-CORE"
     ],
     [
-      "변경 전후와 입력 이력은 어떻게 확인하나요?",
-      "독립 프로젝트",
+      "같은 검사를 양쪽에서 실행했나요?",
+      "실행 기록 대조",
       "TEST-FIELD"
     ],
     [
@@ -564,7 +568,7 @@
       "V26R"
     ],
     [
-      "실제 입력과 복원 기록을 대조합니다.",
+      "실제 변경과 검사 기록을 대조합니다.",
       "3.0 · 독립 재현",
       "V30"
     ]
@@ -641,6 +645,87 @@
           "read"
         ],
         "label": "3.0에서 답을 찾기까지 {value}행입니다."
+      },
+      {
+        "id": "sample-count",
+        "test": "TEST-FIELD",
+        "file": "Wiki/observations.json",
+        "path": [
+          "cases",
+          "cases",
+          "$length"
+        ],
+        "label": "같은 검사에 쓴 입력은 {value}가지입니다."
+      },
+      {
+        "id": "revision-count",
+        "test": "TEST-FIELD",
+        "file": "Wiki/observations.json",
+        "path": [
+          "inputs",
+          "$length"
+        ],
+        "label": "비교한 코드의 버전은 최초본과 변경본, 수정본을 합쳐 {value}개입니다."
+      },
+      {
+        "id": "failed-check",
+        "test": "TEST-FIELD",
+        "file": "Wiki/observations.json",
+        "path": [
+          "changed",
+          "exit"
+        ],
+        "label": "변경본 검사에서 나온 종료 코드는 {value}입니다."
+      },
+      {
+        "id": "decision-first",
+        "test": "TEST-FIELD",
+        "file": "Wiki/observations.json",
+        "path": [
+          "first",
+          "delivery"
+        ],
+        "label": "최초 검사 후의 로컬 인도 상태는 {value}입니다."
+      },
+      {
+        "id": "decision-stale",
+        "test": "TEST-FIELD",
+        "file": "Wiki/observations.json",
+        "path": [
+          "stale",
+          "delivery"
+        ],
+        "label": "코드 변경 직후의 로컬 인도 상태는 {value}입니다."
+      },
+      {
+        "id": "decision-pending",
+        "test": "TEST-FIELD",
+        "file": "Wiki/observations.json",
+        "path": [
+          "pending",
+          "delivery"
+        ],
+        "label": "수정 후 새 검토 전의 로컬 인도 상태는 {value}입니다."
+      },
+      {
+        "id": "decision-last",
+        "test": "TEST-FIELD",
+        "file": "Wiki/observations.json",
+        "path": [
+          "last",
+          "delivery"
+        ],
+        "label": "새 검토와 검사 후의 로컬 인도 상태는 {value}입니다."
+      },
+      {
+        "id": "human-review",
+        "test": "TEST-FIELD",
+        "file": "Wiki/observations.json",
+        "path": [
+          "last",
+          "human"
+        ],
+        "label": "수정본에 대한 사람의 수락 상태는 {value}입니다."
       }
     ],
     "sums": [],
@@ -748,6 +833,78 @@
         "id": "newread",
         "subject": "newread",
         "value": 7,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "sample-count",
+        "subject": "sample-count",
+        "value": 3,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "revision-count",
+        "subject": "revision-count",
+        "value": 3,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "failed-check",
+        "subject": "failed-check",
+        "value": 1,
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "decision-first",
+        "subject": "decision-first",
+        "value": "eligible_local",
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "decision-stale",
+        "subject": "decision-stale",
+        "value": "blocked",
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "decision-pending",
+        "subject": "decision-pending",
+        "value": "blocked",
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "decision-last",
+        "subject": "decision-last",
+        "value": "eligible_local",
+        "after": [
+          "test/TEST-FIELD"
+        ],
+        "inline": true
+      },
+      {
+        "id": "human-review",
+        "subject": "human-review",
+        "value": "pending",
         "after": [
           "test/TEST-FIELD"
         ],

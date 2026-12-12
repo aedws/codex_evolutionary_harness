@@ -17,12 +17,12 @@ FORMATS={
     "modules":"하네스의 회귀 검사 대상은 테스트 모듈 {v}개입니다.",
     "tests":"현재 버전의 필수 회귀 검사는 {v}건입니다.",
     "theorems":"Lean은 동일한 입력에 대해 정리 {v}개를 검사합니다.",
-    "undo-fuel":"연료가 소진된 뒤 DADAZ의 마지막 입력으로 돌아오는 연료는 {v}입니다.",
-    "undo-buoys":"DZ 뒤 남은 부표는 {v}개입니다.",
-    "examples":"개인 개발 프로젝트에서 재실행하는 입력 순서는 {v}종입니다.",
+    "sample-count":"같은 검사에 쓴 입력은 {v}가지입니다.",
+    "revision-count":"비교한 코드의 버전은 최초본과 변경본, 수정본을 합쳐 {v}개입니다.",
+    "failed-check":"변경본 검사에서 나온 종료 코드는 {v}입니다.",
     "criteria":"후속 승급 전에 따로 판정한 위험은 {v}가지입니다.",
     "draft":"초안으로 인도할 수 {v}.",
-    "adoption":"격리 시험이 끝나면 게임에 자동으로 적용되는 변경은 {v}.",
+    "adoption":"격리 시험이 끝나면 기존 프로젝트에 자동으로 적용되는 변경은 {v}.",
 }
 VERSIONS={"edition","seed","lean"}
 # All keys here are also subjects in the wiki. No separate truth table for the README.
@@ -46,13 +46,12 @@ def observations(root,p,version,theorems,raw):
            and x.arg in ("automatic_project_adoption","project_adoption")]
     require(flags==[False,False],"Review the new adoption policy")
     wiki=root/"Wiki" if (root/"Wiki").is_dir() else root.parent/"Wiki"
-    data=json.loads(safe(root,"Demo/Wiki/trace.json").read_bytes())
-    samples=data["samples"]
+    record=json.loads(safe(wiki,"observations.json").read_bytes())
     summary=json.loads(safe(wiki,"summary.json").read_bytes())
-    games={"undo-fuel":samples["DADAZ"][-1]["fuel"],"undo-buoys":len(samples["DZ"][-1]["buoys"]),
-           "examples":len(samples),"criteria":len(summary["requirements"])}
-    games["node-view"]=p["node_view"]
-    return dict(**games,edition=p["title"].split()[-1],seed=seed["distribution_version"],
+    example={"sample-count":len(record["cases"]["cases"]),"revision-count":len(record["inputs"]),
+             "failed-check":record["changed"]["exit"],"criteria":len(summary["requirements"]),
+             "node-view":p["node_view"]}
+    return dict(**example,edition=p["title"].split()[-1],seed=seed["distribution_version"],
                 contract=seed["contract_version"],files=len(seed["files"]),lean=version,
                 families=len({o["type"] for o in p["objects"]}),modules=len(definitions[0]),
                 tests=count,theorems=len(theorems),draft="없습니다",adoption="없습니다" if not any(flags) else "있습니다")
@@ -125,18 +124,18 @@ def extend(root,p,version,theorems,raw,inputs,rules,steps,scope):
         rules["cli/"+stage]=("called",prior)
         actual="cli/"+actions[i]
         steps.append((actual,actual,"called",["verified"] if i==0 else ["cli/"+actions[i-1]]))
-    replay=json.loads(safe(root,"Demo/Wiki/trace.json").read_bytes())["samples"]
-    for keys,shown in (("DZ","D Z"),("DADAZ","D A D A Z"),("DWAZ","D W A Z"),("Z","Z")):
-        pos=replay[keys][-1]
-        actual=" · ".join([{"safe":"입항 완료","sail":"항해 중"}[pos["state"]],"연료 "+str(pos["fuel"]),
-                         "부표 "+str(len(pos["buoys"]))])
-        prefix="| `"+shown+"` | "
+    wiki=root/"Wiki" if (root/"Wiki").is_dir() else root.parent/"Wiki"
+    replay=json.loads(safe(wiki,"observations.json").read_bytes())
+    sequence=[["first","최초 검사 후"],["stale","코드 변경 직후"],["pending","수정 후 새 검토 전"],["last","새 검토와 검사 후"]]
+    for key,shown in sequence:
+        prefix="| "+shown+" | `"
         found=[x for x in text.splitlines() if x.startswith(prefix)]
-        require(len(found)==1 and found[0].endswith(" |"),"Missing or duplicate example")
-        label="trace/"+keys
-        rules[label]=(actual,["verified"])
-        steps.append((label,label,found[0][len(prefix):-2],["verified"]))
-    require(text.count("\npy -3.12 -B demo.py\n")==1 and
-            all(safe(root,name).is_file() for name in ("demo.py","assets/cover.png","assets/walk.gif","Demo/record.json")),
+        require(len(found)==1 and found[0].endswith("` |"),"Missing or duplicate example")
+        label="trace/"+key
+        rules[label]=(replay[key]["delivery"],["verified"])
+        steps.append((label,label,found[0][len(prefix):-3],["verified"]))
+    require(text.count("\npy -3.12 -B journey/compare.py\n")==1 and
+            all(safe(root,name).is_file() for name in ("journey/compare.py","assets/cover.png",
+                "assets/change.gif","assets/change.png","assets/harness.png")),
             "Missing first-run route")
     return {"sha256":digest(data),"sentences":rows,"workflow":actions}
