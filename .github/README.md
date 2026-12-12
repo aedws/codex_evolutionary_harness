@@ -16,7 +16,7 @@ Codex Evolutionary Harness는 코딩 에이전트의 작업을 관리하고, 개
 
 **View to OOP**　사람은 목적에 맞는 기능을 고르고 관계를 따라가며 이해할 깊이를 선택합니다. 노드를 펼치면 입력과 결과, 다른 기능과 함께 쓸 조건, 예외와 미확인 영역을 볼 수 있습니다.
 
-**Set up to DOP**　하네스는 원본 파일과 실행 기록, 검사 결과로 상태를 다시 계산합니다. 마지막 검사 뒤 파일이 달라졌다면 무엇이 바뀌었는지 보여 주고 새 검사가 끝날 때까지 인도를 보류합니다.
+**Set up to DOP**　하네스는 원본 파일과 실행 기록, 검사 결과로 상태를 다시 계산합니다. 마지막 검사 뒤 검토에 등록한 파일이 달라졌다면 무엇이 바뀌었는지 보여 주고 새 검사가 끝날 때까지 인도를 보류합니다.
 
 [설계 문서 5절](https://github.com/aedws/codex_evolutionary_harness/blob/6b978ebd7d0be205634b5609e18f0b95f86f9dde/docs/rfcs/RFC-0002-hierarchical-evolutionary-architecture.md#5-검증-가능한-블랙박스) · [원본 계약 7절](https://github.com/aedws/codex_evolutionary_harness/blob/6b978ebd7d0be205634b5609e18f0b95f86f9dde/seed/docs/harness/contract.md#7-verifiable-black-boxes)
 
@@ -25,7 +25,7 @@ Codex Evolutionary Harness는 코딩 에이전트의 작업을 관리하고, 개
 <details>
 <summary><strong>0.7.0에서 출발한 17개 대원칙 · G01–G17</strong></summary>
 
-[최초 목표 원문](https://github.com/aedws/codex_evolutionary_harness/blob/6b978ebd7d0be205634b5609e18f0b95f86f9dde/docs/requirements/HARNESS-GOALS.md#L30-L50)의 순서와 문구를 유지했습니다. 아래 표는 설계 목표입니다. 구현과 시험 범위는 [검증 기록](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/Wiki/index.html)에서 따로 확인하세요.
+[최초 목표 원문](https://github.com/aedws/codex_evolutionary_harness/blob/6b978ebd7d0be205634b5609e18f0b95f86f9dde/docs/requirements/HARNESS-GOALS.md#L30-L50)의 순서와 문구를 유지했습니다. 아래 표는 설계 목표입니다. 구현과 시험 범위는 [검증 기록](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/Wiki/index.html)에서 따로 확인하세요.
 
 | ID | 사용자 원칙 | 최소 계약에 요구되는 결과 |
 |---|---|---|
@@ -51,11 +51,11 @@ Codex Evolutionary Harness는 코딩 에이전트의 작업을 관리하고, 개
 
 지난 검사 뒤 바뀐 파일과 다음 행동을 한 번에 확인하세요. 검사가 멈춘 동안에도 권한과 입력이 확인되면 노드를 읽고 새 기능을 제안할 수 있습니다.
 
-![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.5](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/assets/cover.png)
+![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.5](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/e9f60d5380333f3e247d9d0995d89f9d77af63a9/assets/cover.png)
 
 **3.5 검증 후보**　·　[3.4 확정판](https://github.com/aedws/codex_evolutionary_harness/tree/release/3.4)
 
-[3.5 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc.zip)　·　[시연 코드](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/journey/names.py)　·　[내 프로젝트에 연결하기](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/ops/README.md)
+[3.5 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/e9f60d5380333f3e247d9d0995d89f9d77af63a9.zip)　·　[시연 코드](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/journey/names.py)　·　[내 프로젝트에 연결하기](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/ops/README.md)
 
 ### AI에게 간단한 수정을 부탁했습니다.
 
@@ -105,9 +105,9 @@ AI는 수정을 마쳤다고 답했습니다. 그런데 문득 궁금해졌습�
 
 기존 코드로는 새 검사가 실패했습니다. 에이전트가 이름을 처리하는 부분을 고친 뒤 같은 검사를 다시 실행했습니다.
 
-![회원 명단의 이름에 남은 공백을 정리하고 같은 행의 도시 값을 확인하는 과정. 두 경로 모두 검사하고, 하네스에서는 명단 노드에 연결된 조건과 미확인 범위를 펼칩니다.](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/assets/decision.gif)
+![회원 명단의 이름에 남은 공백을 정리하고 같은 행의 도시 값을 확인하는 과정. 두 경로 모두 검사하고, 하네스에서는 명단 노드에 연결된 조건과 미확인 범위를 펼칩니다.](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/e9f60d5380333f3e247d9d0995d89f9d77af63a9/assets/decision.gif)
 
-[정지 화면](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/assets/decision.png)　·　[명단을 내보낸 실제 값과 검사 기록](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/Wiki/names.json)　·　[검증 위키](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/Wiki/index.html)
+[정지 화면](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/e9f60d5380333f3e247d9d0995d89f9d77af63a9/assets/decision.png)　·　[명단을 내보낸 실제 값과 검사 기록](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/Wiki/names.json)　·　[검증 위키](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/Wiki/index.html)
 
 두 경로 모두 같은 코드와 입력을 검사했습니다. 직접 확인할 때는 코드와 결과 파일을 열어 도시 값이 같은지 대조했습니다. 하네스를 연결하면 **명단 노드에서 어떤 조건으로 검사했는지 찾아보고**, 더 궁금할 때만 입력과 구현까지 내려갈 수 있습니다.
 
@@ -138,7 +138,7 @@ for row in rows:
 <details>
 <summary><strong>기존 기능도 그대로인가요?</strong>　·　검사와 한계</summary>
 
-명단 검사에 쓴 입력은 9가지입니다. 기존 여섯 가지에 공백이 섞인 행, 공백뿐인 이름, 이름 열이 없는 명단을 더했습니다. 형식이 틀린 행을 거절하는지도 확인했습니다. [입력과 예상 결과](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/journey/names.py)를 확인할 수 있습니다.
+명단 검사에 쓴 입력은 9가지입니다. 기존 여섯 가지에 공백이 섞인 행, 공백뿐인 이름, 이름 열이 없는 명단을 더했습니다. 형식이 틀린 행을 거절하는지도 확인했습니다. [입력과 예상 결과](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/journey/names.py)를 확인할 수 있습니다.
 
 이전 구현은 `Unexpected conversion`으로 실패했고, 변경한 구현은 `EXPORT_OK`를 출력했습니다. 하네스는 검사한 코드와 위키에 표시한 근거가 같은 판인지 대조합니다. 이 시연은 검토 절차를 격리 사본에서 모의로 실행했습니다. 실제 사용자의 수락은 아직 확인하지 않았습니다.
 
@@ -169,7 +169,7 @@ py -3.12 -B journey/cli.py summary MOD --project ../Example/Names
 
 내보내기 코드와 그 코드를 검사하는 파일을 함께 고쳤다고 해 보세요. 예전 통과 기록은 어디까지 믿을 수 있을까요?
 
-**두 파일을 모두 검토하기 전에는 인도를 보류합니다.** 이제 `now`에서 마지막 검토 이후 달라진 등록 파일과 다음 행동을 함께 봅니다. [실제 변경 기록](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/Wiki/scope.json)을 열어 보세요.
+**두 파일을 모두 검토하기 전에는 인도를 보류합니다.** 이제 `now`에서 마지막 검토 이후 달라진 등록 파일과 다음 행동을 함께 봅니다. [실제 변경 기록](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/Wiki/scope.json)을 열어 보세요.
 
 <details>
 <summary><strong>어떤 파일을 다시 검토해야 하나요?</strong></summary>
@@ -195,7 +195,7 @@ py -3.12 -B journey/cli.py summary MOD --project ../Example/Names
 py -3.12 -B journey/start.py --project ../MyProject
 ```
 
-프로젝트 폴더에는 설치한 검사 도구가 있습니다. 예를 들어 `.ops/flow.py ready`는 프로젝트 폴더에서 씁니다. 아래 `journey/cli.py` 명령은 이 배포판의 하네스 폴더에서 실행하세요. 예전에 동봉한 도구는 같은 버전 이름이라도 지원하는 명령이 다를 수 있습니다. [명령 확인 방법](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/journey/start.py)을 펼쳐 보면 어떤 파일을 대조하는지 알 수 있습니다.
+프로젝트 폴더에는 설치한 검사 도구가 있습니다. 예를 들어 `.ops/flow.py ready`는 프로젝트 폴더에서 씁니다. 아래 `journey/cli.py` 명령은 이 배포판의 하네스 폴더에서 실행하세요. 예전에 동봉한 도구는 같은 버전 이름이라도 지원하는 명령이 다를 수 있습니다. [명령 확인 방법](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/journey/start.py)을 펼쳐 보면 어떤 파일을 대조하는지 알 수 있습니다.
 
 코딩 에이전트에 요청을 전달하고 검사할 조건과 접근 범위를 먼저 정합니다. 하네스는 명령줄(CLI)에서 동작합니다. 에이전트와 대화하는 동안 하네스가 남기는 기록을 위키에서도 따라갈 수 있습니다.
 
@@ -211,7 +211,7 @@ py -3.12 -B journey/cli.py now MOD --project ../MyProject
 <details>
 <summary>이전 비교 시험의 실제 판정 펼치기</summary>
 
-다음은 명단을 정리하기 전의 내보내기 기능으로 실행한 **별도 시험**입니다. 같은 동작을 다른 방식으로 쓰면서 파일 지문이 `99c76e70d3d0`에서 `651623172d43`으로 바뀌었습니다. 모의 검토와 재검사 과정을 [기록](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/Wiki/change.json)에서 읽을 수 있습니다.
+다음은 명단을 정리하기 전의 내보내기 기능으로 실행한 **별도 시험**입니다. 같은 동작을 다른 방식으로 쓰면서 파일 지문이 `99c76e70d3d0`에서 `651623172d43`으로 바뀌었습니다. 모의 검토와 재검사 과정을 [기록](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/Wiki/change.json)에서 읽을 수 있습니다.
 
 <!-- lean:sample-count -->
 내보내기 검사에 쓴 입력은 6가지입니다.
@@ -240,7 +240,7 @@ py -3.12 -B journey/now.py
 <details>
 <summary><strong>화면은 똑같은데 되돌리기 결과가 다르다면?</strong></summary>
 
-편집기에서 ‘초안 → 완료’와 ‘교정 → 완료’를 각각 실행했습니다. 되돌리기를 한 번 하면 첫 문서는 초안으로, 둘째는 교정으로 돌아옵니다. 이력이 비어 있는 경우와 기록을 관측하지 못한 경우도 구분합니다. [확인한 사건과 한계](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/Wiki/history.json)를 펼치거나 아래 명령을 실행하세요.
+편집기에서 ‘초안 → 완료’와 ‘교정 → 완료’를 각각 실행했습니다. 되돌리기를 한 번 하면 첫 문서는 초안으로, 둘째는 교정으로 돌아옵니다. 이력이 비어 있는 경우와 기록을 관측하지 못한 경우도 구분합니다. [확인한 사건과 한계](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/Wiki/history.json)를 펼치거나 아래 명령을 실행하세요.
 
 ```powershell
 py -3.12 -B journey/history_view.py
@@ -264,7 +264,7 @@ AI도 실수하고 AI의 작업을 관리하는 하네스도 실수합니다. �
 <details>
 <summary><strong>사용자에게는 언제, 무엇을 묻나요?</strong></summary>
 
-검증을 마친 후보마다 이전판과 새 화면, 대표 명령과 노드를 한 번 함께 보여 드립니다. 사용자가 이해하는 데 든 노력이 줄었다고 답해야 이 조건이 충족됩니다. 답이 없거나 판단하기 어려우면 후보의 승격만 보류합니다. 기존 기능과 개선 작업은 계속 쓸 수 있습니다. [승격 절차](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/promotion/README.md)에서 확인 범위를 읽을 수 있습니다.
+검증을 마친 후보마다 이전판과 새 화면, 대표 명령과 노드를 한 번 함께 보여 드립니다. 사용자가 이해하는 데 든 노력이 줄었다고 답해야 이 조건이 충족됩니다. 답이 없거나 판단하기 어려우면 후보의 승격만 보류합니다. 기존 기능과 개선 작업은 계속 쓸 수 있습니다. [승격 절차](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/promotion/README.md)에서 확인 범위를 읽을 수 있습니다.
 
 </details>
 
@@ -290,12 +290,12 @@ py -3.12 -B scripts/seed.py init --target ../MyProject
 
 검사나 검토가 보류된 뒤에는 `show`로 기능을 읽고 `impact`로 검사 범위를 찾으세요. `explore`에 새 ID를 쓰고 `--include`로 기존 노드를 하나 이상 지정하세요. 이어서 `--propose`, `--condition`, `--expect`, `--unknown`을 붙여 설계안을 만듭니다. 현재 결과는 미확인입니다. 제안은 실행 권한을 주지 않습니다. 격리된 사본에서 조건과 검사를 등록하고 새 검토를 받으세요.
 
-설치 계층은 2.0 규약을 유지합니다. 설치용 문서 검사기는 3.0 확정본을 보존하고, 이 페이지의 비교 기록은 배포 저장소에서 별도로 검사합니다. 이 공개판은 공통 스타일과 문서를 익명화해 설치 지문이 다릅니다. [설치 기준](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/installation.json)을 대조하세요. 하네스의 명령은 이 저장소 루트에서, 점으로 시작하는 `.ops`와 `.delivery` 명령은 프로젝트 루트에서 실행합니다.
+설치 계층은 2.0 규약을 유지합니다. 설치용 문서 검사기는 3.0 확정본을 보존하고, 이 페이지의 비교 기록은 배포 저장소에서 별도로 검사합니다. 이 공개판은 공통 스타일과 문서를 익명화해 설치 지문이 다릅니다. [설치 기준](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/installation.json)을 대조하세요. 하네스의 명령은 이 저장소 루트에서, 점으로 시작하는 `.ops`와 `.delivery` 명령은 프로젝트 루트에서 실행합니다.
 
 <details>
 <summary><strong>처음 설치한 프로젝트에서 검사하고 인도하기</strong></summary>
 
-프로젝트에서 `py -3.12 -B .delivery/delivery.py prepare`를 실행하세요. Build에 제품을, Tools에 검사기를, Wiki에 결과를 준비합니다. [시작 안내](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/ops/README.md)를 따라 `.ops/start.py`로 노드 계약을 만들고 접근 범위를 기록합니다. 격리 시험은 `bootstrap exercise`로 명시합니다. 실사용자의 결정을 대신할 수 없습니다.
+프로젝트에서 `py -3.12 -B .delivery/delivery.py prepare`를 실행하세요. Build에 제품을, Tools에 검사기를, Wiki에 결과를 준비합니다. [시작 안내](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/ops/README.md)를 따라 `.ops/start.py`로 노드 계약을 만들고 접근 범위를 기록합니다. 격리 시험은 `bootstrap exercise`로 명시합니다. 실사용자의 결정을 대신할 수 없습니다.
 
 다음은 작업 순서입니다. 초안 검토 후 초기 설정을 진행하고, **bootstrap 다음에 독립 독자의 검토를 완료**하세요. plan이 출력한 지문과 근거를 확인한 뒤 `검토한지문`을 실제 값으로 바꿉니다. 처음부터 한꺼번에 붙여 넣지 마세요.
 
@@ -357,22 +357,31 @@ py -3.12 -B journey/transfer.py ../MyProject ../FreshTrial
 
 </details>
 
+<details>
+<summary><strong>기존 프로젝트에 기능 설명이 빠져 있다면</strong></summary>
+
+먼저 설치한 폴더에서 `py -3.12 -B .ops/context.py query`로 읽기 작업에 필요한 지침을 확인하세요. 같은 대상과 범위에서 이미 받은 답을 다시 활용할 때는 출처와 유효 기간을 확인합니다. 외부 작업을 새로 시작하거나 사람의 수락이 필요할 때는 그 작업에 맞는 별도 근거가 필요합니다.
+
+현재 도구로 이전 형식의 계획을 열면 `py -3.12 -B .ops/start.py --features`로 원본을 바꾸지 않고 부족한 설명을 볼 수 있습니다. 기능별로 입력과 출력, 조건과 부작용, 예외, 복구 방법, 아직 모르는 부분을 채웁니다. 초안은 사람이 실제 동작과 대조해야 합니다. [이관 절차와 검토 순서](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/ops/README.md)에 따라 원본을 보관하고 독립 검토와 검사를 다시 진행하세요.
+
+</details>
+
 ## 명령이 위키에 남기까지
 
-![GPT 메인이 조건을 정하고 구현과 독립 검토를 배정한 뒤 결과와 위키를 대조하는 흐름](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/assets/harness.png)
+![GPT 메인이 조건을 정하고 구현과 독립 검토를 배정한 뒤 결과와 위키를 대조하는 흐름](https://raw.githubusercontent.com/aedws/codex_evolutionary_harness/e9f60d5380333f3e247d9d0995d89f9d77af63a9/assets/harness.png)
 
 - **View to OOP**에서 요구·작업·결정·모듈·검사·인도 노드를 따라갑니다. 각 노드의 명령과 입력·출력, 보장과 예외, 영향·부작용, 근거와 복구 방법을 읽습니다.
 - **Set up to DOP**에서는 실제 원본과 사건, 검사 결과로 현재 상태를 다시 계산합니다. 코드 내부를 몰라도 사용할 수 있는 범위와 아직 관측하지 못한 영역을 구분합니다.
 - **MUST**는 지켜야 하는 조건, **MAY**는 선택할 수 있는 행동, **MUST NOT**은 금지 행동입니다. **UNKNOWN**은 근거가 부족한 지식 상태입니다. 새 요구는 여러 노드를 연결한 제안으로 만들고, 사본에서 규칙을 수정해 반례를 재현한 다음 독립 검토를 받습니다.
 
-메인이 작업 권한과 파일을 정하고 구현과 교차 검토를 분리합니다. [에이전트 운영 절차](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/ops/README.md)의 배정·수신·회신·검토 기록이 근거를 연결합니다. 실제 에이전트 호출은 지원하는 호스트에서 이뤄집니다. 시연 명령은 에이전트를 호출하지 않습니다.
+메인이 작업 권한과 파일을 정하고 구현과 교차 검토를 분리합니다. [에이전트 운영 절차](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/ops/README.md)의 배정·수신·회신·검토 기록이 근거를 연결합니다. 실제 에이전트 호출은 지원하는 호스트에서 이뤄집니다. 시연 명령은 에이전트를 호출하지 않습니다.
 
 
 ## 검증 결과를 읽는 방법
 
 Lean은 문서에 적은 조건과 결론이 서로 맞는지 검사하는 증명 도구입니다. 실제 동작은 테스트로, 설명이 사람에게 자연스럽게 읽히는지는 별도 독자와 확인합니다.
 
-공개판은 `py -3.12 -B journey/certify.py`로 봉인한 원본과 위키, 회귀·예제 검사, 정상 경로와 거부·복구를 재대조합니다. 이미 신뢰하는 별도 자료에서 판 지문을 받았다면 같은 명령 뒤에 `--expect-snapshot`과 그 지문을 붙이세요. 다른 판이면 회귀 시험 전에 중단합니다. 과거 원본과의 교차 측정에는 내부 자료가 필요합니다. [문장별 확인 목록](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/Wiki/claims.json)에서 설명과 근거의 연결을 확인할 수 있습니다. [검증 위키](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/Wiki/index.html)와 [공개 규칙](https://github.com/aedws/codex_evolutionary_harness/blob/b57777e786f9de7ad914f2a9dbb88b09ea4ba1cc/AGENTS.md)을 참고하세요.
+공개판은 `py -3.12 -B journey/certify.py`로 봉인한 원본과 위키, 회귀·예제 검사, 정상 경로와 거부·복구를 재대조합니다. 이미 신뢰하는 별도 자료에서 판 지문을 받았다면 같은 명령 뒤에 `--expect-snapshot`과 그 지문을 붙이세요. 다른 판이면 회귀 시험 전에 중단합니다. 과거 원본과의 교차 측정에는 내부 자료가 필요합니다. [문장별 확인 목록](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/Wiki/claims.json)에서 설명과 근거의 연결을 확인할 수 있습니다. [검증 위키](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/Wiki/index.html)와 [공개 규칙](https://github.com/aedws/codex_evolutionary_harness/blob/e9f60d5380333f3e247d9d0995d89f9d77af63a9/AGENTS.md)을 참고하세요.
 
 <details>
 <summary><strong>Lean과 실제 실행이 확인한 범위</strong></summary>
