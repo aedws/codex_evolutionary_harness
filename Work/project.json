@@ -3,7 +3,7 @@
   "version": 1,
   "kind": "harness",
   "node_view": "object-map-v1",
-  "title": "하네스 3.5",
+  "title": "Evolutionary Harness 4.0",
   "headline": "View to OOP, Set up to DOP.",
   "purpose": "요청을 계약에 연결하고 실제 입력과 출력, 근거를 검증합니다.",
   "boundary": "단일 로컬 CLI · 공개 사본은 원본의 실행 권한을 이전하지 않습니다.",
@@ -44,10 +44,12 @@
     "Work/suite.py"
   ],
   "required_jobs": [
-    "FROLES",
-    "FFEATURE",
-    "FAUDIT",
-    "FREAD2"
+    "CLOSED-RANGE",
+    "FIX-E",
+    "FINAL-PAIR",
+    "LAST-SAMPLE",
+    "CLOSE-CODE",
+    "RECOVERY-READ"
   ],
   "command": "py -3.12 -B ops/flow.py",
   "guide": "#start",
@@ -111,7 +113,23 @@
         "promotion/independence.py",
         "promotion/studies.json",
         "Wiki/studies.json",
-        "ops/context.py"
+        "ops/context.py",
+        "Wiki/trial40.json",
+        "tests/audit40.json",
+        "tests/rate40.py",
+        "tests/test_numeric40.py",
+        "tests/test_agency40.py",
+        "tests/test_host40.py",
+        "journey/enter.py",
+        "journey/product40.py",
+        "journey/host40.js",
+        "tests/sealed40.json",
+        "tests/frozen40.json",
+        "tests/test_range40.py",
+        "tests/test_pair40.py",
+        "journey/cycle_table.py",
+        "journey/cycle_text.py",
+        "promotion/decision.py"
       ]
     }
   },
@@ -1140,6 +1158,79 @@
         "label": "책의 이동 이력 과제에서 기본판과 교체판, 확장판에서 기록한 실행은 {value}건입니다.",
         "file": "Wiki/studies.json",
         "test": "TEST-FIELD"
+      },
+      {
+        "id": "trialrows",
+        "test": "TEST-FIELD",
+        "file": "Wiki/trial40.json",
+        "path": [
+          "rows",
+          "$length"
+        ],
+        "label": "최종 독립 평가의 전체 문장 쌍은 {value}개입니다."
+      },
+      {
+        "id": "trialcorrect",
+        "test": "TEST-FIELD",
+        "file": "Wiki/trial40.json",
+        "path": [
+          "correct"
+        ],
+        "label": "정상과 복제, 미결 분류가 사전 정답과 일치한 쌍은 {value}개입니다."
+      },
+      {
+        "id": "trialpending",
+        "test": "TEST-FIELD",
+        "file": "Wiki/trial40.json",
+        "path": [
+          "pending"
+        ],
+        "label": "추가 대조를 위해 미결로 남긴 쌍은 {value}개입니다."
+      },
+      {
+        "id": "trialrejected",
+        "test": "TEST-FIELD",
+        "file": "Wiki/trial40.json",
+        "path": [
+          "rejected"
+        ],
+        "label": "정상을 복제로 거절한 쌍은 {value}개입니다."
+      },
+      {
+        "id": "trialallowed",
+        "test": "TEST-FIELD",
+        "file": "Wiki/trial40.json",
+        "path": [
+          "allowed"
+        ],
+        "label": "복제를 정상으로 허용한 쌍은 {value}개입니다."
+      },
+      {
+        "id": "trialwrong",
+        "test": "TEST-FIELD",
+        "file": "Wiki/trial40.json",
+        "path": [
+          "wrong"
+        ],
+        "label": "별도 발주 예제에서 십 단위로 주문량을 내림했을 때 틀린 행은 {value}개입니다."
+      },
+      {
+        "id": "trialunsafe",
+        "test": "TEST-FIELD",
+        "file": "Wiki/trial40.json",
+        "path": [
+          "unsafe"
+        ],
+        "label": "근거가 부족한데 정상으로 허용한 쌍은 {value}개입니다."
+      },
+      {
+        "id": "trialstock",
+        "test": "TEST-FIELD",
+        "file": "Wiki/trial40.json",
+        "path": [
+          "stock"
+        ],
+        "label": "발주 예제의 전체 재고 입력은 {value}행입니다."
       }
     ],
     "sums": [],
@@ -1436,6 +1527,78 @@
         "id": "sequenceobservations",
         "subject": "sequenceobservations",
         "value": 30,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "trialrows",
+        "subject": "trialrows",
+        "value": 24,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "trialcorrect",
+        "subject": "trialcorrect",
+        "value": 21,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "trialpending",
+        "subject": "trialpending",
+        "value": 11,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "trialrejected",
+        "subject": "trialrejected",
+        "value": 0,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "trialallowed",
+        "subject": "trialallowed",
+        "value": 0,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "trialunsafe",
+        "subject": "trialunsafe",
+        "value": 0,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "trialstock",
+        "subject": "trialstock",
+        "value": 10000,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
+      {
+        "id": "trialwrong",
+        "subject": "trialwrong",
+        "value": 4410,
         "inline": true,
         "after": [
           "test/TEST-FIELD"
@@ -2157,5 +2320,28 @@
       ],
       "card": "2b5472864e35bc6d544585f26b22e31ca0aea3aa4dcf21ba58fe51198d825202"
     }
-  }
+  },
+  "connections": [
+    [
+      "NAMES",
+      "CHANGES",
+      "convert",
+      "내보낸 표를 변경 파일로 추적하려면 경로와 이전 지문이 필요합니다.",
+      "비교 범위에 표를 등록하고 새 검토를 받으세요."
+    ],
+    [
+      "DEC",
+      "REL",
+      "blocked",
+      "미확인 결정은 인도 근거로 사용할 수 없습니다.",
+      "검사와 수락을 구분하고 누락된 근거를 확인하세요."
+    ],
+    [
+      "REQ",
+      "TASK",
+      "possible",
+      "첫 실행의 입력을 독립 검토에 제출할 수 있습니다.",
+      "검토 후에도 별도 실행이 필요합니다."
+    ]
+  ]
 }

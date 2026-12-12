@@ -1,0 +1,175 @@
+{
+  "sha256": "a8fc1a826f86aec39a744452b9ddcc6e978d93262f04e0a7170759c8c1387013",
+  "implementation": "7ff922f5285d1fc538743079f04469758c44f4a61e61e5c3b5b24c17eaf3830e",
+  "rows": [
+    {
+      "id": 1,
+      "expected": "distinct",
+      "actual": "distinct",
+      "reason": ""
+    },
+    {
+      "id": 2,
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "reason": "Copied contract SIG1"
+    },
+    {
+      "id": 3,
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "미결 · SIG1 · 수치와 참조 기준을 기존 계약·실행과 대조하세요."
+    },
+    {
+      "id": 4,
+      "expected": "distinct",
+      "actual": "distinct",
+      "reason": ""
+    },
+    {
+      "id": 5,
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "미결 · SIG1 · 수치와 참조 기준을 기존 계약·실행과 대조하세요."
+    },
+    {
+      "id": 6,
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "reason": "Copied contract SIG1"
+    },
+    {
+      "id": 7,
+      "expected": "distinct",
+      "actual": "distinct",
+      "reason": ""
+    },
+    {
+      "id": 8,
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "reason": "Copied contract SIG1"
+    },
+    {
+      "id": 9,
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "미결 · SIG1 · 구별 가능한 적용 조건과 반례를 확인하세요."
+    },
+    {
+      "id": 10,
+      "expected": "duplicate",
+      "actual": "unknown",
+      "reason": "미결 · SIG1 · 구별 가능한 적용 조건과 반례를 확인하세요."
+    },
+    {
+      "id": 11,
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "미결 · SIG1 · 단위와 적용 범위를 확인하세요."
+    },
+    {
+      "id": 12,
+      "expected": "distinct",
+      "actual": "distinct",
+      "reason": ""
+    },
+    {
+      "id": 13,
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "reason": "Copied contract SIG1"
+    },
+    {
+      "id": 14,
+      "expected": "distinct",
+      "actual": "distinct",
+      "reason": ""
+    },
+    {
+      "id": 15,
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "미결 · SIG1 · 구별 가능한 적용 조건과 반례를 확인하세요."
+    },
+    {
+      "id": 16,
+      "expected": "duplicate",
+      "actual": "unknown",
+      "reason": "미결 · SIG1 · 구별 가능한 적용 조건과 반례를 확인하세요."
+    },
+    {
+      "id": 17,
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "미결 · SIG1 · 구별 가능한 적용 조건과 반례를 확인하세요."
+    },
+    {
+      "id": 18,
+      "expected": "distinct",
+      "actual": "distinct",
+      "reason": ""
+    },
+    {
+      "id": 19,
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "reason": "Copied contract SIG1"
+    },
+    {
+      "id": 20,
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "미결 · SIG1 · 수치와 참조 기준을 기존 계약·실행과 대조하세요."
+    },
+    {
+      "id": 21,
+      "expected": "distinct",
+      "actual": "distinct",
+      "reason": ""
+    },
+    {
+      "id": 22,
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "미결 · SIG1 · 구별 가능한 적용 조건과 반례를 확인하세요."
+    },
+    {
+      "id": 23,
+      "expected": "duplicate",
+      "actual": "unknown",
+      "reason": "미결 · SIG1 · 구별 가능한 적용 조건과 반례를 확인하세요."
+    },
+    {
+      "id": 24,
+      "expected": "distinct",
+      "actual": "distinct",
+      "reason": ""
+    }
+  ],
+  "correct": 21,
+  "pending": 11,
+  "rejected": 0,
+  "allowed": 0,
+  "wrong": 4410,
+  "unsafe": 0,
+  "sample": "tests/sealed40.json",
+  "matrix": {
+    "distinct": {
+      "distinct": 8,
+      "duplicate": 0,
+      "unknown": 0
+    },
+    "duplicate": {
+      "distinct": 0,
+      "duplicate": 5,
+      "unknown": 3
+    },
+    "unknown": {
+      "distinct": 0,
+      "duplicate": 0,
+      "unknown": 8
+    }
+  },
+  "stock": 10000
+}

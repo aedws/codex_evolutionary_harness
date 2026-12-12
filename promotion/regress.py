@@ -1,7 +1,7 @@
 """Synthetic attacks and a positive re-registration. Never record synthetic consent."""
 from copy import deepcopy
 import json
-from agency import ROOT, NAMES, need, digest, bundle_digest, decode, scope, check, hashes, evaluate
+from agency import ROOT, NAMES, need, digest, bundle_digest, decode, scope, check, hashes, historical, trials_for_registry
 
 
 def encode(value):return json.dumps(value,ensure_ascii=False)
@@ -23,7 +23,7 @@ def renamed(files,authority):
 def controls():
     policy=decode((ROOT/"promotion/studies.json").read_bytes())
     data=decode((ROOT/"Wiki/studies.json").read_bytes())
-    tested=evaluate(data,policy)
+    tested=historical()
     import sys
     sys.path.insert(0,str(ROOT/"ops"))
     from context import read, routing, TOPICS, identity
@@ -44,12 +44,12 @@ def controls():
     h=bundle_digest()
     old,new=digest(b"test baseline"),digest(b"test candidate")
     rows={n:dict(contract=n,baseline=old,candidate=new,evidence=h,passed=True) for n in NAMES}
-    check(rows,old,new,h)
     rejected=[]
     def deny(tag,fn,*args):
         try:fn(*args)
         except (ValueError,TypeError,KeyError):rejected.append(tag)
         else:raise ValueError("Control accepted "+tag)
+    deny('missing E03',check,rows,old,new,h)
     for name in NAMES:
         for key,value in (("passed",False),("candidate",old),("baseline",new),("evidence",new),
                           ("contract","wrong"),("passed",1),(None,None)):
@@ -88,7 +88,7 @@ def controls():
             deny("rehashed "+op,scope,bad,dict(task,hashes=hashes(bad)))
         bad=deepcopy(data)
         del bad["studies"][name]
-        deny("cherry-picked study",evaluate,bad,policy)
+        deny("cherry-picked study",trials_for_registry,bad,policy)
     for name,task in policy["integrated"].items():
         for tag in ("omitted","changed","approval","permission","unseen","proof","forged","transcript","ledger","capability"):
             bad,rules=deepcopy(data),deepcopy(policy)
@@ -112,7 +112,7 @@ def controls():
                     elif tag=="capability":del x["features"]
                     files[p]=encode(x)
                 rules["integrated"][name]["hashes"]=hashes(files)
-            deny(tag,evaluate,bad,rules)
+            deny(tag,trials_for_registry,bad,rules)
     print(encode(dict(rejected=len(rejected),registered=len(tested),synthetic=True)))
 
 

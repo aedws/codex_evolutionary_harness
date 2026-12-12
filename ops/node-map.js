@@ -92,3 +92,45 @@
   window.addEventListener("hashchange", update);
   update();
 })();
+(() => {
+  const box=document.querySelector("#node-map .nm-idea");
+  if (!box) return;
+  const [from,to]=box.querySelectorAll("select"), [save,load,ask]=box.querySelectorAll("button");
+  const output=box.querySelector('[role="status"]');
+  const key="idea/"+location.pathname+"/"+box.dataset.key;
+  const rules=JSON.parse(box.dataset.rules);
+  for (const obj of document.querySelectorAll("#node-map .nm-obj")) {
+    for (const list of [from,to])
+      list.add(new Option(obj.querySelector("b").textContent+" · "+obj.dataset.object,obj.dataset.object));
+  }
+  box.hidden=false;
+  to.selectedIndex=1;
+  function reset() {ask.disabled=true;output.textContent="저장하거나 기존 구상을 다시 여세요.";}
+  from.onchange=to.onchange=reset;
+  reset();
+  const current=()=>JSON.stringify([from.value,to.value]);
+  function open(write) {
+    reset();
+    try {
+      if (write && from.value===to.value) {output.textContent="다른 객체를 선택하세요.";return;}
+      if (write) localStorage.setItem(key,current());
+      const pair=JSON.parse(localStorage.getItem(key));
+      if (!Array.isArray(pair)||pair.length!==2||pair[0]===pair[1]||
+        !pair.every(x=>Array.from(from.options).some(o=>o.value===x))) {
+        output.textContent="현재 계약에 저장된 구상이 없습니다.";return;
+      }
+      [from.value,to.value]=pair;
+      ask.disabled=false;
+      output.textContent=pair.join(" → ")+(write?" 저장됨":" 다시 열었습니다.");
+    } catch {output.textContent="브라우저 저장소를 확인하세요.";}
+  }
+  save.onclick=()=>open(true);
+  load.onclick=()=>open(false);
+  ask.onclick=()=>{
+    try {if (localStorage.getItem(key)!==current()) return reset();} catch {return reset();}
+    const rule=rules.find(([a,b])=>a===from.value&&b===to.value);
+    const labels={blocked:"현재 계약상 불가능",convert:"변환 필요",possible:"계약상 가능"};
+    output.textContent=rule?[labels[rule[2]],rule[3],rule[4],"실행 전 현재 근거를 확인하세요."].join(" · "):
+      "미확인 · 출력과 입력의 단위, 예외와 허용 손실을 먼저 확인하세요.";
+  };
+})();

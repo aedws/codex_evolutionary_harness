@@ -1,5 +1,8 @@
 """Check raw, pre-registered trials. No submitted program is ever imported or executed."""
 from pathlib import Path
+import ast
+import re
+from collections import Counter
 import hashlib
 import json
 
@@ -173,33 +176,136 @@ def bundle_digest():
     return identity([digest((ROOT/f).read_bytes()) for f in ("promotion/studies.json","Wiki/studies.json")])
 
 
-def evaluate(data,policy):
-    current=decode((ROOT/"installation.json").read_bytes())["sha256"]
-    need(policy["installation"]==current and policy["interface"]==digest((ROOT/"journey/cli.py").read_bytes()))
-    need(policy["projection"]==digest((ROOT/"journey/now.py").read_bytes()))
+def identifier(value):
+    need(type(value) is str and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", value))
+    return value.casefold().replace("-", "").replace("_", "")
+
+
+def independent_inputs(data, studies):
+    # Case IDs, insertion order and duplicate rows do not create a new fixture.
+    fixtures, programs = set(), set()
+    for name, task in studies.items():
+        files = data["studies"][name]
+        rows = decode(files["design.json"]).values()
+        fixture = frozenset(identity(row["input"]) for row in rows)
+        need(fixture and fixture not in fixtures)
+        fixtures.add(fixture)
+        current = set()
+        for path in task["programs"].values():
+            tree = ast.parse(files[path])
+            # Ignore documentation, comments and simple local renamings.
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    if ast.get_docstring(node, clean=False) is not None:
+                        node.body.pop(0)
+                if isinstance(node, ast.Name):
+                    node.id = "_"
+                if isinstance(node, ast.arg):
+                    node.arg = "_"
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    node.name = "_"
+            current.add(digest(ast.dump(tree).encode()))
+        need(current.isdisjoint(programs))
+        programs.update(current)
+
+
+def population(registry, studies):
+    # The approved registry is part of the reviewed candidate. IDs and ancestry
+    # are declarations to audit, not authentication or proof of independence.
+    level = registry["level"]
+    need(level in ("project", "domain", "core"))
+    rows = registry["projects"]
+    need(set(rows) == set(studies) and len(rows) >= 2)
+    need(len({identifier(k) for k in rows}) == len(rows))
+    for field in ("cause", "applicability", "exclusions", "counterexamples",
+                  "removedAssumptions", "uncertainty"):
+        need(type(registry[field]) is str and registry[field].strip())
+    domains = Counter()
+    seen = {field: set() for field in ("project", "source", "ancestry", "fixture")}
+    authors, evaluators, holdouts = set(), set(), set()
+    for name, row in rows.items():
+        need(row["eligible"] is True and row["available"] is True)
+        need(row["passed"] is True and row["shared"] is False)
+        need(row["design"] == studies[name]["hashes"]["frozen.json"])
+        domain = identifier(row["domain"])
+        domains[domain] += 1
+        for field, values in seen.items():
+            value = identifier(row[field])
+            need(value not in values)
+            values.add(value)
+        authors.update(identifier(row[k]) for k in ("proposer", "implementer"))
+        evaluators.add(identifier(row["evaluator"]))
+        need(type(row["holdout"]) is bool)
+        if row["holdout"]:
+            holdouts.add(domain)
+    need(authors.isdisjoint(evaluators) and holdouts == set(domains))
+    if level == "domain":
+        need(len(domains) == 1)
+    if level == "core":
+        need(len(domains) >= 2)
+    if level != "project":
+        need(min(domains.values()) >= 2)
+
+
+def trials_for_registry(data,policy):
+    """Check the contents of a supplied archive, without asserting currency."""
+    current=policy["installation"]
     studies=policy["studies"]
-    need(set(studies)==set(data["studies"]) and studies)
+    need(set(studies)==set(data["studies"]) and len(studies)>=2)
+    if "population" in policy:
+        population(policy["population"], studies)
     trials={name:scope(data["studies"][name],task) for name,task in studies.items()}
+    independent_inputs(data, studies)
     need(len({task["hashes"]["frozen.json"] for task in studies.values()})==len(studies))
-    need(set(policy["integrated"])==set(data["integrated"]) and data["integrated"])
+    need(set(policy["integrated"])==set(data["integrated"])<=set(studies) and data["integrated"])
     for name,assignment in policy["integrated"].items():
         installed(data["integrated"][name],assignment,data["studies"][name],studies[name],current)
     need(data["observed"]==[v for v in trials.values()])
     return trials
 
 
+def historical():
+    """The shipped 3.5 archive can be inspected but cannot qualify this candidate."""
+    policy = (ROOT/"promotion/studies.json").read_bytes()
+    data = (ROOT/"Wiki/studies.json").read_bytes()
+    need(identity([digest(policy), digest(data)]) ==
+         "1d0a9186b1f840a2e5556606262b403df19f3b7c41aedaf72cba2a81b66151ae")
+    return trials_for_registry(decode(data), decode(policy))
+
+
+def evaluate(data,policy):
+    need(len(policy["studies"]) >= 2 and "population" in policy)
+    current=decode((ROOT/"installation.json").read_bytes())["sha256"]
+    need(policy["installation"]==current and policy["interface"]==digest((ROOT/"journey/cli.py").read_bytes()))
+    need(policy["projection"]==digest((ROOT/"journey/now.py").read_bytes()))
+    return trials_for_registry(data,policy)
+
+
+def replay():
+    """Select the immutable historical archive or require current E03 evidence."""
+    policy = decode((ROOT/"promotion/studies.json").read_bytes())
+    if "population" not in policy:
+        return historical()
+    return evaluate(decode((ROOT/"Wiki/studies.json").read_bytes()), policy)
+
+
 def check(entries,old,new,evidence):
-    need(set(entries)==set(NAMES) and old!=new and all(pin(k) for k in [old,new]))
+    need(old!=new and all(pin(k) for k in [old,new]))
     need(evidence==bundle_digest())
     for name in NAMES:
+        need(name in entries)
         row=entries[name]
         need(row==dict(contract=name,baseline=old,candidate=new,evidence=evidence,passed=True)
              and row["passed"] is True)
-    evaluate(decode((ROOT/"Wiki/studies.json").read_bytes()),decode((ROOT/"promotion/studies.json").read_bytes()))
+    need(set(entries)==set(NAMES)|{"matrix"})
+    policy=decode((ROOT/"promotion/studies.json").read_bytes())
+    # decision.py selects the harness core. A local trial must never lower this gate.
+    need("population" in policy and policy["population"]["level"]=="core")
+    need(entries["matrix"]==identity(policy["population"]))
+    evaluate(decode((ROOT/"Wiki/studies.json").read_bytes()),policy)
     need(evidence==bundle_digest())
     return {name:True for name in NAMES}
 
 
 if __name__=="__main__":
-    print(json.dumps(evaluate(decode((ROOT/"Wiki/studies.json").read_bytes()),
-                              decode((ROOT/"promotion/studies.json").read_bytes())),sort_keys=True))
+    print(json.dumps(replay(),sort_keys=True))

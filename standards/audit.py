@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 INDEX = "Wiki/index.html"
 OBJECTS = "Wiki/objects.html"
 STYLE = "Wiki/common.css"
-CONTROLS_SHA256 = "0082bcce3caa747b894c7722ea36aa24b20e32e1a6031d49f1fc42a89fd994df"
+CONTROLS_SHA256 = "a361860ce2a98557a56409dfff6e65e3418ecb11388aa2c22604b2845ba02397"
 COMMON_SHA256 = "b6623678b1c4448f49251a51c661c44836f2ab3ba17d06429b0775e5e17b1164"
 HTML = {".html", ".htm"}
 IMAGE = {".png", ".gif", ".jpg", ".jpeg", ".webp"}

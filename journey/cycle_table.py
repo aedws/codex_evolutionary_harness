@@ -8,7 +8,6 @@ import re
 import subprocess
 import sys
 from argparse import ArgumentParser
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import perf_counter_ns
 
@@ -19,7 +18,7 @@ from trial_data import CHECKER, CODE, EDIT, ROOT, SOURCE, digest, need, write
 CHECK = "Tools/check.py"
 REQUEST = "빈 열 이름을 거부하되 원래 행 번호도 알려 줘."
 COMMAND = "journey/cli.py"
-BASELINE_PIN = "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
+BASELINE_PIN = "056a070ca429629c71ba9929eba404cef2c709745c34d117ef6e13e2a2c346ac"
 
 
 class Trace:
@@ -115,6 +114,8 @@ def additional(tool, root, row):
               ("Work/runs.jsonl", "Work/project.json", "Work/review.json", "Work/policy.json",
                "Work/agents.jsonl", "Wiki/objects.html", "Work/projection.json")}
     proposal = json.loads(invoke(tool, COMMAND, "explore", *query, "--propose", REQUEST))
+    row["version"] = proposal["version"]
+    need(row["version"] == {"old": "3.5", "new": "4.0"}[row["side"]], "Wrong CLI version")
     draft = proposal["draft"]
     need(draft["basis"] == dict(installation=row["installation"], execution=row["head"],
                                 snapshot=row["snapshot"])
@@ -198,7 +199,7 @@ def cycle(number, side, tool, stage):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline", type=Path, required=True, help="Trusted 3.4 source")
+    parser.add_argument("--baseline", type=Path, required=True, help="Trusted 3.5 source")
     parser.add_argument("--out", type=Path, required=True, help="New folder, outside both sources")
     args = parser.parse_args()
     old = args.baseline.resolve(strict=True)
@@ -212,16 +213,17 @@ def main():
     for parent in out.parents:
         need(not any((parent / path).exists() for path in (".ops", "Work/project.json", ".harness-seed.json")),
              "Never run inside an installed project")
+    need(json.loads((old / "installation.json").read_bytes())["sha256"] == BASELINE_PIN != PIN,
+         "Expected a trusted 3.5 installation")
     out.mkdir(parents=True)
     stages = [out / str(n) for n in (1, 2)]
     for stage in stages:
         stage.mkdir()
     rows = []
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        for side, tool in (("old", old), ("new", ROOT)):
-            jobs = [pool.submit(cycle, n, side, tool, stage) for n, stage in enumerate(stages, 1)]
-            rows.extend(job.result() for job in jobs)
-            print("TABLE_PAIR_OK", side, flush=True)
+    for side, tool in (("old", old), ("new", ROOT)):
+        for n, stage in enumerate(stages, 1):
+            rows.append(cycle(n, side, tool, stage))
+            print("TABLE_ROUND_OK", side, n, flush=True)
     need([(r["side"], r["round"], r["installation"]) for r in rows] ==
          [(side, n, pin) for side, pin in (("old", BASELINE_PIN), ("new", PIN)) for n in (1, 2)],
          "Missing or mixed installations")

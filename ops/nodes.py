@@ -4,7 +4,8 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
-from records import digest, require
+from records import digest, require, identity
+import json
 
 HERE=Path(__file__).resolve().parent
 STYLE=HERE/"node-map.css"
@@ -24,6 +25,14 @@ def validate(p):
     neighbors={o["id"]:set() for o in p["objects"]}
     for obj in p["objects"]:
         require(all(isinstance(alias,str) and alias.strip() for alias in obj["aliases"]),"Invalid search alias")
+    pairs=set()
+    for edge in p.get("connections",[]):
+        a,b,kind,why,impact=edge
+        require(a in neighbors and b in neighbors and a!=b and (a,b) not in pairs
+                and kind in ("convert","blocked","possible")
+                and all(isinstance(x,str) and x.strip() for x in (why,impact)),
+                "Invalid connection guidance")
+        pairs.add((a,b))
     taken={"trace","home","roles","logic","topics","node-map","node-title","node-search","node-results","node-controls","node-route"}
     taken.update("kind-"+name for name in LABELS)
     for k in neighbors:
@@ -102,6 +111,12 @@ def render(p,claims,docs):
 <div class="nm-search" hidden><input id="node-search" type="search" placeholder="객체 이름, ID, 별칭 검색" aria-label="전체 객체와 문서 검색" aria-controls="node-results">
 <div id="node-results" role="status" aria-live="polite" hidden></div></div></div>
 <div id="node-route" aria-live="polite">유형을 선택하고 연결된 객체를 따라가세요. → 나가는 관계　← 들어오는 관계</div>
+<section class="nm-idea" hidden data-key="{identity(p)}" data-rules="{esc(json.dumps(p.get('connections',[]),ensure_ascii=False))}">
+<h3>연결 구상</h3>
+<p>이 브라우저에 한 쌍을 저장합니다. 저장해도 실행하거나 승인하지 않습니다.</p>
+<label>출발 <select></select></label> → <label>도착 <select></select></label>
+<button type="button">구상 저장</button> <button type="button">다시 열기</button> <button type="button">연결하면 어떻게 되나요?</button>
+<p role="status" aria-live="polite"></p></section>
 <div class="nm-tree">
 <div class="nm-col"><h3>프로젝트</h3><a class="nm-root" href="#node-map">{esc(p["title"])}</a></div>
 <div class="nm-col"><h3>객체 유형</h3><div class="nm-rail">{"".join(types)}</div></div>

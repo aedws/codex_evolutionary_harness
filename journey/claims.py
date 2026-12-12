@@ -8,7 +8,7 @@ from boundary import LIMITS, wiki_lean, ROOT, require
 from visibility import check_css, prose_lines, read_text
 
 
-EDITION = "3.5"
+EDITION = "4.0"
 WIKI = "Wiki/index.html"
 MOTTO = "View to OOP, Set up to DOP."
 # Lines 34–50 of the frozen goals document below, joined by LF without a final LF.
@@ -170,7 +170,7 @@ def catalog(docs):
     text=docs["README.md"]
     principles(text,docs[WIKI])
     require(re.findall(r"이 문서는 로컬 CLI ([^\s]+) 기준입니다\.",text)==[EDITION]
-            and re.findall(r"<header>Codex Evolutionary Harness\s*/\s*([^\s]+)</header>",docs[WIKI])==[EDITION],
+            and re.findall(r"<header>Evolutionary Harness\s*/\s*([^\s]+)</header>",docs[WIKI])==[EDITION],
             "현재판 안내 불일치")
     anchors=["회원 명단을 관리하는","거주 도시를 입력","공백까지 남아","이름 앞뒤의 불필요한 공백",
              "이름만 수정한 게 맞을까요?", "모든 칸의 공백","내가 요청한 부분만 바뀐 게 맞아?",

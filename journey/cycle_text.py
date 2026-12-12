@@ -1,6 +1,6 @@
 """Two installations per version. Run only with synthetic reviews, in fresh copies.
 
-py -3.12 -B journey/cycle_text.py --baseline ../Candidate34 --out ../verify35/text/A
+py -3.12 -B journey/cycle_text.py --baseline ../Final35 --out ../verify40/text/A
 """
 import argparse
 import hashlib
@@ -18,8 +18,8 @@ from roundtrip_edit import PAUSE, flow, interrupt, review, run, verify
 from trial_edit import CASES, CHANGED, CHECK, EDITOR, FLOW, ROOT, SRC, need, play, sha, write
 
 TEST = "Tools/check.py"
-BASELINE_PIN = "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
-VERSIONS = {"old": "3.4", "new": "3.5"}
+BASELINE_PIN = "056a070ca429629c71ba9929eba404cef2c709745c34d117ef6e13e2a2c346ac"
+VERSIONS = {"old": "3.5", "new": "4.0"}
 REQUEST = "되돌린 문장을 다시 적용하는 기능을 추가해 주세요."
 HEADS = ("initial", "edited_head", "started", "closed", "head")
 KINDS = ("setup", "lookup", "retry", "interrupt", "other")

@@ -49,6 +49,26 @@ def routing(request,records,*,trusted):
     return dict(base,state="known",ask=False,answer=same[0]["answer"])
 
 
+def dispatch(request, history, *, trusted, send, dedicated):
+    """The host owns history, clock, identity and both callbacks. Never run a product."""
+    route=routing(request,history,trusted=trusted)
+    if route["state"]=="dedicated_gate":
+        dedicated(request.copy())
+    elif route["ask"]:
+        send(request.copy())
+    return route
+
+
+def console():
+    import sys
+    envelope=json.load(sys.stdin)
+    payload={}
+    result=dispatch(envelope["request"],envelope["history"],trusted=envelope["trusted"],
+                    send=lambda r:payload.update(prompt=r),
+                    dedicated=lambda r:payload.update(gate=r))
+    print(json.dumps(dict(result,**payload),ensure_ascii=False))
+
+
 def owner(root):
     from readiness import scope, release
     try:
@@ -61,6 +81,10 @@ def owner(root):
 
 
 if __name__=="__main__":
+    import sys
+    if sys.argv[1:]==["--dispatch"]:
+        console()
+        sys.exit()
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("topics",nargs="+",choices=[*TOPICS,"all"])
     parser.add_argument("--owner",action="store_true",help="Recheck an installed read-only scope")

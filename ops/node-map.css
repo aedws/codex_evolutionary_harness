@@ -59,3 +59,7 @@
 .nm-docs div{columns:1}
 .nm-obj{scroll-margin-top:90px}
 }
+#node-map .nm-idea {background:#eef6f5;color:#163c41;border-left:4px solid #147b77;padding:1rem;margin:1rem 0;overflow-wrap:anywhere}
+#node-map .nm-idea :is(button,select) {max-width:100%;font:inherit;border:1px solid #71a4a0;border-radius:6px;padding:.5rem;margin:.2rem 0;background:white;color:#153c40}
+#node-map .nm-idea button:enabled {background:#115654;color:white;cursor:pointer}
+#node-map .nm-idea button:disabled {opacity:.65}

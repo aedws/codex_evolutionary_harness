@@ -94,6 +94,23 @@ def explain_delta(delta,details,step=None):
     return "\n".join(lines)
 
 
+def expired_review(root,start):
+    """Veto only. The same required jobs no longer cover the review in this installation."""
+    from agent import jobs
+    from records import safe,sha,identity
+    from cli import read_json
+    plan=read_json(root,"Work/project.json")
+    if identity(plan)!=start["rule"]["project"] or not plan.get("required_jobs"):
+        return False
+    current,_=jobs(root)
+    if {j:current[j]["revision"] for j in plan["required_jobs"]}!=start["reviewed"]:
+        return False
+    actual=sha(safe(root,"Work/review.json"))
+    return any(current[j]["state"]=="reviewed" and
+               current[j]["returned"]["evidence"].get("Work/review.json",actual)!=actual
+               for j in plan["required_jobs"])
+
+
 def describe(root,key,details=False):
     from cli import installed, diagnose, read_json
     from records import read, safe, exclusive
@@ -105,6 +122,12 @@ def describe(root,key,details=False):
                 installed(root)
                 delta=reviewed_delta(root,key,before)
                 if delta and delta[0]:
+                    # Once an immutable handoff is stale, recomputing a positive delivery
+                    # policy cannot restore it. Re-read the delta and handoff under the lock.
+                    if delta[1] and not details and expired_review(root,before[-2]["data"]):
+                        if (before==read(root,"runs") and reviewed_delta(root,key,before)==delta
+                                and expired_review(root,before[-2]["data"])):
+                            return 1,explain_delta(delta,False,"새 ID로 초기 설정과 독립 검토 후 봉인하고 다시 검사하세요.")
                     from flow import load_plan, target, contract
                     step=None
                     hint=None

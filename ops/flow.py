@@ -60,6 +60,188 @@ def files(root,names):
 FIELDS=("inputs","outputs","conditions","effects","exceptions","recovery","unknown")
 
 
+def condition_key(rows):
+    """Compare explicit quantities. Keep target, connective, scope and open ends.
+    A key is a declaration, never evidence of product behavior.
+    """
+    import re, unicodedata
+    # Most feature descriptions are prose. Avoid constructing the unit grammar
+    # if even one row has no potential quantity, including a spelled-out count.
+    if any(not re.search(r"\d|하나도|(?<!\w)(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s",
+                         unicodedata.normalize("NFKC",row)) for row in rows):
+        return None
+    from fractions import Fraction
+    operators={"≥":">=","이상":">=","이하":"<=","≤":"<=","초과":">","미만":"<",
+               "적어도":">=","최소":">=","최대":"<=","at least":">=","at most":"<=",
+               "넘으면":">","보다 크면":">","보다 작으면":"<"}
+    units={}
+    for dim,scale,aliases in [
+        ("s",1,"초 s sec second seconds"),("s",1000,"ms 밀리초"),("s",1000000,"μs 마이크로초"),
+        ("s",Fraction(1,60),"분 min"),("s",Fraction(1,3600),"시간 h hr"),
+        ("m",1000000,"μm 마이크로미터"),("m",1,"m 미터"),("m",1000,"mm 밀리미터"),("m",100,"cm 센티미터"),("m",Fraction(1,1000),"km 킬로미터"),
+        ("g",1,"g 그램"),("g",1000,"mg 밀리그램"),("g",Fraction(1,1000),"kg 킬로그램"),
+        ("L",1,"L 리터"),("L",1000,"mL ml 밀리리터"),("ratio",100,"% 퍼센트")]:
+        for u in aliases.split():units[u]=(dim,scale)
+    for base in ("V","A","W","Hz","Pa","J","B","bit","F","K"):
+        for prefix,power in zip(("μ","m","","k","M","G"),(-6,-3,0,3,6,9)):
+            units[prefix+base]=(base,Fraction(10)**(-power))
+    for i,prefix in enumerate(("Ki","Mi","Gi","Ti"),1):
+        units[prefix+"B"]=("B",Fraction(1,1024**i))
+    for alias in "개 건 명 회 번 장 대 원 점 배 도 °C 일 주 개월 년".split():
+        units[alias]=(alias,1)
+    op="|".join(sorted(operators,key=len,reverse=True))+r"|>=|<=|>|<|="
+    unit="(?!(?:초과|이상|이하|미만))(?:"+"|".join(sorted(units,key=len,reverse=True))+r"|[A-Za-z가-힣]{1,12}?(?=\s*(?:이상|이하|초과|미만|에\s*한해)))"
+    quantity=re.compile(rf"(?P<left>{op})?\s*(?P<n>[+-]?[0-9]+(?:\.[0-9]+)?)\s*(?P<u>{unit})?\s*(?P<right>{op})?")
+    native={word:str(i) for i,word in enumerate("한 두 세 네 다섯 여섯 일곱 여덟 아홉 열".split(),1)}
+    count=r"(?<!\w)("+"|".join(native)+r")\s+(?=(?:개|건|명|회|번|장|대|권)(?:\s|이면|이다|이상|이하|초과|미만|$))"
+    number=r"[+-]?[0-9]+(?:\.[0-9]+)?"
+    counters=r"쪽|행|열|장|회|절|번|단계|페이지"
+    bound=rf"({number})\s*({unit}|{counters})?"
+    output=[]
+    for row in rows:
+        value=unicodedata.normalize("NFKC",row).replace("−","-")
+        value=re.sub(r"\((?:문서|참조|번호|버전|ID|v)\s*[\d.]+\)","",value,flags=re.I)
+        value=re.sub(r"보다\s*(?:높|크|많)지\s*않으면","이하이면",value)
+        value=re.sub(r"보다\s*(?:낮|작|적)지\s*않으면","이상이면",value)
+        value=re.sub(r"보다\s*(?:높으|크|많으|깊으|넓으|길)면|초과하면","초과이면",value)
+        value=re.sub(r"보다\s*(?:낮으|작으|적으|얕으|좁으|짧으)면","미만이면",value)
+        value=re.sub(r"하나도\s*없으면","0개이면",value)
+        value=value.replace("|x|","절댓값")
+        value=re.sub(r"영하\s*(?=\d)","-",value)
+        value=re.sub(count,lambda m:native[m[1]],value)
+        # Fronted comparison: "5 cm보다 폭이 작으면" has the same subject
+        # and strict endpoint as "폭이 5 cm 미만이면".
+        value=re.sub(rf"^({number}\s*(?:{unit}|[A-Za-z]{{1,12}})?)\s*보다\s+([^0-9,]+?[이가])\s+(작|낮|적|크|높|많)(?:으)?면(?=\s|$)",
+                     lambda m:m[2]+" "+m[1]+(" 미만이면" if m[3] in "작낮적" else " 초과이면"),value)
+        value=re.sub(r"\|([^|]+)\|",r"\1의 절댓값",value)
+        value=re.sub(r"(\S+)의 절댓값",r"절댓값\1",value)
+        value=re.sub(r"(?:보다\s*(?:낮은|작은|적은))","미만인",value)
+        value=re.sub(r"(?:보다\s*(?:높은|큰|많은))","초과인",value)
+        value=re.sub(r"([0-9.]+)\s*(≤|<|>=|≥|>|<=)\s*([가-힣a-zA-Z]+)\s*(?=[<>≤≥])",
+                     lambda m:m[3]+{"≤":">=","<":">",">=":"<=","≥":"<=",">":"<","<=":">="}[m[2]]+m[1]+" 그리고 "+m[3],value)
+        value=re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))","",value)
+        value=re.sub(r"(?i)(?:\b(?:v|rev|ver|version)|버전|일련번호|식별자|시리얼|#)\s*[:.-]?\s*\d+(?:\.\d+)*","",value)
+        value=re.sub(r"abs\(x\)|\|x\||절대값","절댓값",value)
+        value=re.sub(r"[을를]\s*(?=초과|넘으면)","",value)
+        if not re.search(r"\d",value) or re.search(r"(?:상한|하한|기준|한계)\s*(?:초과|미만|이상|이하)|미정|불명|추후|미확인|적당|추가 요건|설정값|별표|대략|내외|약\s*\d|가량|쯤",value):
+            return None
+        if "부터" in value and "까지" in value:
+            interval=re.fullmatch(rf"([^\d+-]*?){bound}\s*부터\s*{bound}\s*까지(?:이다|다|\s+([가-힣]+)한다)?\.?",value.strip())
+            if not interval:
+                return None
+            subject,lo,u,hi,v,action=interval.groups()
+            subject=subject.strip()
+            numbered=re.fullmatch(rf"(?:([가-힣]+)할\s+)?({counters})\s*번호[는가]?",subject)
+            if numbered:
+                if action or u or v:
+                    return None
+                action=numbered[1]
+                u=v=numbered[2]
+                subject=""
+            if bool(u)!=bool(v):
+                return None
+            dim,scale=units.get(u,(u or "",1))
+            other,factor=units.get(v,(v or "",1))
+            low,high=Fraction(lo)/scale,Fraction(hi)/factor
+            if dim!=other or low>high or (u and re.fullmatch(counters,u) and
+                     (low.denominator!=1 or high.denominator!=1)):
+                return None
+            subject=re.sub(r"[은는이가]$","",subject).replace(" ","")
+            output.append((((subject,">=",low,dim),(subject,"<=",high,dim)),"and"+(action or "")))
+            continue
+        value=re.sub(r"(?:이면서|이고|그리고|및|&&)"," & ",value)
+        value=re.sub(r"(?:이거나|또는|\|\|)"," | ",value)
+        value=re.sub(r"(?<=\d)\s*(?:과|와)\s*같", " = ",value)
+        value=value.replace("넘으면","초과이면")
+        value=re.sub(r"(?<!이)하면 "," ",value)
+        value=re.sub(r"이?면(?=\s)|일\s*때만?|을\s*때만?|이어야\s*한다|이다$"," ",value)
+        value=re.sub(r"(?<=\S)고\s+(?=[^&|]*\d)", " & ", value) if not re.search(r"[&|]",value) else value
+        value=re.sub(r"초과한다$", "초과", value)
+        value=re.sub(r"(이상|이하|초과|미만)에서",r"\1 ",value)
+        parts=[]
+        end=0
+        for m in quantity.finditer(value):
+            left,n,u,right=m.groups()
+            if not (left or right or u) or left and right:
+                return None
+            if re.search(r"(?:약|대략|한도 미정|예시|예를 들어|~의)\s*$",value[:m.start()]) or re.match(r"\s*(?:정도|내외|쯤|가량)",value[m.end():]):
+                return None
+            subject=re.sub(r"\s+","",value[end:m.start()])
+            subject=re.sub(r"(?<=[가-힣])[이가은는]$","",subject)
+            dim,scale=units.get(u,(u or "",1))
+            sign=left or right or ""
+            value_n=Fraction(n)/scale
+            sign=operators.get(sign,sign)
+            if dim in {"개","건","명","회","번","장","대"} and value_n.denominator==1:
+                if sign=="<":sign,value_n="<=",value_n-1
+                if sign==">":sign,value_n=">=",value_n+1
+            if not subject and not sign and parts and dim=="s" and parts[-1][3]=="s" and not parts[-1][1]:
+                last=parts.pop()
+                subject=last[0]
+                value_n+=last[2]
+            parts.append((subject,sign,value_n,dim))
+            end=m.end()
+        tail=re.sub(r"[\s.,()]+","",value[end:])
+        tail=re.sub(r"^(?:일때|이면|인경우|인때|일경우|일경우에만)$","",tail)
+        if len(parts)>1 and not ("&" in value and "|" in value):
+            join="or" if "|" in value else "and"
+            normalized=[]
+            subject=""
+            for name,sign,num,dim in parts:
+                name=name.strip("&|")
+                if name:subject=name
+                normalized.append((subject,sign,num,dim))
+            # A purpose may precede a measured attribute or follow it as a verb.
+            if tail.endswith("한다"):
+                purpose=tail[:-2]
+                tail=""
+                normalized=[(purpose+name,sign,num,dim) for name,sign,num,dim in normalized]
+            normalized=[(re.sub(r"온도[는가]?(?=섭씨|화씨)","",name),sign,num,dim)
+                        for name,sign,num,dim in normalized]
+            output.append((tuple(sorted(normalized)),join+tail))
+        elif len(parts)==1 and "&" in value:
+            subject,sign,num,dim=parts[0]
+            fragment=value[:quantity.search(value).start()]+" "+value[end:]
+            clauses,action=[],[]
+            for part in fragment.split("&"):
+                words=part.split()
+                if words and words[-1].rstrip(".").endswith("한다"):
+                    action.append(words.pop())
+                if words:words[-1]=re.sub(r"하$","",words[-1])
+                clauses.append(re.sub(r"(?<=[가-힣])[이가은는](?= |$)",""," ".join(words)).replace(" ",""))
+            output.append(((("&".join(sorted(clauses)),sign,num,dim),),"and"+"".join(action)))
+        else:
+            output.append((tuple(parts),tail))
+    return tuple(sorted(output,key=repr))
+
+
+class PendingContract(ValueError):
+    """The source remains a draft and cannot support a run or approval."""
+
+
+def opposed_conditions(left,right):
+    """Require matching context around an explicit contrast in a single clause."""
+    import re
+    if len(left)!=1 or len(right)!=1:
+        return False
+    for a,b in ((left[0],right[0]),(right[0],left[0])):
+        for x,y in (("이고 ","이거나 "),(" 그리고 "," 또는 "),("된 ","되지 않은 "),
+                    ("한 ","하지 않은 "),("있으면","없으면"),("평일","주말"),
+                    ("오전","오후"),("이전","이후"),("이상","미만"),("초과","이하")):
+            if a.count(x)==1 and a.replace(x,y)==b:
+                return True
+        # Exclusive subset vs. its complement, or all vs. at least one.
+        only=re.fullmatch(r"(.+? (\S+))에만 (.+)",a)
+        if only and re.fullmatch(re.escape(only[1])+r"[을를] 제외한 모든 "+re.escape(only[2]+"에 "+only[3]),b):
+            return True
+        every=re.fullmatch(r"(.+?)에서 (?:모두|전부) (.+)",a)
+        if every and re.fullmatch(re.escape(every[1])+r" 중 (?:한 \S+이라도|하나라도) "+
+                                  re.escape(every[2].replace("에만 ","에 ")),b):
+            return True
+    return False
+
+
+
 def validate_features(plan):
     import re, unicodedata
     ids={o["id"]:o for o in plan["objects"]}
@@ -74,6 +256,8 @@ def validate_features(plan):
     empty={"","todo","tbd","fixme","placeholder","na","미작성","작성예정","추후작성","입력하세요","예시","복사"}
     seen=set()
     raw=set()
+    parsed_shapes={}
+    families={}
     labels=sorted({name.casefold() for n in ids.values() for name in [n["id"],n["title"]]},key=len,reverse=True)
     for k,obj in ids.items():
         card=features[k]
@@ -91,13 +275,60 @@ def validate_features(plan):
             for name in labels:
                 value=re.sub(r"(?<![a-z0-9_])"+re.escape(name.casefold())+r"(?![a-z0-9_])","",value)
             return re.sub(r"[\W\d_]+","",value)
-        copies=tuple(map(norm,text))
+        threshold=condition_key(card["conditions"])
+        family=tuple(shape(row) for field,row in zip(FIELDS,text) if field!="conditions")
+        for previous,other in families.get(family,[]):
+            if previous==card["conditions"]:continue
+            def prose(lines):
+                plain=" ".join(lines)
+                plain=re.sub(r"((?:규칙|조항|항목|정책)\s+)\d+번(?=[은는이가]\s)",r"\1번",plain)
+                plain=re.sub(r"""[‘“'"][^‘’“”'"]+[’”'"](?=이?라(?:고)?\s*이름\s*붙인)""","",plain)
+                plain=re.sub(r"(?i)\bv\d+(?:\.\d+)*[은는]?","",plain)
+                if "거나" in plain and "으면" in plain and "고 " not in plain:
+                    clauses,action=plain.split("으면",1)
+                    return sorted(c.strip() for c in clauses.split("거나")),action
+                plain=re.sub(r"(번호|[Ii][Dd]|버전|일련번호)\s*[:.-]?\s*\d+(?:\.\d+)*(?!\d|\.\d|\s*부터)",r"\1",plain)
+                plain=re.sub(r"(?:았|었)?고\s+"," & ",plain)
+                if " & " in plain and "경우" in plain:
+                    prefix,tail=plain.split("경우",1)
+                    terms=re.split(r"\s+&\s+",prefix)
+                    return sorted(re.sub(r"(?:한|하고|하|은|는)$","",t.strip()) for t in terms),tail
+                return plain
+            if prose(previous)==prose(card["conditions"]):
+                raise ValueError("Copied contract "+k)
+            if re.search(r"지정한|설정한|설정된|해당 지역|현지 |지난달|평균 |기본값|정해진|정한\s|미정|미확인|별도\s*기준|기준표|추후", " ".join(previous+card["conditions"])):
+                raise PendingContract("미결 · "+k+" · 참조하는 기준의 원본과 적용 범위를 확인하세요.")
+            if bool(other)!=bool(threshold) or (not threshold and re.search(r"\d"," ".join(previous+card["conditions"]))):
+                raise PendingContract("미결 · "+k+" · 수치와 참조 기준을 기존 계약·실행과 대조하세요.")
+            if not threshold and not opposed_conditions(previous,card["conditions"]):
+                raise PendingContract("미결 · "+k+" · 구별 가능한 적용 조건과 반례를 확인하세요.")
+            if threshold:
+                def dimensions(key):
+                    return sorted(v[3] for clause in key for v in clause[0])
+                def measurements(key):
+                    return [(v[1],v[2],v[3]) for clause in key for v in clause[0]]
+                if other!=threshold and measurements(other)==measurements(threshold) and len(measurements(other))==1:
+                    # A shared threshold alone does not establish that the target changed.
+                    if any(re.match(r"^\S+\s+\S+[은는]\s+",t) for t in previous+card["conditions"]):
+                        raise PendingContract("미결 · "+k+" · 이름 외에 달라진 적용 대상을 확인하세요.")
+                if set(dimensions(threshold))!=set(dimensions(other)):
+                    raise PendingContract("미결 · "+k+" · 단위와 적용 범위를 확인하세요.")
+        families.setdefault(family,[]).append((card["conditions"],threshold))
+        def signature(normalize):
+            return tuple(threshold if field=="conditions" and threshold else normalize(row)
+                         for field,row in zip(FIELDS,text))
+        copies=signature(norm)
         require(copies not in raw, "Copied contract "+k)
         raw.add(copies)
         pattern=tuple(map(shape,text))
-        require(len(set(pattern))>=4 and pattern not in seen and any(len(v)>2 for v in pattern),
-                "Repeated or indistinguishable feature "+k)
-        seen.add(pattern)
+        semantic=signature(shape)
+        require(len(set(pattern))>=4 and any(len(v)>2 for v in pattern),
+                "Indistinguishable feature "+k)
+        if pattern in parsed_shapes and (not threshold or not parsed_shapes[pattern]):
+            raise PendingContract("미결 · "+k+" · 구상을 유지합니다. 기존 계약과 경계 실행을 대조하세요.")
+        parsed_shapes[pattern]=bool(threshold)
+        require(semantic not in seen,"Repeated feature "+k)
+        seen.add(semantic)
         require(index[k]==dict(role=obj["type"],checks=sorted(obj["tests"]),card=identity(card)),
                 "Feature binding differs "+k+" · 검토한 뒤 --reindex로 계약을 다시 연결하세요.")
 

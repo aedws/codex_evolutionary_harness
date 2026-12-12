@@ -10,3 +10,8 @@ Work/*.jsonl -text
 Work/*.json -text
 # Preserve the exact bytes reviewed in the agent ledger, including the final newline.
 journey/visibility.py -text whitespace=cr-at-eol
+journey/enter.py -text whitespace=cr-at-eol
+journey/host40.js -text whitespace=cr-at-eol
+journey/product40.py -text whitespace=cr-at-eol
+tests/rate40.py -text whitespace=cr-at-eol
+tests/test_host40.py -text whitespace=cr-at-eol

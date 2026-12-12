@@ -1,32 +1,32 @@
 {
-  "delivery": {
-    "files": 5,
-    "index_sha256": "cb1b4377800444c988006c85276322fd834b23e60d48eeb936a46c7a06773a9b",
-    "profile": "common-1",
-    "sha256": "60d73bb668cc5fbe0cec8da900f0a42c4e80bdb02932ea1ce4b67c6963629e0f",
-    "version": "2.0"
-  },
   "edition": "2.0",
-  "instructions": {
-    ".delivery/README.md": "2ae2c9956a54bc242573c483e5883f7c658486b9d38833591c0d198fb39ae9c7",
-    ".ops/README.md": "58d2f5f4b8f2cca6b66beb6de32f6d081beb47f83f6e77b43154a5d132852de2",
-    "AGENTS.md": "63236e16525da865f41bdf82fcc32589248c4ba427c00e5248d1f592798e2978",
-    "BOOTSTRAP_PROMPT.md": "46f0ef719c0781b2695312d01368f28e51dee2bb2ae37eb385f31229613de788"
-  },
-  "ops": {
-    "files": 20,
-    "index_sha256": "4193932508a3016463c9eafa6fec4344803be0f81fd332ae2e2cd57a8a92f3c4",
-    "sha256": "58f7f4775641697301aca808c4732ea1c90b8a7067d844331e03333fb37989c5",
-    "version": "2.0"
-  },
+  "seed_version": "0.7.0",
   "seed": {
+    "version": "0.7.0",
     "contract": 6,
     "files": 39,
-    "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
-    "receipt_sha256": "f007b18f4976ba0a10c109ad3cd43ade3bdf7f245b4c8d4164104b602ec37772",
     "sha256": "6aeedea58b76938007388c463361906238251a6ab6e4d3e8efc8f1fe88040236",
-    "version": "0.7.0"
+    "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "receipt_sha256": "f007b18f4976ba0a10c109ad3cd43ade3bdf7f245b4c8d4164104b602ec37772"
   },
-  "seed_version": "0.7.0",
-  "sha256": "056a070ca429629c71ba9929eba404cef2c709745c34d117ef6e13e2a2c346ac"
+  "ops": {
+    "version": "2.0",
+    "files": 20,
+    "sha256": "3d17524cf61689b8983f1b589d5feceb5673f0bcb4bbdf71c97cd73198e7b72f",
+    "index_sha256": "6a1b3eec1dfa99b44f6262248ceb78b9a8c34c73844f760fc6344822ec71a327"
+  },
+  "delivery": {
+    "version": "2.0",
+    "files": 5,
+    "sha256": "60d73bb668cc5fbe0cec8da900f0a42c4e80bdb02932ea1ce4b67c6963629e0f",
+    "index_sha256": "cb1b4377800444c988006c85276322fd834b23e60d48eeb936a46c7a06773a9b",
+    "profile": "common-1"
+  },
+  "instructions": {
+    "AGENTS.md": "63236e16525da865f41bdf82fcc32589248c4ba427c00e5248d1f592798e2978",
+    "BOOTSTRAP_PROMPT.md": "46f0ef719c0781b2695312d01368f28e51dee2bb2ae37eb385f31229613de788",
+    ".ops/README.md": "ba7851627128b1880ddbb731cef30dd4a05316503c163d09448edb338db99a2f",
+    ".delivery/README.md": "2ae2c9956a54bc242573c483e5883f7c658486b9d38833591c0d198fb39ae9c7"
+  },
+  "sha256": "1b56edc3dd9768a0a8967b7c5b39a0c978f7312815c10634f18a5f99509e97b3"
 }

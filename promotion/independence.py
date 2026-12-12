@@ -1,7 +1,7 @@
 """Synthetic, temporary journals. No agent launch, user response or promotion.
 
-The generic journal enforces reader separation. The promotion policy additionally
-requires distinct implementers for the first two tasks. Exercise both paths.
+The generic journal enforces reader separation. The 4.0 promotion policy
+requires four contributors and two readers with six distinct identities.
 """
 from pathlib import Path
 import json
@@ -15,13 +15,15 @@ import agent
 
 
 FILES = {
-    "WRITER1": ["ops/agent.py", "ops/readiness.py"],
-    "WRITER2": ["ops/start.py"],
-    "AUDIT": ["promotion/independence.py"],
-    "READ": ["README.md", "Wiki/index.html"],
+    "WRITER1": ["ops/flow.py", "tests/test_range40.py"],
+    "WRITER2": ["promotion/agency.py", "tests/test_agency40.py"],
+    "AUDIT": ["promotion/measure.py", "promotion/receipts.py", "tests/test_pair40.py"],
+    "READ": ["README.md", "Wiki/index.html", "Wiki/trial40.json"],
+    "SAMPLE": ["tests/sealed40.json"],
+    "CODE": ["ops/flow.py", "promotion/agency.py", "journey/host40.js"],
 }
-WRITERS = list(FILES)[:3]
-READERS = ["READ"]
+WRITERS = ["WRITER1", "WRITER2", "AUDIT", "SAMPLE"]
+READERS = ["READ", "CODE"]
 
 
 def check(condition, label):
@@ -78,9 +80,9 @@ def matrix(base):
     check(len(cases) == len(set(cases)) == 15, "Incomplete partition enumeration")
     for case in cases:
         root = base / case
-        revisions = setup(root, ["actor" + group for group in case])
+        revisions = setup(root, ["actor" + group for group in case] + ["sample", "code"])
         items, count = agent.jobs(root)
-        check(count == 16, "Incomplete fixture")
+        check(count == 24, "Incomplete fixture")
         people = [items[job]["assigned"]["worker"] for job in FILES]
         # Previous decision.roles required only these two pairwise inequalities.
         if people[0] != people[1] and people[2] != people[3]:
@@ -90,15 +92,26 @@ def matrix(base):
             rejected.add(case)
         else:
             check(agent.independent(items, WRITERS, READERS), "Independent reader denied")
-        if case[3] in case[:3] or case[0] == case[1]:
+        if len(set(case)) < 4:
             ensure_blocked(decision.roles, root)
         else:
             check(decision.roles(root) == revisions, "Wrong selected reviews")
             current.add(case)
-    check(current == {"0102", "0112", "0123"}, "Loss of lawful assignments")
-    check(prior - current == {"0101", "0110", "0120", "0121"}, "Incorrect restriction")
+    check(current == {"0123"}, "Loss of independent assignments")
+    check(prior - current == {"0101", "0110", "0120", "0121", "0102", "0112"}, "Incorrect restriction")
     check(len(rejected) == 10, "Reader overlap coverage")
+    # Exercise every single collision, including reader/reader and sample roles.
+    pairs = []
+    for i in range(len(FILES)):
+        for j in range(i):
+            actors = ["actor" + str(k) for k in range(len(FILES))]
+            actors[i] = actors[j]
+            root = base / f"pair-{i}-{j}"
+            setup(root, actors)
+            ensure_blocked(decision.roles, root)
+            pairs.append([list(FILES)[i], list(FILES)[j]])
     return dict(partitions=len(cases), prior_admissible=len(prior), admissible=len(current),
+                pairs_blocked=pairs,
                 overlaps_blocked=len(prior - current), writer_reader_blocked=len(rejected),
                 retained=sorted(current), newly_blocked=sorted(prior - current))
 
@@ -149,7 +162,7 @@ def controls(base):
     passed.append("different_query")
 
     root = base / "extra"
-    reviewers = ["one", "two", "three", "reader"]
+    reviewers = ["one", "two", "three", "reader", "sample", "code"]
     pins = setup(root, reviewers)
     before = agent.jobs(root)[0]
     outside = assign(root, "EXTRA", "Rea_der", ["new.txt"])
@@ -172,7 +185,7 @@ def controls(base):
            {k: v for k, v in agent.jobs(root)[0].items() if k in FILES}, WRITERS, READERS)
 
     root = base / "alias"
-    setup(root, ["person1", "Person-1", "writer", "observer"])
+    setup(root, ["person1", "Person-1", "writer", "observer", "sample", "code"])
     refuse("writer_id_alias", decision.roles, root)
     root = base / "evidence"
     pins = setup(root, reviewers)

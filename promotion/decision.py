@@ -86,13 +86,16 @@ def roles(root=ROOT):
                  items[name]["state"]=="reviewed" and files<=set(items[name]["returned"]["evidence"])]
         need(len(matches)==1,"Missing or ambiguous independent assignment")
         return matches[0]
-    result=[assigned({"ops/agent.py","ops/readiness.py"},"change"),assigned({"ops/start.py"},"change"),
-            assigned({"promotion/independence.py"},"change"),
-            assigned({"README.md","Wiki/index.html"},"query")]
-    independent(items,result[:3],result[3:])
+    # Require actual, non-overlapping 4.0 submissions and a separate reader.
+    result=[assigned({"ops/flow.py","tests/test_range40.py"},"change"),
+            assigned({"promotion/agency.py","tests/test_agency40.py"},"change"),
+            assigned({"promotion/measure.py","promotion/receipts.py","tests/test_pair40.py"},"change"),
+            assigned({"tests/sealed40.json"},"change"),
+            assigned({"README.md","Wiki/index.html","Wiki/trial40.json"},"query"),
+            assigned({"ops/flow.py","promotion/agency.py","journey/host40.js"},"query")]
+    independent(items,result[:4],result[4:])
     workers=[worker_id(items[n]["assigned"]["worker"]) for n in result]
-    need(len(set(result))==4 and workers[0]!=workers[1] and workers[2]!=workers[3],
-         "Assignments not independent")
+    need(len(set(result))==len(set(workers))==6,"Assignments not independent")
     return {k:items[k]["revision"] for k in result}
 
 

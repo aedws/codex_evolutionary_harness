@@ -3,7 +3,7 @@
     {
       "document": "README.md",
       "subject": "approval",
-      "version": "3.5",
+      "version": "4.0",
       "condition": "같은 기록 묶음",
       "unit": "신원",
       "conclusion": "unknown",
@@ -12,7 +12,7 @@
     {
       "document": "README.md",
       "subject": "keep",
-      "version": "3.5",
+      "version": "4.0",
       "condition": "명단 내보내기",
       "unit": "도시와 이름 안의 공백",
       "conclusion": "unchanged",
@@ -21,7 +21,7 @@
     {
       "document": "README.md",
       "subject": "limit",
-      "version": "3.5",
+      "version": "4.0",
       "condition": "명단 검사 제외",
       "unit": "관측",
       "conclusion": "unknown",
@@ -30,7 +30,7 @@
     {
       "document": "README.md",
       "subject": "count",
-      "version": "3.5",
+      "version": "4.0",
       "condition": "명단 검사 입력",
       "unit": "가지",
       "conclusion": 9,
@@ -39,7 +39,7 @@
     {
       "document": "Wiki/index.html",
       "subject": "keep",
-      "version": "3.5",
+      "version": "4.0",
       "condition": "명단 내보내기",
       "unit": "도시와 이름 안의 공백",
       "conclusion": "unchanged",
@@ -48,7 +48,7 @@
     {
       "document": "Wiki/index.html",
       "subject": "limit",
-      "version": "3.5",
+      "version": "4.0",
       "condition": "명단 검사 제외",
       "unit": "관측",
       "conclusion": "unknown",
@@ -75,7 +75,7 @@
     {
       "document": "Wiki/index.html",
       "subject": "count",
-      "version": "3.5",
+      "version": "4.0",
       "condition": "명단 검사 입력",
       "unit": "가지",
       "conclusion": 9,
@@ -84,7 +84,7 @@
     {
       "document": "Wiki/index.html",
       "subject": "approval",
-      "version": "3.5",
+      "version": "4.0",
       "condition": "같은 기록 묶음",
       "unit": "신원",
       "conclusion": "unknown",
@@ -94,23 +94,35 @@
   "independent_review": [
     {
       "document": "README.md",
-      "review": "AI에게 개발을 맡기세요."
+      "review": "지금 AI와 함께 만들고 있는 프로젝트를, 6개월 뒤에도 설명할 수 있나요?"
     },
     {
       "document": "README.md",
-      "review": "프로젝트의 주도권은 당신이 가지세요."
+      "review": "Evolutionary Harness"
     },
     {
       "document": "README.md",
-      "review": "코드를 전부 이해하지 않아도 프로젝트를 이해할 수 있습니다."
+      "review": "프로젝트가 성장해도, 당신이 방향을 결정할 수 있도록."
     },
     {
       "document": "README.md",
-      "review": "Codex Evolutionary Harness는 코딩 에이전트의 작업을 관리하고, 개발 과정을 검증하며, 프로젝트 전체를 탐색 가능한 위키로 구성하는 개발 보조 시스템입니다."
+      "review": "![요청에서 기능을 거쳐 검사와 근거로 이어지는 프로젝트 구조](assets/cover.png)"
     },
     {
       "document": "README.md",
-      "review": "명령으로 개발하고, 질문으로 이해하고, 노드로 탐색하세요."
+      "review": "[작은 화면용 그림](assets/mobile.png) · [사용자용 검증 위키](Wiki/index.html) · [개발자용 설치와 검토](ops/README.md)"
+    },
+    {
+      "document": "README.md",
+      "review": "코드를 모두 기억하지 않아도 무엇을 바꾸기로 했고 어떤 결과를 책임져야 하는지 설명할 수 있어야 합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "기능을 골라 입력과 결과를 보고, 예외와 복구 조건을 확인하세요."
+    },
+    {
+      "document": "README.md",
+      "review": "확인할 수 없는 부분은 다음 질문으로 남습니다."
     },
     {
       "document": "README.md",
@@ -142,11 +154,15 @@
     },
     {
       "document": "README.md",
-      "review": "Set up to DOP 하네스는 원본 파일과 실행 기록, 검사 결과로 상태를 다시 계산합니다."
+      "review": "Set up to DOP 제품이 처리할 데이터를 어떻게 배치하고 어떤 순서로 계산할지 정합니다."
     },
     {
       "document": "README.md",
-      "review": "마지막 검사 뒤 검토에 등록한 파일이 달라졌다면 무엇이 바뀌었는지 보여 주고 새 검사가 끝날 때까지 인도를 보류합니다."
+      "review": "시간과 메모리, 결과 손실을 함께 비교합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "하네스가 원본과 실행 기록으로 상태를 계산하는 절차는 별개입니다."
     },
     {
       "document": "README.md",
@@ -254,11 +270,115 @@
     },
     {
       "document": "README.md",
-      "review": "![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.5](assets/cover.png)"
+      "review": "사용자가 궁금할 때"
     },
     {
       "document": "README.md",
-      "review": "[3.5 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.5-final.zip) · [시연 코드](journey/names.py) · [내 프로젝트에 연결하기](ops/README.md)"
+      "review": "무엇을 만들었고, 어디까지 확인했나요?"
+    },
+    {
+      "document": "README.md",
+      "review": "작은 프로젝트에서는 기능을 하나씩 봅니다."
+    },
+    {
+      "document": "README.md",
+      "review": "규모가 커지면 유형과 이름으로 좁히고 관계를 따라가세요."
+    },
+    {
+      "document": "README.md",
+      "review": "아래 성장은 개념 예시입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "자동 분류나 처리 한도를 나타내지 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "![작은 기능 목록과 상위 묶음으로 탐색하는 큰 프로젝트 비교](assets/growth.gif)"
+    },
+    {
+      "document": "README.md",
+      "review": "[로컬 위키](Wiki/index.html)에서 ‘프로젝트 노드맵’을 여세요."
+    },
+    {
+      "document": "README.md",
+      "review": "출발과 도착을 고른 뒤 구상을 저장하세요."
+    },
+    {
+      "document": "README.md",
+      "review": "다시 열고 연결 가능성을 물으면 등록한 조건에 따라 변환 필요, 현재 계약상 불가능, 가능 또는 미확인을 표시합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "구상은 이 브라우저의 같은 경로와 계약에 한 쌍만 남습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "연결을 실행하거나 프로젝트를 변경하지 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "처음 열거나 오랜만에 돌아왔다면"
+    },
+    {
+      "document": "README.md",
+      "review": "준비된 로컬 사본에서 [시작 도구](journey/enter.py)에 [저장소 주소](https://github.com/aedws/codex_evolutionary_harness)를 전달합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "빈 폴더에서는 목적과 예시, 허용 손실을 비워 둔 초안을 봅니다."
+    },
+    {
+      "document": "README.md",
+      "review": "기존 폴더에서는 일부 Python 파일과 빠진 근거부터 확인합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "주소만으로 원격 설치가 끝나지는 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "검토한 설치본에서 --resume 옵션으로 기능 ID를 지정하면 현재 검사와 판 지문을 대조합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "과거 대화와 기록되지 않은 의도는 복구하지 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "개발자가 확인할 근거"
+    },
+    {
+      "document": "README.md",
+      "review": "[발주량 계산](journey/product40.py)에서 행과 열로 배치한 두 구현을 비교합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "절삭하면 발주가 부족할 수 있어 예제는 잘못된 결과를 허용하지 않습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "실제 적용 전에는 사용자가 허용할 손실부터 정하세요."
+    },
+    {
+      "document": "README.md",
+      "review": "[4.0 검증 범위](Wiki/index.html) · [등록과 복구 시험](tests/test_numeric40.py) · [질문 분기](journey/host40.js)"
+    },
+    {
+      "document": "README.md",
+      "review": "일반 문장의 동등성을 전부 판정하지 못합니다."
+    },
+    {
+      "document": "README.md",
+      "review": "미결이면 입력을 보존하고 경계 사례와 실행 근거를 확인하세요."
+    },
+    {
+      "document": "README.md",
+      "review": "호스트가 질문 분기를 호출해야 기존 결정을 대조할 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "실제 승격과 프로젝트 채택은 보류 중입니다."
     },
     {
       "document": "README.md",
@@ -1298,7 +1418,7 @@
     },
     {
       "document": "README.md",
-      "review": "Set up to DOP에서는 실제 원본과 사건, 검사 결과로 현재 상태를 다시 계산합니다."
+      "review": "검사 기록에서는 실제 원본과 사건, 검사 결과로 현재 상태를 다시 계산합니다."
     },
     {
       "document": "README.md",
@@ -1374,7 +1494,7 @@
     },
     {
       "document": "README.md",
-      "review": "이 문서는 로컬 CLI 3.5 기준입니다."
+      "review": "이 문서는 로컬 CLI 4.0 기준입니다."
     },
     {
       "document": "README.md",
@@ -1449,12 +1569,24 @@
       "review": "검증된 사례를 쉽게 실행하도록 돕는 것이 공개판의 목표입니다."
     },
     {
-      "document": "Wiki/index.html",
-      "review": "Codex Evolutionary Harness · 노드로 읽는 실행 기록"
+      "document": "README.md",
+      "review": "딛어온 걸음이 여전히 당신의 것이길 바랍니다."
+    },
+    {
+      "document": "README.md",
+      "review": "우리가 이해하지 못한다 한들, 그것이 상상을 제한하는 이유가 되어서는 안됩니다."
+    },
+    {
+      "document": "README.md",
+      "review": "자신이 만들어 낸 것에 대한 책임과, 내린 결정의 책임이 온전히 자신의 것이기를 바라며."
     },
     {
       "document": "Wiki/index.html",
-      "review": "Codex Evolutionary Harness / 3.5"
+      "review": "Evolutionary Harness · 노드로 읽는 실행 기록"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "Evolutionary Harness / 4.0"
     },
     {
       "document": "Wiki/index.html",
@@ -1482,11 +1614,15 @@
     },
     {
       "document": "Wiki/index.html",
-      "review": "하네스는 원본 파일과 실행 기록, 검사 결과로 상태를 다시 계산합니다."
+      "review": "제품이 처리할 데이터를 어떻게 배치하고 어떤 순서로 계산할지 정합니다."
     },
     {
       "document": "Wiki/index.html",
-      "review": "마지막 검사 뒤 검토에 등록한 파일이 달라졌다면 무엇이 바뀌었는지 보여 주고 새 검사가 끝날 때까지 인도를 보류합니다."
+      "review": "시간과 메모리, 결과 손실을 함께 비교합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "하네스가 원본과 실행 기록으로 상태를 계산하는 절차는 별개입니다."
     },
     {
       "document": "Wiki/index.html",
@@ -2098,7 +2234,7 @@
     },
     {
       "document": "Wiki/index.html",
-      "review": "같은 검사기로 처음 보는 요구도 판단할 수 있나요?"
+      "review": "3.5에서 처음 보는 요구를 어떻게 검사했나요?"
     },
     {
       "document": "Wiki/index.html",
@@ -2171,6 +2307,78 @@
     {
       "document": "Wiki/index.html",
       "review": "두 과제의 질문과 독자 원답, 실행 기록"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "4.0 후보에서 계약을 어디까지 구분했나요?"
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "코드를 고정한 뒤 별도 평가자가 대중교통 분야의 조건을 작성했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "이전 인쇄 분야 표본은 보수용 회귀 검사로 옮겼습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "다른 계약 항목은 같게 두고 조건 두 문장의 등록 결과를 비교했습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "실행 전체와 일반적인 문장 이해 능력은 이 수치로 판단하지 않습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "최종 독립 평가의 전체 문장 쌍은 24개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "정상과 복제, 미결 분류가 사전 정답과 일치한 쌍은 21개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "추가 대조를 위해 미결로 남긴 쌍은 11개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "정상을 복제로 거절한 쌍은 0개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "복제를 정상으로 허용한 쌍은 0개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "근거가 부족한데 정상으로 허용한 쌍은 0개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "발주 예제의 전체 재고 입력은 10000행입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "별도 발주 예제에서 십 단위로 주문량을 내림했을 때 틀린 행은 4410개입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "미결은 근거가 부족한 문장과 표현만 달랐던 복제를 포함합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "미결이 사전 정답인 문장은 일치와 미결에 함께 집계합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "독립 과제와 도메인 근거가 부족하여 코어 승격은 보류합니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "직접 체감과 호스트 전체의 질문 누락률은 미확인입니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "판정 원자료"
     }
   ]
 }

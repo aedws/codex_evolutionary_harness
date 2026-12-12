@@ -12,7 +12,7 @@ from records import identity, read as events, safe
 from cli import PIN
 from identity import inventory
 from roundtrip_edit import PAUSE
-OLD="c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
+OLD="056a070ca429629c71ba9929eba404cef2c709745c34d117ef6e13e2a2c346ac"
 PINS=dict(old=OLD,new=PIN)
 from trial_data import CODE, EDIT, CHECKER, SOURCE
 from trial_edit import EDITOR, CHANGED, CHECK, SRC
@@ -49,7 +49,7 @@ def collect(kind,folder):
     return dict(rows=rows,witnesses=proofs)
 
 
-def verify_step(row):
+def verify_step(row,kind):
     code=row["interrupted_exit"]
     steps=row["steps"]
     need(type(code) is int and code!=0 and all(type(x["code"]) is int and
@@ -59,10 +59,18 @@ def verify_step(row):
          [x["code"] for x in steps if x["kind"]=="retry"]==[0] and
          [x["code"] for x in steps if ".ops/flow.py recover " in x["cmd"]]==[1,0],
          "Incomplete step trace")
-    need(any("--propose" in x["cmd"] for x in steps),"No proposal")
+    need([x["code"] for x in steps if "--propose" in x["cmd"]]==[0],"No proposal")
+    need([x["code"] for x in steps if x["cmd"].endswith(".ops/flow.py run")]==[0,0,code,0,0]
+         and [x["code"] for x in steps if ".ops/flow.py bootstrap exercise" in x["cmd"]]
+             == [0]*(3 if kind=="table" else 4)
+         and [x["code"] for x in steps if "journey/cli.py now MOD " in x["cmd"]]
+             == ([1,1,0] if kind=="table" else [1,1]),"Missing preparation or changed-file query")
+    recovery=[x["kind"] if x["kind"] in ("interrupt","retry") else x["code"] for x in steps
+              if x["kind"] in ("interrupt","retry") or ".ops/flow.py recover " in x["cmd"]]
+    need(recovery==["interrupt",1,0,"retry"],"Recovery order changed")
     return dict(counts={k:sum(x["kind"]==k for x in steps) for k in
                 ("setup","lookup","retry","interrupt","other")},max_ns=max(x["ns"] for x in steps),
-                wall_ns=row.get("wall_ns",row.get("elapsed_ns")))
+                wall_ns=row["elapsed_ns" if kind=="table" else "wall_ns"])
 
 
 def validate(records):
@@ -75,6 +83,7 @@ def validate(records):
         need(len(rows)==len(pack["witnesses"])==4 and
              [(r["side"],r["round"]) for r in rows]==[(s,i) for s in ("old","new") for i in (1,2)],"Incomplete pair")
         for r,w in zip(rows,pack["witnesses"],strict=True):
+            need(r["version"]=={"old":"3.5","new":"4.0"}[r["side"]],"Wrong CLI edition")
             need(type(r["round"]) is int and all(r[k] is True for k in
                  ("restored","recovered","wrong_rejected","proposed","blocked")) and
                  r["human"]=="pending" and r["installation"]==PINS[r["side"]]==w["policy"]["release"]["sha256"],"Missing recovery, proposal or isolation")
@@ -88,8 +97,8 @@ def validate(records):
                 line=f"{name}  {a[:12]} → {b[:12]}"
                 need(line in out and "인도 보류" in out and line+"\n  이전 "+a+"\n  현재 "+b in r["now_details"],
                      "Incomplete change view")
-            summary=verify_step(r)
-            need(type(summary["wall_ns"]) is int and summary["wall_ns"]>=summary["max_ns"],"Invalid elapsed time")
+            summary=verify_step(r,kind)
+            need(type(summary["wall_ns"]) is int and summary["wall_ns"]>=sum(s["ns"] for s in r["steps"]),"Invalid elapsed time")
             summaries.append(dict(project=kind,side=r["side"],round=r["round"],**summary))
             log=w["log"]
             need(len(log)==10,"Wrong execution count")
@@ -102,11 +111,10 @@ def validate(records):
                 a,b=log[i]["data"],log[i+1]["data"]
                 need(a["attempt"]==b["attempt"] and a["target"]==b["target"]
                      and a["inputs"][src]==r["source" if i in (0,8) else "edited"],"Changed execution")
-                if r["side"]=="new":
-                    need(identity(a["rule"])==a["policy"] and a["rule"]["release"]["sha256"]==PIN and
-                         identity(a["review"])==a["rule"]["review"] and
-                         all(a["review"]["sources"][k]==v for k,v in a["rule"]["verifiers"].items()),
-                         "Crossed historical review")
+                need(identity(a["rule"])==a["policy"] and a["rule"]["release"]["sha256"]==PINS[r["side"]] and
+                     identity(a["review"])==a["rule"]["review"] and
+                     all(a["review"]["sources"][k]==v for k,v in a["rule"]["verifiers"].items()),
+                     "Crossed historical review")
                 if i==4:
                     need(b["cancelled"] is True and not b["results"],"Missing interrupted trial")
                 else:
