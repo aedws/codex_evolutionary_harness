@@ -1,0 +1,39 @@
+{
+  "file": "Build/export.py",
+  "before": "99c76e70d3d0b111e681308367e09494619210bb951a4faae7208d1a409e6739",
+  "after": "651623172d43a72af1024698a876e545d3fc64c6d7a05d05bf5913045fb89a09",
+  "checker": "e0a24367e5f31d6aafe2dcd7d31c1a6367b42860ccfc2a4cdde0b0649719430e",
+  "cases": "9c5a9ad257bc946345923c22a1092237dd1d3d202bc91be0e715a0d4fcb9ad43",
+  "test": "EXPORT_OK",
+  "exit": [
+    0,
+    0
+  ],
+  "human": "pending",
+  "status": [
+    "eligible_local",
+    "blocked",
+    "eligible_local"
+  ],
+  "review": "blocked",
+  "screen": "인도 보류 · 지금 파일에는 지난 검사 결과를 쓸 수 없습니다.\n이유 · 마지막 검사 뒤에 파일이 바뀌었습니다. 이 변경 이후의 검사 통과 기록이 없습니다.\n다음 · 변경 내용을 검토하고 새 검토 ID로 초기 설정과 독립 검토를 거쳐 다시 검사하세요.\n근거 · Build/export.py  99c76e70d3d0 → 651623172d43\n검토가 만료됐습니다. 코드 오류 여부는 재검사로 확인합니다.",
+  "last": "로컬 인도 가능 · 현재 파일의 검사와 검토가 일치합니다.\n이유 · 등록된 전체 검사와 위키 증명이 같은 판을 가리킵니다.\n다음 · 결과와 예외를 확인하고 사람이 수락할지 결정하세요.",
+  "previous": {
+    "review": "4d6d9a9f5427b98052f5a20bddafb62c2933f7040a6f2f68571669c75793fd2a",
+    "plan": "97ee230da595751fb4366966034d6379d6c0c5a850ac08f50699dc1587549fdf",
+    "snapshot": "cbd3a51a6e18ee28df12b37998361c60e2da4fc5185637dbe7ee72eed6779ec5",
+    "proof": "f96b16531477459cb39cdb6d4664f685005545b60f21e7847aa2b80705f19e41",
+    "head": "74dc2c3435e6ec22a435c52ac7cfbe47f22e3fef9b4dc38c30c29f0c72627cbe"
+  },
+  "rechecked": {
+    "review": "80cb1c2baa6a223f322d426f9495a89de8abb9df848ec2c20a2e502a3d59d86c",
+    "plan": "37e9457b84d44a5a7b44a6dce36e1aa863e5384ea354ca7534c3d146edd41b25",
+    "snapshot": "c73c08acb3b2f4963b96cdc9aa0647e5f0434579c2ec467302edd36c91ae2916",
+    "proof": "453d216383f20d53631a44f01aa4485cc85bd660022fc6012ecb5266070428b3",
+    "head": "cc7667459b2f59968abafe946fae7b038983c5fb78da388f13e5a3fe7c62ac6e"
+  },
+  "scope": "offline synthetic review only",
+  "samples": 6,
+  "versions": 2,
+  "reviews": 2
+}

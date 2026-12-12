@@ -17,9 +17,9 @@ FORMATS={
     "modules":"하네스의 회귀 검사 대상은 테스트 모듈 {v}개입니다.",
     "tests":"현재 버전의 필수 회귀 검사는 {v}건입니다.",
     "theorems":"Lean은 동일한 입력에 대해 정리 {v}개를 검사합니다.",
-    "sample-count":"같은 검사에 쓴 입력은 {v}가지입니다.",
-    "revision-count":"비교한 코드의 버전은 최초본과 변경본, 수정본을 합쳐 {v}개입니다.",
-    "failed-check":"변경본 검사에서 나온 종료 코드는 {v}입니다.",
+    "sample-count":"내보내기 검사에 쓴 입력은 {v}가지입니다.",
+    "revision-count":"비교한 파일 버전은 {v}개입니다.",
+    "review-count":"변경 전후에 기록한 검토는 {v}건입니다.",
     "criteria":"후속 승급 전에 따로 판정한 위험은 {v}가지입니다.",
     "draft":"초안으로 인도할 수 {v}.",
     "adoption":"격리 시험이 끝나면 기존 프로젝트에 자동으로 적용되는 변경은 {v}.",
@@ -46,10 +46,10 @@ def observations(root,p,version,theorems,raw):
            and x.arg in ("automatic_project_adoption","project_adoption")]
     require(flags==[False,False],"Review the new adoption policy")
     wiki=root/"Wiki" if (root/"Wiki").is_dir() else root.parent/"Wiki"
-    record=json.loads(safe(wiki,"observations.json").read_bytes())
+    record=json.loads(safe(wiki,"change.json").read_bytes())
     summary=json.loads(safe(wiki,"summary.json").read_bytes())
-    example={"sample-count":len(record["cases"]["cases"]),"revision-count":len(record["inputs"]),
-             "failed-check":record["changed"]["exit"],"criteria":len(summary["requirements"]),
+    example={"sample-count":record["samples"],"revision-count":record["versions"],
+             "review-count":record["reviews"],"criteria":len(summary["requirements"]),
              "node-view":p["node_view"]}
     return dict(**example,edition=p["title"].split()[-1],seed=seed["distribution_version"],
                 contract=seed["contract_version"],files=len(seed["files"]),lean=version,
@@ -125,17 +125,17 @@ def extend(root,p,version,theorems,raw,inputs,rules,steps,scope):
         actual="cli/"+actions[i]
         steps.append((actual,actual,"called",["verified"] if i==0 else ["cli/"+actions[i-1]]))
     wiki=root/"Wiki" if (root/"Wiki").is_dir() else root.parent/"Wiki"
-    replay=json.loads(safe(wiki,"observations.json").read_bytes())
-    sequence=[["first","최초 검사 후"],["stale","코드 변경 직후"],["pending","수정 후 새 검토 전"],["last","새 검토와 검사 후"]]
+    replay=json.loads(safe(wiki,"change.json").read_bytes())
+    sequence=[(0,"처음 검사한 뒤"),(1,"파일을 고친 직후"),(2,"새 검토와 검사 후"),(3,"사람의 수락")]
     for key,shown in sequence:
         prefix="| "+shown+" | `"
         found=[x for x in text.splitlines() if x.startswith(prefix)]
         require(len(found)==1 and found[0].endswith("` |"),"Missing or duplicate example")
-        label="trace/"+key
-        rules[label]=(replay[key]["delivery"],["verified"])
+        label="trace/"+str(key)
+        rules[label]=((replay["status"]+[replay["human"]])[key],["verified"])
         steps.append((label,label,found[0][len(prefix):-3],["verified"]))
-    require(text.count("\npy -3.12 -B journey/compare.py\n")==1 and
-            all(safe(root,name).is_file() for name in ("journey/compare.py","assets/cover.png",
-                "assets/change.gif","assets/change.png","assets/harness.png")),
+    require(text.count("\npy -3.12 -B journey/now.py\n")==1 and
+            all(safe(root,name).is_file() for name in ("journey/now.py","assets/cover.png",
+                "assets/decision.gif","assets/decision.png","assets/harness.png")),
             "Missing first-run route")
     return {"sha256":digest(data),"sentences":rows,"workflow":actions}

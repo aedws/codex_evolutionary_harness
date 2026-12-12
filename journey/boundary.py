@@ -25,6 +25,16 @@ def scope(text):
     for key,phrase in rows:
         rules[key]=("unknown",["local"])
         steps.append((key,key,"unknown" if phrase==LIMITS[key] else "unbound",["local"]))
+    # Also inventory sensitive statements outside marked paragraphs. Unknown
+    # assertions need review. This is not a general Korean entailment checker.
+    body=unicodedata.normalize("NFKC",text).replace("**","").replace("\u200b","")
+    for phrase in LIMITS.values():
+        body=body.replace(unicodedata.normalize("NFKC",phrase),"")
+    for sentence in re.split(r"[.!?。\n]",body):
+        if (re.search(r"신원|승인자|승인했|누가\s*승인|실제\s*승인|작성자|외부\s*원본|만족도|이해도",sentence)
+                and re.search(r"인증|보장|입증|증명|확정|확인할\s*수\s*있|검증할\s*수\s*있",sentence)
+                and not re.search(r"없|미측정|미확인|않|못합|필요",sentence)):
+            raise ValueError("Unreviewed claim outside scope")
     program,_=wiki_lean.encode(rules,steps,hashlib.sha256(text.encode()).hexdigest())
     wiki_lean.prove(program)
     return hashlib.sha256(program.encode()).hexdigest()
@@ -59,9 +69,10 @@ def measure(steps):
 def evaluate(old,new,answer,expected,*,preparation=0,retries=0):
     require(type(preparation) is int and type(retries) is int and preparation==retries==0,
             "Hidden work")
-    require(answer==expected and len(new)==1 and new[0][1]==answer,"Incomplete or altered answer")
+    require(len(new)==len(set(new)) and answer==expected and new and new[-1][1]==answer,"Incomplete or altered answer")
     a,b=measure(old),measure(new)
-    require(0<b["actions"]<a["actions"] and all(0<=b[k]<=v for k,v in a.items()),"No real reduction")
+    require(0<b["actions"] and all(0<=b[k]<=v for k,v in a.items()) and
+            any(b[k]<v for k,v in a.items()),"No real reduction")
     return {"baseline":a,"candidate":b,"understanding":"unmeasured"}
 
 

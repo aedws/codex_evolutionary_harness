@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "ops"))
 from identity import inventory
 from records import safe, read, exclusive
 
-VERSION = "3.0"
+VERSION = "3.1"
 PIN = "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
 FLOW = "py -3.12 -B .ops/flow.py "
 STAGES = ("installation", "bootstrap", "review", "verification")
@@ -436,7 +436,7 @@ def summary(root,key):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["show","diagnose","impact","explore","desk","brief","guide","summary"])
+    parser.add_argument("action", choices=["show","diagnose","impact","explore","desk","brief","guide","summary","now"])
     parser.add_argument("--no-open",action="store_true",help="Print the local wiki address without opening a browser")
     parser.add_argument("node")
     parser.add_argument("--project", type=Path, required=True)
@@ -452,6 +452,13 @@ def main():
         result=explore(args.project.absolute(),args.node,args.propose,args.include)
     elif args.propose is not None or args.include:
         parser.error("Proposals and composition require explore")
+    elif args.action=="now":
+        from now import describe
+        try:status,answer=describe(args.project.absolute(),args.node)
+        except (OSError,ValueError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError):
+            status,answer=1,"인도 보류 · 현재 판의 상태를 확인하지 못했습니다. diagnose로 다시 확인하세요."
+        print(answer)
+        return status
     elif args.action=="summary":
         try:status,answer=summary(args.project.absolute(),args.node)
         except (OSError,ValueError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError):

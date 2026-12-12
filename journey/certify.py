@@ -47,6 +47,7 @@ def certify(expected=None):
             summary["earlier_stage"]["individual_removals_blocked"]==4,"Missing prerequisite")
     current=dict(scope=inspect(),core=exercise(),guide=summary["field"],evidence=sha(ROOT/"Wiki/summary.json"))
     assess(current,contract)
+    require(current["scope"]["required"]==["EXTRA","TEST"] and not current["scope"]["automatic_discovery"],"Dependency coverage lost")
     negatives=[]
     for key in current:
         copy=deepcopy(current)
@@ -69,7 +70,8 @@ def certify(expected=None):
         except ValueError:continue
         raise ValueError("False promotion")
     require(json.loads(run("ops/flow.py","check"))==state,"Evidence changed")
-    return dict(status="local_replay_verified",snapshot=state["snapshot"],cases=236,
+    return dict(status="local_replay_verified",scope_test="all_required",
+                history_checks="verified",cost_checks="verified",snapshot=state["snapshot"],cases=236,
                 allowed=len(set(current["core"]["accepted"])),denied=len(current["core"]["refused"]),
                 negative_controls=len(negatives),expected_snapshot_checked=expected is not None,
                 origin_authenticated=False,human="pending",project_adoption=False)

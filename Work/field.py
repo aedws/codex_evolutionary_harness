@@ -67,4 +67,39 @@ limits=json.loads(run(["journey/boundary.py"]))
 need(limits["replay"]==22 and limits["history_refusals"]==8 and
      limits["invalid_observations"]==3 and limits["unbound_versions"]==3 and
      limits["changed_limit_claims"]==2)
+need(digest("assets/decision.gif")=="80145c3e43ff336a09d63bcbb508402e8da7330c6b4a87baf763bcc5f41c0e8d")
+need(digest("assets/decision.png")=="fd51835a6e155bb83bd15dcc79b262a71d369785739096c9261b0ff1828cc648")
+need(digest("Wiki/change.json")=="d5cf4779015d946117bfdd3d5dc9fe336f15cdae3756d95d6674141d37d45753")
+sys.path.insert(0,str(Path.cwd()/"journey"))
+from trial_data import CODE, EDIT, CASES
+from boundary import scope, evaluate
+revision=load("Wiki/change.json")
+need([hashlib.sha256(t.encode()).hexdigest() for t in [CODE,EDIT]]==
+     [revision["before"],revision["after"]])
+need(len(CASES)==revision["samples"] and len({revision["before"],revision["after"]})==revision["versions"])
+need(len({revision[k]["review"] for k in ("previous","rechecked")})==revision["reviews"])
+need(all(revision["previous"][k]!=revision["rechecked"][k] for k in ("proof","snapshot","head")))
+need(revision["screen"] in run(["journey/now.py"]))
+readme=Path("README.md").read_text("utf8")
+need(not any(w in readme for w in ("수문","all(","any(","compare.py","assets/change.","demo.py","walk.gif")))
+need(revision["before"][:12] in readme and revision["after"][:12] in readme)
+try:scope(readme+"\n같은 묶음에 든 기록만으로 누가 승인했는지 증명할 수 있습니다.")
+except ValueError:pass
+else:raise ValueError("Unregistered opposite claim")
+prior=[("abc","log\n"*19+"ok")]
+reduced=[("abc","ok")]
+need(evaluate(prior,reduced,"ok","ok")["candidate"]["lines"]==1)
+for candidate,answer,prep,retry in [(prior,prior[0][1],0,0),(reduced,"ok",1,0),(reduced,"ok",0,1),
+                                   ([("abc","hidden")],"hidden",0,0),([("abcd","ok")],"ok",0,0)]:
+    try:evaluate(prior,candidate,answer,"ok",preparation=prep,retries=retry)
+    except ValueError:pass
+    else:raise ValueError("Hidden effort")
+gate=json.loads(run(["promotion/decision.py","exercise"]))
+need(gate["responses_blocked"]>=20 and gate["machine_blocked"]>=44 and gate["synthetic"])
+import wiki_lean
+program=Path("promotion/Eligibility.lean").read_text("utf8")
+lean=wiki_lean.executable()
+proof=subprocess.run([lean,"promotion/Eligibility.lean"],check=True,stdout=subprocess.PIPE,
+                     timeout=60,encoding="utf8")
+need(proof.stdout.count("does not depend on any axioms")==4 and "sorry" not in program)
 print("EXAMPLE_OK")

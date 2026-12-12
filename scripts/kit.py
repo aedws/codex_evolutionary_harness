@@ -53,6 +53,8 @@ PUBLIC_FILES = (
     'ops/views.py',
     'ops/wiki_lean.py',
     'promotion/README.md',
+    'promotion/Eligibility.lean',
+    'promotion/decision.py',
     'promotion/channel.py',
     'promotion/probe.py',
     'promotion/variant.py',
@@ -93,7 +95,7 @@ OPTIONAL = (
     "Work/projection.json", "Work/runs.jsonl", "Work/agents.jsonl", "Work/field.py",
     "journey/evidence/2.5/verified.json", "journey/panel.html", "journey/reference.json",
 )
-WIKI_FILES = ("index.html", "objects.html", "common.css", "summary.json", "observations.json")
+WIKI_FILES = ("index.html", "objects.html", "common.css", "summary.json", "observations.json", "change.json")
 PUBLIC_TYPES = {".py", ".md", ".html", ".css", ".json", ".txt", ".js", ".svg",
                 ".webp", ".png", ".jpg", ".jpeg", ".gif", ".ogg", ".wav", ".mp3", ".pdf"}
 
