@@ -7,7 +7,7 @@ from threading import Lock
 import time
 import webbrowser
 
-from cli import require, diagnose, guarded_influence, read_json, call, HERE
+from cli import require, contract, diagnose, guarded_influence, read_json, call, HERE
 from records import sha, safe
 
 
@@ -18,6 +18,7 @@ def preview(root,key):
     if state=="valid":
         plan=read_json(root,"Work/project.json")
         model["impact"]=guarded_influence(plan,key)
+        model["limits"]={k:contract(plan,k)["UNKNOWN"] for k in model["impact"]["full"]}
         require(call(root,"check")["snapshot"]==model["snapshot"] and
                 plan==read_json(root,"Work/project.json"),"Changed preview")
         actions=["check"]

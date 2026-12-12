@@ -365,7 +365,13 @@ function render() {
   if (!derived.children.length) add(derived,'dt','확인 가능한 지문이 없습니다.');
   write('guarantee',node?.guarantee);
   list('evidence',node?.evidence);
-  list('unknown',node?.UNKNOWN || ['노드 정보와 사람의 수락 여부를 확인할 수 없습니다.']);
+  const limits=[...(node?.UNKNOWN || ['노드 정보와 사람의 수락 여부를 확인할 수 없습니다.'])];
+  for (const [test,conditions] of Object.entries(m.limits || {})) {
+    for (const condition of conditions) {
+      if (!limits.includes(condition)) limits.push(test+' · '+condition);
+    }
+  }
+  list('unknown',limits);
   graph(node,m.impact);
   if (r) {
     const action=r.action==='repair' ? '문서 복원' : '검사';

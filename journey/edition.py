@@ -56,13 +56,14 @@ def build(version,dest):
         shutil.copyfile(src/name,dest/"Wiki"/name)
     trial=json.loads((HERE/"field"/(code+("c.json" if code in ("22","24","25","26") else "b.json"))).read_bytes())
     title="노드 계약 "+version
-    run(dest,".ops/start.py","STEP-"+code,title,"하네스의 작동 경로와 변경 전후를 확인합니다.",
+    run(dest,".ops/start.py","STEP-"+code.upper(),title,"하네스의 작동 경로와 변경 전후를 확인합니다.",
         "Tools/check.py","JOURNEY_OK","Wiki/verified.json","Wiki/Compatibility.lean")
     spec=dest/"Work/project.json"
     obj=json.loads(spec.read_bytes())
     index=dest/"Wiki/index.html"
     previous=rec["previous"]
-    goal={"2.6":"현재 인도 상태·제품 실행 지문·사람 수락 상태와 2.5 위키 검사 과제의 조작 변화를 한 번에 조회합니다. 이 판만으로 후속 승급을 확정할 수 없습니다.",
+    goal={"2.6r":"현재 인도 상태·실행 지문·사람 수락·이전 위키 과제 조작 변화와 다음 확인 명령을 한 번에 읽습니다. 아래 위험 비교는 2.6 과제를 재시험한 결과입니다.",
+          "2.6":"현재 인도 상태·제품 실행 지문·사람 수락 상태와 2.5 위키 검사 과제의 조작 변화를 한 번에 조회합니다. 이 판만으로 후속 승급을 확정할 수 없습니다.",
           "2.2":"현재 인도 상태와 최근 제품 실행 지문을 확인합니다. 진단은 허용 조건을 안내하며 자동으로 복구하지 않습니다.",
           "2.3":"현재 인도 상태와 모듈에 직접·간접으로 연결된 항목과 검사 파일을 찾습니다. 영향 미리보기만으로 인도를 승인할 수 없습니다.",
           "2.4":"모듈의 영향과 연결된 검사 노드 자체의 수락 조건·근거·미확인 영역을 함께 찾습니다. 새 요구는 확인 전까지 UNKNOWN입니다.",
@@ -70,7 +71,7 @@ def build(version,dest):
     article=html.escape(trial["new_steps"][0])
     body=["<article><h2>검사한 명령</h2><p>하네스 루트에서 실행합니다. 예제 경로와 노드 ID를 본인의 검증된 프로젝트 루트와 등록된 ID로 바꾸세요.</p>",
           "<p><code>"+article+"</code></p><p>독립 과제에서 명령 실행, 버튼 클릭과 필수 문서 열기 횟수를 셌습니다. 실제 사용자의 이해도와 수락은 미측정입니다.</p>"]
-    obj["required_jobs"]=["DOC-"+code]
+    obj["required_jobs"]=["DOC-"+code.upper()]
     for key,label in [("old",previous+"에서 같은 목표에 필요한 사용자 조작은 {value}회입니다."),
                       ("new",version+"에서 같은 목표에 필요한 사용자 조작은 {value}회입니다."),
                       ("counterexamples","승격 조건을 어긴 반례 {value}건을 거부했습니다.")]:
@@ -102,12 +103,20 @@ def build(version,dest):
             obj["logic"]["steps"].append(dict(id=key,subject=key,value=val,after=["test/TEST"],inline=True))
             body.append('<p data-claim="'+key+'">'+label.format(value=val)+'</p>')
         body.append("<p>이동 이력을 모르면 복구 결과는 UNKNOWN입니다. 개정은 독립적으로 확인한 입력과 실행판에만 한정합니다. 선별만으로 인도할 수 없으며, 사용자의 수락이나 공개 권한을 부여하지 않습니다.</p>")
+    if "guide" in rec:
+        body.append("<h2>다음 명령까지 찾는 추가 과제</h2><p>사용할 수 있는 명령 목록과 현재 권장하는 다음 명령을 구분했습니다. 필수 검사에 연결된 예외를 로컬 위키에서도 확인했습니다.</p>")
+        for name,label in [("previous","직전판에서 다음 검사 명령까지 {value}행입니다."),("candidate","이번 판에서 다음 검사 명령까지 {value}행입니다.")]:
+            key="guide"+name
+            path=["guide",name,"read"]
+            obj["logic"]["sources"].append(dict(id=key,test="TEST",file="Wiki/verified.json",path=path,label=label))
+            obj["logic"]["steps"].append(dict(id=key,subject=key,value=rec["guide"][name]["read"],after=["test/TEST"],inline=True))
+            body.append('<p data-claim="'+key+'">'+label.format(value=rec["guide"][name]["read"])+'</p>')
     for row in sorted(HERE.glob("evidence/*/verified.json")):
         r=json.loads(row.read_bytes())
         if r["version"]>version:continue
-        node="V"+r["version"].replace(".","")
+        node="V"+r["version"].replace(".","").upper()
         name="명령 "+r["version"]
-        field=json.loads((HERE/"field"/(node[1:]+("c.json" if node in ("V22","V24","V25","V26") else "b.json"))).read_bytes())
+        field=json.loads((HERE/"field"/(node[1:].lower()+("c.json" if node in ("V22","V24","V25","V26") else "b.json"))).read_bytes())
         obj["objects"].append(dict(id=node,type="Module",title=name,purpose=field["new_steps"][0],
              source="Wiki/verified.json",criteria="같은 목표의 정보와 보호 조건을 보존하며 조작 수를 줄입니다.",
              owner="메인 에이전트",next="해당 판의 기준 명령과 결과를 확인하세요.",limit="사용자 체감 미측정",tests=["TEST"],aliases=[name]))

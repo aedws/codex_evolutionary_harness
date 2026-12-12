@@ -1,0 +1,326 @@
+{
+  "widths": [
+    390,
+    1440
+  ],
+  "estimated": [
+    "TEST"
+  ],
+  "required": [
+    "EXTRA",
+    "TEST"
+  ],
+  "checks": {
+    "EXTRA": "verified",
+    "TEST": "verified"
+  },
+  "files": {
+    "cli.py": "1ceb55cdba013afccedd802fc955722e7202abffe457610fb398b1a41c6ea396",
+    "panel.html": "2301cb0dcd5965c6102414e03d786dd139e32b7a21119af212b564f216582f22",
+    "multi.py": "7f8eed5133d5160d71d0692b74ff68f659ead4afc56dda3c0b220e89c363b82f",
+    "desk.py": "006a49c239ebf5718c0f58e2c2949530ec117dd64f93bf2ec3a2e09ded42f560"
+  },
+  "version": "2.6r",
+  "fixture": "격리된 일회성 2검사 설치본에서 fixture_review로 모의 검토했다. 사람의 수락은 미확정이다.",
+  "module": "MOD",
+  "extra_limit": "새 템플릿은 미확인",
+  "baseline": {
+    "version": "2.0",
+    "commit": "a02af3ff85ba82229ebaf333750560f96cc9ba51",
+    "checks": {
+      "EXTRA": "verified",
+      "TEST": "verified"
+    },
+    "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+    "snapshot": "030c9a666643f6237a87ec61f50a1a61918c89d0a0ebd2d6b0bbd730a78c5805",
+    "run_head": "7d47373c2ee8771029c0087430e07eb78d115f5039105ff55ccccdae4c039387",
+    "human": "pending",
+    "delivery": "eligible_local"
+  },
+  "previous": {
+    "version": "2.6",
+    "commit": "836b31ef73a639a3e0eb7738c1172c49907ce82e",
+    "files": {
+      "cli.py": "0938d1c16a8d1e568472d32e52e7fcabd5a9d6f33a17a736b2446dc572d60c1d",
+      "panel.html": "61b858b511c747c714e65b95d5d189f130a49d5aff8e0330943e3c6818d650e0",
+      "multi.py": "c560cb2af7773278825b1a9cca67a8d6ff7330d8590df2345b6e818dad54173d",
+      "desk.py": "0eb490dc372e74db2b865612f001a72985d35f61e7022f5d83e56356f37242b8"
+    },
+    "chrome": "158.0.8127.108",
+    "rows": [
+      {
+        "width": 390,
+        "height": 844,
+        "before": {
+          "module": "MOD",
+          "estimated": [
+            "TEST"
+          ],
+          "required": [
+            "EXTRA",
+            "TEST"
+          ],
+          "preview": [
+            "EXTRA",
+            "TEST"
+          ],
+          "notice": "등록 정보만으로 판정할 수 없어 전체 검사를 포함합니다. 그래프 추정 TEST · 인도 필수 EXTRA, TEST · no observed coverage",
+          "advice": "check",
+          "command_matches": true,
+          "module_limit": true,
+          "extra_limit": false,
+          "scrollWidth": 390
+        },
+        "after": {
+          "module": "MOD",
+          "estimated": [
+            "TEST"
+          ],
+          "required": [
+            "EXTRA",
+            "TEST"
+          ],
+          "preview": [
+            "EXTRA",
+            "TEST"
+          ],
+          "notice": "등록 정보만으로 판정할 수 없어 전체 검사를 포함합니다. 그래프 추정 TEST · 인도 필수 EXTRA, TEST · no observed coverage",
+          "advice": "check",
+          "command_matches": true,
+          "module_limit": true,
+          "extra_limit": false,
+          "scrollWidth": 390
+        },
+        "status": "verified",
+        "checks": {
+          "EXTRA": "verified",
+          "TEST": "verified"
+        },
+        "head_stable": true,
+        "snapshot_stable": true,
+        "errors": [],
+        "requests": [
+          "GET",
+          "POST"
+        ]
+      },
+      {
+        "width": 1440,
+        "height": 940,
+        "before": {
+          "module": "MOD",
+          "estimated": [
+            "TEST"
+          ],
+          "required": [
+            "EXTRA",
+            "TEST"
+          ],
+          "preview": [
+            "EXTRA",
+            "TEST"
+          ],
+          "notice": "등록 정보만으로 판정할 수 없어 전체 검사를 포함합니다. 그래프 추정 TEST · 인도 필수 EXTRA, TEST · no observed coverage",
+          "advice": "check",
+          "command_matches": true,
+          "module_limit": true,
+          "extra_limit": false,
+          "scrollWidth": 1440
+        },
+        "after": {
+          "module": "MOD",
+          "estimated": [
+            "TEST"
+          ],
+          "required": [
+            "EXTRA",
+            "TEST"
+          ],
+          "preview": [
+            "EXTRA",
+            "TEST"
+          ],
+          "notice": "등록 정보만으로 판정할 수 없어 전체 검사를 포함합니다. 그래프 추정 TEST · 인도 필수 EXTRA, TEST · no observed coverage",
+          "advice": "check",
+          "command_matches": true,
+          "module_limit": true,
+          "extra_limit": false,
+          "scrollWidth": 1440
+        },
+        "status": "verified",
+        "checks": {
+          "EXTRA": "verified",
+          "TEST": "verified"
+        },
+        "head_stable": true,
+        "snapshot_stable": true,
+        "errors": [],
+        "requests": [
+          "GET",
+          "POST"
+        ]
+      }
+    ],
+    "coverage": {
+      "estimated": [
+        "TEST"
+      ],
+      "preview": [
+        "EXTRA",
+        "TEST"
+      ],
+      "required": [
+        "EXTRA",
+        "TEST"
+      ],
+      "unresolved": [
+        "no observed coverage"
+      ],
+      "policy": "Graph estimates are advisory. Release requires all checks.",
+      "automatic_discovery": false
+    },
+    "explore_additional_limit": true,
+    "proposal_additional_limit": true,
+    "proposal_approved": false,
+    "proposal_executed": false
+  },
+  "candidate": {
+    "chrome": "158.0.8127.108",
+    "rows": [
+      {
+        "width": 390,
+        "height": 844,
+        "before": {
+          "module": "MOD",
+          "estimated": [
+            "TEST"
+          ],
+          "required": [
+            "EXTRA",
+            "TEST"
+          ],
+          "preview": [
+            "EXTRA",
+            "TEST"
+          ],
+          "notice": "등록 정보만으로 판정할 수 없어 전체 검사를 포함합니다. 그래프 추정 TEST · 인도 필수 EXTRA, TEST · no observed coverage",
+          "advice": "check",
+          "command_matches": true,
+          "module_limit": true,
+          "extra_limit": true,
+          "scrollWidth": 390
+        },
+        "after": {
+          "module": "MOD",
+          "estimated": [
+            "TEST"
+          ],
+          "required": [
+            "EXTRA",
+            "TEST"
+          ],
+          "preview": [
+            "EXTRA",
+            "TEST"
+          ],
+          "notice": "등록 정보만으로 판정할 수 없어 전체 검사를 포함합니다. 그래프 추정 TEST · 인도 필수 EXTRA, TEST · no observed coverage",
+          "advice": "check",
+          "command_matches": true,
+          "module_limit": true,
+          "extra_limit": true,
+          "scrollWidth": 390
+        },
+        "status": "verified",
+        "checks": {
+          "EXTRA": "verified",
+          "TEST": "verified"
+        },
+        "head_stable": true,
+        "snapshot_stable": true,
+        "errors": [],
+        "requests": [
+          "GET",
+          "POST"
+        ]
+      },
+      {
+        "width": 1440,
+        "height": 940,
+        "before": {
+          "module": "MOD",
+          "estimated": [
+            "TEST"
+          ],
+          "required": [
+            "EXTRA",
+            "TEST"
+          ],
+          "preview": [
+            "EXTRA",
+            "TEST"
+          ],
+          "notice": "등록 정보만으로 판정할 수 없어 전체 검사를 포함합니다. 그래프 추정 TEST · 인도 필수 EXTRA, TEST · no observed coverage",
+          "advice": "check",
+          "command_matches": true,
+          "module_limit": true,
+          "extra_limit": true,
+          "scrollWidth": 1440
+        },
+        "after": {
+          "module": "MOD",
+          "estimated": [
+            "TEST"
+          ],
+          "required": [
+            "EXTRA",
+            "TEST"
+          ],
+          "preview": [
+            "EXTRA",
+            "TEST"
+          ],
+          "notice": "등록 정보만으로 판정할 수 없어 전체 검사를 포함합니다. 그래프 추정 TEST · 인도 필수 EXTRA, TEST · no observed coverage",
+          "advice": "check",
+          "command_matches": true,
+          "module_limit": true,
+          "extra_limit": true,
+          "scrollWidth": 1440
+        },
+        "status": "verified",
+        "checks": {
+          "EXTRA": "verified",
+          "TEST": "verified"
+        },
+        "head_stable": true,
+        "snapshot_stable": true,
+        "errors": [],
+        "requests": [
+          "GET",
+          "POST"
+        ]
+      }
+    ],
+    "coverage": {
+      "estimated": [
+        "TEST"
+      ],
+      "preview": [
+        "EXTRA",
+        "TEST"
+      ],
+      "required": [
+        "EXTRA",
+        "TEST"
+      ],
+      "unresolved": [
+        "no observed coverage"
+      ],
+      "policy": "Graph estimates are advisory. Release requires all checks.",
+      "automatic_discovery": false
+    },
+    "explore_additional_limit": true,
+    "proposal_additional_limit": true,
+    "proposal_approved": false,
+    "proposal_executed": false
+  }
+}

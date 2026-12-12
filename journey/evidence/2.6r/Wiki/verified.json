@@ -1,0 +1,498 @@
+{
+  "adopted": false,
+  "base": "a02af3ff85ba82229ebaf333750560f96cc9ba51",
+  "base_run": "50edd77f0bf81b9f96498024750e33a4e17a42f2f62db4c024488d65d2df8a87",
+  "counterexamples": 34,
+  "discovery": {
+    "affected": [
+      "A",
+      "S",
+      "U"
+    ],
+    "case": "CROSS-24",
+    "control": "36bbc78815912c87d87c75c171cb5b11f12eda56",
+    "current": [
+      "S",
+      "U"
+    ],
+    "prior": [
+      "S"
+    ]
+  },
+  "edition": "2.0",
+  "exploration": "d277ee24d8b23c6e47fd708cff2728cb7b6e8bcbb2972a608ec9277f834d142a",
+  "field": "a2a49631409ead4ca7a92e839ddf3a37e96c6e89a141e86936db3d8f329fc1d6",
+  "guide": {
+    "baseline": {
+      "actions": 4,
+      "decisions": 0,
+      "documents": 2,
+      "input": 107,
+      "knowledge": 0,
+      "output": 385,
+      "page_moves": 7,
+      "preparation": 0,
+      "questions": 0,
+      "read": 266,
+      "retries": 0,
+      "tail_moves": 11
+    },
+    "candidate": {
+      "actions": 1,
+      "decisions": 0,
+      "documents": 0,
+      "input": 73,
+      "knowledge": 0,
+      "output": 6,
+      "page_moves": 0,
+      "preparation": 0,
+      "questions": 0,
+      "read": 5,
+      "retries": 0,
+      "tail_moves": 0
+    },
+    "previous": {
+      "actions": 2,
+      "decisions": 0,
+      "documents": 0,
+      "input": 149,
+      "knowledge": 0,
+      "output": 117,
+      "page_moves": 3,
+      "preparation": 0,
+      "questions": 0,
+      "read": 106,
+      "retries": 0,
+      "tail_moves": 3
+    },
+    "unit": "100x30, input characters excluding enter"
+  },
+  "human": "unmeasured",
+  "impact": {
+    "cases": [
+      {
+        "disagree": false,
+        "eligible": true,
+        "fault": "none",
+        "full": {
+          "TA": 0,
+          "TB": 0,
+          "TC": 0
+        },
+        "selected": {
+          "TA": 0,
+          "TB": 0
+        }
+      },
+      {
+        "disagree": false,
+        "eligible": false,
+        "fault": "TA",
+        "full": {
+          "TA": 1,
+          "TB": 0,
+          "TC": 0
+        },
+        "selected": {
+          "TA": 1,
+          "TB": 0
+        }
+      },
+      {
+        "disagree": false,
+        "eligible": false,
+        "fault": "TB",
+        "full": {
+          "TA": 0,
+          "TB": 1,
+          "TC": 0
+        },
+        "selected": {
+          "TA": 0,
+          "TB": 1
+        }
+      },
+      {
+        "disagree": true,
+        "eligible": false,
+        "fault": "TC",
+        "full": {
+          "TA": 0,
+          "TB": 0,
+          "TC": 1
+        },
+        "selected": {
+          "TA": 0,
+          "TB": 0
+        }
+      }
+    ],
+    "differences": 1,
+    "disposition": "full_required",
+    "expanded": [
+      "endpoint",
+      "provenance",
+      "direction",
+      "checks",
+      "mapping",
+      "disconnected",
+      "loop",
+      "lost_test",
+      "null"
+    ]
+  },
+  "implementation": {
+    "actions.py": "aac8eaa875ebf8e8d79c9ea6fe3822df724c0a398f40e5e4380a2c72e3f83e46",
+    "advance.py": "a511c16b01a724981040eb5f2d8d25d4003295eb3cefe82ac60b4e8378bd5ac8",
+    "archive.py": "3677fbf5816a4d7c6108d0f9759950aace1713059abde0db03b122e9271f7af6",
+    "bench.py": "a0efad34d516eaadbb79bc6ad8044eefc52f5051a9dcb2ad17ae2cd4cc4cddb0",
+    "cli.py": "1ceb55cdba013afccedd802fc955722e7202abffe457610fb398b1a41c6ea396",
+    "desk.py": "006a49c239ebf5718c0f58e2c2949530ec117dd64f93bf2ec3a2e09ded42f560",
+    "edition.py": "e6ce66e4e6c45b3d168f210764885d62c01f0c74b601f2b332336a3048637b93",
+    "gate.py": "a8453a201457ef813d2d5006e6bbdda82face921bdc6720c6a01d3162078f899",
+    "metrics.py": "6fd828988367499d636cea1b215f57cdbaf8d1426c797eb9ba003d5009663fca",
+    "multi.py": "7f8eed5133d5160d71d0692b74ff68f659ead4afc56dda3c0b220e89c363b82f",
+    "panel.html": "2301cb0dcd5965c6102414e03d786dd139e32b7a21119af212b564f216582f22",
+    "panel_checks.py": "03d263bfab2bf6638724d20b6fe128960bd64e8a86e6eab2126a6a13902e3703",
+    "probe.py": "9f9957524deec403c6a27e1f1e5291889b04eca9ae2afbd7ee18a39302c188c2",
+    "regression.py": "6105cef925f728891dd69cbd92b3da01901fbd32adf761c40f71143f588174bf",
+    "retest.py": "7799c786bf4583d9a2d7a2f32f3b6a497a73447e3663c5506f6b9b66a119212f",
+    "risk.py": "753acfd5f4d4b35c3a8a4ca80d14fc81373056dab0e7c9ae1fbab1f8e11725f0",
+    "transitions.py": "5b6076ee0f40f9e2fe01f18f417cf529fe3b48d54fabd89d3595948802758ede"
+  },
+  "independent": "9b7ff43dc2c11d13aec6bb2dc0b02cc75458eb812ab6759e9d0a10dab28b3e82",
+  "lean": "9470e2c7aed2a7a26ae2ea92fa9806063fa59cc79d69ae35702a30d4d06adcc2",
+  "new": 1,
+  "old": 2,
+  "pre": "c24298e63c0529b685e9b8265846cd07902606c84e8168f4a0c21fd0197a2f7c",
+  "previous": "2.6",
+  "proxy": "user commands and required document opens",
+  "risks": {
+    "browser": "168df68f1ef156112e0d7a043b1aa3fe79f6d397d33cc630f1adb71dd6ca89ec",
+    "defense": {
+      "bad_suite_fields": 5,
+      "passed": [
+        "cost",
+        "dependencies",
+        "interactions",
+        "metrics"
+      ],
+      "rejected": [
+        "metrics.candidate.read",
+        "metrics.previous.output",
+        "metrics.baseline",
+        "metrics.columns",
+        "metrics.lines",
+        "metrics.candidate.output",
+        "metrics.rejected",
+        "interactions.knowledge",
+        "interactions.digest",
+        "interactions.rules",
+        "interactions.execution",
+        "dependencies.cases",
+        "dependencies.full.U",
+        "cost.covered",
+        "cost.percent"
+      ]
+    },
+    "facts": {
+      "cost": {
+        "covered": 236,
+        "experiment": "78f40da11236898cf4ee42a8ae30d8852614f80052ef16c8286d70469c17584a",
+        "parallel": 79.8295,
+        "percent": 41.29,
+        "serial": 135.9645
+      },
+      "dependencies": {
+        "cases": {
+          "ambiguous": {
+            "checked": {
+              "S": 0,
+              "U": 1
+            },
+            "declared": {
+              "S": 0,
+              "U": 1
+            },
+            "reasons": [
+              "empty selection",
+              "unexplained observed input",
+              "unspecified impact direction"
+            ]
+          },
+          "corrected": {
+            "checked": {
+              "S": 0,
+              "U": 1
+            },
+            "declared": {
+              "S": 0,
+              "U": 1
+            },
+            "reasons": []
+          },
+          "missing": {
+            "checked": {
+              "S": 0,
+              "U": 1
+            },
+            "declared": {
+              "S": 0
+            },
+            "reasons": [
+              "unexplained observed input"
+            ]
+          },
+          "reversed": {
+            "checked": {
+              "S": 0,
+              "U": 1
+            },
+            "declared": {
+              "S": 0
+            },
+            "reasons": [
+              "unexplained observed input"
+            ]
+          },
+          "unconfirmed": {
+            "checked": {
+              "S": 0,
+              "U": 1
+            },
+            "declared": {
+              "S": 0,
+              "U": 1
+            },
+            "reasons": [
+              "empty selection",
+              "unconfirmed dependency",
+              "unexplained observed input"
+            ]
+          }
+        },
+        "full": {
+          "S": 0,
+          "U": 1
+        },
+        "misses_after": 0,
+        "misses_before": 2,
+        "reads": {
+          "S": [
+            "A"
+          ],
+          "U": [
+            "A"
+          ]
+        },
+        "scope": "template marker and actual parser regular expression"
+      },
+      "interactions": {
+        "UNKNOWN": [
+          "unobserved histories",
+          "other builds",
+          "subjective acceptance"
+        ],
+        "ambiguous_pairs": 2,
+        "cases": 20,
+        "delivery": "replay_only",
+        "denied_mutations": 5,
+        "digest": "fafab2b6f18d8c9606303fdb648396e83b5e2276589737ad950a4773cc39de5c",
+        "events": 90,
+        "execution": false,
+        "held": 10,
+        "knowledge": "observed",
+        "rules": {
+          "MAY": "inspect a new trace",
+          "MUST": "restore the last successful move",
+          "MUST NOT": "undo after completion or with no prior move"
+        },
+        "undo": 16
+      },
+      "metrics": {
+        "baseline": {
+          "actions": 3,
+          "decisions": 0,
+          "documents": 1,
+          "knowledge": 0,
+          "output": 176,
+          "page_moves": 3,
+          "preparation": 0,
+          "questions": 0,
+          "read": 119,
+          "retries": 0,
+          "tail_moves": 5
+        },
+        "candidate": {
+          "actions": 1,
+          "decisions": 0,
+          "documents": 0,
+          "knowledge": 0,
+          "output": 4,
+          "page_moves": 0,
+          "preparation": 0,
+          "questions": 0,
+          "read": 3,
+          "retries": 0,
+          "tail_moves": 0
+        },
+        "columns": 100,
+        "human": "unmeasured",
+        "lines": 30,
+        "previous": {
+          "actions": 2,
+          "decisions": 0,
+          "documents": 1,
+          "knowledge": 0,
+          "output": 283,
+          "page_moves": 6,
+          "preparation": 0,
+          "questions": 0,
+          "read": 210,
+          "retries": 0,
+          "tail_moves": 8
+        },
+        "rejected": [
+          "prefix",
+          "suffix",
+          "missing",
+          "wrong hash",
+          "documents",
+          "preparation",
+          "questions",
+          "knowledge",
+          "retries",
+          "decisions",
+          "zero",
+          "wrong count",
+          "contradiction"
+        ],
+        "scope": "same installed project, required answer through end of line"
+      }
+    },
+    "multi": {
+      "automatic_discovery": false,
+      "estimated": [
+        "TEST"
+      ],
+      "policy": "Graph estimates are advisory. Release requires all checks.",
+      "preview": [
+        "EXTRA",
+        "TEST"
+      ],
+      "required": [
+        "EXTRA",
+        "TEST"
+      ],
+      "unresolved": [
+        "no observed coverage"
+      ]
+    },
+    "passed": [
+      "cost",
+      "dependencies",
+      "interactions",
+      "metrics"
+    ],
+    "prior": [
+      {
+        "commands": 18,
+        "denials": 10,
+        "mutants": 34,
+        "new": 1,
+        "old": 2,
+        "reading": null,
+        "version": "2.1"
+      },
+      {
+        "commands": 18,
+        "denials": 10,
+        "mutants": 34,
+        "new": 1,
+        "old": 2,
+        "reading": null,
+        "version": "2.2"
+      },
+      {
+        "commands": 18,
+        "denials": 10,
+        "mutants": 34,
+        "new": 1,
+        "old": 2,
+        "reading": null,
+        "version": "2.3"
+      },
+      {
+        "commands": 18,
+        "denials": 10,
+        "mutants": 34,
+        "new": 1,
+        "old": 2,
+        "reading": null,
+        "version": "2.4"
+      },
+      {
+        "commands": 18,
+        "denials": 10,
+        "mutants": 34,
+        "new": 2,
+        "old": 3,
+        "reading": null,
+        "version": "2.5"
+      }
+    ],
+    "upgrade": "requires_sealed_wiki_and_release_check"
+  },
+  "scenario": {
+    "accepted": [
+      "inventory",
+      "outline",
+      "draft",
+      "bootstrap",
+      "plan",
+      "seal",
+      "run",
+      "status",
+      "check",
+      "proof",
+      "head",
+      "ready",
+      "ask",
+      "view",
+      "package",
+      "repair",
+      "repair",
+      "archive check",
+      "head",
+      "recover",
+      "run"
+    ],
+    "fixture": "synthetic, isolated",
+    "panel": {
+      "attempts_blocked": 9,
+      "checked": true,
+      "read_only": true,
+      "rechecked": true,
+      "repaired": true
+    },
+    "recovered": true,
+    "refused": {
+      ".ops/node-map.css": "installation",
+      "AGENTS.md": "installation",
+      "Build/port.py": "review",
+      "Wiki/results.json": "review",
+      "Work/access.json": "bootstrap",
+      "interrupted": "verification",
+      "missing projection": "verification",
+      "no access": "bootstrap",
+      "no review": "review",
+      "other snapshot": "verification"
+    }
+  },
+  "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+  "transcript": "'NoContradictions' does not depend on any axioms\n'MatchesEvidence' does not depend on any axioms\n'PremisesFirst' does not depend on any axioms\n'AllCovered' does not depend on any axioms",
+  "transitions": 11,
+  "ui": "a7fce1a749750aaec3d08452e3cd54f29cf40b7b7472bb27b3a035f6c2757e0d",
+  "version": "2.6r",
+  "worker": "93a2cdf592e13a0da32b91b7d51dea4c0d6e95c82f2f6f3b7531280235d4493c"
+}

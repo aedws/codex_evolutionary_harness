@@ -14,7 +14,7 @@ EVIDENCE="journey/evidence/2.5/verified.json"
 def height(line):
     col=rows=0
     for ch in line:
-        require(ch.isprintable() or ch==" ","Unmeasured control character")
+        require(ch.isprintable() or ch in (" ","\u3000"),"Unmeasured control character")
         n=0 if unicodedata.combining(ch) else 2 if unicodedata.east_asian_width(ch) in "WF" else 1
         if col+n>100:rows+=1;col=0
         col+=n

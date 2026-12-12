@@ -28,7 +28,9 @@ def inspect():
             return json.loads(invoke(root,[str(HERE/"cli.py"),*values,*args]))
         view=command("impact")["impact"]
         result=command("explore","--propose","새 조건")
-        browser=Session(root,"MOD").refresh()["model"]["impact"]
+        model=Session(root,"MOD").refresh()["model"]
+        require("새 템플릿은 미확인" in model["limits"]["EXTRA"],"Required exception lost")
+        browser=model["impact"]
         draft=result["draft"]
         inspection=result["exploration"]
         scope=inspection["coverage"]

@@ -7,7 +7,7 @@ import sys
 import time
 from regression import coverage
 from metrics import compare
-from risk import qualify
+from retest import compare_again,requalify
 
 from cli import ROOT, HERE, VERSION, FLOW, require
 import agent
@@ -112,7 +112,7 @@ def measure(field,root):
     before=hashlib.sha256(json.dumps(digest(root),sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
     observed=field["candidate"]
     require(observed["source_sha256"]==sha(HERE/"cli.py") and observed["exit"]==0,"Unreviewed code")
-    costs=compare(field,root)
+    costs=compare_again(field,root)
     require(field["before"]==field["after"]==before and before==hashlib.sha256(json.dumps(digest(root),
             sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest(),"Changed project")
     return len(field["old_steps"]),len(field["new_steps"]),field["snapshot"],costs
@@ -131,16 +131,17 @@ def verify(version,project):
     suffix="C" if version in ("2.2","2.4","2.5","2.6") else "B"
     fieldfile=HERE/"field"/(code+suffix.lower()+".json")
     field=json.loads(fieldfile.read_bytes())
-    writer=approved("FIELD-"+code+suffix,fieldfile.relative_to(ROOT).as_posix())
+    writer=approved("FIELD-"+code.upper()+suffix,fieldfile.relative_to(ROOT).as_posix())
     explorer=approved("RISK-26","journey/field/interaction.json")
-    reader=approved("CROSS-"+code,"journey/cli.py")
-    require({"journey/multi.py","journey/risk.py","journey/transitions.py","journey/metrics.py","journey/regression.py","journey/bench.py","journey/field/interaction.json","journey/cli.py","journey/actions.py","journey/gate.py","journey/probe.py","journey/desk.py","journey/panel.html","journey/panel_checks.py",fieldfile.relative_to(ROOT).as_posix()} <= set(reader["returned"]["evidence"]),"Review scope incomplete")
+    ui=approved("UI-26R","journey/field/26r-browser.json")
+    reader=approved("CROSS-"+code.upper(),"journey/cli.py")
+    require({"journey/advance.py","journey/retest.py","journey/field/26r-browser.json","journey/multi.py","journey/risk.py","journey/transitions.py","journey/metrics.py","journey/regression.py","journey/bench.py","journey/field/interaction.json","journey/cli.py","journey/actions.py","journey/gate.py","journey/probe.py","journey/desk.py","journey/panel.html","journey/panel_checks.py",fieldfile.relative_to(ROOT).as_posix()} <= set(reader["returned"]["evidence"]),"Review scope incomplete")
     require(writer["order"]["worker"]!=reader["order"]["worker"] and reader["order"]["mode"]=="query",
             "Independent reviewer required")
     require(field["version"]==version,"Stale field trial")
-    old,new,snapshot,costs=measure(field,project)
+    old,new,snapshot,(costs,guide)=measure(field,project)
     require(explorer["order"]["worker"]!=reader["order"]["worker"],"Self review")
-    risks=qualify(costs)
+    risks=requalify(costs)
     at=time.perf_counter()
     transitions=validate_routes()
     impact=compare_impact()
@@ -148,7 +149,7 @@ def verify(version,project):
     decide(result["accepted"],result["refused"],result["recovered"],old,new,True)
     rejects=counterexamples()
     program,transcript=proof(result,old,new)
-    record=dict(version=version,base=BASE,edition="2.0",previous="2.5",risks=risks,exploration=explorer["revision"],impact=impact,discovery=shared_check(),transitions=transitions,field=sha(fieldfile),
+    record=dict(version=version,base=BASE,edition="2.0",previous="2.6",risks=risks,guide=guide,ui=ui["revision"],exploration=explorer["revision"],impact=impact,discovery=shared_check(),transitions=transitions,field=sha(fieldfile),
         snapshot=snapshot,pre=sha(pre),base_run=sha(folder/"base.json"),worker=writer["revision"],
         independent=reader["revision"],scenario=result,counterexamples=rejects,old=old,new=new,
         proxy="user commands and required document opens",human="unmeasured",adopted=False,

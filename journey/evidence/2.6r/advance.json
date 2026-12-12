@@ -1,0 +1,8 @@
+{
+  "stage": "integration_allowed",
+  "version": "2.6r",
+  "evidence": "9988de35e1837aa23603d2fb94f616a51dd413a779045430b76b35dbd3218a69",
+  "delivery": "503857b8a9ef5d8f2ed5dcfdeacf6eb111a63b6090cbe39f0408d0d4d3da096e",
+  "individual_removals_blocked": 4,
+  "adoption": false
+}

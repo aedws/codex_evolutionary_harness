@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import json
+import math
 import subprocess
 import sys
 from bench import trial
@@ -10,7 +11,9 @@ CASES="275c6bb063b878ffc245866ec7171ed78f14a15bc295b71e26c3fdfedc203672"
 
 
 def coverage(row):
-    return (row["ids"]==CASES and row["count"]==236 and row["skips"]==row["retries"]==0 and
+    return (set(row)=={"ids","count","seconds","workers","skips","retries"} and
+            all(type(row[k]) is int for k in ["count","workers","skips","retries"]) and
+            type(row["seconds"]) in (int,float) and math.isfinite(row["seconds"]) and row["ids"]==CASES and row["count"]==236 and row["skips"]==row["retries"]==0 and
             row["seconds"]>0 and row["workers"] in (1,2))
 
 HERE = Path(__file__).resolve().parent

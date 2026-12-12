@@ -1,0 +1,23 @@
+{
+  "bundle": {
+    "archive": "Capsule-26r.zip",
+    "files": 27,
+    "sha256": "2992cd90b8fe81a9a13c7fd1240edaf0b0ddf408b6b9e010ea307d2a65822901",
+    "wiki": "Wiki/index.html",
+    "human": "pending"
+  },
+  "proof": "7cef4ad5826455b17c22c995630ed36a2fafb9afd0a6cf196c5262f1c6d8fd2f",
+  "ready": {
+    "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+    "bootstrap": "bootstrap_ready",
+    "review": "reviewed",
+    "verification": "verified",
+    "delivery": "eligible_local",
+    "human": "pending",
+    "scope": "exercise",
+    "snapshot": "8b6450beb61265f492206950ae4aa9b62c89b78bcb325f3caeaab51bc4e85a46"
+  },
+  "human": "pending",
+  "input_review": "4e5881c0a5389f362868ff1a589b7704ac73ff2eaff9d25ff8529ede81ebfa24",
+  "handoffs": "1c83f7f37d41a5eb48fd53e682364a45aa22059401f87c672dbb9bb7422f9dd2"
+}

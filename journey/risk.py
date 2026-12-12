@@ -13,7 +13,13 @@ import tempfile
 from cli import HERE,require,influence,guarded_influence
 from metrics import history,improved,FLAWS
 from probe import sha
-from regression import BASE,coverage
+from regression import BASE,coverage,git
+
+CONTROL26="836b31ef73a639a3e0eb7738c1172c49907ce82e"
+
+
+def canonical(value):
+    return json.dumps(value,sort_keys=True,allow_nan=False,separators=(",",":"))
 from transitions import amend,predict
 
 COST="78f40da11236898cf4ee42a8ae30d8852614f80052ef16c8286d70469c17584a"
@@ -80,7 +86,7 @@ def dependencies():
                     bool(current["fallback"])==(name!="corrected"),"Dependency was missed "+name)
             require((not any(before.values()))==(name in ("missing","reversed")),"Wrong control")
             cases[name]=dict(declared=before,checked=after,reasons=current["fallback"])
-        for partial in [None,{},{"S":{"A"}},{"S":{"A"},"U":{"?"}}]:
+        for partial in [None,{},{"S":{"A"},"U":{"B"}},{"S":{"A"}},{"S":{"A"},"U":{"?"}}]:
             require(set(guarded_influence(p,"A",partial)["checks"])==set(full),"Missing observation")
         return dict(cases=cases,reads={k:sorted(v) for k,v in observed.items()},full=full,misses_before=2,misses_after=0,
                     scope="template marker and actual parser regular expression")
@@ -118,6 +124,8 @@ def interactions():
 
 def verdict(facts):
     require(set(facts)=={"cost","dependencies","metrics","interactions"},"Missing independent criterion")
+    control=json.loads(git("show",CONTROL26+":journey/evidence/2.6/verified.json"))
+    require(canonical(control["risks"]["facts"])==canonical(facts),"Different evidence from reviewed 2.6")
     cost,dep,met,inter=[facts[k] for k in ("cost","dependencies","metrics","interactions")]
     require(cost==timing() and cost["covered"]==236 and cost["serial"]>cost["parallel"]>0,"No equivalent speedup")
     require(set(dep["cases"])=={"missing","reversed","ambiguous","unconfirmed","corrected"} and

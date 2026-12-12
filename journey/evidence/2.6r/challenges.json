@@ -1,0 +1,23 @@
+{
+  "version": "2.6r",
+  "actual_record": "verified.json",
+  "initial_permit_accepted_invalid": [
+    "guide missing",
+    "old=99",
+    "risks.multi missing",
+    "implementation empty"
+  ],
+  "recheck_rejected": [
+    "guide",
+    "old",
+    "risks.multi",
+    "implementation",
+    "adopted",
+    "independent",
+    "scenario.recovered",
+    "scenario.refused",
+    "risks.passed"
+  ],
+  "unsealed": "blocked without delivery.json",
+  "test_scope": "in-memory mutations of the verified record, cross-checked by the main operator"
+}

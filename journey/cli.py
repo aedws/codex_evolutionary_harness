@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "ops"))
 from identity import inventory
 from records import safe, read, exclusive
 
-VERSION = "2.6"
+VERSION = "2.6r"
 PIN = "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4"
 FLOW = "py -3.12 -B .ops/flow.py "
 STAGES = ("installation", "bootstrap", "review", "verification")
@@ -354,7 +354,7 @@ def explore(root,key,request=None,include=()):
 PREVIOUS="5c09add4403df4c347e20494073c0b49c0ed99763c9f3343d2a5a61a69900e89"
 
 
-def brief(root,key):
+def brief(root,key,guide=False):
     """Keep the entire execution ID and the boundary of the claim visible."""
     result=diagnose(root,key)
     if result["delivery"]!="eligible_local":
@@ -363,11 +363,18 @@ def brief(root,key):
     require(hashlib.sha256(raw).hexdigest()==PREVIOUS,"Previous evidence differs")
     r=json.loads(raw)
     require(r["version"]=="2.5" and r["previous"]=="2.4","Wrong comparison")
-    return 0,("\n".join([
+    rows=[
         f'{key} · 로컬 인도 {result["delivery"]} · 사람 수락 {result["human"]}',
         "제품 실행 "+result["run_head"]["hash"],
         f'2.5 위키 검사 과제 · 사용자 조작 {r["old"]}회 → {r["new"]}회 · 체감 미측정',
-        "상세 근거는 diagnose와 journey/evidence/2.5/verified.json에서 확인합니다."]))
+        "상세 근거는 diagnose와 journey/evidence/2.5/verified.json에서 확인합니다."]
+    if guide:
+        next_action=result["next"]
+        require(next_action["state"]=="valid" and next_action["action"]=="check" and
+                next_action["command"]==FLOW+"check" and next_action["changes"] is False,"Unsafe next action")
+        rows.insert(3,"다음 명령 · 프로젝트 루트에서 현재 근거 대조 · 실행은 선택 사항")
+        rows.insert(4,next_action["command"])
+    return 0,"\n".join(rows)
 
 
 def guarded_influence(plan,key,reads=None):
@@ -389,6 +396,9 @@ def guarded_influence(plan,key,reads=None):
                     other=influence(plan,source)
                     if other["fallback"] or check not in other["checks"]:
                         reason="unexplained observed input"
+    if not reason and proposed!=tests:
+        # A map of reads alone cannot prove that an unrecorded read did not occur.
+        reason="observed coverage not proven exhaustive"
     if reason:
         view.update(estimated=sorted(proposed),fallback=sorted({reason,*view["fallback"]}),
                     checks={k:plan["checks"][k]["file"] for k in sorted(tests)},
@@ -398,7 +408,7 @@ def guarded_influence(plan,key,reads=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["show","diagnose","impact","explore","desk","brief"])
+    parser.add_argument("action", choices=["show","diagnose","impact","explore","desk","brief","guide"])
     parser.add_argument("--no-open",action="store_true",help="Print the local wiki address without opening a browser")
     parser.add_argument("node")
     parser.add_argument("--project", type=Path, required=True)
@@ -414,8 +424,8 @@ def main():
         result=explore(args.project.absolute(),args.node,args.propose,args.include)
     elif args.propose is not None or args.include:
         parser.error("Proposals and composition require explore")
-    elif args.action=="brief":
-        try:status,answer=brief(args.project.absolute(),args.node)
+    elif args.action in ("brief","guide"):
+        try:status,answer=brief(args.project.absolute(),args.node,args.action=="guide")
         except (OSError,ValueError,KeyError,TypeError):status,answer=1,"미확인 · 진단과 비교 근거를 확인하세요."
         print(answer)
         return status

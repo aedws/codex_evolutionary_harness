@@ -1,0 +1,15 @@
+{
+  "version": "2.6r",
+  "baseline": "a02af3ff85ba82229ebaf333750560f96cc9ba51",
+  "seed": "6b978ebd7d0be205634b5609e18f0b95f86f9dde",
+  "tree": "8f017a0f16d65560621f847366ad7e6ab3591b6a",
+  "pre": "c24298e63c0529b685e9b8265846cd07902606c84e8168f4a0c21fd0197a2f7c",
+  "suite": {
+    "workers": 2,
+    "seconds": 80.182,
+    "ids": "275c6bb063b878ffc245866ec7171ed78f14a15bc295b71e26c3fdfedc203672",
+    "count": 236,
+    "skips": 0,
+    "retries": 0
+  }
+}
