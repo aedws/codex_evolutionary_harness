@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "ops"))
 from identity import inventory
 from records import safe, read, exclusive
 
-VERSION = "2.2"
+VERSION = "2.3"
 PIN = "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4"
 FLOW = "py -3.12 -B .ops/flow.py "
 STAGES = ("installation", "bootstrap", "review", "verification")
@@ -210,13 +210,88 @@ def diagnose(root,key):
                     next=transition(dict(stage="installation",delivery="blocked"),{},False))
 
 
+def influence(plan, key):
+    """Use only explicit edge directions to narrow checks. Always verify all at release."""
+    nodes={n["id"]:n for n in plan["objects"]}
+    require(key in nodes,"Unknown impact source")
+    checks=set(plan["checks"])
+    undirected={k:set() for k in nodes}
+    downstream={k:set() for k in nodes}
+    reasons=set()
+    if len(nodes)!=len(plan["objects"]):reasons.add("duplicate object")
+    if {k for k,n in nodes.items() if n.get("type")=="Test"}!=checks:
+        reasons.add("test object mismatch")
+    links=plan.get("relations")
+    if not isinstance(links,list):
+        links=[]
+        reasons.add("missing relationships")
+    for edge in links:
+        if not isinstance(edge,(tuple,list)) or len(edge)!=4 or not all(isinstance(x,str) for x in edge):
+            reasons.add("missing edge data")
+            continue
+        left,label,right,kind=edge
+        if left==right:
+            reasons.add("loop")
+            continue
+        if left not in nodes or right not in nodes:
+            reasons.add("unknown endpoint")
+            continue
+        undirected[left].add(right)
+        undirected[right].add(left)
+        if label in ("depends_on","requires"):left,right=right,left
+        elif label not in ("affects","feeds"):reasons.add("unspecified impact direction")
+        if kind!="confirmed_by_runtime":reasons.add("unconfirmed dependency")
+        downstream[left].add(right)
+    def reach(graph):
+        seen={key}
+        fringe=[key]
+        while fringe:
+            for child in graph[fringe.pop()]-seen:
+                seen.add(child)
+                fringe.append(child)
+        return seen
+    all_related=reach(undirected)
+    if set(nodes)!=all_related:reasons.add("disconnected")
+    known=set()
+    for item in nodes.values():
+        tests=item.get("tests")
+        linked=set(tests) if isinstance(tests,list) and all(isinstance(t,str) for t in tests) else set()
+        if not linked or linked-checks:reasons.add("incomplete test mapping")
+        known.update(linked)
+    if checks-known:reasons.add("unmapped test")
+    affected=reach(downstream)
+    selected=set() if reasons else {t for n in affected for t in nodes[n]["tests"]}
+    if not selected:reasons.add("empty selection")
+    if reasons:selected=checks
+    return dict(direct=sorted(undirected[key]), indirect=sorted(all_related-undirected[key]-{key}),
+                paths=links,affected=sorted(set(nodes) if reasons else affected),
+                checks={k:plan["checks"][k]["file"] for k in sorted(selected)},
+                fallback=sorted(reasons),full=sorted(checks),release="full_required",
+                scope="preview_only",verified_by_preview=False)
+
+
+def impact(root,key):
+    result=show(root,key)
+    if result["delivery"]=="eligible_local":
+        try:
+            plan=read_json(root,"Work/project.json")
+            view=influence(plan,key)
+            check=call(root,"check")
+            require(check["snapshot"]==result["snapshot"] and plan==read_json(root,"Work/project.json"),
+                    "Impact source changed")
+            result["impact"]=view
+        except (OSError,KeyError,ValueError,TypeError,RuntimeError,subprocess.SubprocessError) as exc:
+            return dict(version=VERSION,delivery="blocked",stage="impact",reason=str(exc),human="pending")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["show","diagnose"])
+    parser.add_argument("action", choices=["show","diagnose","impact"])
     parser.add_argument("node")
     parser.add_argument("--project", type=Path, required=True)
     args = parser.parse_args()
-    result = {"show":show,"diagnose":diagnose}[args.action](args.project.absolute(), args.node)
+    result = {"show":show,"diagnose":diagnose,"impact":impact}[args.action](args.project.absolute(), args.node)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(result["delivery"] != "eligible_local")
 

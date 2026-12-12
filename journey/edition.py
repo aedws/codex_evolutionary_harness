@@ -58,7 +58,8 @@ def build(version,dest):
     obj=json.loads(spec.read_bytes())
     index=dest/"Wiki/index.html"
     previous=rec["previous"]
-    goal={"2.2":"현재 인도 상태와 최근 제품 실행 지문을 확인합니다. 진단은 허용 조건을 안내하며 자동으로 복구하지 않습니다."}[version]
+    goal={"2.2":"현재 인도 상태와 최근 제품 실행 지문을 확인합니다. 진단은 허용 조건을 안내하며 자동으로 복구하지 않습니다.",
+          "2.3":"현재 인도 상태와 모듈에 직접·간접으로 연결된 항목과 검사 파일을 찾습니다. 영향 미리보기만으로 인도를 승인할 수 없습니다."}[version]
     article=html.escape(trial["new_steps"][0])
     body=["<article><h2>검사한 명령</h2><p>하네스 루트에서 실행합니다. 아래 예제 경로를 본인의 검증된 프로젝트 루트로 바꾸세요.</p>",
           "<p><code>"+article+"</code></p><p>독립 과제에서 명령 실행과 필수 문서 열기 횟수를 셌습니다. 실제 사용자의 이해도와 수락은 미측정입니다.</p>"]
@@ -69,6 +70,14 @@ def build(version,dest):
         obj["logic"]["sources"].append(dict(id=key,test="TEST",file="Wiki/verified.json",path=[key],label=label))
         obj["logic"]["steps"].append(dict(id=key,subject=key,value=rec[key],after=["test/TEST"],inline=True))
         body.append('<p data-claim="'+key+'">'+label.format(value=rec[key])+'</p>')
+    if "impact" in rec:
+        body.append("<p>다음은 별도의 다중 검사 실험입니다. 선별 대상 밖의 실패는 전체 검사에서만 발견했습니다.</p>")
+        for key,path,label in [("cases",["impact","cases","$length"],"선별과 전체를 대조한 시험은 {value}건입니다."),
+                               ("differences",["impact","differences"],"선별과 전체의 판정이 다른 시험은 {value}건입니다.")]:
+            val=len(rec["impact"]["cases"]) if key=="cases" else rec["impact"]["differences"]
+            obj["logic"]["sources"].append(dict(id=key,test="TEST",file="Wiki/verified.json",path=path,label=label))
+            obj["logic"]["steps"].append(dict(id=key,subject=key,value=val,after=["test/TEST"],inline=True))
+            body.append('<p data-claim="'+key+'">'+label.format(value=val)+'</p>')
     for row in sorted(HERE.glob("evidence/*/verified.json")):
         r=json.loads(row.read_bytes())
         if r["version"]>version:continue

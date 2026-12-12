@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>하네스 2.3 사전 보고서</title><style>
+ @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#dce5ec;color:#1a3047;font:14.3px/1.64 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-print-color-adjust:exact}
+ section{width:210mm;height:296.7mm;position:relative;margin:0 auto;break-after:page;padding:16mm;background:#fff}section:last-of-type{break-after:auto}
+ header,footer{font:600 12px Arial;letter-spacing:1.25px;border-bottom:2px solid #162a48;color:#46627b;padding-bottom:14px}span{float:right}
+ footer{position:absolute;left:16mm;right:16mm;bottom:12mm;border:0;border-top:1px solid #acbdcd;padding:13px 0 0}
+ h1{font-size:28px;line-height:1.35;letter-spacing:-1.2px}h2{font-size:18.5px;border-left:5px solid #088b7e;padding-left:12px;margin:22px 0 10px}
+ h3{font-size:16px}p{margin:11px 0}blockquote{margin:17px 0;padding:7px 20px;background:#13314c;color:white;border-radius:6px;font-size:17px}
+ li{margin:4px 0}ul{padding-left:20px}a,strong{color:#00665f}code{font:13.3px/1.5 Consolas,monospace;background:#ecf4f7}pre{white-space:pre-wrap;background:#ecf4f7;padding:12px 17px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d2dce4;padding:9px 10px;text-align:left}th{background:#1b3855;color:#fff}td:first-child{width:19%;color:#13645f;font-weight:bold}tr:nth-child(even){background:#f1f6f9}
+ </style><section><header>EVOLUTIONARY HARNESS　 /　 PLAN　2.3<span>2026.12.12</span></header><h1>2.3 사전 보고서　 /　 변경에 영향을 받는 검사 찾기</h1>
+<blockquote>
+<p>노드·계약의 의존 관계로 변경 영향을 계산하고, 선별 검사와 전체 검사의 판정 차이를 검증하라.</p>
+</blockquote>
+<p>사이드 대화에서 전달한 명령이다. 메인은 다음 과제와 시험 기준을 정했다.</p>
+<h2>01 같은 목표와 비용 기준</h2>
+<p>독립 수문 예제의 MOD를 바꿀 때 어떤 항목과 검사가 관련되는지, 현재 인도 가능한지 확인한다. 기준판은 ready 또는 show MOD와 Work/project.json 열람으로 관계를 추적한다. 후보는 impact MOD 한 번으로 직접·간접 관계와 검사 파일, 현재 상태를 함께 제시한다.</p>
+<h2>02 예정한 시험과 명령</h2>
+<p>같은 수문 예제와 별도 다중 검사 표본을 사용한다. 관련 검사와 무관한 검사에 각각 실패를 주입해 선별·전체 결과를 대조한다. 의존성이 불명확하면 전체 검사로 확대한다. 선별 검사만 성공했을 때 인도를 허용하면 실패다. 전체 판정과 달랐던 경우도 수치와 원인을 보존한다.</p>
+<pre><code>py -3.12 -B journey/cli.py impact MOD --project &lt;경로&gt;
+py -3.12 -B journey/regression.py 2.3
+py -3.12 -B journey/gate.py 2.3
+</code></pre>
+<h2>03 독립 검증과 복구</h2>
+<p>메인이 구현하고, 운영 담당은 고정한 2.0과 직전 통과판, 후보에서 같은 목표를 재현한다. 별도 검토자는 빠진 경우와 잘못된 차단을 찾는다. 위키 독자는 전제·수치·예외와 근거를 대조한다.</p>
+<p>기존 필수 검사 236건과 추가 검사를 실행하고, 권한과 근거, 모든 기존 정상 명령과 복구 경로, 위반 거부, Lean 증명을 개별 대조한다. 이 중 하나라도 실패하거나 미확인이면 후보를 격리하고 원인을 바로잡아 다시 시험한다. 기존 게임과 0.7.0은 보존한다.</p>
+<p>비용은 같은 정보와 자유를 보존한 채 사용자 명령·필수 문서 열기 수가 직전보다 최소 1회 줄어야 통과한다. 내부 작업량과 사용자 조작을 구분하며 주관적 이해도는 미측정으로 남긴다.</p>
+<footer>GPT　 /　 LOCAL CLI　 ·　 2.3<span>01 / 01</span></footer></section></html>

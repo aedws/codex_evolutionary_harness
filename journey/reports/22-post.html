@@ -1,0 +1,47 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>하네스 2.2 결과 보고서</title><style>
+ @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#dce5ec;color:#1a3047;font:14.3px/1.64 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-print-color-adjust:exact}
+ section{width:210mm;height:296.7mm;position:relative;margin:0 auto;break-after:page;padding:16mm;background:#fff}section:last-of-type{break-after:auto}
+ header,footer{font:600 12px Arial;letter-spacing:1.25px;border-bottom:2px solid #162a48;color:#46627b;padding-bottom:14px}span{float:right}
+ footer{position:absolute;left:16mm;right:16mm;bottom:12mm;border:0;border-top:1px solid #acbdcd;padding:13px 0 0}
+ h1{font-size:28px;line-height:1.35;letter-spacing:-1.2px}h2{font-size:18.5px;border-left:5px solid #088b7e;padding-left:12px;margin:22px 0 10px}
+ h3{font-size:16px}p{margin:11px 0}blockquote{margin:17px 0;padding:7px 20px;background:#13314c;color:white;border-radius:6px;font-size:17px}
+ li{margin:4px 0}ul{padding-left:20px}a,strong{color:#00665f}code{font:13.3px/1.5 Consolas,monospace;background:#ecf4f7}pre{white-space:pre-wrap;background:#ecf4f7;padding:12px 17px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d2dce4;padding:9px 10px;text-align:left}th{background:#1b3855;color:#fff}td:first-child{width:19%;color:#13645f;font-weight:bold}tr:nth-child(even){background:#f1f6f9}
+ </style><section><header>EVOLUTIONARY HARNESS　 /　 RESULT　2.2<span>2026.12.12</span></header><h1>2.2 결과 보고서　 /　 언제 복구할 수 있나</h1>
+<blockquote>
+<p>금지된 행동과 보장된 정상 행동을 양방향으로 검사하고, 불필요한 제약과 진행 불가능한 상태를 찾아 제거하라.</p>
+</blockquote>
+<p><strong>로컬 개발 판정 통과</strong>　수문 예제에서 인도 가능 여부와 최근 제품 실행 지문을 함께 찾았다. 2.0은 ready와 head, 2.1은 show와 head가 필요했다. 2.2는 diagnose 한 번으로 같은 상태와 지문을 확인했다.</p>
+<h2>01 실제 명령과 결과</h2>
+<pre><code>py -3.12 -B journey/cli.py diagnose TEST --project &lt;경로&gt;
+py -3.12 -B journey/regression.py 2.2
+py -3.12 -B journey/gate.py 2.2
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>상황</th>
+<th>관측한 동작</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>정상</td>
+<td>현재 실행 기록을 대조했다. 불필요한 복구를 권하지 않았다.</td>
+</tr>
+<tr>
+<td>실행 중</td>
+<td>작업을 기다린다. 잠금이 없고 시작만 기록됐을 때는 실행 여부 미확인으로 남긴다.</td>
+</tr>
+<tr>
+<td>중단</td>
+<td>작업 종료를 확인한 후 recover와 재진단을 안내한다. 별도 실험에서 중단 처리를 마치고 다시 실행했다.</td>
+</tr>
+<tr>
+<td>손상</td>
+<td>생성 문서만 손상됐다면 마지막 검증 기록으로 원본을 계산한 뒤 repair를 안내한다. 입력이 달라지면 재검토가 필요하다.</td>
+</tr>
+</tbody></table>
+<h2>02 실패와 보완</h2>
+<p>첫 진단에서 손상된 JSON의 복구 경로를 놓쳤다. 원본 입력과 실행 원장에서 검증 상태를 다시 계산해 보완했다. 초기 설정 지문과 제품 실행 지문을 구별하고, 진단에 쓰인 세 버전의 명령과 응답을 대조했다.</p>
+<p>기존 236건과 정상 행동 18종, 차단 10종, 상태 전이 11건, 승격 반례 34건과 Lean 정리 4개를 검증했다. 이번 명령은 진단만 수행한다. 권한 위임과 자동 복구는 범위 밖이다.</p>
+<p><a href="https://github.com/aedws/codex_evolutionary_harness/commit/8c4d3d2224ed2546b8be2b952f56cf37ac16aa58">커밋 8c4d3d222</a>　 ·　 <a href="https://github.com/aedws/codex_evolutionary_harness/tree/8c4d3d2224ed2546b8be2b952f56cf37ac16aa58/journey/evidence/2.2">검증 자료와 위키</a>　 ·　 실제 사용자 이해도 미측정</p>
+<footer>GPT　 /　 LOCAL CLI　 ·　 2.2<span>01 / 01</span></footer></section></html>
