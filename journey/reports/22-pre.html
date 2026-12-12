@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>하네스 2.2 사전 보고서</title><style>
+ @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#dce5ec;color:#1a3047;font:14.3px/1.64 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-print-color-adjust:exact}
+ section{width:210mm;height:296.7mm;position:relative;margin:0 auto;break-after:page;padding:16mm;background:#fff}section:last-of-type{break-after:auto}
+ header,footer{font:600 12px Arial;letter-spacing:1.25px;border-bottom:2px solid #162a48;color:#46627b;padding-bottom:14px}span{float:right}
+ footer{position:absolute;left:16mm;right:16mm;bottom:12mm;border:0;border-top:1px solid #acbdcd;padding:13px 0 0}
+ h1{font-size:28px;line-height:1.35;letter-spacing:-1.2px}h2{font-size:18.5px;border-left:5px solid #088b7e;padding-left:12px;margin:22px 0 10px}
+ h3{font-size:16px}p{margin:11px 0}blockquote{margin:17px 0;padding:7px 20px;background:#13314c;color:white;border-radius:6px;font-size:17px}
+ li{margin:4px 0}ul{padding-left:20px}a,strong{color:#00665f}code{font:13.3px/1.5 Consolas,monospace;background:#ecf4f7}pre{white-space:pre-wrap;background:#ecf4f7;padding:12px 17px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d2dce4;padding:9px 10px;text-align:left}th{background:#1b3855;color:#fff}td:first-child{width:19%;color:#13645f;font-weight:bold}tr:nth-child(even){background:#f1f6f9}
+ </style><section><header>EVOLUTIONARY HARNESS　 /　 PLAN　2.2<span>2026.12.12</span></header><h1>2.2 사전 보고서　 /　 정상 경로와 막힌 경로</h1>
+<blockquote>
+<p>금지된 행동과 보장된 정상 행동을 양방향으로 검사하고, 불필요한 제약과 진행 불가능한 상태를 찾아 제거하라.</p>
+</blockquote>
+<p>사이드 대화에서 전달된 명령이다. 메인은 <strong>현재 인도 상태와 최근 실행 지문을 한 번에 찾고, 안전한 다음 행동을 판단할 수 있는가</strong>를 과제로 정했다.</p>
+<h2>01 같은 과제와 비용 기준</h2>
+<p>독립 수문 예제에서 2.0은 <code>ready</code>와 <code>head</code>, 직전 2.1은 <code>show TEST</code>와 <code>head</code>를 사용한다. 2.1의 head 필드는 초기 설정의 사건 지문이다. 복구에 쓰는 제품 실행 지문과 구분한다. 2.2 후보는 진단 명령 한 번으로 인도 조건과 제품 실행 기록, 허용 가능한 후속 명령과 금지 이유를 함께 보여준다.</p>
+<p><strong>합격 기준</strong>　같은 원본의 상태, 원장의 최근 실행 종류·순번·지문과 허용 조건을 유지하면서 사용자 명령과 필수 문서 열기의 합을 직전판보다 최소 1회 줄인다. 실제 사용자 이해도와 시간은 미측정이다.</p>
+<h2>02 메인이 배정할 일과 예정 명령</h2>
+<table>
+<thead>
+<tr>
+<th>담당</th>
+<th>하위 명령</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>메인</td>
+<td>진단과 허용·금지 전이를 구현하고 상태별 복구 경로를 계산한다.</td>
+</tr>
+<tr>
+<td>운영</td>
+<td>동일한 독립 프로젝트에 2.0, 2.1과 후보를 실행한다. 읽기 전후 파일을 대조한다.</td>
+</tr>
+<tr>
+<td>반례</td>
+<td>과잉 차단, 오래된 지문, 진행 중인 작업, 잘못된 ID와 복구 불가 상태를 독립 점검한다.</td>
+</tr>
+</tbody></table>
+<pre><code>py -3.12 -B journey/cli.py diagnose TEST --project &lt;경로&gt;
+py -3.12 -B journey/regression.py 2.2
+py -3.12 -B journey/gate.py 2.2
+</code></pre>
+<h2>03 보존과 복구</h2>
+<p>정상 명령과 조합, 두 복구 경로를 개별 재현한다. 기존 위반 누락, 도달할 수 없는 정상 상태, 전부 거부, 비용 미달 중 하나라도 있으면 후보를 격리한다. 권한 확인을 보존하고 236건 전체 회귀·Lean·독립 검토를 반복한다. 0.7.0과 2.0은 고정 기준이며 기존 게임 설치는 변경하지 않는다.</p>
+<footer>GPT　 /　 LOCAL CLI　 ·　 2.2<span>01 / 01</span></footer></section></html>

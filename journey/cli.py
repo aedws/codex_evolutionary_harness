@@ -9,9 +9,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "ops"))
 from identity import inventory
-from records import safe
+from records import safe, read, exclusive
 
-VERSION = "2.1"
+VERSION = "2.2"
 PIN = "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4"
 FLOW = "py -3.12 -B .ops/flow.py "
 STAGES = ("installation", "bootstrap", "review", "verification")
@@ -102,13 +102,121 @@ def show(root, key):
                     recovery=REPAIR[stage], check_cwd="--project로 지정한 프로젝트 루트", check=FLOW+"check")
 
 
+NEXT = {
+    "valid": ("check", "현재 근거를 다시 확인할 수 있습니다. 복구가 필요하지 않습니다."),
+    "damaged": ("repair", "직전 검사에 사용한 입력이 같습니다. 생성 문서만 복원합니다."),
+    "interrupted": ("recover", "작업과 하위 프로세스 종료를 확인하고 중단을 기록한 뒤 다시 진단하세요."),
+    "waiting": ("wait", "실행 중에는 기다리세요. 실행 원장을 바꾸지 않습니다."),
+    "changed": ("review", "변경을 확인하고 새 검토 ID로 초기 설정과 검토를 반복하세요."),
+    "invalid": ("inspect", "원본·지문과 접근 결정을 확인한 뒤 다시 진단하세요."),
+    "lookup": ("select", "목록에서 노드를 선택하세요."),
+    "retry": ("run", "현재 검토를 확인한 뒤 검사를 실행하세요.")
+}
+
+
+def route(status, head, locked):
+    stage=status.get("stage")
+    if locked:return "waiting"
+    if stage=="lookup":return "lookup"
+    if stage in ("installation","bootstrap"):return "invalid"
+    if head.get("kind")=="started":return "interrupted"
+    if stage=="review":return "changed"
+    if status["delivery"]=="eligible_local":return "valid"
+    msg=status["reason"]
+    if msg in ("Verification failed","Verification stale","Verification unverified"):return "retry"
+    if head.get("kind")=="finished" and (msg in ("Object projection differs","Projection receipt differs")
+          or ("No such file or directory" in msg and ("objects.html" in msg or "projection.json" in msg))):
+        return "damaged"
+    return "invalid"
+
+
+def transition(status, head, locked):
+    state=route(status,head,locked)
+    action,note=NEXT[state]
+    cmd=None
+    if action in ("recover","repair"):
+        cmd=FLOW+action+" "+head["hash"]
+    elif action in ("check","run"):
+        cmd=FLOW+action
+    return dict(state=state,action=action,command=cmd,note=note,
+                denied=[k for k in ("repair","recover") if k!=action],
+                changes=False,requires_recheck=True)
+
+
+def confirmed_projection_loss(root):
+    """Recompute the original target and proof without trusting a damaged projection."""
+    installed(root)
+    script="""import sys
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()/".ops"))
+import flow
+root=Path.cwd()
+p,rule=flow.configured(root)
+t=flow.target(root,p,rule)
+state=flow.materialize(root,p,rule,t,flow.read(root,"runs"))
+if state["status"]!="verified":sys.exit(2)
+html=flow.views.render(p,state)
+receipt=flow.canonical(flow.binding(p,state,html))
+def different(name,raw):
+    path=flow.safe(root,name)
+    return not path.exists() or path.read_bytes()!=raw
+if different("Wiki/objects.html",html) or different("Work/projection.json",receipt):
+    print("DERIVED_ONLY")
+"""
+    probe=subprocess.run([sys.executable,"-I","-B","-c",script],cwd=root,timeout=90,capture_output=True)
+    return probe.returncode==0 and probe.stdout.strip()==b"DERIVED_ONLY"
+
+
+def diagnose(root,key):
+    def latest():
+        events=read(root,"runs")
+        return {k:events[-1][k] for k in ("kind","seq","hash","time")} if events else {}
+    try:
+        installed(root)
+        before=latest()
+        result=show(root,key)
+        after=latest()
+        require(before==after,"Run changed during diagnosis")
+        locked=False
+        lock=safe(root,"Work/execution.lck")
+        if lock.is_file() and lock.stat().st_size:
+            try:
+                with exclusive(root,"execution"):
+                    require(latest()==after,"Head changed during diagnosis")
+            except FileExistsError:
+                locked=True
+        elif after.get("kind")=="started":
+            result.update(delivery="blocked",stage="verification",reason="실행 잠금이 없거나 비어 있어 실행 여부가 미확인입니다.")
+            result.update(run_head=after,next=dict(state="unknown",action="inspect",command=None,
+                note="작업과 하위 프로세스 종료를 확인한 뒤에만 현재 실행 지문으로 중단을 기록하고 재진단하세요.",
+                denied=["repair","recover"],changes=False,requires_recheck=True))
+            result["recovery"]=result["next"]["note"]
+            return result
+        if locked:
+            result.update(delivery="blocked",stage="verification",reason="Operation in progress")
+        decision=result
+        if not locked and after.get("kind")=="finished" and result.get("stage")=="verification":
+            if confirmed_projection_loss(root):
+                decision=dict(result,reason="Projection receipt differs")
+            elif route(result,after,False)=="damaged":
+                decision=dict(result,reason="Cannot confirm a matching verified run")
+        require(latest()==after,"Head changed while preparing recovery")
+        result.update(run_head=after,next=transition(decision,after,locked),head_source="bootstrap")
+        if result["next"]["state"] in ("waiting","interrupted","retry","invalid"):
+            result["recovery"]=result["next"]["note"]
+        return result
+    except (OSError,ValueError,KeyError,TypeError,RuntimeError,IndexError) as e:
+        return dict(version=VERSION,delivery="blocked",stage="diagnosis",reason=str(e),human="pending",
+                    next=transition(dict(stage="installation",delivery="blocked"),{},False))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["show"])
+    parser.add_argument("action", choices=["show","diagnose"])
     parser.add_argument("node")
     parser.add_argument("--project", type=Path, required=True)
     args = parser.parse_args()
-    result = show(args.project.absolute(), args.node)
+    result = {"show":show,"diagnose":diagnose}[args.action](args.project.absolute(), args.node)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(result["delivery"] != "eligible_local")
 

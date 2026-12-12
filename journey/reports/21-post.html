@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>하네스 2.1 결과 보고서</title><style>
+ @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#dce5ec;color:#1a3047;font:14.3px/1.64 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-print-color-adjust:exact}
+ section{width:210mm;height:296.7mm;position:relative;margin:0 auto;break-after:page;padding:16mm;background:#fff}section:last-of-type{break-after:auto}
+ header,footer{font:600 12px Arial;letter-spacing:1.25px;border-bottom:2px solid #162a48;color:#46627b;padding-bottom:14px}span{float:right}
+ footer{position:absolute;left:16mm;right:16mm;bottom:12mm;border:0;border-top:1px solid #acbdcd;padding:13px 0 0}
+ h1{font-size:28px;line-height:1.35;letter-spacing:-1.2px}h2{font-size:18.5px;border-left:5px solid #088b7e;padding-left:12px;margin:22px 0 10px}
+ h3{font-size:16px}p{margin:11px 0}blockquote{margin:17px 0;padding:7px 20px;background:#13314c;color:white;border-radius:6px;font-size:17px}
+ li{margin:4px 0}ul{padding-left:20px}a,strong{color:#00665f}code{font:13.3px/1.5 Consolas,monospace;background:#ecf4f7}pre{white-space:pre-wrap;background:#ecf4f7;padding:12px 17px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d2dce4;padding:9px 10px;text-align:left}th{background:#1b3855;color:#fff}td:first-child{width:19%;color:#13645f;font-weight:bold}tr:nth-child(even){background:#f1f6f9}
+ </style><section><header>EVOLUTIONARY HARNESS　 /　 RESULT　2.1<span>2026.12.12</span></header><h1>2.1 결과 보고서　 /　 한 번에 상태와 검사 명령 확인</h1>
+<blockquote>
+<p>노드를 사용 가능한 계약 단위로 재정의하고, 필수 승격 계약을 실행 가능한 검사로 만들어라.</p>
+</blockquote>
+<p><strong>로컬 개발 판정 통과</strong>　2.0의 설치 계약을 보존하고 조회 명령을 추가했다. 사용자는 검사 노드에서 현재 인도 조건과 사유, 입력과 출력, 영향, 예외, 확인하지 못한 범위와 복구 방법을 읽을 수 있다.</p>
+<h2>01 실제 명령과 관측</h2>
+<pre><code>py -3.12 -B journey/cli.py show TEST --project &lt;경로&gt;
+py -3.12 -B journey/regression.py 2.1
+py -3.12 -B journey/gate.py 2.1
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>기준</th>
+<th>실측과 판정</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>조작</td>
+<td>수문 예제에서 인도 상태·사유와 재검사 명령을 찾는 데 2.0은 ready와 안내문 열기 2회, 2.1은 조회 1회였다. 구체적 근거 파일명까지 확인하면 기준판에는 ask 검사 1회가 더 필요했다.</td>
+</tr>
+<tr>
+<td>검증 강도</td>
+<td>원본 39개 파일 유지. 기존 회귀 236건, 위반 상황 10종, 승격 조건을 약화한 반례 34건과 Lean 정리 4개를 확인했다.</td>
+</tr>
+<tr>
+<td>자유도</td>
+<td>정상 행동 18종과 복구 경로를 확인했다. 조회 전후 파일 110개와 원장 3개의 지문이 일치했다.</td>
+</tr>
+</tbody></table>
+<h2>02 실패와 재시험</h2>
+<p>처음에는 실행 경로가 빠졌고 ID 오타를 문서 손상으로 안내했다. 조회 단계를 분리하고 실행 위치와 오류 원인을 보존했다. 과거 응답을 재사용하는 허점도 발견해 코드·원본 지문과 전체 응답을 대조했다. 수정 후 독립 운영을 반복했다. 중단된 실험은 통과에 포함하지 않았다.</p>
+<p>인도는 격리된 단일 역할에 한정한다. 구현과 독립 검토는 분리했고 새 위키에서 파일명 탐색을 비용 측정에서 제외한다고 명확히 적은 후 다시 검증했다. 0.7.0 원본과 2.0 기준판에 후보를 설치하지 않았다.</p>
+<p><a href="https://github.com/aedws/codex_evolutionary_harness/commit/de9426943452635ed03657eb76a565c759336f3e">커밋 de9426943</a>　 ·　 <a href="https://github.com/aedws/codex_evolutionary_harness/tree/de9426943452635ed03657eb76a565c759336f3e/journey/evidence/2.1">검증 자료와 위키</a>　 ·　 실제 사용자 이해도 미측정</p>
+<footer>GPT　 /　 LOCAL CLI　 ·　 2.1<span>01 / 01</span></footer></section></html>

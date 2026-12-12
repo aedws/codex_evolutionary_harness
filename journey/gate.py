@@ -10,6 +10,7 @@ import agent
 import wiki_lean
 from probe import exercise, pair, sha, digest
 from regression import BASE, SEED, protected
+from actions import check22, validate_routes
 
 ALLOW = "inventory outline draft bootstrap plan seal run status check proof head ready ask view package repair".split()+["archive check","recover"]
 DENY = {"no access":"bootstrap","no review":"review","AGENTS.md":"installation",
@@ -39,11 +40,16 @@ def proof(result,old,new):
     good=[int(k in result["accepted"]) for k in ALLOW]
     bad=[int(result["refused"].get(k)!=v) for k,v in DENY.items()]
     # A finite model of the replayed decisions. User approval has no automatic transition.
-    program=f"""def wasAllowed : List Nat := {good}
+    # In this finite interface repair and interrupted-run recovery require
+    # different event kinds. A live writer precludes both suggestions.
+    program=f"""def canRepair (busy finished damaged : Bool) := !busy && finished && damaged
+def canRecover (busy finished : Bool) := !busy && !finished
+def wasAllowed : List Nat := {good}
 def escaped : List Nat := {bad}
 def canDeliver (installed setup reviewed checks : Bool) := installed && setup && reviewed && checks
-theorem NoContradictions : ∀ i s r v : Bool, canDeliver i s r v = true ↔
-    i = true ∧ s = true ∧ r = true ∧ v = true := by decide
+theorem NoContradictions : (∀ busy fin dmg : Bool, ¬ (canRepair busy fin dmg = true ∧ canRecover busy fin = true)) ∧
+    (∀ i s r v : Bool, canDeliver i s r v = true ↔
+    i = true ∧ s = true ∧ r = true ∧ v = true) := by decide
 theorem MatchesEvidence : escaped = List.replicate {len(DENY)} 0 := by decide
 theorem PremisesFirst : 0 < {new} ∧ {new} < {old} := by decide
 theorem AllCovered : wasAllowed = List.replicate {len(ALLOW)} 1 ∧
@@ -63,7 +69,7 @@ def approved(job,rel=None):
     return record
 
 
-def measure(field,root):
+def measure21(field,root):
     before=hashlib.sha256(json.dumps(digest(root),sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
     v=pair(root)
     require(field["project"]==v["project"]=="PORT" and v["snapshot"]==field["snapshot"],"Different goal")
@@ -88,6 +94,17 @@ def measure(field,root):
     return len(field["old_steps"]),len(field["new_steps"]),v["snapshot"]
 
 
+def measure(field,root):
+    if VERSION=="2.1":return measure21(field,root)
+    before=hashlib.sha256(json.dumps(digest(root),sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+    observed=field["candidate"]
+    require(observed["source_sha256"]==sha(HERE/"cli.py") and observed["exit"]==0,"Unreviewed code")
+    result=check22(field,root)
+    require(field["snapshot"]==result["snapshot"] and field["project"]==result["project"],"Wrong project")
+    require(field["before"]==field["after"]==before and result==observed["result"],"Different observation")
+    return len(field["old_steps"]),len(field["new_steps"]),result["snapshot"]
+
+
 def verify(version,project):
     require(version==VERSION,"Use the reviewed commit for this version")
     code=version.replace(".","")
@@ -97,20 +114,22 @@ def verify(version,project):
     require(suite["version"]==version and suite["pre"]==sha(pre) and suite["baseline"]==BASE and
             suite["seed"]==SEED and suite["tree"]==protected() and suite["log"].endswith("OK\nHARNESS_SUITE_OK 236"),
             "No matching full regression")
-    fieldfile=HERE/"field"/(code+"b.json")
+    suffix="C" if version=="2.2" else "B"
+    fieldfile=HERE/"field"/(code+suffix.lower()+".json")
     field=json.loads(fieldfile.read_bytes())
-    writer=approved("FIELD-"+code+"B",fieldfile.relative_to(ROOT).as_posix())
+    writer=approved("FIELD-"+code+suffix,fieldfile.relative_to(ROOT).as_posix())
     reader=approved("CROSS-"+code,"journey/cli.py")
-    require({"journey/cli.py","journey/gate.py","journey/probe.py",fieldfile.relative_to(ROOT).as_posix()} <= set(reader["returned"]["evidence"]),"Review scope incomplete")
+    require({"journey/cli.py","journey/actions.py","journey/gate.py","journey/probe.py",fieldfile.relative_to(ROOT).as_posix()} <= set(reader["returned"]["evidence"]),"Review scope incomplete")
     require(writer["order"]["worker"]!=reader["order"]["worker"] and reader["order"]["mode"]=="query",
             "Independent reviewer required")
     require(field["version"]==version,"Stale field trial")
     old,new,snapshot=measure(field,project)
+    transitions=validate_routes()
     result=exercise()
     decide(result["accepted"],result["refused"],result["recovered"],old,new,True)
     rejects=counterexamples()
     program,transcript=proof(result,old,new)
-    record=dict(version=version,base=BASE,edition="2.0",previous="2.0",field=sha(fieldfile),
+    record=dict(version=version,base=BASE,edition="2.0",previous="2.1",transitions=transitions,field=sha(fieldfile),
         snapshot=snapshot,pre=sha(pre),base_run=sha(folder/"base.json"),worker=writer["revision"],
         independent=reader["revision"],scenario=result,counterexamples=rejects,old=old,new=new,
         proxy="user commands and required document opens",human="unmeasured",adopted=False,

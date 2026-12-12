@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 from contextlib import contextmanager
-from cli import ROOT, FLOW, PIN, show, require
+from cli import ROOT, FLOW, PIN, show, require, diagnose
 
 sys.path.insert(0,str(ROOT/"tests"))
 from test_joint import fixture_review
@@ -133,7 +133,15 @@ def exercise():
         saved=sha(r/"Wiki/objects.html")
         (r/"Wiki/objects.html").unlink()
         deny("missing projection","verification")
+        suggestion=diagnose(r,"TEST")
+        require(suggestion["next"]["command"]==FLOW+"repair "+head,"Missing valid repair")
         job("repair",head)
+        receipt=r/"Work/projection.json"
+        original_receipt=receipt.read_bytes()
+        receipt.write_bytes(b"broken")
+        require(diagnose(r,"TEST")["next"]["command"]==FLOW+"repair "+head,"Cannot restore damaged receipt")
+        job("repair",head)
+        require(receipt.read_bytes()==original_receipt,"Different receipt after repair")
         require(sha(r/"Wiki/objects.html")==saved and pair(r)["snapshot"]==ref["snapshot"],"Repair lost state")
         invoke(r,[".delivery/delivery.py","check","Test.zip"])
         accepted.append("archive check")
@@ -148,7 +156,12 @@ flow.execute(flow.Path.cwd())
         crashed=subprocess.run([sys.executable,"-B","-c",script],cwd=r,timeout=50)
         require(crashed.returncode==71,"Interruption not observed")
         deny("interrupted","verification")
-        job("recover",job("head")["hash"])
+        from records import exclusive
+        with exclusive(r,"execution"):
+            require(diagnose(r,"TEST")["next"]["action"]=="wait","Recovery recommended during execution")
+        last=job("head")["hash"]
+        require(diagnose(r,"TEST")["next"]["command"]==FLOW+"recover "+last,"Missing recovery")
+        job("recover",last)
         require(job("run")["snapshot"]==ref["snapshot"],"Retry changed target")
         require(pair(r)["snapshot"]==ref["snapshot"],"Retry did not restore the result")
         # Other project history must not authorize this installation.
