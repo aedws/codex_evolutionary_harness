@@ -100,14 +100,17 @@ def describe(root,key,details=False):
                 installed(root)
                 delta=reviewed_delta(root,key,before)
                 if delta and delta[0]:
-                    from flow import readiness, load_plan, target, contract
+                    from flow import load_plan, target, contract
                     try:
                         plan=load_plan(root)
-                        readiness.original(root,plan)
+                        # contract() invokes readiness.snapshot and its original bootstrap verification.
                         target(root,plan,contract(root,plan))
-                    except (ValueError,OSError):
+                    except (ValueError,OSError) as error:
                         if before==read(root,"runs") and reviewed_delta(root,key,before)==delta:
-                            return 1,explain_delta(delta,details)
+                            message=explain_delta(delta,details)
+                            if details and not str(error).startswith("Review snapshot stale."):
+                                message+="\n다른 확인 조건도 충족되지 않았습니다. diagnose로 먼저 확인하세요."
+                            return 1,message
     except (OSError,ValueError,KeyError,TypeError,IndexError,RuntimeError):
         pass
     result=diagnose(root,key)

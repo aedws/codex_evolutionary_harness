@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Codex Evolutionary Harness · 노드로 읽는 실행 기록</title><link rel="stylesheet" href="common.css">
-<header>Codex Evolutionary Harness　 /　 3.4 후보</header><main>
+<header>Codex Evolutionary Harness　 /　 3.4</header><main>
 <article id="start"><h1>회원 명단을 내보냈더니 이름에 공백이 남았습니다</h1>
 <p>예시의 명단에는 이름과 거주 도시가 있습니다. 내보낸 파일에 실수로 입력한 공백까지 남아 이름 양끝의 공백만 지워 달라고 요청했습니다. 모든 칸을 정리해도 이름은 맞아 보입니다. 그래서 같은 행에서 도시 값도 확인했습니다.</p>
 <p>회원 관리 프로그램은 설명용 상황입니다. 실제 과제의 범위는 표에서 내보낼 데이터를 만드는 기능입니다.</p>
@@ -56,7 +56,7 @@
 <p>같은 묶음에 든 기록만으로는 누가 승인했는지, 외부 원본과 같은지 독립적으로 증명할 수 없습니다.</p>
 </article>
 <article id="prior"><details open><summary>이전 판과의 비교 근거와 한계</summary><p><a href="observations.json">3.0 보존 회귀 기록</a>은 이번 내보내기 사례와 별도입니다.</p><p>같은 설치본에서 100열 30행으로 필수 답의 마지막 줄까지 측정했습니다. 사용률과 체감은 측정하지 않았습니다. 공개 사본은 별도로 입력을 재생합니다. 실행 권한을 이전하지 않습니다. 위키에서 모듈을 선택해 버전별 명령을 읽을 수 있습니다.</p><a href="summary.json">판정 자료</a></details></article><article id="changes"><h2>제품과 검사 파일을 함께 고쳤다면</h2>
-<p>명단을 내보내는 제품과 검사 파일에 각각 빈 줄을 하나씩 추가했습니다. 기존 검토는 만료됐습니다. 이 변경만으로 제품에 오류가 생겼다고 판단할 수 없습니다.</p>
+<p>명단을 내보내는 제품과 검사 파일에 각각 빈 줄을 하나씩 추가했습니다. 기존 검토는 만료됐습니다. 하네스 폴더에서 <code>py -3.12 -B journey/cli.py now MOD --project ../Example/Names --details</code>를 실행하면 시연용 사본의 변경 전후 지문을 볼 수 있습니다. 다른 프로젝트는 폴더와 노드 ID를 바꿔 주세요. 이 변경만으로 제품에 오류가 생겼다고 판단할 수 없습니다.</p>
 <p data-claim="paired-files">같은 작업에서 함께 바뀐 것으로 확인한 파일은 2개입니다.</p>
 <p><code>Build/export.py</code>와 <code>Tools/check.py</code>를 함께 검토한 뒤 초기 설정과 독립 검토를 다시 거쳐 검사합니다. 등록하지 않은 입력과 바깥의 의존성은 미확인입니다.</p>
 <p><a href="scope.json">실제 명령 결과</a>　<a href="objects.html#node-CHANGES">함께 바뀐 파일</a>　<a href="objects.html#node-ROUNDS">후보별 승격 기록</a></p>

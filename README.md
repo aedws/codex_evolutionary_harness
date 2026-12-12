@@ -7,9 +7,11 @@ Codex Evolutionary Harness는 코딩 에이전트의 작업을 관리하고, 개
 
 **명령으로 개발하고, 질문으로 이해하고, 노드로 탐색하세요.**
 
-![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.4 후보](assets/cover.png)
+지난 검사 뒤 바뀐 제품과 검사 파일을 한 번에 확인하세요. 어디까지 믿고 무엇을 다시 검사할지 직접 결정할 수 있습니다.
 
-[3.4 후보 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.4.zip)　·　[시연 코드](journey/names.py)　·　[내 프로젝트에 연결하기](ops/README.md)
+![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.4](assets/cover.png)
+
+[3.4 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.4.zip)　·　[시연 코드](journey/names.py)　·　[내 프로젝트에 연결하기](ops/README.md)
 
 ### AI에게 간단한 수정을 부탁했습니다.
 
@@ -128,9 +130,16 @@ py -3.12 -B journey/cli.py summary MOD --project ../Example/Names
 <details>
 <summary><strong>어떤 파일을 다시 검토해야 하나요?</strong></summary>
 
-명단 시연용 사본을 막 만들었다면 현재 통과 상태만 보입니다. 변경을 재현하려면 시연용 사본에서 다음 두 파일 끝에 빈 줄을 하나씩 추가하고 저장하세요. 제품은 `Build/export.py`, 검사는 `Tools/check.py`입니다. 검토가 만료됐다는 사실만으로 코드 오류 여부를 판단할 수는 없습니다.
+제품 `Build/export.py`와 검사 `Tools/check.py`가 함께 바뀌었습니다. 마지막 검토는 만료됐고 오류 여부는 아직 모릅니다. 등록한 파일의 변경만 표시합니다.
 
-하네스 폴더에서 `py -3.12 -B journey/cli.py now MOD --project ../Example/Names --details`를 실행하면 변경 전후의 지문을 확인합니다. 등록하지 않은 파일과 숨은 의존성은 목록 밖입니다. 먼저 두 파일을 검토하고 새 검토 ID로 초기 설정과 독립 검토를 마친 다음 검사하세요.
+두 파일을 확인하고 새 검토 ID로 초기 설정과 독립 검토를 마친 뒤 다시 검사하세요.
+
+<details>
+<summary>시연에서 직접 변경하고 지문 확인하기</summary>
+
+위 명단 시연에서 만든 사본은 처음에 통과 상태입니다. 사본의 두 파일 끝에 빈 줄을 하나씩 추가하고 저장하세요. 하네스 폴더에서 `py -3.12 -B journey/cli.py now MOD --project ../Example/Names --details`를 실행하면 이전 지문과 현재 지문을 볼 수 있습니다. 등록하지 않은 파일과 숨은 의존성은 목록 밖입니다.
+
+</details>
 
 </details>
 

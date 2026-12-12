@@ -114,11 +114,19 @@
     },
     {
       "document": "README.md",
-      "review": "![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.4 후보](assets/cover.png)"
+      "review": "지난 검사 뒤 바뀐 제품과 검사 파일을 한 번에 확인하세요."
     },
     {
       "document": "README.md",
-      "review": "[3.4 후보 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.4.zip) · [시연 코드](journey/names.py) · [내 프로젝트에 연결하기](ops/README.md)"
+      "review": "어디까지 믿고 무엇을 다시 검사할지 직접 결정할 수 있습니다."
+    },
+    {
+      "document": "README.md",
+      "review": "![등대에서 이어지는 요청과 검증 기록 · Codex Evolutionary Harness 3.4](assets/cover.png)"
+    },
+    {
+      "document": "README.md",
+      "review": "[3.4 내려받기](https://github.com/aedws/codex_evolutionary_harness/archive/refs/heads/candidate/3.4.zip) · [시연 코드](journey/names.py) · [내 프로젝트에 연결하기](ops/README.md)"
     },
     {
       "document": "README.md",
@@ -470,31 +478,39 @@
     },
     {
       "document": "README.md",
-      "review": "명단 시연용 사본을 막 만들었다면 현재 통과 상태만 보입니다."
+      "review": "제품 Build/export.py와 검사 Tools/check.py가 함께 바뀌었습니다."
     },
     {
       "document": "README.md",
-      "review": "변경을 재현하려면 시연용 사본에서 다음 두 파일 끝에 빈 줄을 하나씩 추가하고 저장하세요."
+      "review": "마지막 검토는 만료됐고 오류 여부는 아직 모릅니다."
     },
     {
       "document": "README.md",
-      "review": "제품은 Build/export.py, 검사는 Tools/check.py입니다."
+      "review": "등록한 파일의 변경만 표시합니다."
     },
     {
       "document": "README.md",
-      "review": "검토가 만료됐다는 사실만으로 코드 오류 여부를 판단할 수는 없습니다."
+      "review": "두 파일을 확인하고 새 검토 ID로 초기 설정과 독립 검토를 마친 뒤 다시 검사하세요."
     },
     {
       "document": "README.md",
-      "review": "하네스 폴더에서 py -3.12 -B journey/cli.py now MOD --project ../Example/Names --details를 실행하면 변경 전후의 지문을 확인합니다."
+      "review": "시연에서 직접 변경하고 지문 확인하기"
+    },
+    {
+      "document": "README.md",
+      "review": "위 명단 시연에서 만든 사본은 처음에 통과 상태입니다."
+    },
+    {
+      "document": "README.md",
+      "review": "사본의 두 파일 끝에 빈 줄을 하나씩 추가하고 저장하세요."
+    },
+    {
+      "document": "README.md",
+      "review": "하네스 폴더에서 py -3.12 -B journey/cli.py now MOD --project ../Example/Names --details를 실행하면 이전 지문과 현재 지문을 볼 수 있습니다."
     },
     {
       "document": "README.md",
       "review": "등록하지 않은 파일과 숨은 의존성은 목록 밖입니다."
-    },
-    {
-      "document": "README.md",
-      "review": "먼저 두 파일을 검토하고 새 검토 ID로 초기 설정과 독립 검토를 마친 다음 검사하세요."
     },
     {
       "document": "README.md",
@@ -1218,7 +1234,7 @@
     },
     {
       "document": "Wiki/index.html",
-      "review": "Codex Evolutionary Harness / 3.4 후보"
+      "review": "Codex Evolutionary Harness / 3.4"
     },
     {
       "document": "Wiki/index.html",
@@ -1623,6 +1639,14 @@
     {
       "document": "Wiki/index.html",
       "review": "기존 검토는 만료됐습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "하네스 폴더에서 py -3.12 -B journey/cli.py now MOD --project ../Example/Names --details를 실행하면 시연용 사본의 변경 전후 지문을 볼 수 있습니다."
+    },
+    {
+      "document": "Wiki/index.html",
+      "review": "다른 프로젝트는 폴더와 노드 ID를 바꿔 주세요."
     },
     {
       "document": "Wiki/index.html",

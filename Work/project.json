@@ -47,7 +47,9 @@
     "TAB34",
     "TEXT34",
     "DOC34",
-    "READ34"
+    "READ34B",
+    "TEXT34B",
+    "TAB34B"
   ],
   "command": "py -3.12 -B ops/flow.py",
   "guide": "#start",

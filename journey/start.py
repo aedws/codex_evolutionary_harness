@@ -13,8 +13,8 @@ from identity import inventory
 
 PIN = "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
 LOCAL = {
-    "journey/cli.py":"d955234a2249a36cc5f23acf4f1495cd85024c5b247237cde44dbce4ce263331",
-    "journey/now.py":"384659f8632a4eb2bf2afeb772754fc377033158bf862d53251a21038246565f",
+    "journey/cli.py":"4acdfdd43c31423de52096b3490f32efd97c23765c1894e46bc3dbd962846b4d",
+    "journey/now.py":"36f6ffc22270f046a94cc0978acca0a31892ac300165b5b82ae09bd20bc04f3f",
     "journey/desk.py":"006a49c239ebf5718c0f58e2c2949530ec117dd64f93bf2ec3a2e09ded42f560",
     "journey/panel.html":"2301cb0dcd5965c6102414e03d786dd139e32b7a21119af212b564f216582f22",
 }

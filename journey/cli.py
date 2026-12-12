@@ -444,6 +444,12 @@ def main():
     parser.add_argument("--include",action="append",default=[])
     parser.add_argument("--details", action="store_true", help="now에서 바뀐 파일별 전체 지문을 표시합니다.")
     args = parser.parse_args()
+    # Resolve lexical parent components before passing the path to child commands.
+    # Never normalize a parent crossing an alias into a different project.
+    import os
+    lexical=Path(os.path.abspath(args.project))
+    if lexical.resolve()!=args.project.resolve():parser.error("Ambiguous project location")
+    args.project=lexical
     if args.details and args.action!="now":parser.error("--details requires now")
     if args.no_open and args.action!="desk":parser.error("--no-open requires desk")
     if args.action=="desk":
