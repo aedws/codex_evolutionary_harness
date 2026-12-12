@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "ops"))
 from identity import inventory
 from records import safe, read, exclusive
 
-VERSION = "3.2"
+VERSION = "3.3"
 PIN = "c803fd3ff7560a3413c492553fa04978fe40dd609f903855a78aeabe09a7a93c"
 FLOW = "py -3.12 -B .ops/flow.py "
 STAGES = ("installation", "bootstrap", "review", "verification")

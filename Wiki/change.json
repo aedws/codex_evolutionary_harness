@@ -19,21 +19,21 @@
     "eligible_local"
   ],
   "review": "blocked",
-  "screen": "인도 보류 · 지난 검토가 만료됐습니다. 코드 오류 여부는 아직 모릅니다.\n이유 · 마지막 검사 뒤 파일이 바뀌었고, 이번 변경을 검사한 통과 기록이 없습니다.\n다음 · 변경을 검토하고 새 검토 ID로 초기 설정과 독립 검토를 마친 뒤 다시 검사하세요.\n근거 · Build/export.py  99c76e70d3d0 → 651623172d43",
+  "screen": "인도 보류 · 검사 뒤 파일이 바뀌어 검토가 만료됐습니다. 새 통과 기록이 없고 오류 여부는 모릅니다.\n다음 · 변경을 검토하고 새 검토 ID로 초기 설정과 독립 검토를 마친 뒤 다시 검사하세요.\n근거 · Build/export.py  99c76e70d3d0 → 651623172d43",
   "last": "로컬 인도 가능 · 현재 파일의 검사와 검토가 일치합니다.\n이유 · 등록된 전체 검사와 위키 증명이 같은 판을 가리킵니다.\n다음 · 결과와 예외를 확인하고 사람이 수락할지 결정하세요.",
   "previous": {
-    "review": "5cb1cd7995acd602df31ab11300e4604f985e757f8cf580424cfa92061bd0e1e",
-    "plan": "6fb94a28b39fe2982fc97f355fa8b8f82f896bf6353f6f592fe56b4bf18aa33a",
-    "snapshot": "97953415e0644e1e4f51f1a716ce56a1a96eb27dcbf026aaf7acd1d1fad3517d",
-    "proof": "86f01e7b9f41837f564bce96bd8dea867d87bddb460856134cb6831c6df87b5f",
-    "head": "384ea640415b52cd417684eebc03943cae0455cb2b45b52989f1223cf004d597"
+    "review": "23c00f950cef8751d79d90fc8e7e952553e30d0b853fcc1fc214f170e528b159",
+    "plan": "326bc7673be131cbb54f275dc98ee283750202a0f250e595324b9770a7e49058",
+    "snapshot": "3b200b7558b8587d4cf8259516056b13882abef55484022dba98187defdd4d40",
+    "proof": "aa2e14e39532285f944fb9cb0102a1e2f0a24b3407bd70a2ebc8f43f045fe5b1",
+    "head": "856f1c719e8a7caeb25aca49eab42b03843b82372822d1e1d4863d61d3cdf16d"
   },
   "rechecked": {
-    "review": "c81625d8438532fba23292f245fce0a667e7af0a27f62416688912ad50dc1cd2",
-    "plan": "868f38a0057964555432060504de1007248c815e125e575e9fe3e6c4c3728d71",
-    "snapshot": "0e527e0aa61717db1ef432006dbfb4e35de7eff78b16feb8268a937fabee89d8",
-    "proof": "19c4989b719ab304dc187e372526eff899f699864a55cf8c613d0a6dffb95e7f",
-    "head": "6121c50c01ce9df7bcee36248b11dbbbc59671eb63720e6248f69522fd09aa26"
+    "review": "99e8cca5581f280b2f0fceffb61d4d19deff65d81d81a2420e8ad5be1d450307",
+    "plan": "5cf726797d73a9f02fc60c1656f958ca66dbfb84eefd26c3d78688780c36ab5d",
+    "snapshot": "17f3cd3f9349145b80fef1958204165643a440661fb31e1bee3a0d0b606832d8",
+    "proof": "b8f56bd5bf749616e8c73ea8d914822f54f6f615e5ca4906efee5e06bdbde9c9",
+    "head": "224d681b5b219fbb9783848a1e6996f5fe752432d10c3eae1a80456206f4ded9"
   },
   "scope": "offline synthetic review only"
 }

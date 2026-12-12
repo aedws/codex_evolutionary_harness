@@ -3,7 +3,7 @@
   "version": 1,
   "kind": "harness",
   "node_view": "object-map-v1",
-  "title": "하네스 3.2",
+  "title": "하네스 3.3",
   "headline": "명단을 내보낼 때 도시 칸도 바뀌었나요?",
   "purpose": "요청을 계약에 연결하고 실제 입력과 출력, 근거를 검증합니다.",
   "boundary": "단일 로컬 CLI · 공개 사본은 원본의 실행 권한을 이전하지 않습니다.",
@@ -44,10 +44,10 @@
     "Work/suite.py"
   ],
   "required_jobs": [
-    "DATA32",
-    "EDIT32",
-    "AUDIT32",
-    "READ32"
+    "TOOLS33",
+    "DATA33",
+    "EDIT33",
+    "READ33"
   ],
   "command": "py -3.12 -B ops/flow.py",
   "guide": "#start",
@@ -92,7 +92,13 @@
         "journey/claims.py",
         "journey/names.py",
         "journey/history_view.py",
-        "journey/history_check.py"
+        "journey/history_check.py",
+        "Wiki/rounds.json",
+        "journey/installation_checks.py",
+        "journey/start.py",
+        "journey/rounds.py",
+        "journey/roundtrip_edit.py",
+        "journey/roundtrip_data.py"
       ]
     }
   },
@@ -451,6 +457,24 @@
       "aliases": [
         "설명과 근거"
       ]
+    },
+    {
+      "id": "TOOLS",
+      "type": "Module",
+      "title": "프로젝트와 하네스의 명령",
+      "purpose": "설치한 폴더에서 무엇을 실행할 수 있나요?",
+      "source": "journey/start.py",
+      "criteria": "프로젝트에 설치한 도구와 하네스의 명령을 분리합니다.",
+      "owner": "GPT 메인",
+      "next": "py -3.12 -B journey/start.py --project <경로>",
+      "limit": "동봉 파일에서 읽은 선언만으로 실행을 보장하지 않습니다.",
+      "tests": [
+        "TEST-CORE",
+        "TEST-FIELD"
+      ],
+      "aliases": [
+        "설치한 명령"
+      ]
     }
   ],
   "relations": [
@@ -597,6 +621,18 @@
       "근거",
       "BASIS",
       "confirmed_by_code"
+    ],
+    [
+      "TOOLS",
+      "확인",
+      "TEST-FIELD",
+      "confirmed_by_test"
+    ],
+    [
+      "TOOLS",
+      "근거",
+      "BASIS",
+      "confirmed_by_code"
     ]
   ],
   "guides": {
@@ -619,7 +655,8 @@
     "V26": "#flow",
     "V26R": "#flow",
     "V30": "#prior",
-    "BASIS": "#boundary"
+    "BASIS": "#boundary",
+    "TOOLS": "#installed"
   },
   "roles": [
     [
@@ -730,6 +767,11 @@
       "등록하지 않은 반대 문장이 추가되면 어떻게 하나요?",
       "설명과 근거",
       "CLAIMS"
+    ],
+    [
+      "설치한 폴더에서 무엇을 실행할 수 있나요?",
+      "프로젝트와 하네스의 명령",
+      "TOOLS"
     ]
   ],
   "logic": {
@@ -897,10 +939,28 @@
         "file": "Wiki/history.json",
         "label": "빈 이력, 미관측, 끝 문장 불일치로 복원하지 않은 사례는 {value}개입니다.",
         "test": "TEST-FIELD"
+      },
+      {
+        "id": "stops",
+        "path": [
+          "count"
+        ],
+        "file": "Wiki/rounds.json",
+        "label": "별도 설치본에서 중단과 복구, 원본 복귀까지 확인한 실행은 {value}건입니다.",
+        "test": "TEST-FIELD"
       }
     ],
     "sums": [],
     "steps": [
+      {
+        "id": "stops",
+        "subject": "stops",
+        "value": 8,
+        "inline": true,
+        "after": [
+          "test/TEST-FIELD"
+        ]
+      },
       {
         "id": "human",
         "subject": "human",

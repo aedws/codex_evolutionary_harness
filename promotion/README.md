@@ -6,9 +6,9 @@
 
 ## 운영 절차
 
-`promotion/decision.py`가 3.2 후보의 승격 진입점이다. 이전 격리 시험 채널의 영수증은 이 판정에 사용할 수 없다. 기존 판의 사용과 일반적인 개발은 승격 대기 중에도 가능하다.
+`promotion/decision.py`가 3.3 후보의 승격 진입점이다. 이전 격리 시험 채널의 영수증은 이 판정에 사용할 수 없다. 기존 판의 사용과 일반적인 개발은 승격 대기 중에도 가능하다.
 
-1. 별도 폴더에 3.0 첫 비교 기준판과 두 독립 시험을 둔다. `journey/trial_data.py --baseline ../Previous --out ../Evidence/data`, `journey/trial_edit.py ../Previous ../Evidence/editor`, `journey/benchmark.py ../Previous ../Evidence/benchmark --previous ../Candidate31`를 Python 3.12로 실행한다. 3.0 확정판이 기준이며 3.1은 직전 미승격 후보로 조회 분량을 따로 대조한다. 실행 식별자는 매번 새로 생긴다. 재현 시험만으로 이미 검토한 증거를 바꿀 수 없다. 새 후보에서는 두 시험 보고서의 지문을 새로 검토하고 묶어야 한다. 비교 폴더에 before.png, after.png, commands.png, nodes.png를 함께 둔다. 실제 비교 화면으로 채워야 한다.
+1. 별도 폴더에 직전 선택판 3.2과 두 독립 시험을 둔다. `journey/trial_data.py --baseline ../Previous --out ../Evidence/data`, `journey/trial_edit.py ../Previous ../Evidence/editor`, `journey/benchmark.py ../Previous ../Evidence/benchmark`를 Python 3.12로 실행한다. 독립 설치를 두 번 반복해 data2와 editor2에도 근거를 둔다. 각각 중단, 실패로 닫기, 재검사와 원복 후 다시 검사한 결과를 roundtrip-data.json과 roundtrip-editor.json으로 대조한다. 두 판에서 같은 now 명령을 실행한다. 실행 식별자는 매번 새로 생긴다. 재현 시험만으로 이미 검토한 증거를 바꿀 수 없다. 새 후보에서는 두 시험 보고서의 지문을 새로 검토하고 묶어야 한다. 비교 폴더에 before.png, after.png, commands.png, nodes.png를 함께 둔다. 실제 비교 화면으로 채워야 한다.
 2. 담당 호스트는 바깥에 둔 32바이트 인증 키, 응답자의 비식별 지문과 비교 폴더를 지정한다. 각 명령은 `py -3.12 -B promotion/decision.py 단계 --baseline ../Previous --evidence ../Evidence --user 사용자지문 --host-key 키파일` 형식이다. 키와 응답 원문은 공개하지 않는다.
 3. `qualify`로 두 판의 실행, 위키 증명, 독립 시험과 10쌍의 상태 조회 시간을 대조한다. 후보의 전체 인증과 변조 검사를 재실행한다. `present`는 같은 후보와 응답자에게 한 번만 질문을 발행한다. 판이 바뀌면 다시 검증해야 한다.
 4. 실제 대화 호스트가 직접 응답한 사용자 메시지에 한해 비교 정보와 원문 지문을 연결한다. `host-reply.json`의 entry는 comparison, origin, answer, message, reason으로 구성한다. mac은 정규화한 entry에 대한 HMAC-SHA256이다. `receive`는 직접 응답 1건만 받아들이며 대리·모의·변조·재사용을 거절한다. 출처는 대화를 받은 호스트에 의존한다. 키를 가진 운영자까지 독립적으로 인증하는 구조는 아니다.

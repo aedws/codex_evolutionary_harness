@@ -36,7 +36,7 @@ def locate(text,document):
     for phrase in visible(text):
         compact=phrase.replace(" ","")
         key=None
-        edition="3.2"
+        edition="3.3"
         if "사용자조작은" in compact:
             m=re.fullmatch(r"(2\.6R|3\.0)에서(?:복원조건과현재검사를|같은정보를)확인하는사용자조작은(\d+)회입니다[.]?",compact)
             cost=json.loads((ROOT/"Wiki/summary.json").read_bytes())["cost"]
@@ -54,7 +54,7 @@ def locate(text,document):
             m=re.fullmatch(r"(?:(\d+\.\d+)(?:에서|판에서)?)?명단검사(?:에쓴|에사용한|의)?입력은(\d+)(가지|종|개|건|회|행)입니다[.]?",compact)
             require(m is not None,"명단 수치의 기준이나 표현을 검토하세요 · "+phrase)
             edition=m[1] or edition
-            require(edition=="3.2" and int(m[2])==expected[key][2] and m[3] in ("가지","종"),
+            require(edition=="3.3" and int(m[2])==expected[key][2] and m[3] in ("가지","종"),
                     "명단 관측 판·단위·수치 불일치 · "+phrase)
         elif "중복열" in compact and ("인코딩" in compact or "문자" in compact):
             key="limit"
@@ -77,6 +77,18 @@ def locate(text,document):
 
 def catalog(docs):
     rows=[]
+    # The context must precede the question. Spaces in the table are evidence.
+    text=docs["README.md"]
+    anchors=["회원 명단을 관리하는","거주 도시를 입력","공백까지 남아","이름 앞뒤의 불필요한 공백",
+             "이름만 수정한 게 맞을까요?", "모든 칸의 공백","내가 요청한 부분만 바뀐 게 맞아?",
+             "검사한 행에서 이름 앞뒤","명단 내보내기에서 근거"]
+    offsets=[text.index(t) for t in anchors]
+    require(offsets==sorted(offsets),"시연의 맥락과 질문 순서가 다릅니다.")
+    result=json.loads((ROOT/"Wiki/names.json").read_bytes())
+    for key,label in (("name","이름"),("city","거주 도시")):
+        values=[result[stage]["row"][key].replace(" ","·") for stage in ("before","after")]
+        row="| "+label+" | "+" | ".join(chr(96)+v+chr(96) for v in values)+" |"
+        require(text.splitlines().count(row)==1,"실제 출력과 표의 공백이 다릅니다.")
     for name,text in docs.items():
         rows.extend(locate(text,name))
     return dict(facts=[r for r in rows if "subject" in r],
@@ -126,6 +138,7 @@ def exercise(docs,baseline):
                     text.replace(count,count.replace("9가지","9회")),
                     text.replace(count,count.replace("9가지","8가지")),
                     text.replace(count,"3.1에서 "+count),
+                    text.replace(count,"3.2에서 "+count),
                     text.replace(clause,""),
                     text.replace("도시 칸은 그대로 둡니다.","도시 칸은 변경합니다.")]:
             require(bad!=text,"Missing counterexample target")
@@ -135,13 +148,19 @@ def exercise(docs,baseline):
                 rejects+=1
             else:
                 raise ValueError("반례 허용 · "+name)
-        for good in [text.replace("검사에 쓴 입력은 9가지","검사에 사용한 입력은 9종"),
+        for good in [text.replace(count,"3.3에서 "+count),
+                     text.replace("검사에 쓴 입력은 9가지","검사에 사용한 입력은 9종"),
                      text.replace(clause,clause.replace("확인하지 않았습니다","미확인입니다")),
                      text.replace("도시 칸은 그대로 둡니다.","도시 칸은 유지합니다."),
                      text+"\n\n읽고 싶은 만큼만 살펴보세요."]:
             require(good!=text,"Missing positive case")
             audit({**docs,name:good},baseline)
             accepted+=1
+    for original,wrong in [("거주 도시를 입력","정보를 입력"),("모든 칸의 공백","값"),("·부산·","부산"),
+                           ("··이·하나··","이·하나"),("공백까지 남아","내용이 남아")]:
+        try:audit({**docs,"README.md":docs["README.md"].replace(original,wrong)},baseline)
+        except ValueError:rejects+=1
+        else:raise ValueError("시연 설명 누락")
     # Two real, distinct editions are allowed to report different effort.
     wiki="Wiki/index.html"
     rows=[r for r in audit(docs,baseline)["facts"] if r["subject"]=="operations"]

@@ -67,9 +67,9 @@ limits=json.loads(run(["journey/boundary.py"]))
 need(limits["replay"]==22 and limits["history_refusals"]==8 and
      limits["invalid_observations"]==3 and limits["unbound_versions"]==3 and
      limits["changed_limit_claims"]==2)
-need(digest("assets/decision.gif")=="944f4d8cab53d8a1ef37d0793963eb3c71041a3319339cb29f50dd7c217b6430")
-need(digest("assets/decision.png")=="95cc054eb4590115a6305d8b8b9cb2710ea4e9d7c84389b5765ff7d1bb5b3fe0")
-need(digest("Wiki/change.json")=="a8a8a4b1d659cf10c56b4e3417d5ec42eb5b7e47a3272312243ec2f8d1e89298")
+need(digest("assets/decision.gif")=="f3d6aa3c9f879c4afe2f3c8dbcb9fb73dcdab432112b5f56c8f50ab50912d0a2")
+need(digest("assets/decision.png")=="ac6ac98ba1bba0a53f723be473506acf11263bd13ec02ddf34497c74093b565c")
+need(digest("Wiki/change.json")=="2f6fa3c4acc7a4b5a0b72b738c4a2603e927ceff317ee38eef8be8ad83ea49a3")
 sys.path.insert(0,str(Path.cwd()/"journey"))
 from trial_data import CODE, EDIT, CASES
 from boundary import scope, evaluate
@@ -116,5 +116,7 @@ for key in ["head","map","snapshot","proof","preview","automatic_discovery"]:
 need("EXPORT_OK" in run(["journey/names.py"]))
 need("HISTORY32_OK" in run(["journey/history_check.py"]))
 claims=json.loads(run(["journey/claims.py"]))
-need(claims["blocked"]>=25 and claims["kept"]>=9 and len(claims["lean"])==64)
+need(claims["blocked"]>=32 and claims["kept"]>=11 and len(claims["lean"])==64)
+need(run(["journey/installation_checks.py"]).strip()=="CAPABILITIES_OK")
+need(run(["journey/rounds.py"]).strip()=="ROUNDTRIPS_OK")
 print("EXAMPLE_OK")

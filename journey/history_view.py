@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 WIKI = ROOT/"Wiki" if (ROOT/"Wiki").is_dir() else ROOT.parent/"Wiki"
-REPORT_SHA = "1dc5605071fd3a929d3cb730519024d8cec9792481369bd2cd79efb6fcc30662"
+REPORT_SHA = "6e0cad71bdad9f4d3db04e4c3a4b246f32346175c0eb128cf04399209d8162f0"
 NAMES = ("draft", "revision", "unknown", "empty", "mismatch", "first")
 EXCEPTIONS = {
     "unknown": "모름 · 기록했는지 확인할 수 없습니다.",

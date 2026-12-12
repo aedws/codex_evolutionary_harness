@@ -38,17 +38,15 @@ def capture(root, baseline, folder, previous=None):
         for turn in range(count):
             sample={}
             for key in (("old","new") if turn%2==0 else ("new","old")):
-                action="diagnose" if key=="old" else "now"
+                action="now"
                 tool=baseline if key=="old" else ROOT
                 args=["journey/cli.py",action,"MOD","--project",str(root)]
                 p,ns=launch(tool,args)
                 need(p.returncode==int(phase=="changed"),p.stderr[-200:])
-                if key=="old":
-                    result=json.loads(p.stdout)
-                    need(result["delivery"]==step["ready"]["delivery"],"Wrong status")
-                    if phase=="changed":
-                        need(result["stage"]=="review" and result["next"]["action"]=="review"
-                             and "Review snapshot stale" in result["reason"],"Missing old reason")
+                if key=="old" and phase=="changed":
+                    saved=json.loads((baseline/"Wiki/change.json").read_bytes())
+                    need(saved["before"]==prior["file"] and saved["after"]==step["source"]
+                         and p.stdout.strip()==saved["screen"],"Missing baseline details")
                 else:
                     expected=changed(SOURCE,prior["file"],step["source"]) if phase=="changed" else current()
                     need(p.stdout.strip()==expected,"Wrong reason, file or next action: "+p.stdout[:170])
@@ -72,7 +70,7 @@ def capture(root, baseline, folder, previous=None):
         review=stale["ready"]["review"],screen=screens["changednew"],last=screens["reviewednew"],
         previous=result["initial"],rechecked=result["final"],scope="offline synthetic review only")
     cost={}
-    for key,action in [("old","diagnose"),("new","now")]:
+    for key,action in [("old","now"),("new","now")]:
         cmd="py -3.12 -B journey/cli.py "+action+" MOD --project ../Project"
         cost[key]=dict(**measure([(cmd,screens["changed"+key])]),setup=0,retries=0)
         times=sorted(t[key] for t in samples)

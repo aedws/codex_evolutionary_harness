@@ -14,7 +14,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 STORE=ROOT/".local"/"qualification"
-BASE="82824556ed0250f5637163c78595284b211a82843250365370b09e72a740207e"
+BASE="ad001336a6bae56724d1fb2469d196822aa429968e06700307c9fdb6f28d9c43"
 TASK="마지막 검사 뒤 파일이 바뀐 경우 하네스의 용도, 지금 믿을 결과, 다음 행동 확인"
 QUESTION="이전판보다 하네스의 용도와 다음 행동을 이해하는 데 드는 노력이 어떻게 달라졌나요?"
 ANSWERS=("줄었음","비슷함","늘었음","판단 어려움")
@@ -80,14 +80,15 @@ def inspect_trials(folder):
     story=read(ROOT/"Wiki/change.json")
     need(story["screen"]==screens["changednew"] and story["last"]==screens["reviewednew"],
          "Comparison must use the displayed answers")
-    old=json.loads(screens["changedold"])
-    need(old["delivery"]=="blocked" and old["stage"]=="review" and old["next"]["action"]=="review"
-         and old["next"]["state"]=="changed" and old["human"]=="pending","Wrong baseline task")
+    # Digest of the exact changed-file answer in the selected 3.2 Wiki/change.json.
+    need(sha(screens["changedold"].encode())=="bfba700dc77153e03d518d92b703b570934cccffe1ce3e69a59a702a45dddb91"
+         and story["before"][:12] in screens["changedold"] and story["after"][:12] in screens["changedold"],
+         "Wrong baseline task")
     sys.path.insert(0,str(ROOT/"journey"))
     from boundary import measure
     from now import changed
     need(story["screen"]==changed(story["file"],story["before"],story["after"]),"Partial answer")
-    for k,action in (("old","diagnose"),("new","now")):
+    for k,action in (("old","now"),("new","now")):
         cmd="py -3.12 -B journey/cli.py "+action+" MOD --project ../Project"
         metric=dict(**measure([(cmd,screens["changed"+k])]),setup=0,retries=0)
         need(metric==trial["cost"][k],"Changed effort accounting")
@@ -117,19 +118,15 @@ def inspect_trials(folder):
     need(edit["old"]["cases"]==edit["new"]["cases"] and edit["old"]["tests"]==edit["new"]["tests"]
          and all(edit["old"][k]["source"]==edit["new"][k]["source"] for k in ("before","after")),
          "Editor cases are not comparable")
-    previous=screens["changedprevious"]
-    need(all(k in previous for k in ("인도 보류",story["before"][:12],story["after"][:12],"독립 검토","다시 검사")),
-         "Missing prior candidate comparison")
-    prior=dict(**measure([(cmd,previous)]),setup=0,retries=0)
-    need(prior==trial["cost"]["previous"] and lower(prior,trial["cost"]["new"]),
-         "Previous version's answer lost or no improvement")
+    from rounds import verify_external
+    repeated=verify_external(folder)
     observed=read(ROOT/"Wiki/history.json")
     need(observed["report"]==edit and sha((folder/"editor/report.json").read_bytes())==observed["report_sha256"]
          and observed["paths"]==2 and observed["blocked"]==3,"Mismatched history")
-    need(sha((folder/"data/report.json").read_bytes())=="b946773d52af982467e71bcf26cb48681076df66d2b98aa2170eb53cd1f5c8d7",
+    need(sha((folder/"data/report.json").read_bytes())=="2db835f0fb6d4b126a2aef09dc6b8eb13765aa8d13c47bca55a51ca490a131cc",
          "Cross-project evidence differs from the reviewed execution")
     need(performance(trial) and lower(trial["cost"]["old"],trial["cost"]["new"]),"Cost regression")
-    return digest([data,edit,trial,screens])
+    return digest([data,edit,trial,screens,repeated])
 
 
 def bind(old,new,old_run,new_run,views,task,user):
@@ -235,7 +232,7 @@ def run_gate(action,old,folder,user,keyfile):
                      history=report["history_checks"]=="verified",
                      repeatable=report["snapshot"]==proof["snapshot"]==pair["revision"],
                      noRegressions=report["status"]=="local_replay_verified",
-                     reader={"READ32","AUDIT32","DATA32","EDIT32"}<=set(plan["required_jobs"]))
+                     reader={"READ33","TOOLS33","DATA33","EDIT33"}<=set(plan["required_jobs"]))
         need(decide(signals,pair,[])["machine"],"Incomplete machine checks")
         fact=dict(comparison=pair,certification=report,signals=signals)
         save(ticket,dict(fact=fact,mac=signed(key,fact)))
