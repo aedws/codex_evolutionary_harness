@@ -67,7 +67,7 @@ need(a["seq"]<b["seq"]<repeat["seq"] and repeat["observations"]==b["observations
 need(len(trials["blocked"])==5 and all(x["exit"] for x in trials["blocked"]) and trials["restored"])
 need(b["observations"]["layouts"]==16 and b["observations"]["hint"]==b["observations"]["undo"]==2)
 need(c["observations"]["base"]+c["observations"]["history"]==c["observations"]["total"]==119 and c["observations"]["won"])
-for name,expected in trials["engine"].items():
-    home="standards" if name=="audit.py" else "ops"
-    need(hashlib.sha256((root/home/name).read_bytes()).hexdigest()==expected)
+# Preserve the exact 1.2 measurements, including the engine that produced them.
+need(hashlib.sha256((wiki/"trials.json").read_bytes()).hexdigest()==
+     "0e789c91f782146dbbd71ad201891da9283995589e52dc2825921ec0204d54a4")
 print("SAMPLES_OK retained cases and game iterations")

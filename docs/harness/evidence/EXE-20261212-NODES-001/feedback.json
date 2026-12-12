@@ -1,0 +1,82 @@
+{
+  "id": "HARNESS-REQ-20261212-NODES-01",
+  "schema_version": 1,
+  "scope": "project",
+  "origin": "codex_evolutionary_harness",
+  "execution": "EXE-20261212-NODES-001",
+  "status": "local_candidate",
+  "classification": "wiki coherence",
+  "base": {
+    "outcome": "checked",
+    "version": "0.7.0",
+    "files": 39,
+    "delivery_files": 5,
+    "ops_files": 16,
+    "manifest_sha256": "143c68a99a823f838a2c07e02eba33673b72602addaa8cd51be551d780f74449",
+    "project_contract": {
+      "ui": "vstock-1",
+      "node_view": "object-map-v1",
+      "entry": "Wiki/objects.html#node-map",
+      "guide": ".ops/README.md",
+      "agents": "python -B .ops/agent.py list",
+      "verify": "python -B .ops/flow.py check",
+      "prepare": "python -B .delivery/delivery.py prepare",
+      "package": "python -B .delivery/delivery.py package Result.zip"
+    }
+  },
+  "normalization_version": 1,
+  "canonical": [
+    "V01",
+    "V03",
+    "V05",
+    "X03",
+    "disconnected_components",
+    "missing_visible_map",
+    "project"
+  ],
+  "fingerprint": "0f6a247812876896e7c23c01b1f6846fbbb106ab7bac9eaa358e14e1ee595f8d",
+  "change": {
+    "ops/flow.py": "eb8fd3df1d08bf1a31d9fe570e6a854b1d3d2d53384a030fc5b34d3b564f3001",
+    "ops/nodes.py": "aac4b6c214024dcb66cc392681b6a2b46fcceaf1c16248e92f92653328b7e170",
+    "ops/node-map.css": "a885fcf528a6cde3a7faa62e52567cbe2161ba2ba03fea4066865affd6ded9c9",
+    "ops/node-map.js": "89f9db69cf444bf2f6793e0b27362aafa4c51af51976460d8002ba4c460cef9a",
+    "standards/audit.py": "bb881cfa3fa94b69c40828b20787bb91f3da4c2e879571752d24f9be5a436c57",
+    "tests/test_nodes.py": "ea75c020668981ec35abf1c5edbd8463d2131cfa81a0cc46e1ff0debddf07392",
+    "ops/wiki_lean.py": "3a12f9626e4d852d08f6f39052aba13ec278288aeae1c86f006f4e69f05effba",
+    "ops/README.md": "47c52f2e72b0764be2538b3cb93a365806fab5ee06cfce2f0777f619873e209e",
+    "ops/views.py": "0ac36d3c4f0a080ee72685de9701a1a7a75202d2ef3b9e080415b6fd7ba3b34c",
+    "ops/manual.py": "ed92a7f9b64763cf6410c2fe2b144cbb1195351382390cb7b760d79872ef90c9",
+    "README.md": "0fc4f9265bc06bfe06d235fe89231d799307676614f889149ac113f01dba9119",
+    "scripts/example.py": "2363cdad11fd8ce5d504e0e99ec35fbe3d220b09afceede23553e32d73f0c47f",
+    "tests/test_manual.py": "0ba00b948e62fe40b1334f11dd19193f25a9074cb797a692b4d02f3d4695bcc9",
+    "AGENTS.md": "761c5ab35d4307bb7528d88684b63428696cfb80d420cd1013efe37061386a0f"
+  },
+  "change_digest": "3dca91af4d504c8ad62a280cbbdaac1da5737c3e903b2b6b9edcb290567f0b86",
+  "observation": "The previous object list accepted disconnected components. No checked node view was required of future installations.",
+  "hypothesis": "Require one connected graph in the project contract and verify both endpoints, directions, provenance, document inventory and per-object drill-down.",
+  "counterexamples": [
+    "Stylesheet hides a valid anchor",
+    "Different names with the same meaning",
+    "Confusing but connected graph",
+    "Incorrect mapping of IDs to requirements"
+  ],
+  "refs": [
+    "example.json",
+    "proof.json",
+    "browser.json",
+    "Work/agents.jsonl#MAP-REVIEW"
+  ],
+  "baseline": "1.2 / 194 checks / lists",
+  "candidate": "1.3 / 213 checks / mandatory node view",
+  "assumptions_to_remove": [
+    "Windows Lean toolchain",
+    "CSS selector support for branch filtering",
+    "Trusted authoring templates"
+  ],
+  "complexity_budget": "One pinned inline controller, offline static paths, no service, no changes to the raw seed.",
+  "compatibility": "New project extension. Older projects require deliberate migration.",
+  "rollback": "Use the preserved 1.2 kit and restore its earlier policy and sources separately. Retain the original history.",
+  "skill_review": "Applied the local UI review guidance. Real browser tests cover compact layouts and scriptless fallback.",
+  "sharing_manifest": [],
+  "submission_receipts": []
+}

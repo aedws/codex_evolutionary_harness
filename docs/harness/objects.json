@@ -2041,5 +2041,132 @@
       "lean",
       "local-only"
     ]
+  },
+  {
+    "id": "TASK-20261212-NODES-001",
+    "type": "task",
+    "name": "Require a navigable View to OOP project map",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-NODES-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/README.ko.md",
+      "docs/harness/evidence/EXE-20261212-NODES-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/example.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/Readme.lean",
+      "docs/harness/evidence/EXE-20261212-NODES-001/browser.cjs",
+      "docs/harness/evidence/EXE-20261212-NODES-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/scale.py",
+      "docs/harness/evidence/EXE-20261212-NODES-001/scale.cjs",
+      "docs/harness/evidence/EXE-20261212-NODES-001/scale.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/large-browser.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/map-1440.png",
+      "docs/harness/evidence/EXE-20261212-NODES-001/map-390.png",
+      "docs/harness/evidence/EXE-20261212-NODES-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/signatures.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-NODES-001"
+    ],
+    "unknowns": [
+      "arbitrary prose and natural language equivalence",
+      "semantic quality of source mapping",
+      "user comprehension",
+      "migration of prior game projects",
+      "production identity"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "lean",
+      "local-only"
+    ]
+  },
+  {
+    "id": "EXE-20261212-NODES-001",
+    "type": "execution",
+    "name": "Test offline navigation, projection integrity and fresh installations",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-NODES-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/README.ko.md",
+      "docs/harness/evidence/EXE-20261212-NODES-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/example.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/Readme.lean",
+      "docs/harness/evidence/EXE-20261212-NODES-001/browser.cjs",
+      "docs/harness/evidence/EXE-20261212-NODES-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/scale.py",
+      "docs/harness/evidence/EXE-20261212-NODES-001/scale.cjs",
+      "docs/harness/evidence/EXE-20261212-NODES-001/scale.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/large-browser.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/map-1440.png",
+      "docs/harness/evidence/EXE-20261212-NODES-001/map-390.png",
+      "docs/harness/evidence/EXE-20261212-NODES-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/signatures.json"
+    ],
+    "relation_refs": [],
+    "unknowns": [
+      "arbitrary prose and natural language equivalence",
+      "semantic quality of source mapping",
+      "user comprehension",
+      "migration of prior game projects",
+      "production identity"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "lean",
+      "local-only"
+    ]
+  },
+  {
+    "id": "EVD-20261212-NODES-001",
+    "type": "evidence",
+    "name": "Lean proof, independent reading, portable replay and negative cases",
+    "schema_version": 1,
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-NODES-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/README.ko.md",
+      "docs/harness/evidence/EXE-20261212-NODES-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/example.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/Readme.lean",
+      "docs/harness/evidence/EXE-20261212-NODES-001/browser.cjs",
+      "docs/harness/evidence/EXE-20261212-NODES-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/scale.py",
+      "docs/harness/evidence/EXE-20261212-NODES-001/scale.cjs",
+      "docs/harness/evidence/EXE-20261212-NODES-001/scale.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/large-browser.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/map-1440.png",
+      "docs/harness/evidence/EXE-20261212-NODES-001/map-390.png",
+      "docs/harness/evidence/EXE-20261212-NODES-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/signatures.json"
+    ],
+    "relation_refs": [
+      "REL-20261212-NODES-001"
+    ],
+    "unknowns": [
+      "arbitrary prose and natural language equivalence",
+      "semantic quality of source mapping",
+      "user comprehension",
+      "migration of prior game projects",
+      "production identity"
+    ],
+    "tags": [
+      "project",
+      "agents",
+      "oop",
+      "dop",
+      "lean",
+      "local-only"
+    ]
   }
 ]

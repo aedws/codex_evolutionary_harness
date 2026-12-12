@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 import json
 import manual
+import nodes
 import os
 from pathlib import Path
 import re
@@ -114,7 +115,7 @@ def atom(value):
     return value
 
 
-def encode(rules,steps,snapshot):
+def encode(rules,steps,snapshot,graph=((),())):
     # Never splice user strings or arbitrary proof terms into Lean code.
     names={}
     def number(x):
@@ -131,7 +132,10 @@ def encode(rules,steps,snapshot):
     source=MODEL.read_text("utf8")+"\n-- snapshot "+snapshot+"\n"
     source+=table("facts","Rule",[record(number(k),number(v),refs(deps)) for k,(v,deps) in rules.items()])
     source+=table("page","Statement",[record(number(i),number(k),number(v),refs(deps)) for i,k,v,deps in steps])
-    for name,expr in zip(THEOREMS,("consistent page","page.all (agrees facts)","follows facts [] page","covered facts page")):
+    for label,rows in zip(("expectedMap","observedMap"),graph,strict=True):
+        codes=refs(["map/"+json.dumps(row,ensure_ascii=False,separators=(",",":")) for row in rows])
+        source+="def "+label+" : List Nat := "+codes+"\n"
+    for name,expr in zip(THEOREMS,("consistent page","page.all (agrees facts)","follows facts [] page","(covered facts page && decide (observedMap = expectedMap))")):
         source+="theorem "+name+" : "+expr+" = true := by decide\n#print axioms "+name+"\n"
     return source,[[n,k] for k,n in names.items()]
 
@@ -229,7 +233,10 @@ def _prove_page(p,wiki,snapshot,raw,claims,inputs,root):
     if p["kind"]=="harness":
         require(root is not None,"Harness README root required")
         booklet=manual.extend(root,p,VERSION,THEOREMS,raw,inputs,rules,steps,TEXT)
-    source,symbols=encode(rules,steps,snapshot)
+    docs=nodes.documents(inputs)
+    states=claims or {o["id"]:{"state":"unverified"} for o in p["objects"]}
+    graph=nodes.witness(p,nodes.render(p,states,docs),docs)
+    source,symbols=encode(rules,steps,snapshot,graph)
     try:transcript=prove(source)
     except ValueError as exc:
         bad=[i for i,k,v,_ in steps if k not in rules or (sum(rules[k][0]) if isinstance(rules[k][0],tuple) else rules[k][0])!=v]
@@ -244,6 +251,10 @@ def _prove_page(p,wiki,snapshot,raw,claims,inputs,root):
     require({"human","distribution"}<={step["subject"] for step in spec["steps"] if step["inline"]},
             "Show approval and delivery scope inline in index.html")
     require(expected==observed,"Formal text, order or data-claim mismatch. Expected "+str(expected)[:500])
-    return dict(manual=booklet,version=VERSION,commit=COMMIT,theorems=list(THEOREMS),transcript=transcript,
+    reader=nodes.EntryReader()
+    reader.feed((wiki/"index.html").read_text("utf8"))
+    reader.close()
+    require(reader.entry,"Missing visible objects.html#node-map link in Wiki/index.html")
+    return dict(map=dict(contract=nodes.CONTRACT,rows=len(graph[0]),documents=len(docs)),manual=booklet,version=VERSION,commit=COMMIT,theorems=list(THEOREMS),transcript=transcript,
                 program=source,sha256=digest(source.encode()),symbols=symbols,statements=rows,
                 object_count=len(p["objects"]),test_count=len(roots),snapshot=snapshot)

@@ -14,6 +14,7 @@ sys.path.insert(0, str(HERE))
 from records import append, atomic, canonical, digest, exclusive, identity, key, read, require, safe, sha
 import agent
 import views
+import nodes
 import wiki_lean
 
 if (HERE/"audit.py").exists():
@@ -23,7 +24,7 @@ else:
     import audit
 
 TYPES=("Requirement","Task","Decision","Module","Test","Release")
-VERSION="project-v4-readme"
+VERSION="project-v5-nodes"
 MEDIA={"Wiki/objects.html","Wiki/ui.json"}
 
 
@@ -94,11 +95,12 @@ def load_plan(root):
     require(len(plan["topics"])>=9 and all(t[2] in ids and t[1] for t in plan["topics"]), "Navigation gaps")
     require(plan["inputs"] and "Wiki" in plan["inputs"] and
             (plan["kind"]=="harness" or "Build" in plan["inputs"]), "Incomplete input inventory")
+    nodes.validate(plan)
     return plan
 
 
 def contract(root,plan):
-    modules=[Path(x.__file__) for x in (agent,views,audit,wiki_lean,wiki_lean.manual,sys.modules["records"])]+[Path(__file__),wiki_lean.MODEL]
+    modules=[Path(x.__file__) for x in (agent,views,nodes,audit,wiki_lean,wiki_lean.manual,sys.modules["records"])]+[Path(__file__),wiki_lean.MODEL,nodes.STYLE,nodes.CONTROLS]
     return {"rule":VERSION,"project":identity(plan),"prose":wiki_lean.outline(wiki(root)),"engine":{p.name:sha(p) for p in modules},
             "verifiers":files(root,[c["file"] for c in plan["checks"].values()]+plan["policy_files"])}
 
@@ -187,13 +189,14 @@ def materialize(root, plan, rule, t, events, certified=None):
         require(last["data"].get("logic")==identity(proof),"Wiki proof receipt differs")
     return dict(status=status,claims=claims,logic=proof,snapshot=snapshot,rule=rule["rule"],policy=identity(rule),
                 seq=last.get("seq",0),at=last.get("time",""),head=last.get("hash"),results=results,
-                agents=t["reviewed"],provenance=last.get("data",{}).get("results",{}))
+                documents=nodes.documents(t["inputs"]),agents=t["reviewed"],provenance=last.get("data",{}).get("results",{}))
 
 
 def binding(project,state,html):
     return dict(project=project["id"],rule=state["rule"],policy=state["policy"],target=state["snapshot"],
                 seq=state["seq"],head=state["head"],claims=state["claims"],output=digest(html),
                 logic={k:v for k,v in (state["logic"] or {}).items() if k!="program"},
+                nodes=nodes.checked(project,state["claims"],state["documents"],html),
                 ownership={"author":"Work/project.json","generated":"Wiki/objects.html"},
                 relations=identity(project["relations"]),evaluation_time=state["at"])
 

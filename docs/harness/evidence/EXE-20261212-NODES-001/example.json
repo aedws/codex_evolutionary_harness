@@ -1,0 +1,68 @@
+{
+  "scope": "clean Git index · sample workflow · no external model",
+  "checked": {
+    "status": "verified",
+    "seq": 14,
+    "snapshot": "079941d19b73e01e1dc092f99b9dba4a43e3a448737cee87379a863303d551e5",
+    "results": {
+      "TEST-CORE": "verified",
+      "TEST-FIELD": "verified"
+    },
+    "agents": {
+      "MAP-TEST-2": "e53d329da93a66dc936ef8ad4db125b5efe10c33d57ffd759450af6866a5964f",
+      "QUEUE-01": "8cf306f971d2c3c2c6da0672fa7700da5323980007c3e9f52e9362487a1b6076",
+      "MAP-REVIEW": "0494cd0ffa3f284e7bd9dedfeb20d1cae5849e58a120cbc64f3def114bf6bfc0"
+    }
+  },
+  "sha": "0fc4f9265bc06bfe06d235fe89231d799307676614f889149ac113f01dba9119",
+  "proof": "5d1d77340bbaa31662de58503af6b7153d38cf1998041e2750bc2b2da8b13a46",
+  "theorems": [
+    "NoContradictions",
+    "MatchesEvidence",
+    "PremisesFirst",
+    "AllCovered"
+  ],
+  "statements": 21,
+  "packed": {
+    "contract": "object-map-v1",
+    "objects": 6,
+    "relations": 5,
+    "sha256": "079338c2c3be314ed2598e232f5b659dc0d1ee0a73c06e2a37b4a5c3b230e468"
+  },
+  "installed": {
+    "contract": "object-map-v1",
+    "objects": 6,
+    "relations": 5,
+    "sha256": "36bf7f9c0fd4b8d64ac2e5c63c345193e61d6a91575577b2d47a0f1acc97e762"
+  },
+  "archived_nodes_inspected": true,
+  "example": {
+    "status": "verified",
+    "seq": 2,
+    "snapshot": "5d1dd189d2d3933c3e31a251a39f9f2a6ffa513ea81997e2b1c406e78151e899",
+    "results": {
+      "TEST": "verified"
+    },
+    "agents": {}
+  },
+  "steps": [
+    ".ops/flow.py outline",
+    ".ops/flow.py draft",
+    ".ops/flow.py plan",
+    ".ops/flow.py seal",
+    ".ops/flow.py run",
+    ".ops/flow.py check",
+    ".ops/flow.py proof",
+    ".delivery/delivery.py package",
+    ".delivery/delivery.py check"
+  ],
+  "repair_verified": true,
+  "zip": "869756b7da8a556cfb7a03a57b88a85527999dade5d4e5a9d03ced58047f2aa0",
+  "rejected": [
+    "README drift",
+    "incorrect seed version",
+    "damaged projection",
+    "package with redirect to wrong node"
+  ],
+  "script": "c32c2aa52febc9e60bddc5e63e2c93b1b7913f0766dd247d3e5ace8086913b8e"
+}

@@ -1,5 +1,13 @@
 # Checkpoint
 
+## Local CLI 1.3 · View to OOP
+
+TASK-20261212-NODES-001 / EXE-20261212-NODES-001 · 2026-12-12
+
+- Open the [map](../../Wiki/objects.html#node-map) from the [wiki](../../Wiki/index.html). The [contract](../../ops/README.md) applies to new installations and starter archives. Retain earlier receipts when migrating.
+- The [proof](evidence/EXE-20261212-NODES-001/Readme.lean) and [symbol table](evidence/EXE-20261212-NODES-001/proof.json) bind 21 README statements, nine commands and 86 map entries. The [browser checks](evidence/EXE-20261212-NODES-001/browser.json) cover four widths, with scripts enabled and disabled. [Synthetic scale test](evidence/EXE-20261212-NODES-001/scale.json).
+- [Final record](evidence/EXE-20261212-NODES-001/validation.json) includes the reviewed files, clean example, portable checks and signature exercise. Formal coverage excludes visual quality and free prose. The source game receipts retain their original scope.
+
 ## Local CLI 1.2 · README and wiki
 
 TASK-20261212-README-001 / EXE-20261212-README-001 · 2026-12-12 · Development complete for this scope.

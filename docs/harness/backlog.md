@@ -1,5 +1,10 @@
 # Backlog
 
+## Local 1.3 completed
+
+- TASK-20261212-NODES-001 requires one connected [project map](../../Wiki/objects.html#node-map), verified paths, scriptless navigation and recovery. See the [test record](evidence/EXE-20261212-NODES-001/validation.json).
+- Keep the 0.7.0 seed and old installations intact. Evaluate real readers' comprehension separately from link and proof checks.
+
 ## Local 1.2 completed
 
 - TASK-20261212-README-001 binds the [README](../../README.md) and [wiki](../../Wiki/index.html) to reviewed inputs, Lean proofs and tested example commands. [Verification record](evidence/EXE-20261212-README-001/validation.json).

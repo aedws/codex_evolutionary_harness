@@ -7,6 +7,7 @@ from records import digest, require, safe
 
 STAGES=("outline","draft","plan","seal","run","check","proof","package","compare")
 FORMATS={
+    "node-view":"모든 새 프로젝트에 적용하는 노드맵 계약은 {v}입니다.",
     "edition":"이 문서는 로컬 CLI {v} 기준입니다.",
     "seed":"새 프로젝트의 씨앗 버전은 {v}입니다.",
     "contract":"씨앗에는 계약 {v}이 적용됩니다.",
@@ -49,6 +50,7 @@ def observations(root,p,version,theorems,raw):
     a,b,c=[r["observations"] for r in trials["games"]]
     games={"first-ports":a["ports"],"second-ports":b["ports"],"rejections":len(trials["blocked"]),
            "unity":(c["base"],c["history"])}
+    games["node-view"]=p["node_view"]
     return dict(**games,edition=p["title"].split()[-1],seed=seed["distribution_version"],
                 contract=seed["contract_version"],files=len(seed["files"]),lean=version,
                 families=len({o["type"] for o in p["objects"]}),modules=len(definitions[0]),
@@ -100,7 +102,9 @@ def extend(root,p,version,theorems,raw,inputs,rules,steps,scope):
         m=re.fullmatch(re.escape(a)+r"(.+?)"+re.escape(b),rows[k])
         require(m,"README sentence changed: "+k)
         value=m[1]
-        if k in VERSIONS:
+        if k=="node-view":
+            require(re.fullmatch(r"[a-z0-9-]+",value),"Invalid README map contract")
+        elif k in VERSIONS:
             require(re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,2}",value),"Invalid README version")
         elif type(observed[k]) in (int,tuple):
             require(re.fullmatch(r"[1-9]\d{0,5}",value),"Invalid README count")

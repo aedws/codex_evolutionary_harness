@@ -1,0 +1,90 @@
+[
+  {
+    "width": 320,
+    "js": false,
+    "visits": 10,
+    "edges": 28,
+    "overflow": false,
+    "errors": [],
+    "back": true,
+    "proof": true,
+    "keyboardAndSearch": false
+  },
+  {
+    "width": 320,
+    "js": true,
+    "visits": 10,
+    "edges": 28,
+    "overflow": false,
+    "errors": [],
+    "back": true,
+    "proof": true,
+    "keyboardAndSearch": true
+  },
+  {
+    "width": 390,
+    "js": false,
+    "visits": 10,
+    "edges": 28,
+    "overflow": false,
+    "errors": [],
+    "back": true,
+    "proof": true,
+    "keyboardAndSearch": false
+  },
+  {
+    "width": 390,
+    "js": true,
+    "visits": 10,
+    "edges": 28,
+    "overflow": false,
+    "errors": [],
+    "back": true,
+    "proof": true,
+    "keyboardAndSearch": true
+  },
+  {
+    "width": 768,
+    "js": false,
+    "visits": 10,
+    "edges": 28,
+    "overflow": false,
+    "errors": [],
+    "back": true,
+    "proof": true,
+    "keyboardAndSearch": false
+  },
+  {
+    "width": 768,
+    "js": true,
+    "visits": 10,
+    "edges": 28,
+    "overflow": false,
+    "errors": [],
+    "back": true,
+    "proof": true,
+    "keyboardAndSearch": true
+  },
+  {
+    "width": 1440,
+    "js": false,
+    "visits": 10,
+    "edges": 28,
+    "overflow": false,
+    "errors": [],
+    "back": true,
+    "proof": true,
+    "keyboardAndSearch": false
+  },
+  {
+    "width": 1440,
+    "js": true,
+    "visits": 10,
+    "edges": 28,
+    "overflow": false,
+    "errors": [],
+    "back": true,
+    "proof": true,
+    "keyboardAndSearch": true
+  }
+]

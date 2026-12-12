@@ -1,0 +1,34 @@
+[
+  {
+    "width": 390,
+    "js": true,
+    "target": "EXTRA-98",
+    "returnLink": "MOD",
+    "objectInBounds": true,
+    "docs": 105
+  },
+  {
+    "width": 390,
+    "js": false,
+    "target": "EXTRA-98",
+    "returnLink": "MOD",
+    "objectInBounds": true,
+    "docs": 105
+  },
+  {
+    "width": 1440,
+    "js": true,
+    "target": "EXTRA-98",
+    "returnLink": "MOD",
+    "objectInBounds": true,
+    "docs": 105
+  },
+  {
+    "width": 1440,
+    "js": false,
+    "target": "EXTRA-98",
+    "returnLink": "MOD",
+    "objectInBounds": true,
+    "docs": 105
+  }
+]

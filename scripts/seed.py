@@ -193,7 +193,7 @@ def with_delivery(payload: dict[str, bytes]) -> dict[str, bytes]:
         no_links(path)
         extras[".delivery/" + name] = path.read_bytes()
     extras[".delivery/files.json"] = encoded({name: sha(data) for name, data in extras.items()})
-    for name in ("records.py","agent.py","start.py","flow.py","views.py","README.md","audit.py","attest.py","wiki_lean.py","install_lean.py","Wiki.lean","manual.py"):
+    for name in ("records.py","agent.py","start.py","flow.py","views.py","README.md","audit.py","attest.py","wiki_lean.py","install_lean.py","Wiki.lean","manual.py","nodes.py","node-map.css","node-map.js"):
         path = ROOT / ("standards" if name == "audit.py" else "ops") / name
         no_links(path)
         extras[".ops/" + name] = path.read_bytes()
@@ -234,7 +234,8 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 write_new(path, data)
                 result = {"outcome": "packed", "path": str(path), "sha256": sha(data)}
-        result["project_contract"] = {"ui": "vstock-1", "guide": ".ops/README.md", "agents": "python -B .ops/agent.py list", "verify": "python -B .ops/flow.py check",
+        result["project_contract"] = {"ui": "vstock-1", "node_view": "object-map-v1",
+                                      "entry": "Wiki/objects.html#node-map", "guide": ".ops/README.md", "agents": "python -B .ops/agent.py list", "verify": "python -B .ops/flow.py check",
                                       "prepare": "python -B .delivery/delivery.py prepare",
                                       "package": "python -B .delivery/delivery.py package Result.zip"}
         print(json.dumps(result, ensure_ascii=False))

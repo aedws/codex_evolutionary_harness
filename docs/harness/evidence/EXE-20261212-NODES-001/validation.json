@@ -1,0 +1,54 @@
+{
+  "task": "TASK-20261212-NODES-001",
+  "execution": "EXE-20261212-NODES-001",
+  "scope": "local harness 1.3",
+  "verified": true,
+  "decision": "development_complete",
+  "games": "0e789c91f782146dbbd71ad201891da9283995589e52dc2825921ec0204d54a4",
+  "human_acceptance": "pending",
+  "snapshot": "079941d19b73e01e1dc092f99b9dba4a43e3a448737cee87379a863303d551e5",
+  "head": "aa370bf859b833d2d5c083d553b90e0a6bd1afe758b148d727fc6400b3faf72e",
+  "proof": "5d1d77340bbaa31662de58503af6b7153d38cf1998041e2750bc2b2da8b13a46",
+  "reviews": {
+    "MAP-SFH": {
+      "review": "90a395014b6ee965843a843b0ced11cbb5c8afaaacc102a6c306baf19c337b25",
+      "notes": "SFH knowledge-map.js·search-wiki.md·지도 검사기 정적 대조. 현행 7영역 19묶음 105문서가 MD와 일치. 오프라인 하네스는 JS 없이 실제 링크로 시작 안내→지도→분류·묶음→객체·설명→근거·관계→원래 분기 왕복 확인 권장. objects.html 한 파일의 서로 다른 #ID·근거·관계까지 구분. audit의 파일 도달성은 엉뚱한 유효 앵커나 숨은 링크를, flow의 관계 참여 여부는 단절된 묶음을 판별하지 못함. tests/test_delivery.py에 신규 일반 프로젝트 ZIP 내 노드 전수 대조, 추가 문서·객체 누락/중복/교환, 빈 분기·복귀 삭제·손상 차단 사례가 필요. 모바일·키보드·검색 초기화와 실제 가시성은 별도 브라우저 확인 대상. 실행·코드 변경 없음."
+    },
+    "MAP-TEST-2": {
+      "review": "e53d329da93a66dc936ef8ad4db125b5efe10c33d57ffd759450af6866a5964f",
+      "notes": "a[data-object] 선택 경로와 div[data-focus] 패널별 상세·근거·인접 경로 검사로 수정. node-controls 내장 스크립트 한 개만 허용하고 추가·본문 변조를 거절하는 테스트를 포함했다. Python 문법과 unittest 탐색 12건 확인. 실제 flow 및 Lean 실행은 메인 구현 완료 후 별도 검증 대상."
+    },
+    "MAP-REVIEW": {
+      "review": "0494cd0ffa3f284e7bd9dedfeb20d1cae5849e58a120cbc64f3def114bf6bfc0",
+      "notes": "최종 대조. 제목 예약 ID, 상세·공통 지도 복귀 차이, CLI와 지도 검색 범위, 7개 검증 단계 뒤 ZIP 생성·대조, 인계 근거와 이전 기록 구분 반영됨. 1.3 선언 16개 모듈 213건, README 21문장·9단계, 노드맵 6+50+28+2=86건 일치. 씨앗 확장에 지도 파일 포함, HTML 감사는 생성 객체의 node-controls만 허용하고 삽입 본문 SHA-256 일치. 임의 스크립트 거부는 완성 HTML 정적 감사 범위. 브라우저 가시성·실행·인도 결과는 메인 검증 대상."
+    }
+  },
+  "evidence": {
+    "README.ko.md": "79301a02a6e59fff3efb7835a11096c5ead11f06e7aa8ee5360d454f0a983be5",
+    "criteria.json": "578d68a135960990ea8f8964573b8f00703e237d3c279c43679936209cc624ba",
+    "example.json": "541673dca2b83ac69b63d8e15a762c87d627f5c1b5fe401dfcd784ac569279dc",
+    "proof.json": "7cd077c89fda8329c23a73c6b1b2933dab92a1921c221bd9463386685c1ded1b",
+    "Readme.lean": "5d1d77340bbaa31662de58503af6b7153d38cf1998041e2750bc2b2da8b13a46",
+    "browser.cjs": "d4ac9bdf9ecc478ca38e1723869bc5b18ed3c7f32b12e569fd097b661d127be0",
+    "browser.json": "4ddaeff111ec614152e6386eb87becf8aee67c510ce2d45341e1912046a54ae5",
+    "scale.py": "7b7c5f7135950d89f34785b89f9c2d66b0977b4da7be73ce6ea29602e089d213",
+    "scale.cjs": "0786a573879ac0cfc47085f43f0a628984b0d42f1f2e5d167de43a9d73eed4c1",
+    "scale.json": "ddeb601836699054505af309b176456eba90f5047a0131493b9953b71aa92fbe",
+    "large-browser.json": "a6775f90c3660b308cbc51fed51bb6aec59396c44e79fa065a3e70bdeb6edb14",
+    "map-1440.png": "9c0053f1fb654d201813f80f2dfc64aa4d39b3e099d345d731c4c21562dca18a",
+    "map-390.png": "c190c5fe5572b690c9ee02ff711c2ce9f5fc4a97698ed4f6b95508e749301a4f",
+    "portable.json": "6c8cbc740b226a4844934b94c89058fc57c3f85db7d9d47c9c9436bbaeb374eb",
+    "signatures.json": "5c6dfad91cce3b7f3475f09b8a706724ea03208e43c6050bd0db1c3f4665cb65"
+  },
+  "tests": 213,
+  "extracted": "Ran 213 tests in 96.513s",
+  "kit": "1db3fd16c8ac9ac1d747d919f6202321b1984c2e95fe21655215dbbcd01d89dd",
+  "script": "cd4f8c5fc6d6918d897e598cab970dd4fde7a9ff5ff1ab0e1fa364be8c4d8911",
+  "outside": [
+    "arbitrary prose and natural language equivalence",
+    "semantic quality of source mapping",
+    "user comprehension",
+    "migration of prior game projects",
+    "production identity"
+  ]
+}

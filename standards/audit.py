@@ -14,6 +14,7 @@ from urllib.parse import unquote, urlsplit
 INDEX = "Wiki/index.html"
 OBJECTS = "Wiki/objects.html"
 STYLE = "Wiki/vstock.css"
+CONTROLS_SHA256 = "0082bcce3caa747b894c7722ea36aa24b20e32e1a6031d49f1fc42a89fd994df"
 VSTOCK_SHA256 = "d770585b48b346d7ba76394594406bc8ed0835d17cc1f4181e278f86b06a5de9"
 HTML = {".html", ".htm"}
 IMAGE = {".png", ".gif", ".jpg", ".jpeg", ".webp"}
@@ -103,15 +104,20 @@ class _Page(HTMLParser):
         self.media = None
         self.has_source = False
         _require(text.strip() and "REPLACE_BEFORE_DELIVERY" not in text, name, "unfinished wiki")
+        self.control_source = None
         self.feed(text)
         self.close()
+        _require(self.control_source is None, name, "unclosed node controls")
         _require(not self.media, name, "unclosed media element")
         _require(self.style, name, "missing Vstock stylesheet")
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         _require(len(a) == len(attrs), self.name, "duplicate attribute")
-        _require(tag not in {"base", "script", "iframe", "frame", "frameset", "object", "embed",
+        if tag == "script":
+            _require(self.name == OBJECTS and attrs == [("id", "node-controls")], self.name, "unsupported element script")
+            self.control_source = ""
+        _require(tag not in {"base", "iframe", "frame", "frameset", "object", "embed",
                              "applet", "form", "svg", "math", "template", "noscript", "portal"},
                  self.name, "unsupported element " + tag)
         for key in a:
@@ -170,6 +176,10 @@ class _Page(HTMLParser):
             self.refs.append(ref)
 
     def handle_endtag(self, tag):
+        if tag == "script":
+            _require(self.control_source is not None and sha256(self.control_source.encode()).hexdigest() == CONTROLS_SHA256,
+                     self.name, "untrusted node controls")
+            self.control_source = None
         if tag in {"audio", "video"}:
             _require(tag == self.media and self.has_source, self.name, "missing media source")
             self.media = None
@@ -179,6 +189,8 @@ class _Page(HTMLParser):
             self.details_depth = max(0, self.details_depth - 1)
 
     def handle_data(self, data):
+        if self.control_source is not None:
+            self.control_source += data
         if self.in_style:
             self.refs.extend(_css(self.name, data))
 

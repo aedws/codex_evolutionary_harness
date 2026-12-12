@@ -1,6 +1,7 @@
 """HTML and CLI are sibling read models. Neither is a source of verification."""
 import html
 import re
+import nodes
 
 REASONS={
     "unverified":"아직 실행 기록이 없습니다.","stale":"입력이나 규칙이 바뀌어 이전 통과 기록을 제외했습니다.",
@@ -41,7 +42,7 @@ def answer(p,s,query,exact=False):
     for n in o["tests"]:
         lines.append("검사  "+n+" · "+", ".join(p["checks"][n]["evidence"]))
     lines.extend(["실행 순번 "+str(s["seq"])+" · "+s["snapshot"][:12]+" · 사람 수락 미결",
-                  "Wiki/objects.html#"+o["id"]])
+                  "Wiki/objects.html#node-"+o["id"],"Wiki/objects.html#"+o["id"]])
     return "\n".join(lines)
 
 
@@ -100,7 +101,7 @@ def logic_view(p,s):
 <p>README SHA-256 <code>{esc(manual['sha256'])}</code></p></details>"""
     return f"""<article id="logic"><h2>위키 논리 검증</h2>
 <p>Lean {esc(proof["version"])}에서 네 정리를 확인했습니다. 객체 {proof["object_count"]}개와 검사 {proof["test_count"]}개의 관계, 아래 {len(lines)}개 문장을 다룹니다.</p>
-<p>같은 조건의 결론이 서로 맞고, 등록한 값과 일치합니다. 필요한 전제가 먼저 나오며 필수 항목이 모두 있습니다.</p>
+<p>같은 조건의 결론이 서로 맞고, 등록한 값과 일치합니다. 필요한 전제가 먼저 나오며 필수 항목이 모두 있습니다. 노드맵에서 유형, 객체, 관계 방향, 근거 링크와 문서 경로를 대조한 항목은 {proof["map"]["rows"]}개입니다.</p>
 <details><summary>위키의 어떤 문장을 검사했나요?</summary><ol>{"".join(lines)}</ol></details>{guide}
 <details><summary>증명 코드와 실행 결과</summary>
 <p>대상 <code>{esc(s["snapshot"])}</code></p><p>증명 SHA-256 <code>{esc(proof["sha256"])}</code></p>
@@ -132,14 +133,15 @@ def render(p,s):
     total=sum(v=="verified" for v in s["results"].values())
     out=[f"""<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(p["title"])} · 프로젝트 탐색</title>
-<link rel="stylesheet" href="vstock.css"><style>{CSS}</style></head><body>
+<link rel="stylesheet" href="vstock.css"><style>{CSS}{nodes.STYLE.read_text("utf8")}</style></head><body>
 <header><div><b>{esc(p["title"])}</b><small>프로젝트 탐색</small><a href="index.html">사용 안내로  ↗</a></div></header>
-<main><aside><a href="#home">전체 보기</a><a href="#topics">주제별 안내</a><small>객체별 보기</small>{nav}
+<main><aside><a href="#home">전체 보기</a><a href="#node-map">노드맵</a><a href="#topics">주제별 안내</a><small>객체별 보기</small>{nav}
 <small>운영</small><a href="#logic">논리 검증</a><a href="#trace">실행 기록</a><a href="#roles">역할별 시작점</a></aside>
 <div class="content"><div class="home" id="home"><div class="hero">
 <span class="blue">필수 검사 {total} / {len(p["checks"])}  ·  사람 수락 미결</span>
 <h1>{esc(p["headline"])}</h1><p>{esc(p["purpose"])}</p>
 <div class="linkline" id="roles">{actions}</div></div>
+{nodes.render(p,s["claims"],s["documents"])}
 <div class="cards">{cards}</div><article id="topics"><h2>무엇을 찾고 있나요?</h2>{topics}</article>
 {families}{logic_view(p,s)}<article id="trace"><h2>실행 기록</h2><p>사건 {s["seq"]} · {esc(s["at"])}</p>
 <dl>{pair("이번 범위",p["boundary"])}{pair("남은 확인",p["limit"])}</dl>
@@ -154,7 +156,7 @@ CLI는 이 프로젝트의 이름, 별칭, 목적과 판정 기준을 검색합�
 <div class="crumb">{href("home","전체")}　/　{href("kind-"+o["type"],label)}　/　{esc(i)}</div>
 <div class="hero"><div class="status">{status(i)}  ·  사람 수락 미결</div>
 <h1>{esc(o["title"])}</h1><p>{esc(o["purpose"])}</p>
-<div class="linkline">{href(i+"-proof","검사 근거")} {href("logic","논리 검증")} {href(i+"-links","연결된 항목")} <a href="index.html{esc(p.get("guides",{}).get(i,p.get("guide","")))}">사용 안내</a></div></div>
+<div class="linkline">{href("node-"+i,"노드맵")}{href(i+"-proof","검사 근거")} {href("logic","논리 검증")} {href(i+"-links","연결된 항목")} <a href="index.html{esc(p.get("guides",{}).get(i,p.get("guide","")))}">사용 안내</a></div></div>
 <article><h2>다음 행동</h2><p>{esc(o["next"])}</p>
 <dl>{pair("담당",o["owner"])}{pair("판정 기준",o["criteria"])}{pair("확인할 수 없는 부분",o["limit"])}</dl>
 <details><summary>설명의 출처와 명령</summary><p>{esc(o["source"])}</p><code>{esc(p["command"])} view {i}</code></details></article>
@@ -175,6 +177,6 @@ CLI는 이 프로젝트의 이름, 별칭, 목적과 판정 기준을 검색합�
         for direction,r,n,basis in related(p,i):
             out.append(row(n,direction+"  "+objs[n]["title"],r)+f'<small>{esc(basis)}</small>')
         out.append(f'</article><div class="linkline">{href("topics","주제 목록으로")}{href("kind-"+o["type"],label+" 목록으로")}</div></div>')
-    out.append("""<footer>실행 당시의 기록입니다. 최신 상태는 CLI의 check로 확인하세요.</footer></div></main>
-<nav class="mobile"><a href="#home">전체</a><a href="#topics">주제</a><a href="#kind-Module">모듈</a><a href="#kind-Test">검사</a><a href="#trace">기록</a></nav></body></html>""")
+    out.append(f"""<footer>실행 당시의 기록입니다. 최신 상태는 CLI의 check로 확인하세요.</footer></div></main>
+<nav class="mobile"><a href="#home">전체</a><a href="#node-map">노드맵</a><a href="#topics">주제</a><a href="#kind-Module">모듈</a><a href="#kind-Test">검사</a><a href="#trace">기록</a></nav><script id="node-controls">{nodes.CONTROLS.read_text("utf8").strip()}</script></body></html>""")
     return "".join(out).encode()

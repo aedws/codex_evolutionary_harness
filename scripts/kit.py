@@ -17,7 +17,7 @@ from delivery import deliver, need, compare, collect
 
 WIKI = ROOT / "Wiki" if (ROOT / "Wiki/index.html").is_file() else ROOT.parent / "Wiki"
 TESTS = ("bootstrap", "contracts", "runtime_cli", "runtime", "seed", "wiki_core",
-         "wiki_template", "delivery", "agents", "audit", "flow", "recovery", "attest", "wiki_lean", "manual")
+         "wiki_template", "delivery", "agents", "audit", "flow", "recovery", "attest", "wiki_lean", "manual", "nodes")
 
 
 def run_flow(*argv):
@@ -39,7 +39,7 @@ def package(name, check):
              "promotion/channel.py", "promotion/probe.py", "promotion/variant.py", "promotion/README.md",
              "standards/README.md", "standards/vstock.css", "standards/ui.json",
              "standards/delivery.py", "standards/install.html","standards/audit.py"]
-    names += ["ops/"+n for n in ("agent.py","flow.py","views.py","records.py","start.py","README.md","attest.py","wiki_lean.py","install_lean.py","Wiki.lean","manual.py")]
+    names += ["ops/"+n for n in ("agent.py","flow.py","views.py","records.py","start.py","README.md","attest.py","wiki_lean.py","install_lean.py","Wiki.lean","manual.py","nodes.py","node-map.css","node-map.js")]
     names += ["Work/"+n for n in ("project.json","policy.json","projection.json","runs.jsonl",
               "agents.jsonl","suite.py","samples.py")]
     names += ["tests/test_" + t + ".py" for t in TESTS]
@@ -75,7 +75,7 @@ def package(name, check):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("archive", nargs="?", default="Harness-Local-1.2.zip")
+    cli.add_argument("archive", nargs="?", default="Harness-Local-1.3.zip")
     cli.add_argument("--check", action="store_true")
     cli.add_argument("--ask")
     args = cli.parse_args()

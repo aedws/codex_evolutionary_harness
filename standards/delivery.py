@@ -16,7 +16,7 @@ TEMPLATE = """<!doctype html><html lang="ko"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="vstock.css"><title>프로젝트 위키</title>
 <header>프로젝트 안내</header><main><article><h1>사용법</h1>
-<p>REPLACE_BEFORE_DELIVERY</p><a class="primary" href="objects.html">객체로 탐색</a>
+<p>REPLACE_BEFORE_DELIVERY</p><a class="primary" href="objects.html#node-map">노드맵 열기</a>
 <details id="proof"><summary>근거와 한계</summary><p data-claim="human">사람의 수락 여부는 별도로 확인합니다.</p><p data-claim="distribution">이 검사의 범위는 로컬 인도까지입니다.</p></details>
 </article></main></html>"""
 
@@ -82,7 +82,7 @@ def collect(root):
                     for n in ("vstock.css", "ui.json", "README.md", "delivery.py")}
         need(pins == expected, "Changed UI contract")
         ops = root / ".ops"
-        for name in ("records.py","agent.py","audit.py","start.py","flow.py","views.py","README.md","attest.py","wiki_lean.py","install_lean.py","Wiki.lean","manual.py"):
+        for name in ("records.py","agent.py","audit.py","start.py","flow.py","views.py","README.md","attest.py","wiki_lean.py","install_lean.py","Wiki.lean","manual.py","nodes.py","node-map.css","node-map.js"):
             relative = ".ops/" + name
             safe(ops/name)
             need(json.loads((ops/"files.json").read_bytes()).get(relative)==sha((ops/name).read_bytes()),"Operational rule drift")

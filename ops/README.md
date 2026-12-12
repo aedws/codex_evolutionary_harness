@@ -55,7 +55,7 @@ Windows x64에서는 처음에 `python -B .ops/install_lean.py`로 [Lean 4.22.0]
 
 ## 객체와 실행
 
-1. `python -B .delivery/delivery.py prepare`를 실행한다. Wiki/index.html에 사용법과 근거, 한계, vstock.css 및 objects.html 연결을 넣는다. 제품은 Build에 둔다.
+1. `python -B .delivery/delivery.py prepare`를 실행한다. Wiki/index.html에 사용법과 근거, 한계, vstock.css 및 objects.html#node-map 연결을 넣는다. 제품은 Build에 둔다.
 2. `python -B .ops/start.py PROJECT 이름 "사용 목적" Tools/check.py 실제성공문구 Proof/play.json`으로 초안을 만든다. 실제 검사기와 근거가 먼저 있어야 한다. Work/project.json에 여섯 객체 유형의 목적·담당·기준·관계·출처와 주제, 역할을 적는다. inputs에는 코드·데이터·의존성·원본을, policy_files에는 검사기의 의존 파일을 넣는다. 각 검사에 필수 근거, 제한 시간과 출력 문구를 지정한다. 상태를 직접 입력하지 않는다.
 3. `python -B .ops/flow.py outline`으로 문장과 전제를 펼치고 `python -B .ops/flow.py draft`로 초안을 검사한다. 독립 검토 후 `python -B .ops/flow.py plan`이 표시한 검사기와 기준을 직접 검토한다. `python -B .ops/flow.py seal 검토한지문`으로 고정한다. 신뢰할 수 없는 검사기에 seal을 사용하지 않는다. 검사기는 현재 계정 권한으로 실행된다.
 4. `python -B .ops/flow.py run`으로 실행하고 `check`로 원본·검사·위키·증거를 대조한다. `status`는 현재 판정, `view MOD`는 모듈의 근거, `ask "질문"`은 이름·별칭·설명에 따른 관련 항목을 보여 준다. 핵심 질문은 필요에 따라 담당자에게 의뢰한다. 생성한 객체 문서를 직접 고치지 않는다.
@@ -84,3 +84,12 @@ python -B .ops/attest.py restore Result.zip Proof-R1 public.json 신뢰지문 �
 ```
 
 서명 전 두 담당자는 ZIP과 대상 시점, 프로젝트 ID, 원장 지문을 직접 확인한다. 개인키는 대상 폴더와 ZIP에 넣지 않는다. 과거 서명본이라도 지정한 버전이 다르면 검증을 통과할 수 없다. 예상 버전과 외부 공개키 지문은 호출자가 관리한다. 복원은 배포된 파일을 꺼내는 과정이다. 개발 원장과 원본 프로젝트를 복원하려면 별도로 보존한 개발 자료가 필요하다.
+
+## 모든 프로젝트의 View to OOP 계약
+
+새 프로젝트에는 `Work/project.json`의 `"node_view": "object-map-v1"`과 `Wiki/index.html`의 표시 링크 `<a href="objects.html#node-map">프로젝트 노드맵</a>`이 필수다. 설치된 원본 씨앗을 직접 편집하지 않는다. 메인은 다음 기준을 초안, 실행, 인도 때 확인한다.
+
+1. 프로젝트 → 여섯 가지 객체 유형 → 개별 객체 → 연결과 근거를 따라갈 수 있어야 한다. 모든 객체에 고유 ID와 상세·검사 근거·안내 링크를 둔다. `node-`로 시작하는 ID는 지도용으로 비워 둔다. 직접 쓴 HTML·Markdown도 문서 목록에서 찾을 수 있어야 한다.
+2. 방향을 제외하면 모든 객체가 하나의 관계망으로 연결돼야 한다. 같은 출발·관계·도착을 중복 등록하지 않는다. 관계를 양쪽에서 원래 방향 및 근거 출처와 함께 표시한다. 생성기는 각 항목의 경로를 원본과 대조하고 Lean의 AllCovered에서 두 목록의 일치를 확인한다.
+3. 생성물은 `Wiki/objects.html`과 `Work/projection.json`이다. 링크 기반 탐색을 유지한다. 검색·방향키 이동에는 지문이 고정된 생성기 내장 코드 하나만 허용한다. 지도의 핵심 동작을 바꿀 때는 데스크톱·모바일에서 스크립트를 켜고 끄며 실제 링크, 검색, 뒤로 가기와 화면 너비를 확인한다. 지문만 다시 계산해 수동 편집을 통과시킬 수 없다.
+4. 이전 프로젝트는 별도 폴더에 재설치해 원본과 검사기를 옮기고 새로 검증한다. 과거 기록을 덮어쓰거나 옛 판정을 이어 쓰지 않는다.

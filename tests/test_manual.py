@@ -45,8 +45,11 @@ class Manual(unittest.TestCase):
     def test_real_readme_proof(self):
         result=self.verify(self.text)
         self.assertEqual(result["sha256"],digest(self.text.encode()))
-        self.assertEqual(len(result["sentences"]),20)
+        self.assertEqual(len(result["sentences"]),21)
         self.assertEqual(result["workflow"],list(manual.STAGES))
+
+    def test_optional_node_view_rejected(self):
+        self.wrong(self.rows["node-view"],manual.FORMATS["node-view"].format(v="optional"))
 
     def test_false_seed(self):
         self.wrong(self.rows["seed"],manual.FORMATS["seed"].format(v="9.9.9"))

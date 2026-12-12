@@ -9,6 +9,6 @@ from check_contracts import check
 check()
 suite=unittest.defaultTestLoader.loadTestsFromNames(["test_"+s for s in TESTS])
 out=unittest.TextTestRunner(stream=sys.stdout).run(suite)
-if not out.wasSuccessful() or out.testsRun!=194 or out.skipped:
+if not out.wasSuccessful() or out.testsRun!=213 or out.skipped:
     raise SystemExit(1)
 print("HARNESS_SUITE_OK",out.testsRun)

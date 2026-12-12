@@ -1,0 +1,14 @@
+{
+  "scope": "synthetic project",
+  "objects": 105,
+  "relations": 104,
+  "map": {
+    "contract": "object-map-v1",
+    "rows": 844,
+    "documents": 105
+  },
+  "verified": "verified",
+  "elapsed": 16.907,
+  "target": "00bdb38226c8c3ce5b3840bc2f2990e89e3035f090669057b474d8b4bbcc3874",
+  "proof": "69267305a9211cbaa7e5bf884ee5f87d97462bf97a08df83bb97eaa74280038e"
+}

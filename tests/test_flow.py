@@ -28,7 +28,7 @@ if Path("fail").exists():raise ValueError("fixture")
 if Path("drift").exists():Path("Build/app.txt").write_bytes(b"changed in process")
 print('ACTUAL_OK')
 """)
-        (r/"Wiki/index.html").write_text('<link rel="stylesheet" href="vstock.css"><details><summary>About</summary></details><a href="objects.html#MOD">detail</a><p data-claim="human">사람의 수락 여부는 별도로 확인합니다.</p><p data-claim="distribution">이 검사의 범위는 로컬 인도까지입니다.</p>',encoding="utf8")
+        (r/"Wiki/index.html").write_text('<link rel="stylesheet" href="vstock.css"><details><summary>About</summary></details><a href="objects.html#MOD">detail</a><a href="objects.html#node-map">Map</a><p data-claim="human">사람의 수락 여부는 별도로 확인합니다.</p><p data-claim="distribution">이 검사의 범위는 로컬 인도까지입니다.</p>',encoding="utf8")
         (r/"Wiki/vstock.css").write_bytes((ROOT/"standards/vstock.css").read_bytes())
         start.create(r,"TESTAPP","Game","Play","check.py","ACTUAL_OK",["Build/app.txt"])
         self.file=r/"Work/project.json"

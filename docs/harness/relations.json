@@ -573,5 +573,33 @@
     ],
     "observed_at": "2026-12-12T03:09:50.650837+00:00",
     "applicable_snapshot": "8bcadc56aa1c72900a3bf98277a7b5e0754165c31080518a4f5d4981d6ab6b12"
+  },
+  {
+    "relation_id": "REL-20261212-NODES-001",
+    "from": "TASK-20261212-NODES-001",
+    "to": "EVD-20261212-NODES-001",
+    "type": "supported_by",
+    "basis": "confirmed_by_runtime",
+    "source_refs": [
+      "docs/harness/evidence/EXE-20261212-NODES-001/validation.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/feedback.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/README.ko.md",
+      "docs/harness/evidence/EXE-20261212-NODES-001/criteria.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/example.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/proof.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/Readme.lean",
+      "docs/harness/evidence/EXE-20261212-NODES-001/browser.cjs",
+      "docs/harness/evidence/EXE-20261212-NODES-001/browser.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/scale.py",
+      "docs/harness/evidence/EXE-20261212-NODES-001/scale.cjs",
+      "docs/harness/evidence/EXE-20261212-NODES-001/scale.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/large-browser.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/map-1440.png",
+      "docs/harness/evidence/EXE-20261212-NODES-001/map-390.png",
+      "docs/harness/evidence/EXE-20261212-NODES-001/portable.json",
+      "docs/harness/evidence/EXE-20261212-NODES-001/signatures.json"
+    ],
+    "observed_at": "2026-12-12T03:32:22.870778+00:00",
+    "applicable_snapshot": "079941d19b73e01e1dc092f99b9dba4a43e3a448737cee87379a863303d551e5"
   }
 ]

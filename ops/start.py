@@ -6,6 +6,7 @@ sys.dont_write_bytecode=True
 from records import key, safe, require
 import json
 import wiki_lean
+import nodes
 
 
 def create(root, project, title, intent, checker, marker, evidence):
@@ -22,7 +23,7 @@ def create(root, project, title, intent, checker, marker, evidence):
     objects=[dict(id=k,type=t,title=name,purpose=desc,owner=owner,source=source,criteria="필수 검사 "+marker+" 통과",
                   next=action,limit="실제 배포와 사용성은 별도 확인이 필요합니다.",tests=["TEST"],aliases=[name])
              for k,t,name,desc,owner,source,action in spec]
-    p=dict(id=project,logic=wiki_lean.defaults(),version=1,kind="game",title=title,headline=title,purpose=intent,objects=objects,
+    p=dict(id=project,logic=wiki_lean.defaults(),version=1,node_view=nodes.CONTRACT,kind="game",title=title,headline=title,purpose=intent,objects=objects,
            limit="미등록 의존성, 사람의 수락과 운영 배포",boundary="등록된 제품과 근거만 검사합니다.",
            command="python -B .ops/flow.py",inputs=["Build","Wiki",".delivery"],policy_files=[],
            checks={"TEST":dict(file=checker,marker=marker,timeout=60,evidence=evidence)},

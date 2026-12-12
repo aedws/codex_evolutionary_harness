@@ -25,6 +25,46 @@ class WikiLean(unittest.TestCase):
         self.assertTrue(records.read(self.root,"runs")[-1]["data"]["logic_error"])
         self.assertRaisesRegex(ValueError,"failed",flow.verify,self.root)
 
+    def test_map_reserved_heading_id(self):
+        self.plan["objects"].append(dict(self.plan["objects"][0],id="title"))
+        self.plan["relations"].append(["REQ","related","title","confirmed_by_code"])
+        self.file.write_bytes(records.canonical(self.plan))
+        self.assertRaisesRegex(ValueError,"colliding anchor",flow.load_plan,self.root)
+
+    def test_map_entry_missing(self):
+        self.page.write_text(self.page.read_text("utf8").replace("#node-map","#MOD"),"utf8")
+        self.reject("Missing visible")
+
+    def test_hidden_entry_rejected(self):
+        self.page.write_text(self.page.read_text("utf8").replace('<a href="objects.html#node-map">Map</a>',
+            '<div hidden><a href="objects.html#node-map">Map</a></div><a href="objects.html#node-map"></a>'),"utf8")
+        self.reject("Missing visible")
+
+    def test_direction_must_match_original(self):
+        states={o["id"]:{"state":"verified"} for o in self.plan["objects"]}
+        markup=logic.nodes.render(self.plan,states,[])
+        invalid=markup.replace('data-dir="out"','data-dir="in"',1)
+        self.assertRaisesRegex(ValueError,"projection mismatch",logic.nodes.witness,self.plan,invalid,[])
+
+    def test_lean_refuses_changed_map_even_when_page_is_covered(self):
+        rows=[("edge","0","REQ","out","confirmed_by_code","#node-TASK")]
+        altered=[(*rows[0][:-1],"#node-TEST")]
+        for graph in ((rows,rows),(rows,altered)):
+            source,_=logic.encode({"x":("ok",[])},[("label","x","ok",[])],"0"*64,graph)
+            if graph[0]==graph[1]:
+                logic.prove(source)
+            else:
+                self.assertRaisesRegex(ValueError,"Lean rejected",logic.prove,source)
+
+    def test_new_authored_documents_appear_in_projection(self):
+        path=self.root/"Wiki/notes"
+        path.mkdir()
+        (path/"guide.md").write_text("Guide","utf8")
+        self.seal()
+        state=flow.execute(self.root)
+        self.assertEqual(state["logic"]["map"]["documents"],2)
+        self.assertIn('data-doc="notes/guide.md" href="notes/guide.md"',(self.root/"Wiki/objects.html").read_text("utf8"))
+
     def totals(self):
         (self.root/"Wiki/measure.json").write_bytes(b'{"a": 2, "b": [1,2,3]}')
         self.plan["checks"]["TEST"]["evidence"].append("Wiki/measure.json")

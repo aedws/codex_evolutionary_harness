@@ -1,0 +1,14 @@
+{
+  "scope": "project",
+  "task": "TASK-20261212-NODES-001",
+  "gates": [
+    "mandatory projection in new projects",
+    "faithful directional graph and evidence for each object",
+    "omission and drift refusal",
+    "live offline navigation and scriptless fallback",
+    "Lean and independent reader",
+    "index and kit replay"
+  ],
+  "execution": "EXE-20261212-NODES-001",
+  "previous": "42d8051828eb459188930b0baa4e0917ed49ad4e"
+}

@@ -1,0 +1,739 @@
+{
+  "map": {
+    "contract": "object-map-v1",
+    "rows": 86,
+    "documents": 2
+  },
+  "manual": {
+    "sha256": "0fc4f9265bc06bfe06d235fe89231d799307676614f889149ac113f01dba9119",
+    "sentences": {
+      "edition": "이 문서는 로컬 CLI 1.3 기준입니다.",
+      "families": "위키에서 탐색하는 객체 유형은 6가지입니다.",
+      "node-view": "모든 새 프로젝트에 적용하는 노드맵 계약은 object-map-v1입니다.",
+      "lean": "논리 검증에 쓰는 Lean 버전은 4.22.0입니다.",
+      "seed": "새 프로젝트의 씨앗 버전은 0.7.0입니다.",
+      "contract": "씨앗에는 계약 6이 적용됩니다.",
+      "files": "설치할 때 원본 파일 39개의 지문을 대조합니다.",
+      "draft": "초안으로 인도할 수 없습니다.",
+      "distribution": "이 검사의 범위는 로컬 인도까지입니다.",
+      "human": "사람의 수락 여부는 별도로 확인합니다.",
+      "abandoned-attempt": "작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다.",
+      "same-input-passed-damaged": "입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다.",
+      "changed-input": "입력이 바뀌었다면 변경 내용을 검토한 뒤 run으로 다시 검사합니다.",
+      "theorems": "Lean은 동일한 입력에 대해 정리 4개를 검사합니다.",
+      "modules": "하네스의 회귀 검사 대상은 테스트 모듈 16개입니다.",
+      "tests": "현재 버전의 필수 회귀 검사는 213건입니다.",
+      "first-ports": "방파제 첫 회차에서 지킨 항구는 3곳입니다.",
+      "second-ports": "두 번째 회차에서 지킨 항구는 4곳입니다.",
+      "rejections": "레벨을 변경한 직후 기존 근거 사용을 거부한 검사는 5건입니다.",
+      "unity": "Tidewire의 변경 후 검사 합계는 119건입니다.",
+      "adoption": "격리 시험이 끝나면 게임에 자동으로 적용되는 변경은 없습니다."
+    },
+    "workflow": [
+      "outline",
+      "draft",
+      "plan",
+      "seal",
+      "run",
+      "check",
+      "proof",
+      "package",
+      "compare"
+    ]
+  },
+  "version": "4.22.0",
+  "commit": "ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05",
+  "theorems": [
+    "NoContradictions",
+    "MatchesEvidence",
+    "PremisesFirst",
+    "AllCovered"
+  ],
+  "transcript": "'NoContradictions' does not depend on any axioms\n'MatchesEvidence' does not depend on any axioms\n'PremisesFirst' does not depend on any axioms\n'AllCovered' does not depend on any axioms",
+  "sha256": "5d1d77340bbaa31662de58503af6b7153d38cf1998041e2750bc2b2da8b13a46",
+  "symbols": [
+    [
+      1,
+      "test/TEST-CORE"
+    ],
+    [
+      2,
+      "verified"
+    ],
+    [
+      3,
+      "test/TEST-FIELD"
+    ],
+    [
+      4,
+      "object/REQ"
+    ],
+    [
+      5,
+      "object/TASK"
+    ],
+    [
+      6,
+      "object/DEC"
+    ],
+    [
+      7,
+      "object/MOD"
+    ],
+    [
+      8,
+      "object/DATA"
+    ],
+    [
+      9,
+      "object/TEST-CORE"
+    ],
+    [
+      10,
+      "object/TEST-FIELD"
+    ],
+    [
+      11,
+      "object/REL"
+    ],
+    [
+      12,
+      "object/RECOVER"
+    ],
+    [
+      13,
+      "object/SIGN"
+    ],
+    [
+      14,
+      "human"
+    ],
+    [
+      15,
+      "pending"
+    ],
+    [
+      16,
+      "distribution"
+    ],
+    [
+      17,
+      "local"
+    ],
+    [
+      18,
+      "same-input-passed-damaged"
+    ],
+    [
+      19,
+      "repair"
+    ],
+    [
+      20,
+      "abandoned-attempt"
+    ],
+    [
+      21,
+      "recover"
+    ],
+    [
+      22,
+      "changed-input"
+    ],
+    [
+      23,
+      "run"
+    ],
+    [
+      24,
+      "tide"
+    ],
+    [
+      25,
+      "lantern"
+    ],
+    [
+      26,
+      "fault"
+    ],
+    [
+      27,
+      "combined"
+    ],
+    [
+      28,
+      "readme/edition"
+    ],
+    [
+      29,
+      "1.3"
+    ],
+    [
+      30,
+      "readme/families"
+    ],
+    [
+      31,
+      "readme/node-view"
+    ],
+    [
+      32,
+      "object-map-v1"
+    ],
+    [
+      33,
+      "readme/lean"
+    ],
+    [
+      34,
+      "4.22.0"
+    ],
+    [
+      35,
+      "readme/seed"
+    ],
+    [
+      36,
+      "0.7.0"
+    ],
+    [
+      37,
+      "readme/contract"
+    ],
+    [
+      38,
+      "readme/files"
+    ],
+    [
+      39,
+      "readme/draft"
+    ],
+    [
+      40,
+      "없습니다"
+    ],
+    [
+      41,
+      "readme/theorems"
+    ],
+    [
+      42,
+      "readme/modules"
+    ],
+    [
+      43,
+      "readme/tests"
+    ],
+    [
+      44,
+      "readme/first-ports"
+    ],
+    [
+      45,
+      "readme/second-ports"
+    ],
+    [
+      46,
+      "readme/rejections"
+    ],
+    [
+      47,
+      "readme/unity"
+    ],
+    [
+      48,
+      "readme/adoption"
+    ],
+    [
+      49,
+      "cli/outline"
+    ],
+    [
+      50,
+      "called"
+    ],
+    [
+      51,
+      "cli/draft"
+    ],
+    [
+      52,
+      "cli/plan"
+    ],
+    [
+      53,
+      "cli/seal"
+    ],
+    [
+      54,
+      "cli/run"
+    ],
+    [
+      55,
+      "cli/check"
+    ],
+    [
+      56,
+      "cli/proof"
+    ],
+    [
+      57,
+      "cli/package"
+    ],
+    [
+      58,
+      "cli/compare"
+    ],
+    [
+      59,
+      "readme/human"
+    ],
+    [
+      60,
+      "readme/distribution"
+    ],
+    [
+      61,
+      "readme/same-input-passed-damaged"
+    ],
+    [
+      62,
+      "readme/abandoned-attempt"
+    ],
+    [
+      63,
+      "readme/changed-input"
+    ],
+    [
+      64,
+      "map/[\"doc\",\"REPORT.ko.md\",\"REPORT.ko.md\"]"
+    ],
+    [
+      65,
+      "map/[\"doc\",\"index.html\",\"index.html\"]"
+    ],
+    [
+      66,
+      "map/[\"edge\",\"0\",\"REQ\",\"out\",\"confirmed_by_user\",\"#node-TASK\"]"
+    ],
+    [
+      67,
+      "map/[\"edge\",\"0\",\"TASK\",\"in\",\"confirmed_by_user\",\"#node-REQ\"]"
+    ],
+    [
+      68,
+      "map/[\"edge\",\"1\",\"DEC\",\"out\",\"confirmed_by_user\",\"#node-REQ\"]"
+    ],
+    [
+      69,
+      "map/[\"edge\",\"1\",\"REQ\",\"in\",\"confirmed_by_user\",\"#node-DEC\"]"
+    ],
+    [
+      70,
+      "map/[\"edge\",\"10\",\"RECOVER\",\"out\",\"confirmed_by_test\",\"#node-TEST-CORE\"]"
+    ],
+    [
+      71,
+      "map/[\"edge\",\"10\",\"TEST-CORE\",\"in\",\"confirmed_by_test\",\"#node-RECOVER\"]"
+    ],
+    [
+      72,
+      "map/[\"edge\",\"11\",\"DATA\",\"in\",\"confirmed_by_code\",\"#node-RECOVER\"]"
+    ],
+    [
+      73,
+      "map/[\"edge\",\"11\",\"RECOVER\",\"out\",\"confirmed_by_code\",\"#node-DATA\"]"
+    ],
+    [
+      74,
+      "map/[\"edge\",\"12\",\"REL\",\"in\",\"confirmed_by_code\",\"#node-SIGN\"]"
+    ],
+    [
+      75,
+      "map/[\"edge\",\"12\",\"SIGN\",\"out\",\"confirmed_by_code\",\"#node-REL\"]"
+    ],
+    [
+      76,
+      "map/[\"edge\",\"13\",\"SIGN\",\"out\",\"confirmed_by_test\",\"#node-TEST-CORE\"]"
+    ],
+    [
+      77,
+      "map/[\"edge\",\"13\",\"TEST-CORE\",\"in\",\"confirmed_by_test\",\"#node-SIGN\"]"
+    ],
+    [
+      78,
+      "map/[\"edge\",\"2\",\"MOD\",\"in\",\"confirmed_by_code\",\"#node-TASK\"]"
+    ],
+    [
+      79,
+      "map/[\"edge\",\"2\",\"TASK\",\"out\",\"confirmed_by_code\",\"#node-MOD\"]"
+    ],
+    [
+      80,
+      "map/[\"edge\",\"3\",\"DATA\",\"in\",\"confirmed_by_code\",\"#node-DEC\"]"
+    ],
+    [
+      81,
+      "map/[\"edge\",\"3\",\"DEC\",\"out\",\"confirmed_by_code\",\"#node-DATA\"]"
+    ],
+    [
+      82,
+      "map/[\"edge\",\"4\",\"DATA\",\"out\",\"confirmed_by_code\",\"#node-MOD\"]"
+    ],
+    [
+      83,
+      "map/[\"edge\",\"4\",\"MOD\",\"in\",\"confirmed_by_code\",\"#node-DATA\"]"
+    ],
+    [
+      84,
+      "map/[\"edge\",\"5\",\"MOD\",\"out\",\"confirmed_by_test\",\"#node-TEST-CORE\"]"
+    ],
+    [
+      85,
+      "map/[\"edge\",\"5\",\"TEST-CORE\",\"in\",\"confirmed_by_test\",\"#node-MOD\"]"
+    ],
+    [
+      86,
+      "map/[\"edge\",\"6\",\"DATA\",\"out\",\"confirmed_by_test\",\"#node-TEST-FIELD\"]"
+    ],
+    [
+      87,
+      "map/[\"edge\",\"6\",\"TEST-FIELD\",\"in\",\"confirmed_by_test\",\"#node-DATA\"]"
+    ],
+    [
+      88,
+      "map/[\"edge\",\"7\",\"REL\",\"in\",\"confirmed_by_code\",\"#node-TASK\"]"
+    ],
+    [
+      89,
+      "map/[\"edge\",\"7\",\"TASK\",\"out\",\"confirmed_by_code\",\"#node-REL\"]"
+    ],
+    [
+      90,
+      "map/[\"edge\",\"8\",\"REL\",\"out\",\"confirmed_by_test\",\"#node-TEST-CORE\"]"
+    ],
+    [
+      91,
+      "map/[\"edge\",\"8\",\"TEST-CORE\",\"in\",\"confirmed_by_test\",\"#node-REL\"]"
+    ],
+    [
+      92,
+      "map/[\"edge\",\"9\",\"REL\",\"out\",\"confirmed_by_test\",\"#node-TEST-FIELD\"]"
+    ],
+    [
+      93,
+      "map/[\"edge\",\"9\",\"TEST-FIELD\",\"in\",\"confirmed_by_test\",\"#node-REL\"]"
+    ],
+    [
+      94,
+      "map/[\"focus\",\"DATA\"]"
+    ],
+    [
+      95,
+      "map/[\"focus\",\"DEC\"]"
+    ],
+    [
+      96,
+      "map/[\"focus\",\"MOD\"]"
+    ],
+    [
+      97,
+      "map/[\"focus\",\"RECOVER\"]"
+    ],
+    [
+      98,
+      "map/[\"focus\",\"REL\"]"
+    ],
+    [
+      99,
+      "map/[\"focus\",\"REQ\"]"
+    ],
+    [
+      100,
+      "map/[\"focus\",\"SIGN\"]"
+    ],
+    [
+      101,
+      "map/[\"focus\",\"TASK\"]"
+    ],
+    [
+      102,
+      "map/[\"focus\",\"TEST-CORE\"]"
+    ],
+    [
+      103,
+      "map/[\"focus\",\"TEST-FIELD\"]"
+    ],
+    [
+      104,
+      "map/[\"object\",\"DATA\",\"node-DATA\",\"Module\",\"#node-DATA\"]"
+    ],
+    [
+      105,
+      "map/[\"object\",\"DEC\",\"node-DEC\",\"Decision\",\"#node-DEC\"]"
+    ],
+    [
+      106,
+      "map/[\"object\",\"MOD\",\"node-MOD\",\"Module\",\"#node-MOD\"]"
+    ],
+    [
+      107,
+      "map/[\"object\",\"RECOVER\",\"node-RECOVER\",\"Module\",\"#node-RECOVER\"]"
+    ],
+    [
+      108,
+      "map/[\"object\",\"REL\",\"node-REL\",\"Release\",\"#node-REL\"]"
+    ],
+    [
+      109,
+      "map/[\"object\",\"REQ\",\"node-REQ\",\"Requirement\",\"#node-REQ\"]"
+    ],
+    [
+      110,
+      "map/[\"object\",\"SIGN\",\"node-SIGN\",\"Module\",\"#node-SIGN\"]"
+    ],
+    [
+      111,
+      "map/[\"object\",\"TASK\",\"node-TASK\",\"Task\",\"#node-TASK\"]"
+    ],
+    [
+      112,
+      "map/[\"object\",\"TEST-CORE\",\"node-TEST-CORE\",\"Test\",\"#node-TEST-CORE\"]"
+    ],
+    [
+      113,
+      "map/[\"object\",\"TEST-FIELD\",\"node-TEST-FIELD\",\"Test\",\"#node-TEST-FIELD\"]"
+    ],
+    [
+      114,
+      "map/[\"open\",\"DATA\",\"#DATA\"]"
+    ],
+    [
+      115,
+      "map/[\"open\",\"DATA\",\"#DATA-proof\"]"
+    ],
+    [
+      116,
+      "map/[\"open\",\"DATA\",\"index.html#views\"]"
+    ],
+    [
+      117,
+      "map/[\"open\",\"DEC\",\"#DEC\"]"
+    ],
+    [
+      118,
+      "map/[\"open\",\"DEC\",\"#DEC-proof\"]"
+    ],
+    [
+      119,
+      "map/[\"open\",\"DEC\",\"index.html#seed\"]"
+    ],
+    [
+      120,
+      "map/[\"open\",\"MOD\",\"#MOD\"]"
+    ],
+    [
+      121,
+      "map/[\"open\",\"MOD\",\"#MOD-proof\"]"
+    ],
+    [
+      122,
+      "map/[\"open\",\"MOD\",\"index.html#logic\"]"
+    ],
+    [
+      123,
+      "map/[\"open\",\"RECOVER\",\"#RECOVER\"]"
+    ],
+    [
+      124,
+      "map/[\"open\",\"RECOVER\",\"#RECOVER-proof\"]"
+    ],
+    [
+      125,
+      "map/[\"open\",\"RECOVER\",\"index.html#recovery\"]"
+    ],
+    [
+      126,
+      "map/[\"open\",\"REL\",\"#REL\"]"
+    ],
+    [
+      127,
+      "map/[\"open\",\"REL\",\"#REL-proof\"]"
+    ],
+    [
+      128,
+      "map/[\"open\",\"REL\",\"index.html#delivery\"]"
+    ],
+    [
+      129,
+      "map/[\"open\",\"REQ\",\"#REQ\"]"
+    ],
+    [
+      130,
+      "map/[\"open\",\"REQ\",\"#REQ-proof\"]"
+    ],
+    [
+      131,
+      "map/[\"open\",\"REQ\",\"index.html#start\"]"
+    ],
+    [
+      132,
+      "map/[\"open\",\"SIGN\",\"#SIGN\"]"
+    ],
+    [
+      133,
+      "map/[\"open\",\"SIGN\",\"#SIGN-proof\"]"
+    ],
+    [
+      134,
+      "map/[\"open\",\"SIGN\",\"index.html#release\"]"
+    ],
+    [
+      135,
+      "map/[\"open\",\"TASK\",\"#TASK\"]"
+    ],
+    [
+      136,
+      "map/[\"open\",\"TASK\",\"#TASK-proof\"]"
+    ],
+    [
+      137,
+      "map/[\"open\",\"TASK\",\"index.html#agents\"]"
+    ],
+    [
+      138,
+      "map/[\"open\",\"TEST-CORE\",\"#TEST-CORE\"]"
+    ],
+    [
+      139,
+      "map/[\"open\",\"TEST-CORE\",\"#TEST-CORE-proof\"]"
+    ],
+    [
+      140,
+      "map/[\"open\",\"TEST-CORE\",\"index.html#delivery\"]"
+    ],
+    [
+      141,
+      "map/[\"open\",\"TEST-FIELD\",\"#TEST-FIELD\"]"
+    ],
+    [
+      142,
+      "map/[\"open\",\"TEST-FIELD\",\"#TEST-FIELD-proof\"]"
+    ],
+    [
+      143,
+      "map/[\"open\",\"TEST-FIELD\",\"index.html#game\"]"
+    ],
+    [
+      144,
+      "map/[\"type\",\"Decision\",\"#node-DEC\"]"
+    ],
+    [
+      145,
+      "map/[\"type\",\"Module\",\"#node-MOD\"]"
+    ],
+    [
+      146,
+      "map/[\"type\",\"Release\",\"#node-REL\"]"
+    ],
+    [
+      147,
+      "map/[\"type\",\"Requirement\",\"#node-REQ\"]"
+    ],
+    [
+      148,
+      "map/[\"type\",\"Task\",\"#node-TASK\"]"
+    ],
+    [
+      149,
+      "map/[\"type\",\"Test\",\"#node-TEST-CORE\"]"
+    ]
+  ],
+  "statements": [
+    {
+      "id": "human",
+      "text": "사람의 수락 여부는 별도로 확인합니다.",
+      "source": "운영 규칙 · human",
+      "after": [
+        "verified"
+      ],
+      "inline": true
+    },
+    {
+      "id": "distribution",
+      "text": "이 검사의 범위는 로컬 인도까지입니다.",
+      "source": "운영 규칙 · distribution",
+      "after": [
+        "verified"
+      ],
+      "inline": true
+    },
+    {
+      "id": "same-input-passed-damaged",
+      "text": "입력이 그대로이고 마지막 검사가 통과했다면 손상된 생성 문서를 repair로 복원합니다.",
+      "source": "운영 규칙 · same-input-passed-damaged",
+      "after": [
+        "verified"
+      ],
+      "inline": true
+    },
+    {
+      "id": "abandoned-attempt",
+      "text": "작업이 종료되고 시작 기록만 남았다면 recover로 해당 시도를 실패로 닫습니다.",
+      "source": "운영 규칙 · abandoned-attempt",
+      "after": [
+        "verified"
+      ],
+      "inline": true
+    },
+    {
+      "id": "changed-input",
+      "text": "입력이 바뀌었다면 변경 내용을 검토한 뒤 run으로 다시 검사합니다.",
+      "source": "운영 규칙 · changed-input",
+      "after": [
+        "verified"
+      ],
+      "inline": true
+    },
+    {
+      "id": "tide",
+      "text": "Tidewire에서 검증 자료를 바꾼 14건을 차단했습니다.",
+      "source": "Wiki/validation.json → projects → Tidewire → blocked → $length",
+      "after": [
+        "test/TEST-FIELD"
+      ],
+      "inline": true
+    },
+    {
+      "id": "lantern",
+      "text": "등불지기에서는 같은 방식으로 8건을 차단했습니다.",
+      "source": "Wiki/validation.json → projects → LanternGrid → blocked → $length",
+      "after": [
+        "test/TEST-FIELD"
+      ],
+      "inline": true
+    },
+    {
+      "id": "combined",
+      "text": "두 게임에서 차단한 변경은 총 22건입니다.",
+      "source": "tide + lantern",
+      "after": [
+        "tide",
+        "lantern"
+      ],
+      "inline": true
+    },
+    {
+      "id": "fault",
+      "text": "중단과 손상에 관한 별도 시험에서 잘못된 처리 11건을 거부했습니다.",
+      "source": "Wiki/recovery.json → blocked → $length",
+      "after": [
+        "test/TEST-FIELD"
+      ],
+      "inline": true
+    }
+  ],
+  "object_count": 10,
+  "test_count": 2,
+  "snapshot": "079941d19b73e01e1dc092f99b9dba4a43e3a448737cee87379a863303d551e5"
+}
