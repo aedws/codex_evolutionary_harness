@@ -4,6 +4,14 @@ import hashlib
 import json
 import subprocess
 import sys
+from bench import trial
+
+CASES="275c6bb063b878ffc245866ec7171ed78f14a15bc295b71e26c3fdfedc203672"
+
+
+def coverage(row):
+    return (row["ids"]==CASES and row["count"]==236 and row["skips"]==row["retries"]==0 and
+            row["seconds"]>0 and row["workers"] in (1,2))
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -17,7 +25,7 @@ def git(*args):
 
 def protected():
     paths = ["seed","seed-manifest.json","ops","standards","scripts","tests","promotion","installation.json",
-             "Work/suite.py","Work/samples.py","examples/Harbor"]
+             "Work/suite.py","Work/samples.py","examples"]
     for commit, names in [(SEED,paths[:2]),(BASE,paths)]:
         if git("diff","--name-only",commit,"--",*names).strip():
             raise ValueError("Baseline implementation or checks changed")
@@ -28,13 +36,11 @@ def replay(version):
     tree = protected()
     prompt = HERE/"reports"/(version.replace(".","")+"-pre.html")
     spec = hashlib.sha256(prompt.read_bytes()).hexdigest()
-    outcome = subprocess.run([sys.executable,"-B","-X","utf8","Work/suite.py"],cwd=ROOT,
-        capture_output=True,text=True,encoding="utf8",timeout=900)
-    if outcome.returncode or "HARNESS_SUITE_OK 236" not in outcome.stdout:
-        raise RuntimeError((outcome.stderr+outcome.stdout)[-1000:])
+    outcome=trial(ROOT,2)
+    if not coverage(outcome):raise ValueError("Changed coverage")
     if protected()!=tree or hashlib.sha256(prompt.read_bytes()).hexdigest()!=spec:
         raise ValueError("Inputs changed")
-    return dict(version=version,baseline=BASE,seed=SEED,tree=tree,pre=spec,log=outcome.stdout.strip())
+    return dict(version=version,baseline=BASE,seed=SEED,tree=tree,pre=spec,suite=outcome)
 
 
 if __name__=="__main__":
@@ -45,4 +51,4 @@ if __name__=="__main__":
     with out.open("x",encoding="utf8",newline="\n") as f:
         json.dump(record,f,ensure_ascii=False,indent=2)
         f.write("\n")
-    print(record["log"][-92:])
+    print(record["suite"])

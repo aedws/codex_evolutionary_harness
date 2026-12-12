@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>하네스 2.5 결과 보고서</title><style>
+ @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#dce5ec;color:#1a3047;font:14.3px/1.64 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-print-color-adjust:exact}
+ section{width:210mm;height:296.7mm;position:relative;margin:0 auto;break-after:page;padding:16mm;background:#fff}section:last-of-type{break-after:auto}
+ header,footer{font:600 12px Arial;letter-spacing:1.25px;border-bottom:2px solid #162a48;color:#46627b;padding-bottom:14px}span{float:right}
+ footer{position:absolute;left:16mm;right:16mm;bottom:12mm;border:0;border-top:1px solid #acbdcd;padding:13px 0 0}
+ h1{font-size:28px;line-height:1.35;letter-spacing:-1.2px}h2{font-size:18.5px;border-left:5px solid #088b7e;padding-left:12px;margin:22px 0 10px}
+ h3{font-size:16px}p{margin:11px 0}blockquote{margin:17px 0;padding:7px 20px;background:#13314c;color:white;border-radius:6px;font-size:17px}
+ li{margin:4px 0}ul{padding-left:20px}a,strong{color:#00665f}code{font:13.3px/1.5 Consolas,monospace;background:#ecf4f7}pre{white-space:pre-wrap;background:#ecf4f7;padding:12px 17px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d2dce4;padding:9px 10px;text-align:left}th{background:#1b3855;color:#fff}td:first-child{width:19%;color:#13645f;font-weight:bold}tr:nth-child(even){background:#f1f6f9}
+ </style><section><header>EVOLUTIONARY HARNESS　 /　 RESULT　2.5<span>2026.12.12</span></header><h1>2.5 결과 보고서　 /　 위키에서 실행한 검사</h1>
+<blockquote>
+<p>위키의 노드에서 명령·영향 미리보기·실행·결과 확인·복구까지 가능하게 하라.</p>
+</blockquote>
+<p><strong>로컬 개발 판정 통과</strong>　실행 중인 로컬 위키에서는 프로젝트를 선택하고 변경 영향을 확인한 다음 검사 버튼으로 현재 근거를 대조한다. 저장된 위키는 그때의 판정과 설명을 담는다.</p>
+<h2>01 수문 예제의 같은 목표</h2>
+<pre><code>py -3.12 -B journey/cli.py desk MOD --project &lt;경로&gt;
+py -3.12 -B journey/regression.py 2.5
+py -3.12 -B journey/gate.py 2.5
+</code></pre>
+<p>기준판은 관계 열람과 check 및 head, 2.4는 impact와 check 및 head가 필요했다. 2.5는 로컬 위키를 열고 검사 버튼을 눌렀다. 세 번에서 두 번으로 줄었다. 이 수치는 사용자 조작만 센다. 내부적으로는 미리보기와 실행 시점에 원본·검토·증명·지문을 다시 대조한다. check는 기존 실행의 유효성을 확인한다. 제품 검사를 새로 실행하려면 별도 run 명령이 필요하다.</p>
+<h2>02 실패와 재검증</h2>
+<table>
+<thead>
+<tr>
+<th>확인한 장면</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>정상 실행</td>
+<td>Chrome 390px과 1440px에서 검사 버튼과 결과를 확인했다. 실측한 수문 프로젝트 110개 파일의 지문은 그대로였다.</td>
+</tr>
+<tr>
+<td>새로고침</td>
+<td>첫 화면에서 자료가 바뀌어도 이전 성공 결과가 보였다. 브라우저가 다시 열 때마다 원본을 읽게 수정하고 손상 후 재시험했다.</td>
+</tr>
+<tr>
+<td>문서 복구</td>
+<td>격리 표본의 첫 두 시도가 시간을 초과했다. 시험 서버의 대기 방식을 변경한 뒤 생성 문서를 손상시켰다. 복구 버튼으로 원본을 되찾고 그 지문과 검사 결과를 확인했다. 지난 요청과 중복 복구는 거부했다.</td>
+</tr>
+</tbody></table>
+<p>연결 정보·제품 원본·권한이 바뀌면 새 검토와 검사가 필요하다. 기존 236건과 두 복구 경로, 독립 운영, Lean 검증을 유지했다. 화면과 명령의 읽기 부담은 다음 단계에서 따로 판정한다.</p>
+<p><a href="https://github.com/aedws/codex_evolutionary_harness/commit/da247f0067c5b663d084045afc02b6f50428a309">커밋 da247f006</a>　 ·　 <a href="https://github.com/aedws/codex_evolutionary_harness/tree/da247f0067c5b663d084045afc02b6f50428a309/journey/evidence/2.5">검증 자료와 위키</a>　 ·　 실제 사용자 이해도 미측정</p>
+<footer>GPT　 /　 LOCAL CLI　 ·　 2.5<span>01 / 01</span></footer></section></html>

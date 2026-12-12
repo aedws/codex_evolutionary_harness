@@ -1,0 +1,150 @@
+{
+  "version": "2.6",
+  "project": "PORT",
+  "before": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+  "after": "9d2090dc9d8cea09fdf38fbe358634c99221b64ad97600354f5ed746fc13b37c",
+  "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+  "baseline": {
+    "ready": {
+      "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+      "bootstrap": "bootstrap_ready",
+      "review": "reviewed",
+      "verification": "verified",
+      "delivery": "eligible_local",
+      "human": "pending",
+      "scope": "exercise",
+      "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df"
+    },
+    "head": {
+      "kind": "finished",
+      "seq": 2,
+      "hash": "cfec307fe9fe19e26b9aa1cbb489b040f213d361ef8fef03e0ab6a1f4a2d36f9",
+      "time": "2026-12-12T04:11:06.381711+00:00"
+    }
+  },
+  "previous": {
+    "version": "2.5",
+    "project": "PORT",
+    "installation": "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4",
+    "bootstrap": "bootstrap_ready",
+    "review": "reviewed",
+    "verification": "verified",
+    "delivery": "eligible_local",
+    "human": "pending",
+    "scope": "exercise",
+    "snapshot": "f4e095ddf6c6d0785f41354447f2175b975d63f957d2e25ed2fc30b2c6f254df",
+    "node": {
+      "id": "MOD",
+      "name": "방파제 동작",
+      "role": "Module",
+      "intent": "Build에 담은 기능은 명시한 검사기로 확인합니다.",
+      "inputs": [
+        "Build",
+        "Tools/check.py"
+      ],
+      "outputs": [
+        "delivery",
+        "reason",
+        "snapshot",
+        "evidence"
+      ],
+      "checks": {
+        "TEST": {
+          "file": "Tools/check.py",
+          "marker": "PORT_OK",
+          "timeout": 60,
+          "evidence": [
+            "Wiki/results.json"
+          ]
+        }
+      },
+      "guarantee": "필수 검사 PORT_OK 통과",
+      "impact": [
+        [
+          "TASK",
+          "대상",
+          "MOD",
+          "inferred_by_static_analysis"
+        ],
+        [
+          "MOD",
+          "검사",
+          "TEST",
+          "inferred_by_static_analysis"
+        ]
+      ],
+      "effects": "조회만 수행합니다. 검토·실행·배포 기록은 변경하지 않습니다.",
+      "exceptions": "대상 미등록, 지문 변경, 필수 검토 또는 근거 누락 시 인도를 차단합니다.",
+      "rules": {
+        "MUST": [
+          "보존된 설치 지문 대조",
+          "초기 설정과 독립 검토",
+          "같은 버전의 검사와 증명"
+        ],
+        "MAY": [
+          "py -3.12 -B .ops/flow.py ready",
+          "py -3.12 -B .ops/flow.py check",
+          "py -3.12 -B .ops/flow.py proof",
+          "py -3.12 -B .ops/flow.py view MOD"
+        ],
+        "MUST NOT": [
+          "검토 우회",
+          "사람 수락 자동 확정",
+          "이전 판정 재사용"
+        ]
+      },
+      "UNKNOWN": [
+        "실제 배포와 사용성은 별도 확인이 필요합니다.",
+        "실제 사용자의 수락과 운영 권한"
+      ],
+      "evidence": [
+        "Wiki/results.json"
+      ],
+      "recovery": {
+        "installation": "보존한 설치와 지문을 대조하고 별도 경로에 재설치하세요.",
+        "bootstrap": "원본과 접근 결정을 확인하고 초기 설정을 다시 실행하세요.",
+        "review": "새 검토 ID로 초기 설정과 독립 검토를 반복하세요.",
+        "verification": "입력이 같으면 head로 기록을 확인하고 생성 문서 손상은 repair로 복구하세요. 입력 변경은 새 검토가 필요합니다."
+      }
+    },
+    "check_cwd": "--project로 지정한 프로젝트 루트",
+    "check": "py -3.12 -B .ops/flow.py check",
+    "reason": "설치, 초기 설정, 독립 검토와 현재 판의 제품 검사 및 위키 증명이 일치합니다.",
+    "head": "f0a0858b7f6ae6740bb8e427a114145d44a6c3175e4ef010b3b5036b87dd73f7",
+    "results": {
+      "TEST": "verified"
+    },
+    "run_head": {
+      "kind": "finished",
+      "seq": 2,
+      "hash": "cfec307fe9fe19e26b9aa1cbb489b040f213d361ef8fef03e0ab6a1f4a2d36f9",
+      "time": "2026-12-12T04:11:06.381711+00:00"
+    },
+    "next": {
+      "state": "valid",
+      "action": "check",
+      "command": "py -3.12 -B .ops/flow.py check",
+      "note": "현재 근거를 다시 확인할 수 있습니다. 복구가 필요하지 않습니다.",
+      "denied": [
+        "repair",
+        "recover"
+      ],
+      "changes": false,
+      "requires_recheck": true
+    },
+    "head_source": "bootstrap"
+  },
+  "report": "5c09add4403df4c347e20494073c0b49c0ed99763c9f3343d2a5a61a69900e89",
+  "old_steps": [
+    "py -3.12 -B journey/cli.py diagnose MOD --project ../research/Seed20-Example",
+    "journey/evidence/2.5/verified.json"
+  ],
+  "new_steps": [
+    "py -3.12 -B journey/cli.py brief MOD --project ../research/Seed20-Example"
+  ],
+  "candidate": {
+    "source_sha256": "e5853cf4d626e9295930c4a68449f2cf8be78e2844d64580bf00046182b05076",
+    "exit": 0,
+    "result": "MOD · 로컬 인도 eligible_local · 사람 수락 pending\n제품 실행 cfec307fe9fe19e26b9aa1cbb489b040f213d361ef8fef03e0ab6a1f4a2d36f9\n2.5 위키 검사 과제 · 사용자 조작 3회 → 2회 · 체감 미측정\n상세 근거는 diagnose와 journey/evidence/2.5/verified.json에서 확인합니다.\n"
+  }
+}

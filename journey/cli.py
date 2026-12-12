@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "ops"))
 from identity import inventory
 from records import safe, read, exclusive
 
-VERSION = "2.5"
+VERSION = "2.6"
 PIN = "79de4f7e381c435ff0bf9288bd2bdf39424a977376f9bcf15eea4a578fe798d4"
 FLOW = "py -3.12 -B .ops/flow.py "
 STAGES = ("installation", "bootstrap", "review", "verification")
@@ -279,7 +279,7 @@ def impact(root,key):
     if result["delivery"]=="eligible_local":
         try:
             plan=read_json(root,"Work/project.json")
-            view=influence(plan,key)
+            view=guarded_influence(plan,key)
             check=call(root,"check")
             require(check["snapshot"]==result["snapshot"] and plan==read_json(root,"Work/project.json"),
                     "Impact source changed")
@@ -293,18 +293,29 @@ def related_tests(plan,keys):
     return sorted({t for k in keys for t in influence(plan,k)["checks"]})
 
 
+def test_scope(plan,keys):
+    views=[guarded_influence(plan,key) for key in keys]
+    return dict(estimated=related_tests(plan,keys),
+                preview=sorted({k for v in views for k in v["checks"]}),
+                required=sorted(plan["checks"]),
+                unresolved=sorted({r for v in views for r in v["fallback"]}),
+                policy="Graph estimates are advisory. Release requires all checks.",
+                automatic_discovery=False)
+
+
 def proposal(plan, sources, text):
     """Compose a proposal without project write authority or new executable commands."""
     require(isinstance(text,str) and text.strip() and all(c.isprintable() or c in "\r\n\t" for c in text),
             "A readable request is required")
     anchors=list(dict.fromkeys(sources))
     require(anchors,"Select an existing anchor")
-    cards=[contract(plan,k) for k in dict.fromkeys(anchors+related_tests(plan,anchors))]
-    material=json.dumps([plan["id"],anchors,text],ensure_ascii=False).encode()
+    scope=test_scope(plan,anchors)
+    cards=[contract(plan,k) for k in dict.fromkeys(anchors+scope["required"])]
+    material=json.dumps([plan,anchors,text],ensure_ascii=False,sort_keys=True).encode()
     identifier="DRAFT-"+hashlib.sha256(material).hexdigest()[:16].upper()
     require(identifier not in {n["id"] for n in plan["objects"]},"Draft identifier collision")
     union=lambda field:sorted({item for c in cards for item in c[field]})
-    return dict(id=identifier,request=text,anchors=anchors,knowledge="UNKNOWN",execution=False,
+    return dict(id=identifier,coverage=scope,request=text,anchors=anchors,knowledge="UNKNOWN",execution=False,
                 rules={"MUST":["새 관측과 수락 기준 등록","권한을 유지하고 새 검토 받기"],
                        "MAY":["독립 사본에서 실험","반례 기록"],"MUST NOT":["현재 판정 승계","인증·검토 생략"]},
                 unresolved=union("UNKNOWN")+["새 기능의 수락 조건, 부작용과 반례"],
@@ -324,9 +335,10 @@ def explore(root,key,request=None,include=()):
         view=result["impact"]
         keys=list(dict.fromkeys([key,*include]))
         parts=[contract(plan,i) for i in keys]
-        tests=related_tests(plan,keys)
+        scope=test_scope(plan,keys)
+        tests=scope["required"]
         cards=[contract(plan,k) for k in tests]
-        result["exploration"]=dict(parts=parts,tests=cards,
+        result["exploration"]=dict(parts=parts,tests=cards,coverage=scope,
              unknown=sorted({u for c in parts+cards for u in c["UNKNOWN"]}),
              verified_for=result["snapshot"],unproven_links=view["fallback"],
              scope="read_only",changes=False)
@@ -339,9 +351,54 @@ def explore(root,key,request=None,include=()):
         return dict(version=VERSION,delivery="blocked",stage="explore",reason=str(exc),human="pending")
 
 
+PREVIOUS="5c09add4403df4c347e20494073c0b49c0ed99763c9f3343d2a5a61a69900e89"
+
+
+def brief(root,key):
+    """Keep the entire execution ID and the boundary of the claim visible."""
+    result=diagnose(root,key)
+    if result["delivery"]!="eligible_local":
+        return 1,"인도 보류 · "+result["reason"]+"\n"+result["next"]["note"]
+    raw=(HERE/"evidence/2.5/verified.json").read_bytes()
+    require(hashlib.sha256(raw).hexdigest()==PREVIOUS,"Previous evidence differs")
+    r=json.loads(raw)
+    require(r["version"]=="2.5" and r["previous"]=="2.4","Wrong comparison")
+    return 0,("\n".join([
+        f'{key} · 로컬 인도 {result["delivery"]} · 사람 수락 {result["human"]}',
+        "제품 실행 "+result["run_head"]["hash"],
+        f'2.5 위키 검사 과제 · 사용자 조작 {r["old"]}회 → {r["new"]}회 · 체감 미측정',
+        "상세 근거는 diagnose와 journey/evidence/2.5/verified.json에서 확인합니다."]))
+
+
+def guarded_influence(plan,key,reads=None):
+    """A graph can suggest a subset. Without corroboration it cannot narrow a run."""
+    view=influence(plan,key)
+    tests=set(plan["checks"])
+    proposed=set(view["checks"])
+    reason=None
+    if reads is None and proposed!=tests:
+        reason="no observed coverage"
+    elif reads is not None:
+        nodes={n["id"] for n in plan["objects"]}
+        if (set(reads)!=tests or any(not isinstance(row,(set,list)) or not row or
+                any(x not in nodes for x in row) for row in reads.values())):
+            reason="incomplete observations"
+        else:
+            for check,inputs in reads.items():
+                for source in inputs:
+                    other=influence(plan,source)
+                    if other["fallback"] or check not in other["checks"]:
+                        reason="unexplained observed input"
+    if reason:
+        view.update(estimated=sorted(proposed),fallback=sorted({reason,*view["fallback"]}),
+                    checks={k:plan["checks"][k]["file"] for k in sorted(tests)},
+                    affected=sorted(n["id"] for n in plan["objects"]))
+    return view
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["show","diagnose","impact","explore","desk"])
+    parser.add_argument("action", choices=["show","diagnose","impact","explore","desk","brief"])
     parser.add_argument("--no-open",action="store_true",help="Print the local wiki address without opening a browser")
     parser.add_argument("node")
     parser.add_argument("--project", type=Path, required=True)
@@ -357,6 +414,11 @@ def main():
         result=explore(args.project.absolute(),args.node,args.propose,args.include)
     elif args.propose is not None or args.include:
         parser.error("Proposals and composition require explore")
+    elif args.action=="brief":
+        try:status,answer=brief(args.project.absolute(),args.node)
+        except (OSError,ValueError,KeyError,TypeError):status,answer=1,"미확인 · 진단과 비교 근거를 확인하세요."
+        print(answer)
+        return status
     else:result = {"show":show,"diagnose":diagnose,"impact":impact}[args.action](args.project.absolute(), args.node)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return int(result["delivery"] != "eligible_local")

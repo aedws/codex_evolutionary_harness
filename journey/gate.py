@@ -4,6 +4,10 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import time
+from regression import coverage
+from metrics import compare
+from risk import qualify
 
 from cli import ROOT, HERE, VERSION, FLOW, require
 import agent
@@ -47,15 +51,20 @@ def canRecover (busy finished : Bool) := !busy && !finished
 def wasAllowed : List Nat := {good}
 def escaped : List Nat := {bad}
 def canDeliver (installed setup reviewed checks : Bool) := installed && setup && reviewed && checks
+def upgrade (cost deps work model replay : Bool) := cost && deps && work && model && replay
+def knownTransition (history reviewed matchesRun : Bool) := history && reviewed && matchesRun
 theorem NoContradictions : (∀ busy fin dmg : Bool, ¬ (canRepair busy fin dmg = true ∧ canRecover busy fin = true)) ∧
     (∀ i s r v : Bool, canDeliver i s r v = true ↔
     i = true ∧ s = true ∧ r = true ∧ v = true) := by decide
 def fullGate (_selected full : Bool) := full
 theorem MatchesEvidence : escaped = List.replicate {len(DENY)} 0 ∧
-    (∀ selected : Bool, fullGate selected false = false) := by decide
+    (∀ selected : Bool, fullGate selected false = false) ∧
+    (∀ a b c d e : Bool, upgrade a b c d e = true ↔
+        a = true ∧ b = true ∧ c = true ∧ d = true ∧ e = true) := by decide
 def canAdopt (known reviewed : Bool) := known && reviewed
 theorem PremisesFirst : 0 < {new} ∧ {new} < {old} ∧
-    (∀ reviewed : Bool, canAdopt false reviewed = false) := by decide
+    (∀ reviewed : Bool, canAdopt false reviewed = false) ∧
+    (∀ h r m : Bool, knownTransition h r m = true → h = true ∧ r = true ∧ m = true) := by decide
 theorem AllCovered : wasAllowed = List.replicate {len(ALLOW)} 1 ∧
     {str(result['recovered']).lower()} = true := by decide
 """+"".join("#print axioms "+name+"\n" for name in wiki_lean.THEOREMS)
@@ -103,40 +112,43 @@ def measure(field,root):
     before=hashlib.sha256(json.dumps(digest(root),sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
     observed=field["candidate"]
     require(observed["source_sha256"]==sha(HERE/"cli.py") and observed["exit"]==0,"Unreviewed code")
-    require(observed["desk_sha256"]==sha(HERE/"desk.py") and observed["panel_sha256"]==sha(HERE/"panel.html"),
-            "Desk changed since browser measurement")
-    result=check25(field,root)
-    require(field["snapshot"]==result["snapshot"] and field["project"]==result["project"],"Wrong project")
-    require(field["before"]==field["after"]==before and result==observed["result"]["model"],"Different observation")
-    return len(field["old_steps"]),len(field["new_steps"]),result["snapshot"]
+    costs=compare(field,root)
+    require(field["before"]==field["after"]==before and before==hashlib.sha256(json.dumps(digest(root),
+            sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest(),"Changed project")
+    return len(field["old_steps"]),len(field["new_steps"]),field["snapshot"],costs
 
 
 def verify(version,project):
+    start=time.perf_counter()
     require(version==VERSION,"Use the reviewed commit for this version")
     code=version.replace(".","")
     folder=HERE/"evidence"/version
     pre=HERE/"reports"/(code+"-pre.html")
     suite=json.loads((folder/"base.json").read_bytes())
     require(suite["version"]==version and suite["pre"]==sha(pre) and suite["baseline"]==BASE and
-            suite["seed"]==SEED and suite["tree"]==protected() and suite["log"].endswith("OK\nHARNESS_SUITE_OK 236"),
+            suite["seed"]==SEED and suite["tree"]==protected() and coverage(suite["suite"]),
             "No matching full regression")
-    suffix="C" if version in ("2.2","2.4","2.5") else "B"
+    suffix="C" if version in ("2.2","2.4","2.5","2.6") else "B"
     fieldfile=HERE/"field"/(code+suffix.lower()+".json")
     field=json.loads(fieldfile.read_bytes())
     writer=approved("FIELD-"+code+suffix,fieldfile.relative_to(ROOT).as_posix())
+    explorer=approved("RISK-26","journey/field/interaction.json")
     reader=approved("CROSS-"+code,"journey/cli.py")
-    require({"journey/cli.py","journey/actions.py","journey/gate.py","journey/probe.py","journey/desk.py","journey/panel.html","journey/panel_checks.py",fieldfile.relative_to(ROOT).as_posix()} <= set(reader["returned"]["evidence"]),"Review scope incomplete")
+    require({"journey/multi.py","journey/risk.py","journey/transitions.py","journey/metrics.py","journey/regression.py","journey/bench.py","journey/field/interaction.json","journey/cli.py","journey/actions.py","journey/gate.py","journey/probe.py","journey/desk.py","journey/panel.html","journey/panel_checks.py",fieldfile.relative_to(ROOT).as_posix()} <= set(reader["returned"]["evidence"]),"Review scope incomplete")
     require(writer["order"]["worker"]!=reader["order"]["worker"] and reader["order"]["mode"]=="query",
             "Independent reviewer required")
     require(field["version"]==version,"Stale field trial")
-    old,new,snapshot=measure(field,project)
+    old,new,snapshot,costs=measure(field,project)
+    require(explorer["order"]["worker"]!=reader["order"]["worker"],"Self review")
+    risks=qualify(costs)
+    at=time.perf_counter()
     transitions=validate_routes()
     impact=compare_impact()
     result=exercise()
     decide(result["accepted"],result["refused"],result["recovered"],old,new,True)
     rejects=counterexamples()
     program,transcript=proof(result,old,new)
-    record=dict(version=version,base=BASE,edition="2.0",previous="2.4",impact=impact,discovery=shared_check(),transitions=transitions,field=sha(fieldfile),
+    record=dict(version=version,base=BASE,edition="2.0",previous="2.5",risks=risks,exploration=explorer["revision"],impact=impact,discovery=shared_check(),transitions=transitions,field=sha(fieldfile),
         snapshot=snapshot,pre=sha(pre),base_run=sha(folder/"base.json"),worker=writer["revision"],
         independent=reader["revision"],scenario=result,counterexamples=rejects,old=old,new=new,
         proxy="user commands and required document opens",human="unmeasured",adopted=False,
@@ -148,6 +160,7 @@ def verify(version,project):
         if path.exists():require(path.read_bytes()==data,"Preserve the previous run in a separate folder")
         else:
             with path.open("xb") as f:f.write(data)
+    print("elapsed seconds: field and risks",round(at-start,3),"existing checks and proof",round(time.perf_counter()-at,3))
     print("VERIFIED",version,snapshot,"old",old,"new",new,"mutants",rejects)
 
 

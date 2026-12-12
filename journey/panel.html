@@ -278,7 +278,7 @@ function graph(node,impact) {
   } else {
     add(quick,'b','영향 범위 미확인 ↓');
   }
-  write('impactNote',impact ? (impact.fallback.length ? '관계의 방향이나 근거가 불확실해 전체 검사를 포함합니다.' :
+  write('impactNote',impact ? (impact.fallback.length ? '등록 정보만으로 판정할 수 없어 전체 검사를 포함합니다. '+(impact.estimated ? '그래프 추정 '+impact.estimated.join(', ')+' · ' : '')+'인도 필수 '+impact.full.join(', ')+' · '+impact.fallback.join(', ') :
     '인도 판정에는 전체 검사가 필요합니다.') : '진단 사유를 확인한 뒤 다시 확인을 눌러 주세요.');
   if (!node || !impact) { draw(); return; }
   for (const [name,count] of [['직접 연결',impact.direct.length],['간접 연결',impact.indirect.length],['검사',Object.keys(impact.checks).length]]) {

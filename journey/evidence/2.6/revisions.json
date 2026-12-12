@@ -1,0 +1,27 @@
+{
+  "edition": "2.6",
+  "initial": {
+    "field": "114cefc0509fc30e022ce6ade9faf2c6e434447447f428ec7467948e41ab3b7a",
+    "status": "held",
+    "source": "independent reviewer and field operator",
+    "issues": [
+      "empty dependency cases accepted",
+      "wrong action count accepted as substring",
+      "contradictory human acceptance appended",
+      "unknown no-op accepted",
+      "graph-only exploration omitted required check"
+    ]
+  },
+  "recheck": {
+    "field": "cd263b9191c1101e67d746f836f31864ee75dd56693fd847d9ba24eb8f6fda70",
+    "review": "217a6eab80269802257488bee9f363c22434f82a5abf78cda4e9183798af5649",
+    "result": "see verified.json",
+    "additional_retest_required": true
+  },
+  "limitations": [
+    "same host, background load not controlled",
+    "finite ordered examples",
+    "no automatic discovery guarantee",
+    "subjective user acceptance unmeasured"
+  ]
+}
