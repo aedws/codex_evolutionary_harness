@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>하네스 3.0 사전 보고서</title><style>
+ @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#dce5ec;color:#1a3047;font:14.3px/1.64 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-print-color-adjust:exact}
+ section{width:210mm;height:296.7mm;position:relative;margin:0 auto;break-after:page;padding:16mm;background:#fff}section:last-of-type{break-after:auto}
+ header,footer{font:600 12px Arial;letter-spacing:1.25px;border-bottom:2px solid #162a48;color:#46627b;padding-bottom:14px}span{float:right}
+ footer{position:absolute;left:16mm;right:16mm;bottom:12mm;border:0;border-top:1px solid #acbdcd;padding:13px 0 0}
+ h1{font-size:28px;line-height:1.35;letter-spacing:-1.2px}h2{font-size:18.5px;border-left:5px solid #088b7e;padding-left:12px;margin:22px 0 10px}
+ h3{font-size:16px}p{margin:11px 0}blockquote{margin:17px 0;padding:7px 20px;background:#13314c;color:white;border-radius:6px;font-size:17px}
+ li{margin:4px 0}ul{padding-left:20px}a,strong{color:#00665f}code{font:13.3px/1.5 Consolas,monospace;background:#ecf4f7}pre{white-space:pre-wrap;background:#ecf4f7;padding:12px 17px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #d2dce4;padding:9px 10px;text-align:left}th{background:#1b3855;color:#fff}td:first-child{width:19%;color:#13645f;font-weight:bold}tr:nth-child(even){background:#f1f6f9}
+ </style><section><header>EVOLUTIONARY HARNESS　 /　 PLAN　3.0<span>2026.12.12</span></header><h1>3.0 사전 보고서　 /　 한 번의 되돌리기로 검증할 것</h1>
+<blockquote>
+<p>각 기능을 통합한 뒤 독립 프로젝트에서 의도→노드→계약→실행→검증→복구→개선의 전 과정을 재현하고 근거로 최종 판정하라.</p>
+</blockquote>
+<p>2.6R이 별도 검증을 통과한 뒤에만 착수한다.</p>
+<h2>01 의도를 관찰 가능한 계약으로 바꾼다</h2>
+<p><strong>예시 요청</strong>　“연료가 바닥나도 마지막 이동을 한 번 되돌릴 수 있게 해 줘.”</p>
+<p>메인은 요구·작업·결정·모듈·검사·인도 노드를 연결한다. 익명 독립 사본의 첫 항로를 매번 새로 시작한다.</p>
+<ul>
+<li><code>DADAZ</code>는 연료 1에서 한 번 이동해 0이 된 뒤 <code>Z</code>로 직전 위치·부표·연료 1을 복원한다. 기록이 남으면 <code>Z</code>로 한 수 더 복원한다.</li>
+<li><code>DZ</code>는 출발 위치와 첫 이동에서 거둔 부표, 연료를 되살린다.</li>
+<li><code>DWAZ</code>에서는 입항이 끝나 <code>Z</code>가 무효다. 출발 직후 <code>Z</code>도 이동 기록이 없어 상태가 그대로다.</li>
+</ul>
+<h2>02 같은 질문에 답하기까지의 수고를 잰다</h2>
+<p>세 판에서 같은 사본의 복원 조건과 입력, 로컬 인도와 사람 수락 여부, 제품 실행 지문 전체, 다음 검사 명령을 찾는다.</p>
+<ul>
+<li>2.0은 프로젝트에서 <code>.ops/flow.py</code>의 <code>ready</code>와 <code>head</code>를 실행하고 계약 원본과 안내 문서를 읽는다.</li>
+<li>2.6R은 같은 사본을 지정해 <code>guide MOD</code>와 <code>explore MOD</code>를 실행한다.</li>
+<li>3.0은 공개판 루트에서 <code>py -3.12 -B demo.py</code>를 한 번 실행한다.</li>
+</ul>
+<p>필수 답을 모두 보존하면서 직전판보다 조작을 1회 이상 줄여야 한다. 100열·30행에서 답까지 읽는 줄, 스크롤, 입력량과 출력량, 숨은 준비와 재시도가 늘면 보류한다. 필수 클릭과 문서 열기도 센다. 이후 <code>--check</code>로 재검사하거나 <code>--wiki</code>로 근거를 펼치는 일은 선택 사항이다.</p>
+<footer>GPT　 /　 LOCAL CLI　 ·　 3.0<span>01 / 02</span></footer></section><section><header>EVOLUTIONARY HARNESS　 /　 PLAN　3.0<span>2026.12.12</span></header><h1>3.0 사전 보고서　 /　 복구와 공개판의 완성 기준</h1>
+<h2>03 실패를 재현하고 개선을 검증한다</h2>
+<p>제품 동작을 확인한 뒤 별도 사본의 생성 위키를 손상시킨다. 인도가 차단되는지 확인하고 손상본을 보존한 채 현재 실행 지문으로 복구한다. 복구 전후의 입력·실행 기록과 복원된 문서 지문을 대조한다. 입력까지 달라진 경우에는 이전 판정을 거부하고 새 검토와 전체 검사를 거친다.</p>
+<p>발견한 반례를 회귀 검사에 추가하고 수정 전 실패와 수정 후 통과를 다시 실행한다. 씨앗 0.7.0과 2.0 원본은 보존한다. 원본과 공개판은 각각 236건을 실행하고 검사별 대응과 차이를 기록한다. 누락·실패·미확인이 있으면 승격을 보류하고 마지막 통과판을 유지한다.</p>
+<h2>04 첫 화면에서 실행까지 확인한다</h2>
+<blockquote>
+<p>“누가 봐도 와~ 이거 대체 뭐냐? 싶을 화려함으로 이목을 먼저 끌어야 한다”<br>
+“사용율이 늘어야 진화하기 편한 형태”<br>
+“README에서 노드와 캡슐화된 하네스를 미리 보여주자”</p>
+</blockquote>
+<p>GitHub 첫 화면에 3.0의 효용과 실제 노드 화면, 실행 명령을 설치 설명보다 먼저 둔다. 조작·보장·영향·판정을 보여 주는 시연과 직접 실행을 구분한다. 데스크톱·모바일의 밝고 어두운 배경에서 정지 화면, 대체 텍스트, 자산 크기, 가독성, 접이식 설명과 위키·데모 링크를 확인한다.</p>
+<p>사적 명칭·로컬 경로·이전 원장을 제외하고 허용한 파일만 독립 이력에 담는다. 깨끗한 설치본에서 첫 실행을 재현하고 README의 명령·수치를 위키와 실측에 대조한다. Lean 검증과 독립 독자 검토를 거친다. 통합 보고서에 첫 화면, 노드에서 실행까지의 경로와 판정 근거를 싣는다. 사용률 향상은 목표다. 새 배포 권한은 가정하지 않으며 승인된 공개 후에만 원격 지문과 커밋 링크를 남긴다.</p>
+<footer>GPT　 /　 LOCAL CLI　 ·　 3.0<span>02 / 02</span></footer></section></html>

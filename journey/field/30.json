@@ -1,0 +1,130 @@
+{
+  "version": "3.0",
+  "project": "DEMO",
+  "before": "eccbc8ba1e44e19e66d0f40bcd17cca83ff3096113f133a18764830da14ffe49",
+  "after": "eccbc8ba1e44e19e66d0f40bcd17cca83ff3096113f133a18764830da14ffe49",
+  "head": "f60e88d77b3a51d1bef003bc3397f7e324529ba2c78e3ebe81e5e4e69592e261",
+  "snapshot": "18a634745a17ff97b21f4b98f03c2704ad2534507973c1fb5ca008bcbf7d0f02",
+  "baseline": {
+    "actions": 4,
+    "read": 553,
+    "output": 791,
+    "page_moves": 17,
+    "input": 90
+  },
+  "previous": {
+    "actions": 2,
+    "read": 80,
+    "output": 363,
+    "page_moves": 2,
+    "input": 150
+  },
+  "candidate": {
+    "actions": 1,
+    "read": 7,
+    "output": 9,
+    "page_moves": 0,
+    "input": 19,
+    "source_sha256": "0c8f0c27eb77348e6d29e280425b77f847d6307e7f8b56b2a66434591281b33f",
+    "result": "MOD  /  한 수 되돌리기     Z\n연료가 0이어도 위치·부표·연료를 한 수씩 복원합니다. 이력이 남으면 반복할 수 있습니다.\n입항을 마쳤거나 이력이 없으면 그대로입니다. 이력을 모르면 결과도 미확인입니다.\nD A D A Z   ·   연료 0 → 1   ·   이동 재개   ·   입항은 보장하지 않습니다.\n현장 원본 인도 eligible_local · 사람 수락 pending\n제품 실행 f60e88d77b3a51d1bef003bc3397f7e324529ba2c78e3ebe81e5e4e69592e261\n현장 원본에서 다음 근거 대조   py -3.12 -B .ops/flow.py check\n이 사본의 제품 검사 통과 · 22개 입력 순서 · 현장 권한 이전 없음\n자세한 기록   py -3.12 -B demo.py --check     지도   py -3.12 -B demo.py --wiki\n"
+  },
+  "base_steps": [
+    "py -3.12 -B .ops/flow.py ready",
+    "py -3.12 -B .ops/flow.py head",
+    "Work/project.json",
+    ".ops/README.md"
+  ],
+  "old_steps": [
+    "py -3.12 -B journey/cli.py guide MOD --project ../research/LabFinal30/Demo",
+    "py -3.12 -B journey/cli.py explore MOD --project ../research/LabFinal30/Demo"
+  ],
+  "new_steps": [
+    "py -3.12 -B demo.py"
+  ],
+  "answer": {
+    "node": "MOD",
+    "delivery": "eligible_local",
+    "human": "pending",
+    "next": "py -3.12 -B .ops/flow.py check",
+    "scope": "exercise",
+    "authority": "not_transferred",
+    "usability": "unmeasured",
+    "rights_test": "unmeasured",
+    "input": "Z",
+    "example": "DADAZ",
+    "effect": "Z는 항해 중이거나 연료가 0이어도 직전 이동 전의 위치·부표·연료를 복원해야 합니다. 한 번에 한 수씩, 이동 기록이 남아 있으면 반복할 수 있습니다.",
+    "limit": "입항 후 또는 이동 기록이 없으면 Z는 무효입니다. 같은 화면도 이동 이력에 따라 결과가 달라질 수 있습니다."
+  },
+  "sources": {
+    "baseline": "10646ca5bbb429e9768315c3423861e5547859030d931e9145be11229f0a73bb",
+    "previous": "1ceb55cdba013afccedd802fc955722e7202abffe457610fb398b1a41c6ea396",
+    "candidate": "0c8f0c27eb77348e6d29e280425b77f847d6307e7f8b56b2a66434591281b33f",
+    "candidate_cli": "1ceb55cdba013afccedd802fc955722e7202abffe457610fb398b1a41c6ea396",
+    "record": "c3cf89ee90a1c993a380a028207411f95f17acfc27b0c2cfab2d64b45a6d2744"
+  },
+  "observations": {
+    "baseline": [
+      {
+        "lines": 1,
+        "read": 4,
+        "output": 4,
+        "sha256": "fce7d7efee9e3f1bc95f4c02ed37ec8bea07c10b8713c6e02149ee7fa21143b5"
+      },
+      {
+        "lines": 1,
+        "read": 2,
+        "output": 2,
+        "sha256": "020ed01d5e3df68fa08eabbaeedd839c2022636a3ce11976613a5a3d52b25830"
+      },
+      {
+        "lines": 396,
+        "read": 400,
+        "output": 576,
+        "sha256": "96edee4ffd8df0f0184d19ac7f760985d3f1997763192521b233b81487b0e49a"
+      },
+      {
+        "lines": 71,
+        "read": 147,
+        "output": 209,
+        "sha256": "9055317fd2058e51f8562132cae7bdd55bb3866e880aa9c66b4a7e6007397c5a"
+      }
+    ],
+    "previous": [
+      {
+        "lines": 5,
+        "read": 5,
+        "output": 6,
+        "sha256": "462daae832fb4a4a1359c97e8bece7dd81925d7736dba41f61bf8537d2d2b3c0"
+      },
+      {
+        "lines": 73,
+        "read": 75,
+        "output": 357,
+        "sha256": "d288d8d3d8427072cdbb8fe9f455c0b4b79ff9a060f3becb43244c92722a99c8"
+      }
+    ],
+    "candidate": {
+      "cases": 22,
+      "exit": 0,
+      "required_through": 7
+    },
+    "ledgers": 4,
+    "ledgers_sha256": "edcd8093656b8d6d08969ee82ca926681c34c1804f840d87c083e60b4d6737c4",
+    "files": 116
+  },
+  "measurement": {
+    "id": "FIELD-30",
+    "baseline": "2.0",
+    "previous": "2.6R",
+    "candidate": "3.0",
+    "columns": 100,
+    "rows": 30,
+    "task": "한 수 복원의 입력과 조건, 원본 인도 상태와 사람 수락 여부, 실제 제품 실행 지문 및 다음 확인 명령 찾기",
+    "rules": "시작 위치를 각 판의 프로젝트 또는 배포 루트로 고정했다. 문서 입력은 경로만, 명령은 공백을 포함하고 Enter를 제외한 글자 수로 셌다. 명령 실행과 문서 열기를 각각 한 번으로 집계했다. 필수 답이 담긴 마지막 논리행 끝까지 세며 W·F 문자는 2열, 결합 문자는 0열이다. 화면 이동은 출력이나 문서마다 처음 30행을 제외하고 다음 30행마다 한 번이다.",
+    "baseline_note": "Work/project.json에서 MOD의 purpose와 limit 필드까지 읽었다. 앞선 결정의 purpose에 같은 예외 문구가 있어 필드의 소속을 확인했다. 안내는 실행 뒤 check로 대조하는 부분까지 읽었다.",
+    "previous_note": "guide와 explore는 같은 모듈을 가리킨다. 권장 명령과 해당 모듈의 목적·제한을 함께 확인했다.",
+    "candidate_note": "수정된 출력으로 후보만 다시 측정했다. 앞선 두 판과 설치본 전체 지문은 같았다. 다음 근거 대조 명령까지가 필수 답이다. --check와 --wiki는 선택 사항이다.",
+    "scope": "측정한 설치본에는 .ops가 있어 검토·실행과 인도 기록을 현장에서 대조했고 격리한 사본에서 제품 검사도 다시 실행했다. .ops를 뺀 공개 사본은 보존된 원본 검토·판정 기록과 파일 지문을 대조하고 제품 검사를 즉시 다시 실행한다. 공개 사본의 동작 설명은 코드 검토에 근거하며 여기서 공개 사본 자체를 별도로 실행하지 않았다. 사람의 수락과 운영 권한은 이전되지 않는다.",
+    "hashing": "같은 설치본의 모든 일반 파일을 상대 경로와 SHA-256의 사전으로 만들었다. 키를 정렬한 공백 없는 UTF-8 JSON 바이트의 SHA-256을 비교했다. 원장은 .jsonl에 해당하는 부분집합이며 출력 지문은 LF 기준이다."
+  }
+}

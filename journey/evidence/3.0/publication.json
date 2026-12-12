@@ -1,0 +1,196 @@
+{
+  "edition": "3.0",
+  "branch": "release/3.0",
+  "commit": "5c4f694f3dcfe29ad38910610899edb02445a933",
+  "tree": "db03f94f1d2294f90080aa3abf539113495a0cb7",
+  "verified": "f1f1a6853a30c0b0cd25463ff329e4f1c8ec22c2476d28f8d653f7cb8683a672",
+  "source_files": 129,
+  "github_zip_checked": true,
+  "source_archive_local_sha256": "c4a3eece3ef4b19ee02d7aaf390c54a4cabf7daf34cf80a374575da96b11ea17",
+  "wiki_proof": "0356a9b868f7895c730da3aba3145b3f3d224ebd8a5bb82ad1f7e46dd048eb89",
+  "readme_review": "88b279cbe79a89331e5b6dd05b5d24a1ab1c0f3be99184e8f7e9f2f44d7e29be",
+  "home": "a9955a7df52cbfad3ece0c5ec49b50f0599e6f006f8f60a0dd76c967e12f6607",
+  "readme": "4d7ec42aa96b096ebe1e64ada5b493a128d07df69e1953ac9142192afde7b4aa",
+  "previews": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "assets": [
+        [
+          "Codex Evo",
+          "cover.png",
+          1860
+        ],
+        [
+          "한 수 되돌리기 ",
+          "walk.gif",
+          944
+        ],
+        [
+          "한 수 되돌리기 ",
+          "walk.gif",
+          944
+        ],
+        [
+          "입력 Z에서 한 ",
+          "capsule.png",
+          1860
+        ],
+        [
+          "출발 시 연료 4",
+          "states.png",
+          1860
+        ],
+        [
+          "GPT 메인이 조",
+          "harness.png",
+          1860
+        ]
+      ],
+      "details": 6,
+      "alts": 5,
+      "complete": true,
+      "right": 1440,
+      "box": 838,
+      "inside": 838,
+      "zip": false
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "assets": [
+        [
+          "Codex Evo",
+          "cover.png",
+          1860
+        ],
+        [
+          "한 수 되돌리기 ",
+          "walk.gif",
+          944
+        ],
+        [
+          "한 수 되돌리기 ",
+          "walk.gif",
+          944
+        ],
+        [
+          "입력 Z에서 한 ",
+          "capsule.png",
+          1860
+        ],
+        [
+          "출발 시 연료 4",
+          "states.png",
+          1860
+        ],
+        [
+          "GPT 메인이 조",
+          "harness.png",
+          1860
+        ]
+      ],
+      "details": 6,
+      "alts": 5,
+      "complete": true,
+      "right": 390,
+      "box": 324,
+      "inside": 324,
+      "zip": false
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "assets": [
+        [
+          "Codex Evo",
+          "cover.png",
+          1860
+        ],
+        [
+          "한 수 되돌리기 ",
+          "walk.gif",
+          944
+        ],
+        [
+          "한 수 되돌리기 ",
+          "walk.gif",
+          944
+        ],
+        [
+          "입력 Z에서 한 ",
+          "capsule.png",
+          1860
+        ],
+        [
+          "출발 시 연료 4",
+          "states.png",
+          1860
+        ],
+        [
+          "GPT 메인이 조",
+          "harness.png",
+          1860
+        ]
+      ],
+      "details": 6,
+      "alts": 5,
+      "complete": true,
+      "right": 390,
+      "box": 324,
+      "inside": 324,
+      "zip": false
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "assets": [
+        [
+          "Codex Evo",
+          "cover.png",
+          1860
+        ],
+        [
+          "한 수 되돌리기 ",
+          "walk.gif",
+          944
+        ],
+        [
+          "한 수 되돌리기 ",
+          "walk.gif",
+          944
+        ],
+        [
+          "입력 Z에서 한 ",
+          "capsule.png",
+          1860
+        ],
+        [
+          "출발 시 연료 4",
+          "states.png",
+          1860
+        ],
+        [
+          "GPT 메인이 조",
+          "harness.png",
+          1860
+        ]
+      ],
+      "details": 6,
+      "alts": 5,
+      "complete": true,
+      "right": 1440,
+      "box": 838,
+      "inside": 838,
+      "zip": false
+    }
+  ],
+  "printable": {
+    "30-pre.pdf": "73f88c9c93735435e0a268514c099754e7e9e582795b61f6f219a8b3ce053ee6",
+    "30-post.pdf": "459381f113281dcd9cf22a9baf78d54a3d731675de2d2a466c2332d89657237f",
+    "History-3.0.pdf": "bb7851099c794b3c5b40103afee7159971c06ccfdc63ab1cfefc2488dd1b1801",
+    "30-preview.png": "60cb3cf738b717cdb2ad90f3cf5e9ec19999507e884a26c0d17cbf7ee49d7bd0"
+  },
+  "local_kit_sha256": "628f4b32ce2ede8e79c1c12224fd76c966b80207b7e2828cc0f337e6b338b11b",
+  "automatic_adoption": false
+}

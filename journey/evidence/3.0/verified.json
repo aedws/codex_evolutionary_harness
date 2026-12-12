@@ -1,0 +1,260 @@
+{
+  "version": "3.0",
+  "decision": "verified_local_cli",
+  "pre": "f537307334b4f2c1cbd867768bcad894d6bbbc25405c38e6e18e0d601c10023c",
+  "base": "79034e1b22216b5faf762976aee6f1c68f469556fb4d3ee05656860ce654cf65",
+  "previous": {
+    "stage": "integration_allowed",
+    "version": "2.6r",
+    "evidence": "9988de35e1837aa23603d2fb94f616a51dd413a779045430b76b35dbd3218a69",
+    "delivery": "503857b8a9ef5d8f2ed5dcfdeacf6eb111a63b6090cbe39f0408d0d4d3da096e",
+    "individual_removals_blocked": 4,
+    "adoption": false
+  },
+  "reviews": {
+    "FIELD-30": "31c3675d3392a6fe924d83e47ca8a03294b581ee85e5b947b8ea09bc8f0a9346",
+    "CROSS-30": "e5de65a2335acf7179590f76401fdafe6537210e150800b73d7e7c59fcc4b747",
+    "PLAN-30": "1c6dc1042451754c52ec2b60e5d171bf679ba20e73f1a2b0c40272a5773ac312",
+    "BUILD-30": "429b3b04a288aeb5fefaeea91e5ddae692b6c0aa8fdbbfc09f3760aab6cc404d"
+  },
+  "git_tree": "db03f94f1d2294f90080aa3abf539113495a0cb7",
+  "benchmark": {
+    "baseline": {
+      "actions": 4,
+      "read": 553,
+      "input": 90,
+      "page_moves": 17,
+      "output": 791
+    },
+    "previous": {
+      "actions": 2,
+      "read": 80,
+      "input": 150,
+      "page_moves": 2,
+      "output": 363
+    },
+    "candidate": {
+      "actions": 1,
+      "read": 7,
+      "input": 19,
+      "page_moves": 0,
+      "output": 9
+    }
+  },
+  "same_install": "eccbc8ba1e44e19e66d0f40bcd17cca83ff3096113f133a18764830da14ffe49",
+  "field": "947492c8edaf9f3fcf5c3dfc48f55dffe9f6cd290b35e9af4452c3af93c59c98",
+  "summary": "284b23fa8109556d5a509d9631658ea240ac6117aff9882dd79e2a125f1d98d3",
+  "coverage": {
+    "matching_ids": 235,
+    "renamed_ui_check": 1,
+    "original": {
+      "workers": 2,
+      "seconds": 80.319,
+      "ids": "275c6bb063b878ffc245866ec7171ed78f14a15bc295b71e26c3fdfedc203672",
+      "count": 236,
+      "skips": 0,
+      "retries": 0
+    },
+    "published": {
+      "count": 236,
+      "ids": "687ee52e605469cf81f979f595bdfeb626d1883173120b451542fa8482713c93",
+      "seconds": 136.765,
+      "workers": 1,
+      "skips": 0
+    }
+  },
+  "public_replay": {
+    "status": "local_replay_verified",
+    "snapshot": "56991d13b606dbf805aa0aa70bfd00e4daa6da438472cf73f76baca336957d23",
+    "cases": 236,
+    "allowed": 18,
+    "denied": 10,
+    "negative_controls": 38,
+    "human": "pending",
+    "project_adoption": false
+  },
+  "comparative_negative_controls": 34,
+  "public_readme_wiki_proof": "0356a9b868f7895c730da3aba3145b3f3d224ebd8a5bb82ad1f7e46dd048eb89",
+  "decision_lean_sha256": "9470e2c7aed2a7a26ae2ea92fa9806063fa59cc79d69ae35702a30d4d06adcc2",
+  "panel": {
+    "checked": true,
+    "repaired": true,
+    "rechecked": true,
+    "attempts_blocked": 9,
+    "read_only": true
+  },
+  "verified_files": 129,
+  "packaged_files": 135,
+  "package_sha256": "628f4b32ce2ede8e79c1c12224fd76c966b80207b7e2828cc0f337e6b338b11b",
+  "views": {
+    "renderer": "marked GFM + github-markdown-css 5.8.1, local Chromium",
+    "asset": [
+      [
+        "capsule.png",
+        181488
+      ],
+      [
+        "cover.png",
+        823698
+      ],
+      [
+        "harness.png",
+        537307
+      ],
+      [
+        "states.png",
+        262998
+      ],
+      [
+        "walk.gif",
+        109486
+      ]
+    ],
+    "links": [
+      "assets/cover.png",
+      "demo.py",
+      "Demo/Wiki/objects.html",
+      "Demo/Wiki/trace.json",
+      "Wiki/summary.json",
+      "assets/walk.gif",
+      "assets/capsule.png",
+      "assets/states.png",
+      "Demo/Wiki/trace.json",
+      "Demo/Build/game.py",
+      "Demo/Build/rescue.py",
+      "Demo/Tools/check.py",
+      "Demo/record.json",
+      "assets/harness.png",
+      "ops/README.md",
+      "installation.json",
+      "ops/README.md",
+      "Wiki/index.html",
+      "AGENTS.md"
+    ],
+    "rows": [
+      {
+        "mode": "dark-1440",
+        "first": {
+          "right": 1440,
+          "command": 528.515625,
+          "map": 624.515625,
+          "summary": 6
+        },
+        "opened": {
+          "right": 1440,
+          "count": 5,
+          "expanded": 6,
+          "broken": 0,
+          "body": "16px"
+        }
+      },
+      {
+        "mode": "dark-390",
+        "first": {
+          "right": 390,
+          "command": 431.484375,
+          "map": 551.484375,
+          "summary": 6
+        },
+        "opened": {
+          "right": 390,
+          "count": 5,
+          "expanded": 6,
+          "broken": 0,
+          "body": "16px"
+        }
+      },
+      {
+        "mode": "light-1440",
+        "first": {
+          "right": 1440,
+          "command": 528.515625,
+          "map": 624.515625,
+          "summary": 6
+        },
+        "opened": {
+          "right": 1440,
+          "count": 5,
+          "expanded": 6,
+          "broken": 0,
+          "body": "16px"
+        }
+      },
+      {
+        "mode": "light-390",
+        "first": {
+          "right": 390,
+          "command": 431.484375,
+          "map": 551.484375,
+          "summary": 6
+        },
+        "opened": {
+          "right": 390,
+          "count": 5,
+          "expanded": 6,
+          "broken": 0,
+          "body": "16px"
+        }
+      },
+      {
+        "file": "Demo/Wiki/objects.html",
+        "js": false,
+        "width": 390,
+        "nodes": 6,
+        "broken": []
+      },
+      {
+        "file": "Demo/Wiki/objects.html",
+        "js": false,
+        "width": 1440,
+        "nodes": 6,
+        "broken": []
+      },
+      {
+        "file": "Demo/Wiki/objects.html",
+        "js": true,
+        "width": 390,
+        "nodes": 6,
+        "broken": []
+      },
+      {
+        "file": "Demo/Wiki/objects.html",
+        "js": true,
+        "width": 1440,
+        "nodes": 6,
+        "broken": []
+      },
+      {
+        "file": "Wiki/objects.html",
+        "js": false,
+        "width": 390,
+        "nodes": 15,
+        "broken": []
+      },
+      {
+        "file": "Wiki/objects.html",
+        "js": false,
+        "width": 1440,
+        "nodes": 15,
+        "broken": []
+      },
+      {
+        "file": "Wiki/objects.html",
+        "js": true,
+        "width": 390,
+        "nodes": 15,
+        "broken": []
+      },
+      {
+        "file": "Wiki/objects.html",
+        "js": true,
+        "width": 1440,
+        "nodes": 15,
+        "broken": []
+      }
+    ]
+  },
+  "adoption": false,
+  "understanding": "unmeasured",
+  "usage": "unmeasured"
+}
